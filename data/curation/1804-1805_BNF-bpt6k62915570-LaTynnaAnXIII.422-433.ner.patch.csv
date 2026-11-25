@@ -1,0 +1,144 @@
+uuid,uid,tagged_text,parent_uuid
+e7dc1998-2c47-521b-adf4-fe52a0deb2b8,422.6.1,"<SUBJ>MM. Huguet de Montaran</SUBJ>, <DESC>*maire*</DESC>, <ADDR>R. de Varennes, au ci-devant hôtel de Broglie.</ADDR>",be76a153-1a48-500e-89b9-d436ea057af1
+b8ff5c13-7ce2-5162-91fa-c3494fce85ca,422.6.2,"<SUBJ>Lecordier</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. S. Honoré, 55.</ADDR>",be76a153-1a48-500e-89b9-d436ea057af1
+cbe9b4b8-bb2c-5229-bcf5-539821dbdddf,422.6.3,"<SUBJ>Roze</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. Neuve du Luxemb. 149. — Pl. Vend.</ADDR>",be76a153-1a48-500e-89b9-d436ea057af1
+99212f5e-4bbd-5c2f-9637-e4368c27d147,422.6.4,"<SUBJ>Pannequin</SUBJ>, <DESC>*secrétaire en chef*</DESC>, <ADDR>à la mairie.</ADDR>",be76a153-1a48-500e-89b9-d436ea057af1
+2cf8b532-3005-58d5-a791-dd6fcf6c3023,422.6.5,"<SUBJ>Vidoine</SUBJ>, <DESC>*chef de l'état civil*</DESC>, <ADDR>R. du Doyenné.</ADDR>",be76a153-1a48-500e-89b9-d436ea057af1
+937e6d12-8b42-5948-9b86-fa2e2e483be8,422.8.1,"<DESC>*Juge de paix*</DESC>. <SUBJ>M. Lamaignere</SUBJ>, <ADDR>R. de la Concorde, 688. — Tuil.</ADDR>",0c1425d6-32b1-5c61-bc2f-a6baaa54f38b
+ff2033d0-bca2-544c-bd99-990c8018816e,422.8.2,"<DESC>*Greffier*</DESC>. <SUBJ>M. Eve Vaudemont</SUBJ>, <ADDR>même demeure.</ADDR>",0c1425d6-32b1-5c61-bc2f-a6baaa54f38b
+569051ee-1d5f-5a2c-b2cd-779bdfc6488d,422.8.3,"<DESC>*Huissiers*</DESC>. <SUBJ>M. Paltré</SUBJ>, <ADDR>Petite R. S. Louis, 537. — Tuil.</ADDR>",0c1425d6-32b1-5c61-bc2f-a6baaa54f38b
+08f9a920-522d-5774-be6f-5f65afa38819,422.12.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Chazot</SUBJ>, <ADDR>R. de Malte.</ADDR>",c181f94e-7ed5-5882-8e5f-d6e31e517a0d
+8a3d9e90-9f15-54ae-9519-8c45c50e5afd,422.14.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Delafontaine</SUBJ>, <ADDR>R. du Faub. du Roule, en face de l'église, 126.</ADDR>",0b9dde7b-a189-50ad-8ff6-7dc69e82411c
+ec477ce8-92ff-562c-9bff-7e23664a4311,422.16.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Renault</SUBJ>, <ADDR>R. du Faub. du Roule, vis-à-vis l'hospice Beaujon.</ADDR>",daad8ec5-1a1b-5b6f-a1ca-fc8650c11fad
+517d6077-5c68-5069-b446-82a633a27931,423.4.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Allets</SUBJ>, <ADDR>R. Basse du Rempart, au coin de celle Cautmartin. — Mont Bl.</ADDR>",027ad963-037a-53e1-a8fa-99b06e2323a1
+cd5e634b-4bda-56b3-8080-bfe0d04f4d8c,423.8.1,"<SUBJ>MM. Briere-Montdétour</SUBJ>, <DESC>*maire*</DESC>, <ADDR>R. S. Honoré, 1515. — Butte des M.</ADDR>",800264b5-c3b1-5f6e-ba63-4db1fd70d72e
+e931ead1-deef-5fda-8edb-9bca8b2ff64e,423.8.1,"<SUBJ>Rouen</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. Neuve des Petits Champs, 10. — Butte des M.</ADDR>",800264b5-c3b1-5f6e-ba63-4db1fd70d72e
+385cb53c-0a14-5fc1-802b-f8628b5113af,423.8.1,"<SUBJ>Picard</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. Thérèse, 538. — Butte des M.</ADDR>",800264b5-c3b1-5f6e-ba63-4db1fd70d72e
+d2ab2302-3a69-5de2-9a39-23f43627777f,423.8.1,"<SUBJ>Moriceau</SUBJ>, <DESC>*secrétaire en chef*</DESC>, <ADDR>à la Mairie.</ADDR>",800264b5-c3b1-5f6e-ba63-4db1fd70d72e
+84452fbc-c9ae-5183-ace6-85eb3ac09670,423.8.1,"<SUBJ>Duclos</SUBJ>, <DESC>*chef de l'état civil*</DESC>, <ADDR>R. Gaillon, 851.</ADDR>",800264b5-c3b1-5f6e-ba63-4db1fd70d72e
+3d2227a0-f395-5178-a51a-640169a621ab,423.10.1,"<DESC>*Juge de paix.*</DESC> <SUBJ>M. Delorme</SUBJ>, <ADDR>R. Feydeau, 2a.</ADDR>",244c2869-5916-5fb5-b13e-99e443ac962b
+e23a472a-2658-5490-8397-575b21023271,423.11.1,"<DESC>*Greffier.*</DESC> <SUBJ>M. Parent</SUBJ>, <ADDR>R. de Menars, 9.</ADDR>",244c2869-5916-5fb5-b13e-99e443ac962b
+b4c2c988-de34-50ea-9a55-0693b74a7a13,423.12.1,"<DESC>*Huissier.*</DESC> <SUBJ>M. Millet</SUBJ>, <ADDR>place des Italiens, 495.</ADDR>",244c2869-5916-5fb5-b13e-99e443ac962b
+cad72a47-8bb9-5ba1-a708-d16ad7044b23,423.21.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Comminge</SUBJ>, <ADDR>R. Villedot, 13.</ADDR>",1ef95820-d8bf-5531-90d4-d8e424b735c5
+21f07f22-bb8c-5518-92b3-0d1f716b936b,423.21.2,"<SUBJ>M. Pons</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>même demeure.</ADDR>",1ef95820-d8bf-5531-90d4-d8e424b735c5
+15b266e3-b334-5e25-9069-ab982fb14632,423.23.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Meunier</SUBJ>, <ADDR>R. de Grétry, en face celle de Mariavaux, 440.</ADDR>",99cb437f-f4a9-5479-b455-4412a2a3c4df
+d2d8ef09-81c6-5050-9c4e-34cc6bc803bd,424.4.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Beffara</SUBJ>, <ADDR>R. S. Lazare, 120.</ADDR>",c657ce1c-fc50-5aaa-8fea-46dd73a9a649
+56307d4e-a6b4-5b03-9676-e61d466206dd,424.6.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Saudras</SUBJ>, <ADDR>R. Rochechouart, à côté de celle de la Tour d'Auvergne.</ADDR>",d1fc8e8c-0eee-5c0d-951d-09bcbd96c70e
+ef846488-94d2-5d02-8430-0680342517fe,424.10.1,"<SUBJ>MM. Rousseau</SUBJ>, <DESC>*maire*</DESC>, <ADDR>R. des Jeûneurs, 26. — Brutus.</ADDR>",aa7efc8f-b319-541e-adcd-e6ee88fc44dc
+e3c4311c-f8ae-5fd9-9d84-d9ce9ce021aa,424.10.2,"<SUBJ>Véron</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. Neuve S. Eustache, 39. — Brutus.</ADDR>",aa7efc8f-b319-541e-adcd-e6ee88fc44dc
+8447ff51-af57-5bc8-9e38-095c0d195e7b,424.10.3,"<SUBJ>Salmon</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. Lepelletier, 7. — Mont Blanc.</ADDR>",aa7efc8f-b319-541e-adcd-e6ee88fc44dc
+23646ac2-6718-50c5-b6fd-34f1891ca655,424.10.4,"<SUBJ>Chartier</SUBJ>, <DESC>*secrétaire en chef*</DESC>, <ADDR>au chef-lieu de la Mairie.</ADDR>",aa7efc8f-b319-541e-adcd-e6ee88fc44dc
+2b27b345-0d2a-5ec9-9fa8-1f346b119e1b,424.10.5,"<SUBJ>Renaudin</SUBJ>, <DESC>*chef de l'état civil*</DESC>, <ADDR>R. Feydeau.</ADDR>",aa7efc8f-b319-541e-adcd-e6ee88fc44dc
+bd00262a-9a3a-5daf-a039-8788888c28a2,424.12.1,"<DESC>*Juge de paix.*</DESC> <SUBJ>M. Véron fils</SUBJ>, <ADDR>R. Neuve S. Eustache, 39. — Brutus.</ADDR>",0cbc5449-4ff9-50fb-b324-e6e710aa6739
+663d02ca-21dc-594b-aa0f-b808cf2cc73a,424.12.2,"<DESC>*Greffier.*</DESC> <SUBJ>M. Champagne</SUBJ>, <ADDR>R. du Bout du Monde, 142.</ADDR>",0cbc5449-4ff9-50fb-b324-e6e710aa6739
+4389ff99-3f0b-5855-84ae-08c701866323,424.12.3,"<DESC>*Huissiers.*</DESC> <SUBJ>M. Fleury</SUBJ>, <ADDR>R. Tiquetonne, 126, pour les Divisions du Mail et Contrat Social.</ADDR>",0cbc5449-4ff9-50fb-b324-e6e710aa6739
+35a961cd-7918-54f1-b459-d27490630ca9,424.16.1,"<DESC>*Commissaire de Police.*</DESC> <SUBJ>M. Bauye</SUBJ>, <ADDR>R. du Faub. S. Denis, 56.</ADDR>",5b503bd3-5686-5bd4-81ad-be537eaa5ffd
+cb65fa27-7ac2-5200-ab48-6b5bdf33a1f9,425.4.1,"<DESC>*Commissaire de Police.*</DESC> <SUBJ>M. Leroux</SUBJ>, <ADDR>R. du Petit Careau, au coin de celle du Bout du Monde.</ADDR>",f94064fa-6d69-5e7b-9615-a7a528d5d2c0
+20281eee-8826-56aa-a30e-eb699873470e,425.6.1,"<DESC>*Commissaire de Police.*</DESC> <SUBJ>M. Noël</SUBJ>, <ADDR>R. de la Jussienne, 20.</ADDR>",d1799df4-5d74-5b68-b6ca-7be0e2f3f5c4
+39fc4a8d-8be1-5837-bb32-373047860f3b,425.8.1,"<DESC>*Commissaire de Police.*</DESC> <SUBJ>M. Bequet</SUBJ>, <ADDR>R. Montmartre, 202, vis-à-vis celle du Jour.</ADDR>",deccfe1e-6127-55e5-b8f2-fd5be1633213
+127d0fd7-25ee-56a7-a55d-7b9ba7993363,425.12.1,"<SUBJ>MM. Bévère</SUBJ>, <DESC>*Maire*</DESC>, <ADDR>R. Ne. S. Méry, 412.</ADDR>",9e087f84-5d96-579c-b0c4-79223f061ccd
+1e776445-79fb-55e4-bed7-d359d11679b0,425.13.1,"<SUBJ>Lelong</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. S. Honoré, 276.</ADDR>",9e087f84-5d96-579c-b0c4-79223f061ccd
+a8481419-9713-5ac6-9ffd-af66e7f9d9e7,425.14.1,"<SUBJ>Justinart</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. du Four S. Honoré, 438.</ADDR>",9e087f84-5d96-579c-b0c4-79223f061ccd
+29132a67-1b2c-5d8e-aab5-b170df20f3e9,425.15.1,"<SUBJ>Cellier</SUBJ>, <DESC>*secrétaire en chef*</DESC>, <ADDR>à la Mairie.</ADDR>",9e087f84-5d96-579c-b0c4-79223f061ccd
+1800eda0-b317-5f28-92c8-be143cd1bdcc,425.16.1,"<SUBJ>Angot</SUBJ>, <DESC>*chef de l'état civil*</DESC>, <ADDR>R. S. Denis, 35, près l'Apport Paris.</ADDR>",9e087f84-5d96-579c-b0c4-79223f061ccd
+89451035-c59a-5a0f-9371-7d1d0044c5e1,425.18.1,"<DESC>*Juge de Paix.*</DESC> <SUBJ>M. Lesevre</SUBJ>, <ADDR>R. Bailleul, 234.</ADDR>",0be00825-2269-58e0-9d93-94753ea1d32e
+ca2d867a-d564-5053-acb0-56050cc84e98,425.19.1,"<DESC>*Greffier*</DESC> <SUBJ>M. Aumont</SUBJ>, <ADDR>R. des Poulies, 156.—Gardes Françaises.</ADDR>",0be00825-2269-58e0-9d93-94753ea1d32e
+5473c8a8-2c3f-53ab-bfa0-f412cc22236c,425.20.1,"<DESC>*Huissiers*</DESC> <SUBJ>M. Tavernier</SUBJ>, <ADDR>R. de la Monnoie, 11, pour les Div. du Muséum et des Gardes Françaises.</ADDR>",0be00825-2269-58e0-9d93-94753ea1d32e
+38112788-1df4-574f-ad8e-1a83f18c0a81,425.29.1,"<DESC>*Commissaire de Police.*</DESC> <SUBJ>M. Sautray</SUBJ>, <ADDR>R. des Bons Enfans, 19.</ADDR>",4ac7d60e-ab64-54b4-8639-cd84d76c7199
+8ab32021-d3ec-5654-ac9a-773d6b9fb5c5,425.31.1,"<DESC>*Commissaire de Police.*</DESC> <SUBJ>M. Couté</SUBJ>, <ADDR>R. du Ch. Fleury, au coin de la Pl. du Muséum.</ADDR>",da447476-9044-5535-a80b-5a5c1ce31fc7
+e61cf3b0-2bf1-5880-adc1-3ed29a435849,426.4.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Couvreur</SUBJ>, <ADDR>R. S. Germ, l'Auxerrois, en face celle des Lavandières.</ADDR>",ee71e917-74de-59af-961d-adf48808fb65
+6864b12f-5f55-57de-b487-4f5ad604b033,426.6.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Masson</SUBJ>, <ADDR>R. de l'Aiguillerie, cloître St.-Opportune. Son bureau est à la Halle aux Draps.</ADDR>",b65f3a84-198f-5fe9-8388-b53f581aa5c0
+76382129-915d-59b6-a235-392d0de60d92,426.10.1,"<SUBJ>MM. Moreau</SUBJ>, <DESC>*maire*</DESC>, <ADDR>R. S. Antoine, 216. — Iadivis.</ADDR>",cc6824dc-3300-5257-92df-f54876d8389b
+7bd12e3b-a3d1-5972-9294-ef33f217eb83,426.10.2,"<SUBJ>Mauvage</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. du Fb. S. Denis, 6. — Nord.</ADDR>",cc6824dc-3300-5257-92df-f54876d8389b
+65dfd77d-689f-59bb-bb7e-d7d60fe436ac,426.10.3,"<SUBJ>Olry-Hayem-Worms</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. et Div. de Bondy, 18.</ADDR>",cc6824dc-3300-5257-92df-f54876d8389b
+9067f6a6-c22d-563d-8bed-9596037a26d4,426.10.4,"<SUBJ>F. Ricou</SUBJ>, <DESC>*secrétaire en chef*</DESC>, <ADDR>à la Mairie.</ADDR>",cc6824dc-3300-5257-92df-f54876d8389b
+e3799b38-c7cf-57d4-bd63-39cddf1f0dd2,426.10.5,"<SUBJ>Richer</SUBJ>, <DESC>*chef de l'état civil*</DESC>, <ADDR>R. et Div. de Bondy, 17.</ADDR>",cc6824dc-3300-5257-92df-f54876d8389b
+f733b806-d2a6-5649-818a-45c8313a2854,426.12.1,"<DESC>*Juge de paix.*</DESC> <SUBJ>M. Leblond</SUBJ>, <ADDR>R. Thévenot, 52. — B. Cons.</ADDR>",5b301a83-897b-5de5-ac3b-2ff33b0bcd52
+7553420a-8cb5-5494-bb93-52208dd14f73,426.12.2,"<DESC>Griffier</DESC>, <SUBJ>M. Cochet</SUBJ>, <ADDR>R. du Petit Carreau, 74. — B. Nouv.</ADDR>",5b301a83-897b-5de5-ac3b-2ff33b0bcd52
+bef38d68-92ab-52e8-9c51-bb366b367c98,426.12.3,"<DESC>Huissier.</DESC> <SUBJ>M. Godin</SUBJ>, <ADDR>R. Ne. Egalité, 6. — B. Nouv.</ADDR>",5b301a83-897b-5de5-ac3b-2ff33b0bcd52
+e51e169e-c77b-5282-b667-fa75dfaf19a0,426.17.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Quint</SUBJ>, <ADDR>R. S. Sauveur, 39.</ADDR>",67c8f766-f863-5302-a705-5f6520f4af07
+922ab730-4bdf-59eb-9064-9c066bd1e4f0,426.19.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Jaquemín</SUBJ>, <ADDR>R. S. Claude, 393.</ADDR>",5d131b6d-7694-522e-b1da-7479dfe70fcd
+5602918d-bdb1-5c24-8313-f78ef2e7609e,426.21.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Oger</SUBJ>, <ADDR>R. S. Laurent.</ADDR>",d49d211f-77b4-5811-a22e-0ca050d4bfbc
+1e8fd71a-d107-5b13-9a16-010616982fe2,426.23.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Vangeois</SUBJ>, <ADDR>R. de Lancry.</ADDR>",d6c3ccbc-5fad-559b-ab52-f786d231d7ca
+f24647ba-d9a2-5979-b0ec-5bc8fff00942,427.6.1,"<SUBJ>MM. Bricogne</SUBJ>, <DESC>*maire*</DESC>, <ADDR>R. S. Denis, 72.</ADDR>",e83c10b8-0eb3-50de-b5c5-2a11e6b42c50
+7eaf5c1a-b051-59a5-8976-efc0dc377121,427.6.2,"<SUBJ>Goulet</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. Quincampoix, 6. — Lomb.</ADDR>",e83c10b8-0eb3-50de-b5c5-2a11e6b42c50
+242f1703-51a5-57af-93d8-0d67480e22e7,427.6.3,"<SUBJ>Souhart</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. et Div. des Gravilliers, 42.</ADDR>",e83c10b8-0eb3-50de-b5c5-2a11e6b42c50
+2a95bd42-f605-516b-a072-ba0e4d41adc5,427.6.4,"<SUBJ>Gallet</SUBJ>, <DESC>*secrétaire en chef*</DESC>, <ADDR>R. Aumaire, 11.</ADDR>",e83c10b8-0eb3-50de-b5c5-2a11e6b42c50
+90ff7162-a322-5eb7-8696-a4cc9bc19c72,427.6.5,"<SUBJ>Monvoisin</SUBJ>, <DESC>*chef de l'état civil*</DESC>, <ADDR>R. Mêlée, 36.</ADDR>",e83c10b8-0eb3-50de-b5c5-2a11e6b42c50
+ecb02609-bc6b-5265-9deb-060d59b22a89,427.8.1,"<DESC>*Juge de paix*</DESC>, <SUBJ>Lamouque</SUBJ>, <ADDR>R. S. Martin, 67. — Lomb.</ADDR>",56942704-d555-5ca9-8ee8-82ff7d1e43f6
+096991e0-c92c-5e86-b693-70659ce274d9,427.8.2,"<DESC>*Greffier*</DESC>, <SUBJ>M. Boucher</SUBJ>, <ADDR>R. des Cinq Diamans, 19. — Lomb.</ADDR>",56942704-d555-5ca9-8ee8-82ff7d1e43f6
+16222ccd-f3ca-5284-ac91-a1dfdac3b1f7,427.8.3,"<DESC>*Huissiers*</DESC>, <SUBJ>M. Lhermite</SUBJ>, <ADDR>R. de la Vieille Monnoie, 10. — Lomb.</ADDR>",56942704-d555-5ca9-8ee8-82ff7d1e43f6
+58e9c8ab-d4d0-558a-b7e7-b4ca7a1920a6,427.12.1,"<DESC>*Commissaire de police*</DESC>, <SUBJ>M. Dusser</SUBJ>, <ADDR>boulevard du Temple, 57.</ADDR>",24bf4812-645d-5cdb-b974-a07613a011bd
+66cde88a-4854-56fb-bb2a-49dce8b1bbe8,427.14.1,"<DESC>*Commissaire de police*</DESC>, <SUBJ>M. Lemonnier</SUBJ>, <ADDR>R. Neuve S. Denis, 1, près l'égoût.</ADDR>",12f21f95-6d0c-5ea7-ac28-6191878a4a1e
+cb3f9479-6298-52f2-a3c0-5654fa23785b,427.16.1,"<DESC>*Commissaire de police*</DESC>, <SUBJ>M. Droulot</SUBJ>, <ADDR>R. des Fontaines, 11.</ADDR>",c6f4099b-ebb5-5bc9-8902-0a6b20e83d91
+43dd0bf3-b777-5610-a4fb-ce6eea98f19c,427.18.1,"<DESC>*Commissaire de police*</DESC>, <SUBJ>M. Gándillaud</SUBJ>, <ADDR>R. Quincampoix, 31.</ADDR>",547aa0ec-fc07-5182-86bf-41af8c503483
+4ce84541-0736-5b8b-a1ef-ce6c0a845583,428.6.1,"<SUBJ>MM. Dupont</SUBJ>, <DESC>*maire*</DESC>, <ADDR>R. des Vieilles Audriettes, 9.</ADDR>",871367e0-204c-5a5d-ab5d-daf91cc738b5
+3736e52b-7d1a-5272-85c4-f87f28d63024,428.6.2,"<SUBJ>Guyot</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. du Mouton, 76.</ADDR>",871367e0-204c-5a5d-ab5d-daf91cc738b5
+9614bba9-7542-5af2-b2c0-d410dfd02bc1,428.6.3,"<SUBJ>Doulcet-Degligny</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. Ste. Croix de la Bretonnerie, 82.</ADDR>",871367e0-204c-5a5d-ab5d-daf91cc738b5
+a5ffaf39-3ea3-51d5-ba46-194df3342291,428.6.4,"<SUBJ>Lambin</SUBJ><DESC>; *secrétaire en chef*</DESC>, <ADDR>R. des Billettes, 7.</ADDR>",871367e0-204c-5a5d-ab5d-daf91cc738b5
+94ecbca9-0b6a-5b62-8498-b0e9fad5c096,428.6.5,"<SUBJ>Gounion</SUBJ>, <DESC>*chef de l'état civil*</DESC>, <ADDR>R. des Blancs Manteaux, 19.</ADDR>",871367e0-204c-5a5d-ab5d-daf91cc738b5
+8e0b6941-1aac-5b24-bbad-01837b3d771b,428.8.1,"<DESC>*Juge de paix*</DESC>. <SUBJ>M. Fariau</SUBJ>, <ADDR>R. Ste. Avoie, 36. — Homme Armé.</ADDR>",9cea6ae5-e860-5c09-8636-4349de400b8e
+ee4ac244-6407-5dff-803f-148082811810,428.8.2,"<DESC>*Greffier*</DESC>. <SUBJ>M. Huet</SUBJ>, <ADDR>R. des Singes, 3. — Homme Armé.</ADDR>",9cea6ae5-e860-5c09-8636-4349de400b8e
+7b665a1e-5dc2-5fcd-bf9e-e4a3ea85414a,428.8.3,"<DESC>*Huissiers*</DESC>. <SUBJ>M. Simonnot</SUBJ>, <ADDR>cul-de-sac Pequet. — Homme Armé.</ADDR>",9cea6ae5-e860-5c09-8636-4349de400b8e
+3f22ed56-cf7f-5db9-9ba8-19183a9c74c4,428.12.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Allemain</SUBJ>, <ADDR>R. du Cimetière. S. Nicolas, 3—24.</ADDR>",4a2317c4-5695-597e-8726-14cf15e1fecc
+f373d69f-7443-5419-8401-faa4e87a59ea,428.14.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Fremy</SUBJ>, <ADDR>R. de la Tixeranderie, 111. — Arcis.</ADDR>",895c3b0c-e3e5-5211-8c12-5902e804fb01
+eb71d1c0-a548-594c-b623-7bfae0f33896,428.16.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Martin-Gibergue</SUBJ>, <ADDR>R. Ste. Croix de la Bretonnerie, 511.</ADDR>",43ca382f-5e99-5dc0-b8c6-253ae6d3c2ab
+84644c33-22f2-5f99-a8d9-505b1d74f834,428.18.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Chapuis</SUBJ>, <ADDR>R. des Juifs, 20.</ADDR>",42f256bd-8201-574b-89be-3c58c22fc87f
+08cd28ac-e42c-5ff7-ac8b-4fca4860013e,429.6.1,"<SUBJ>MM. Eugene-Bénard</SUBJ>, <DESC>*maire*</DESC>, <ADDR>R. de Montreuil, 52.</ADDR>",1f264999-70a4-5b32-bf6c-a835441073a2
+f4121f19-3baf-5189-8253-7c1096eec5ef,429.6.2,"<SUBJ>Villemsens</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. et Div. de Popincourt, 56.</ADDR>",1f264999-70a4-5b32-bf6c-a835441073a2
+b8614a7f-7e4a-503a-b728-3f18660e80ac,429.6.3,"<SUBJ>Pean-de-St.-Gille</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>place des Vosges, 285.</ADDR>",1f264999-70a4-5b32-bf6c-a835441073a2
+e18e8ffa-99ef-5838-83f7-86c10f98a761,429.6.4,"<SUBJ>Pillas</SUBJ>, <DESC>*Secrétaire en chef*</DESC>, <ADDR>R. du Pont aux Choux, 755.</ADDR>",1f264999-70a4-5b32-bf6c-a835441073a2
+653af948-cb69-5f98-9f1d-ddad3e796188,429.6.5,"<SUBJ>Michelon</SUBJ>, <DESC>*chef de l'état-civil*</DESC>, <ADDR>à la Mairie.</ADDR>",1f264999-70a4-5b32-bf6c-a835441073a2
+a5da1703-a2ee-55a2-b570-b623ffe84cb6,429.8.1,"<DESC>*Juge de paix*</DESC>. <SUBJ>M. Pinatel</SUBJ>, <ADDR>R. S. Bernard, 13. — Montreuil.</ADDR>",193b2f40-af76-57d6-a366-fae788562190
+2141ba3d-ecb6-5a13-837c-9def507db37b,429.8.2,"<DESC>*Greffier*</DESC>. <SUBJ>M. Duhamel</SUBJ>, <ADDR>R. S. Bernard, 12 — Montr.</ADDR>",193b2f40-af76-57d6-a366-fae788562190
+d85188c9-42cd-56fe-9bf6-b8ecf7f74d08,429.8.3,"<DESC>*Huissier*</DESC>. <SUBJ>M. Braultard</SUBJ>, <ADDR>Porte S. Antoine, 2.</ADDR>",193b2f40-af76-57d6-a366-fae788562190
+7f351405-af20-5d52-a59a-9b002c1d859d,429.12.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Coutans</SUBJ>, <ADDR>R. de Charenton, 190.</ADDR>",ecb546ab-0361-535b-a559-5ce6f1286d6c
+f4863ffc-3932-549f-9e50-0ec5e8ca298f,429.14.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Laurent</SUBJ>, <ADDR>R. du Fb. S. Antoine, 88, près celle Saint-Bernard.</ADDR>",37c91252-501f-5ab2-b558-b917f8e8f6ec
+f44ea4e5-9c4a-529a-8a66-0a98cf3ac5bb,429.16.1,"<DESC>*Commissaire de Police*</DESC>. <SUBJ>M. Bagnard</SUBJ>, <ADDR>R. S. Sébastien, 18.</ADDR>",3e6f5ca5-8c2d-55f1-a9b2-a1af5a178672
+f2827334-da79-5f89-91e5-3ee5dcd5ffe1,429.18.1,"<DESC>*Commissaire de Police*</DESC>. <SUBJ>M. Lafontaine</SUBJ>, <ADDR>R. Ne. S. François, 573.</ADDR>",f051eb68-6c9d-5952-9a26-32a49e7038fa
+65fc37fb-79cb-5159-90e4-f25c3321ba32,430.6.1,"<SUBJ>MM. Péron</SUBJ>, <DESC>*maire*</DESC>, <ADDR>R. S. Christophe, 8. — Cité.</ADDR>",c38ace33-37fe-53e0-bfd0-410560c636be
+592a08c5-1698-5b60-91a0-afc8efe82c24,430.6.2,"<SUBJ>Ledru</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. N. S. Paul, 9. — Arsenal.</ADDR>",c38ace33-37fe-53e0-bfd0-410560c636be
+db0dae4e-32b6-5dea-b476-816cc10445fa,430.6.3,"<SUBJ>Redin</SUBJ>, <DESC>*secrétaire en chef*</DESC>, <ADDR>R. Ste. Avoie, 167. — Réunion.</ADDR>",c38ace33-37fe-53e0-bfd0-410560c636be
+f117470f-e91d-5caf-8108-80ceb96d2779,430.6.4,"<SUBJ>Bellicard</SUBJ>, <DESC>*secrétaire-adjoint*</DESC>, <ADDR>R. N. S. Paul, 9. — Arsenal.</ADDR>",c38ace33-37fe-53e0-bfd0-410560c636be
+25d8527b-7322-5cc7-be90-0f4143743a77,430.6.5,"<SUBJ>Lorthioir</SUBJ>, <DESC>*chef de l'état civil*</DESC>, <ADDR>Parvis Notre-Dame, 7. — Cité.</ADDR>",c38ace33-37fe-53e0-bfd0-410560c636be
+5eeaf001-191d-5f1a-8fc9-18e39a1d1ad0,430.8.1,"<DESC>*Juge de paix*</DESC>. <SUBJ>M. Wisnich</SUBJ>, <ADDR>R. des Barres, 28. — Fidélité.</ADDR>",ee01f830-91a8-50d3-9585-d03fbebf69e0
+76ed4b5e-f6f7-5e28-9681-10a44b5e692d,430.8.2,"<DESC>*Greffier*</DESC>. <SUBJ>M. Bordier</SUBJ>, <ADDR>R. des Barres, 28. — Fidélité.</ADDR>",ee01f830-91a8-50d3-9585-d03fbebf69e0
+bb181f1c-4215-50a8-a493-517a3945a849,430.8.3,"<DESC>*Huissier*</DESC>. <SUBJ>M. Boutroux</SUBJ>, <ADDR>R. de la Mortellerie, 128. — Fidélité.</ADDR>",ee01f830-91a8-50d3-9585-d03fbebf69e0
+b07a9144-9355-5563-8820-e5f0a699f24c,430.12.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Mondot</SUBJ>, <ADDR>Q. de l'Égalité, 7.</ADDR>",d12f8439-eff8-5338-87f5-607f2fa5b452
+8c802f99-1725-5907-9184-fc56b7778a01,430.14.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Violette</SUBJ>, <ADDR>Cloître Notre Dame.</ADDR>",e9c0165b-8d71-5118-8f0e-d89b06ffb414
+f1141ce6-4d4b-5fd1-bb22-a700bc4908dc,430.16.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Taine</SUBJ>, <ADDR>R. des Barres, 28. — Fidélité.</ADDR>",4f7a2751-404e-5ba0-b1ee-40a12232e6db
+95714b37-ad51-5dc4-9506-811e42c24932,430.18.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Arnaud</SUBJ>, <ADDR>R. S. Paul, 42.</ADDR>",d8e5e60f-e2fe-5931-9a29-73e9fa974e34
+887f3750-58f7-5cf6-adcd-f0a627cbeae0,431.6.1,"<SUBJ>MM. Duquesnoy</SUBJ>, <DESC>*maire*</DESC>, <ADDR>place du Corps législatif.</ADDR>",46475b86-4a00-510f-a52f-0defbc3b5f52
+7734d4a9-b540-5d96-aafa-06601745ea1d,431.6.2,"<SUBJ>Pault</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. de Lille, 643.</ADDR>",46475b86-4a00-510f-a52f-0defbc3b5f52
+b9e6c12d-7497-5fdc-8f39-c831cebab677,431.6.3,"<SUBJ>Fabre</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. de Seine, 1377.</ADDR>",46475b86-4a00-510f-a52f-0defbc3b5f52
+3d86b11c-4759-537f-b817-2236c750694c,431.6.4,"<SUBJ>Fontanier</SUBJ>, <DESC>*Secrétaire en chef*</DESC>, <ADDR>à la Mairie.</ADDR>",46475b86-4a00-510f-a52f-0defbc3b5f52
+06ad5dda-68be-5517-954e-34148ae91891,431.6.5,"<SUBJ>Perron</SUBJ>, <DESC>*Secrétaire adjoint*</DESC>, <ADDR>R. de Lille, 661.</ADDR>",46475b86-4a00-510f-a52f-0defbc3b5f52
+09961779-b95f-5870-9b7c-3574147865dd,431.8.1,"<DESC>*Juge de paix.*</DESC> <SUBJ>M. Godard</SUBJ>, <ADDR>R. de l'Université, 925.</ADDR>",749dd8fd-a32a-5e88-805c-c7afef5d24ff
+8fa694e1-3b5d-5b46-9864-3fc964246ec4,431.8.2,"<DESC>*Greffier.*</DESC> <SUBJ>M. Choquet jeune</SUBJ>, <ADDR>R. des SS. Pères, 58.</ADDR>",749dd8fd-a32a-5e88-805c-c7afef5d24ff
+fbae7199-fef6-57a1-8d04-24f00ed2d819,431.8.3,"<DESC>*Huissiers.*</DESC> <SUBJ>M. Choquet aîné</SUBJ>, <ADDR>R. du Sépulcre, 728, pour les divis. de l'Unité et Ouest.</ADDR>",749dd8fd-a32a-5e88-805c-c7afef5d24ff
+8af06855-4be6-51d9-bc48-0ed413ef89c4,431.12.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Blavier</SUBJ>, <ADDR>R. de la Boucherie, Gros Caillou, 1317.</ADDR>",727c7137-86b9-510b-acd2-8777022a5126
+48d625e2-9c34-5aad-83d5-1413ae038f83,431.14.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Sobry</SUBJ>, <ADDR>R. du Bacq, au couvent des Filles Ste. Marie.</ADDR>",310fe648-8f92-566c-8343-472d23f64f82
+03f8be91-b706-5699-ae01-2032f3b937fa,431.16.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Personneaux</SUBJ>, <ADDR>R. des Marais, 4.</ADDR>",8b942dbb-91fc-5b5a-8c52-5dd4d3bfd28d
+ea7e3a13-e1b2-5e24-a3a5-f2bf826922d3,431.18.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Genest</SUBJ>, <ADDR>Rue de Sèvres, 1261, en face des Incurables.</ADDR>",58b4d9e9-9fec-5a03-8ca6-ba59f1b3041c
+b1a77b2b-b2f4-5b38-b705-34a136ef9e29,432.6.2,"<SUBJ>Lemoine</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>Q. des Orfèvres, 7.</ADDR>",10737d11-345f-5754-bfda-20aeac122f26
+741a6206-6091-564f-8d90-0f855258225a,432.6.3,"<SUBJ>Gastebois</SUBJ>, <DESC>*secrétaire en chef*</DESC>, <ADDR>R. Mignon, à la Mairie.</ADDR>",10737d11-345f-5754-bfda-20aeac122f26
+9899b87a-83f2-580e-bf2a-6b4c2a9dfe95,432.6.4,"<SUBJ>Ménand</SUBJ>, <DESC>*chef de l'état civil*</DESC>, <ADDR>R. S. André des Arcs, 64.</ADDR>",10737d11-345f-5754-bfda-20aeac122f26
+98c9a173-b6a4-53cf-b299-bd3e6349d7cf,432.8.1,"<DESC>*Juge de paix.*</DESC> <SUBJ>M. Guérin</SUBJ>, <ADDR>R. des Quatre-Vents, 649.—Luxemb.</ADDR>",b7f81740-df82-57b6-be69-3af7631f2931
+2d17d231-b572-55d6-b91a-8e1948400f5a,432.8.2,"<DESC>*Greffier.*</DESC> <SUBJ>M. Thiboult</SUBJ>, <ADDR>R. des Quatre-Vents, 649.</ADDR>",b7f81740-df82-57b6-be69-3af7631f2931
+74959da4-4b5c-5e02-b60e-ff38f7130acc,432.8.3,"<DESC>*Huissier.*</DESC> <SUBJ>M. Tavernier</SUBJ>, <ADDR>rue du Four, 283.—Luxemb.</ADDR>",b7f81740-df82-57b6-be69-3af7631f2931
+3cc35f3d-acc0-5493-b0b2-045864457f71,432.12.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Clément</SUBJ>, <ADDR>R. S. Louis, 29, près la caserne.</ADDR>",3338c26a-d55a-5b81-8857-999f3ff46d0c
+093fde9a-5398-5b9b-9cbd-23c972a68989,432.14.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Renouf</SUBJ>, <ADDR>R. des Poitevins.</ADDR>",e0381579-7b6f-5b9d-8b4b-ba1d8315242e
+9d02709b-a5fd-5854-834f-47a3e15558c5,432.16.1,"<DESC>*Commissaire de police.*</DESC> <SUBJ>M. Daubanel</SUBJ>, <ADDR>R. des Canettes, 475.</ADDR>",349ba56a-def3-521f-ac6e-d7d50b411fb2
+13f58aa8-321c-5901-b8a6-816430532e25,432.18.1,"<DESC>*Commissaire de Police.*</DESC> <SUBJ>M. Larcher</SUBJ>, <ADDR>R. S. Jacques, vis-à-vis la R. du Piâtre.</ADDR>",4e444d48-ea48-573c-aeb5-0af7e7da8844
+fc402ab2-e309-5aae-a84c-60b90d8a4d07,433.6.1,"<SUBJ>MM. Collette</SUBJ>, <DESC>*Maire*</DESC>, <ADDR>R. du Faub. S. Jacques, 133.</ADDR>",de8a8c81-6c91-5731-a918-1a908b3031ef
+7f615510-6a45-5d3b-8da0-e14347b941a9,433.6.2,"<SUBJ>Poulin</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. de la Vieille Estrapade, 5.</ADDR>",de8a8c81-6c91-5731-a918-1a908b3031ef
+4836ffb8-3207-5978-98cd-49466607375c,433.6.3,"<SUBJ>Salleron (Joseph)</SUBJ>, <DESC>*adjoint*</DESC>, <ADDR>R. de l'Oursine, 16.</ADDR>",de8a8c81-6c91-5731-a918-1a908b3031ef
+95c3b263-586e-57fe-b5c3-048db2bd38e5,433.6.4,"<SUBJ>Deneuflange</SUBJ>, <DESC>*secrétaire en chef*</DESC>, <ADDR>R. du Plâtre. S. Jacques.</ADDR>",de8a8c81-6c91-5731-a918-1a908b3031ef
+480cdd65-9fdc-5959-b850-608df51d1906,433.6.5,"<SUBJ>Desbans</SUBJ>, <DESC>*chef de l'état civil*</DESC>, <ADDR>R. du Petit-Pont, 3.</ADDR>",de8a8c81-6c91-5731-a918-1a908b3031ef
+a1645b61-8236-5ab1-83b4-d69520642266,433.8.1,"<DESC>*Juge de paix*</DESC>. <SUBJ>M. Gobert</SUBJ>, <ADDR>R. de la Montagne Ste. Geneviève, 79.</ADDR>",d46d1562-2651-5555-b9f2-157deebbf545
+20931aa9-9f67-5787-b1a4-ac5007fb8ef0,433.8.2,"<DESC>*Greffier*</DESC>. <SUBJ>M. Devillers</SUBJ>, <ADDR>R. Hautefeuille.</ADDR>",d46d1562-2651-5555-b9f2-157deebbf545
+6bd9afe2-5bdc-58c1-a929-2cc5d5b67c8a,433.8.3,"<DESC>*Huissiers*</DESC>. <SUBJ>M. Carrel</SUBJ>, <ADDR>R. et Porte S. Jacques, 87.</ADDR>",d46d1562-2651-5555-b9f2-157deebbf545
+53c2360a-cf23-5b6a-aabb-afdae36c8b73,433.12.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Brouet</SUBJ>, <ADDR>R. de Bièvre, 36.</ADDR>",c10b6c6a-4eb7-54a4-ab5e-e9e7ef646851
+4437b4dd-245f-5a24-ab00-f0ddd4cadc7e,433.14.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Naudon</SUBJ>, <ADDR>R. des Fossés S. Bernard.</ADDR>",45b942c9-83d0-5094-bb42-1ceb0f2227d4
+b2a0d61b-d207-5944-b659-fd72b6c9f559,433.16.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Legoy</SUBJ>, <ADDR>R. du Faub. S. Jacques, 244, près l'égoût.</ADDR>",a0a315c6-ac23-537e-a8d1-049137698a27
+0d7a6051-131c-59ac-8adc-3002feabd434,433.18.1,"<DESC>*Commissaire de police*</DESC>. <SUBJ>M. Brion</SUBJ>, <ADDR>au Marché aux Chevaux.</ADDR>",a4ab999e-4dfd-57f0-abe8-94995fe491ba

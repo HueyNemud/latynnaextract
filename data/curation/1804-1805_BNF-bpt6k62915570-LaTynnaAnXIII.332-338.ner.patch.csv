@@ -1,0 +1,229 @@
+uuid,uid,tagged_text,parent_uuid
+ed5ed16d-caec-5945-8f26-8df781402271,332.5.1,"<SUBJ>M. Lavallette</SUBJ>, <ADDR>*hôtel des Postes*, R. Coq-Héron.</ADDR>",7bf0751b-1b5d-5dd6-a4ae-476dd65ca64b
+2d43c957-c719-52f1-b8be-d25d3b03536b,332.8.1,"<SUBJ>M. Legrand</SUBJ>, <DESC>*Secrétaire général*</DESC>, <ADDR>R. du Petit Lion S. Sauveur, 32.</ADDR>",9118a83f-31e0-50da-b863-5234f6bda1ef
+07e28ce8-5360-5123-a6da-37aa26174b16,332.8.2,"<SUBJ>M. Benezet</SUBJ>, <DESC>*inspecteur général*</DESC>, <ADDR>R. du Doyenné, 15.</ADDR>",9118a83f-31e0-50da-b863-5234f6bda1ef
+2d34ebcd-1366-55d8-983c-712dd75ec87d,332.11.1,"<SUBJ>M. Lavallette</SUBJ>, <ADDR>hôtel des Postes, R. Coq-Héron.</ADDR>",56cc9de0-318c-5e76-a8c5-d72d496a92b0
+969c8b34-2b26-5b10-8d6b-668821533cd4,332.13.4,"<SUBJ>M. Darnay</SUBJ>, <DESC>*secrétaire général*</DESC>, <ADDR>R. de la Loi, 268.</ADDR>",b267615b-94be-51d2-b9ca-0a2fe43da269
+2acd9d4d-2572-5949-a0d3-89e429950ead,332.16.1,"<SUBJ>M. Joinville</SUBJ>, <DESC>*caissier général*</DESC>, <ADDR>R. des Fossés S. Germain l'Auxerrois, 19. — Mus.</ADDR>",28ff4ecc-d8e6-5ec5-9e09-07347170a240
+6d6b77d8-27a8-56b1-9024-2cff7bcf89f5,332.18.1,"<SUBJ>MM. Piron</SUBJ>, <DESC>*chef pour le Midi*</DESC>, <ADDR>R. Montmartre, 53.</ADDR>",d733d2ed-c734-53af-8c75-e791fe351c0c
+2dc39f18-b5ea-5959-a53e-d8076141fcc5,332.18.2,"<SUBJ>Guérin</SUBJ>, <DESC>*chef pour le Nord*</DESC>, <ADDR>R. des Bourdonnais.</ADDR>",d733d2ed-c734-53af-8c75-e791fe351c0c
+f4a14f62-a1c6-5662-9635-d2de117534f3,332.20.1,"<SUBJ>M. Dédédé</SUBJ>, <DESC>*chef*</DESC>, <ADDR>R. de la Feuillade, 1—30.</ADDR>",02d009f4-7206-5930-b4c0-463372fab766
+2e341e25-164f-5511-944e-32eac213340f,333.4.1,"<SUBJ>MM. Dancourt</SUBJ>, <DESC>*chef de division*</DESC>, <ADDR>hôtel des Postes.</ADDR>",ea36c1cc-b439-56ec-8186-6ddcdfb65084
+8407d09b-e963-5c4d-80c5-534b901c51f1,333.4.2,"<SUBJ>D'Agand père</SUBJ>, <DESC>*second chef*</DESC>, <ADDR>hôtel des Postes.</ADDR>",ea36c1cc-b439-56ec-8186-6ddcdfb65084
+3c2f1cf3-07dc-5a0e-a3bb-9ac896652fdc,333.14.1,"<SUBJ>M. Itasse</SUBJ>, <DESC>*chef de division*</DESC>, <ADDR>hôtel des Postes.</ADDR>",9f70b071-329d-5afc-bebe-d3a21cc76b94
+475875d3-7666-5c15-b37e-d87ac04d5dd6,333.16.1,"<SUBJ>M. Frappier</SUBJ>, <DESC>*caissier*</DESC>, <ADDR>hôtel des Postes.</ADDR>",b58b250b-d56b-532a-8065-57681c9e56cb
+5bd13cae-6d67-5e87-8482-d66fdae96b45,333.18.1,"<SUBJ>M. Moncy</SUBJ>, <DESC>*caissier*</DESC>, <ADDR>rue Montmartre.</ADDR>",1640f474-8662-5827-99d2-b42ef81adbf1
+17aa2c75-c5b7-500e-9b53-98b909b5f817,333.20.1,"<SUBJ>M. Vomorillon</SUBJ>, <DESC>*chef de division*</DESC>, <ADDR>rue d'Orléans, Porte S. Denis.</ADDR>",f6754c48-9295-5672-b2cf-a0184b7e0801
+0ec54780-d25e-5a53-ba98-1a7bf5ff78a9,333.23.1,"<SUBJ>MM. Constillier</SUBJ>, <DESC>*chef de division*</DESC>, <ADDR>hôtel des Postes.</ADDR>",687cc871-ef3b-502e-9ba7-57e0f5d9217c
+aaaafdb4-4ce7-56cc-affe-2ba9917c6716,"333.24.1,333.24.2","<SUBJ>Decourcelle</SUBJ>, } <DESC>*sous-ch. fs.*</DESC>
+<SUBJ>Courrejoles</SUBJ>, }",687cc871-ef3b-502e-9ba7-57e0f5d9217c
+8618d6cc-fceb-58cf-91c9-cde0a0fd7ba8,334.3.1,"<SUBJ>M. Godard</SUBJ>, <DESC>*chef de distribution*.</DESC>",59469bf1-34c2-5018-a413-6d52a90f15b7
+93ec0fc1-d909-585f-bdfe-035fdd54367b,334.14.1,"<SUBJ>M. Guérin</SUBJ>, <DESC>*chef de distribution*</DESC>, <ADDR>rue des Déchargeurs.</ADDR>",d5c02a32-db36-5ee8-b91c-fe9de4f20db1
+afeecfae-a477-5d52-9fba-c67bd1c5fda0,334.16.1,<SUBJ>1</SUBJ>. <ADDR>R. des Vieux Augustins.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+d31e04c2-3901-5503-94c7-79d42675b6fe,334.16.2,<SUBJ>2</SUBJ>. <ADDR>R. du Jour.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+64c36042-ab2c-5181-bf64-7559326e5d57,334.16.3,<SUBJ>3</SUBJ>. <ADDR>R. du Bouloy.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+a3608ba5-763e-565b-949a-050b34afffb6,334.16.4,<SUBJ>4</SUBJ>. <ADDR>R. de Grenelle S. Honoré.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+b94593fa-44ac-56fa-9c6d-c6718af94d8f,334.16.5,<SUBJ>5</SUBJ>. <ADDR>R. des Deux Ecus.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+bc384ef9-7293-53bd-be6f-2cf3ebb3d660,334.16.6,<SUBJ>6</SUBJ>. <ADDR>R. des Prouvaires.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+912d2d5f-3776-5e37-a5ef-9755a5a4be74,334.16.7,<SUBJ>7</SUBJ>. <ADDR>Pointe S. Eustache.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+fd1fcea5-f783-522e-a681-083ec1ee67b9,334.16.8,<SUBJ>8</SUBJ>. <ADDR>Cul-de-sac S. Pierre.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+3f3ac413-c81b-579d-b257-ae10e2d3a112,334.16.9,"<SUBJ>9</SUBJ>. <ADDR>R. Montmartre, vis-à-vis S. Joseph.</ADDR>",55f3b927-1e00-57e1-adfb-19d37b6d5743
+1bb89d66-1b38-5286-b67c-aa2a898c28fd,334.16.10,"<SUBJ>10</SUBJ>. <ADDR>R. Montmartre, vis-à-vis l'hôtel d'Uzès.</ADDR>",55f3b927-1e00-57e1-adfb-19d37b6d5743
+e4f98090-e0e7-5afd-982d-84af11ca20df,334.16.11,<SUBJ>11</SUBJ>. <ADDR>R. Vide-Gousset.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+3e9ae1ed-da23-5307-8c89-9f59983f8d96,334.16.12,<SUBJ>12</SUBJ>. <ADDR>R. des Colonnes.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+dd3c701a-1563-5a19-a993-da70af493deb,334.16.13,<SUBJ>16</SUBJ>. <ADDR>R. des Arcis.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+336ac265-ded1-50e7-82ce-f7b7a6df0e3a,334.16.14,<SUBJ>18</SUBJ>. <ADDR>R. du Chantre.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+1bbf3443-27fc-576c-9ea2-cbbf329e25a2,334.16.15,<SUBJ>19</SUBJ>. <ADDR>R. Froidmantré.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+df331e58-7daa-526f-ad2a-a06aeb871719,334.16.16,<SUBJ>20</SUBJ>. <ADDR>Place du Palais du Tribunat.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+ef5d328a-f4db-5af2-9f13-36524442207f,334.16.17,<SUBJ>21</SUBJ>. <ADDR>R. S. Nicaise.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+fe58099e-0e1c-5cc6-8112-144089b70c60,334.17.1,<SUBJ>22</SUBJ>. <ADDR>R. des Fossés S. Germain l'Auxerrois.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+2887513c-c2f2-5a09-84c8-2bb4f12b5c2e,334.17.2,<SUBJ>23</SUBJ>. <ADDR>Place de l'Ecole.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+c8ca0bcd-4c12-5ce8-b57d-80b3ec383607,334.17.3,<SUBJ>24</SUBJ>. <ADDR>R. de la Monnoie.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+8d1ef17a-d102-5276-9d4d-91bbc91f6023,334.17.4,<SUBJ>25</SUBJ>. <ADDR>R. des Bourdonnais.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+1a3c1195-981b-5d12-b682-c5badc85c5a2,334.17.5,<SUBJ>26</SUBJ>. <ADDR>Au ci-devant Châtelet.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+51637c58-9b97-5e41-9ba0-8d966c9b363d,334.17.6,<SUBJ>27</SUBJ>. <ADDR>Place de Thionville.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+81b7878d-0ba5-57a6-b048-c520d1adb3a5,334.17.7,<SUBJ>28</SUBJ>. <ADDR>A la préfecture de police.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+6d3e0153-2332-55ab-82c4-aa65210484d9,334.17.8,<SUBJ>29</SUBJ>. <ADDR>Place du Palais de Justice.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+9bb5f04a-f03e-5701-abe3-6e545d530c44,334.17.9,<SUBJ>30</SUBJ>. <ADDR>Au Marché Neuf.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+98d9f15d-0f72-5c70-ba9a-3791816facfb,334.17.10,<SUBJ>31</SUBJ>. <ADDR>Parvis Notre Dame.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+2d0be473-2738-52e5-b623-0eed1d79033c,334.17.11,<SUBJ>32</SUBJ>. <ADDR>Au Marché Pallu.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+83ecc96c-a6c4-51b5-abc9-57dec52bb497,334.17.12,<SUBJ>33</SUBJ>. <ADDR>R. de la Féronnerie.</ADDR>,55f3b927-1e00-57e1-adfb-19d37b6d5743
+bfa28fcb-778a-546b-b0eb-603488ce32a5,334.17.13,"<SUBJ>34</SUBJ>. <ADDR>R. S. Denis, près celle des Prêcheurs.</ADDR>",55f3b927-1e00-57e1-adfb-19d37b6d5743
+cf28bcfa-3edf-5071-94cb-6d8010551bd1,334.17.14,"<SUBJ>35</SUBJ>. <ADDR>R. S. Denis, près celle du Renard.</ADDR>",55f3b927-1e00-57e1-adfb-19d37b6d5743
+f893ea86-f8fc-54bc-a906-4f84879375e3,334.17.15,"<SUBJ>36</SUBJ>. <ADDR>R. S. Denis, vis-à-vis celle du Ponceau.</ADDR>",55f3b927-1e00-57e1-adfb-19d37b6d5743
+bbc57277-2096-5f94-b9a4-6aca080fd566,334.17.16,"<SUBJ>37</SUBJ>. <ADDR>R. S. Denis, au coin de celle Neuve Egalité.</ADDR>",55f3b927-1e00-57e1-adfb-19d37b6d5743
+3273e7c4-5948-50db-a6e4-6ea6bf185621,"334.19.1,334.20.1","<SUBJ>M. Dugua</SUBJ>, <DESC>*chef de distribution*</DESC>, <ADDR>R. des Ballets S. Antoine.</ADDR> <DESC>Ce bureau comprend les quartiers de la Grève, R. de la Verrerie, S. Antoine, S. Paul, Arsenal et une partie du Marais.</DESC>",72c9b6cb-22ff-5b56-b93e-f1d644e35d53
+ef06de6f-f8ed-5df9-9c8b-3f8b7015153d,334.22.1,"<SUBJ>1</SUBJ>. <ADDR>Port S. Paul, près la R. S. Paul.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+0985ba7c-5b15-596e-a0fa-9f6a07e097a4,334.22.2,<SUBJ>2</SUBJ>. <ADDR>Vieille R. du Temple.</ADDR>,2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+cd51dc20-57ce-54fb-a97f-487aa566283b,334.22.3,<SUBJ>3</SUBJ>. <ADDR>Vieille R. du Temple.</ADDR>,2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+dfd6592a-50b1-5bbb-8feb-af62efc65b85,334.22.4,"<SUBJ>4</SUBJ>. <ADDR>R. S. Antoine, 36.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+c165eaf4-58b2-54a4-98c2-f4b9a920c4f0,334.22.5,"<SUBJ>5</SUBJ>. <ADDR>R. S. Antoine, près celle Beaufreillis.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+ac3f9149-79f5-5186-bbd7-b576ade60c10,334.22.6,"<SUBJ>6</SUBJ>. <ADDR>R. S. Antoine, près l'Arsenal.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+329b8334-7f4a-5af3-8aea-0f4ecbf87239,334.23.1,<SUBJ>7</SUBJ>. <ADDR>R. Culture Ste. Catherine.</ADDR>,2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+6948bbd5-cabd-5787-a340-2ccc2ef356a1,334.23.2,"<SUBJ>8</SUBJ>. <ADDR>R. de Turenne, près celle S. François.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+2c75c35e-b635-5dd3-bb59-2bfeab5384f8,334.23.3,<SUBJ>9</SUBJ>. <ADDR>Place des Vosges.</ADDR>,2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+3cf76851-94a3-5f64-a2a2-942b8b28a032,334.23.4,<SUBJ>10</SUBJ>. <ADDR>Portier des Minimes.</ADDR>,2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+fdd559e8-81bb-5b0c-b9a9-035e11f54456,334.23.5,"<SUBJ>11</SUBJ>. <ADDR>Quai des Ormes, 53.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+1dd7202a-151b-55d7-b5be-0223bc2db751,335.3.1,<SUBJ>12</SUBJ>. <ADDR>Place de Grève.</ADDR>,2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+353e31fe-15f4-5f27-a7a2-c475938697a1,335.3.2,<SUBJ>13</SUBJ>. <ADDR>R. du Monceau S. Gervais.</ADDR>,2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+b14e9c3f-58b3-5133-b1bf-aa5300b926ed,335.3.3,<SUBJ>14</SUBJ>. <ADDR>Cimetière S. Jean.</ADDR>,2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+c4f1c020-87e5-5d62-af86-ac44fef8a705,335.3.4,<SUBJ>15</SUBJ>. <ADDR>R. de la Tixeranderie.</ADDR>,2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+ca474167-f0a7-5966-88e6-7905a9b666ed,335.3.5,"<SUBJ>16</SUBJ>. <ADDR>R. de la Vetrerie, au coin de celle de la Poterie.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+64fb5c11-f1e0-50ad-951d-45ec639100d9,335.3.6,"<SUBJ>17</SUBJ>. <ADDR>R. de Fourcy, 12.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+ecdaf9fc-6088-51c3-8fc0-35e1879f2642,335.3.7,"<SUBJ>18</SUBJ>. <ADDR>R. des Deux Ponts, près la R. S. Louis.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+f799f19f-d45b-5943-8791-9380628f9a5f,335.3.8,"<SUBJ>19</SUBJ>. <ADDR>R. du Fb. S. Antoine, 271.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+f454ff46-1668-597f-9566-ed64ba87e664,335.3.9,"<SUBJ>20</SUBJ>. <ADDR>R. du Fb. S. Antoine, 227.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+e078ba6f-ab01-5ee6-8724-8e46cadaf72d,335.3.10,"<SUBJ>21</SUBJ>. <ADDR>R. de Charonne, au coin de celle Traversière.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+5305cdad-bcd6-5b44-8012-7f5973fa2cc5,335.4.1,"<SUBJ>22</SUBJ>. <ADDR>R. de la Roquette, 23, pet. banlieue.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+8d9db94e-62d1-5e11-93cc-9220cd3d04bf,335.4.2,"<SUBJ>23</SUBJ>. <ADDR>R. de Charonne, au coin de celle S. Bernard, petite banlieue.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+33c5b793-863a-533e-9202-2a5d36c770cb,335.4.3,"<SUBJ>24</SUBJ>. <ADDR>R. de Charonne, 62, pet. banlieue.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+722842d9-9db9-5e44-80af-ff7691b1c0b6,335.4.4,"<SUBJ>25</SUBJ>. <ADDR>R. Amelot, près celle S. Sébastien, petite banlieue.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+d5a9ed28-7c32-5d22-bdef-b81c980addcf,335.4.5,"<SUBJ>26</SUBJ>. <ADDR>R. Popincourt, 52, pet. banlieue.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+d30f5df4-3d7b-545a-8280-af2d68c6735f,335.4.6,"<SUBJ>27</SUBJ>. <ADDR>R. Piquetpuce, petite banlieue.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+16ea2fa1-a082-5c1f-8047-08afb55ab9dd,335.4.7,"<SUBJ>28</SUBJ>. <ADDR>R. du Fb. S. Antoine, près la barrière, petite banlieue.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+4d523e75-288f-5373-b353-b51863c989fd,335.4.8,"<SUBJ>29</SUBJ>. <ADDR>R. Piquetpuce, 31, petite banl.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+cb7d3812-6080-5453-b6e6-34700c0742f0,335.4.9,"<SUBJ>30</SUBJ>. <ADDR>A la Rapée, 19, petite banlieue.</ADDR>",2b31f26d-5d72-5708-9d9e-9c5f3f83bd66
+f4b40370-19b9-5702-b8c5-cb1aad2bebf1,"335.6.1,335.7.1","<SUBJ>M. Langlade</SUBJ>, <DESC>*chef de distribution*</DESC>, <ADDR>R. du Grand Chantier.</ADDR> <DESC>Ce bureau comprend les quartiers S. Martin, du Temple et l'autre partie du Marais.</DESC>",fda89259-1fe0-5057-85b1-04770a70f58b
+71f6e174-7c8c-50f7-978a-bf13131214e4,335.9.1,<SUBJ>1</SUBJ>. <ADDR>R. du Perche.</ADDR>,e3508fa6-dff2-5b01-9852-2cad1535fca0
+4f2f4a0c-bda8-5d7d-84ff-484d8e982517,335.9.2,<SUBJ>2</SUBJ>. <ADDR>R. de Poitou.</ADDR>,e3508fa6-dff2-5b01-9852-2cad1535fca0
+7fe9de12-e7c7-5e22-9bf0-8d8fc58a094a,335.9.3,"<SUBJ>3</SUBJ>. <ADDR>R. de Bretagne, au coin de celle de Berry.</ADDR>",e3508fa6-dff2-5b01-9852-2cad1535fca0
+cf84adc2-a653-54b8-a6d1-c7fd9fade051,335.9.4,<SUBJ>4</SUBJ>. <ADDR>Boulevard du Temple.</ADDR>,e3508fa6-dff2-5b01-9852-2cad1535fca0
+dd6a99db-b20e-5ae6-918f-340580690c1a,335.9.5,"<SUBJ>5</SUBJ>. <ADDR>R. du Temple, près celle Michel Lepelletier.</ADDR>",e3508fa6-dff2-5b01-9852-2cad1535fca0
+a71f3ea0-12c4-5947-a7f4-23f56b561c88,335.9.6,<SUBJ>6</SUBJ>. <ADDR>Vis-à-vis le Temple.</ADDR>,e3508fa6-dff2-5b01-9852-2cad1535fca0
+e4c3ac45-e1f5-5519-9f30-03aa37e73e05,335.9.7,"<SUBJ>7</SUBJ>. <ADDR>R. du Temple, au coin de celle de Vendôme.</ADDR>",e3508fa6-dff2-5b01-9852-2cad1535fca0
+00f75bf6-dce3-514f-a99c-1fb3b6a2fc3d,335.9.8,"<SUBJ>8</SUBJ>. <ADDR>R. Ste. Avoye, hôtel de Mesmes.</ADDR>",e3508fa6-dff2-5b01-9852-2cad1535fca0
+16bc05d0-ac15-50a3-a8d8-37ab94bf36bd,335.9.9,"<SUBJ>9</SUBJ>. <ADDR>R. Ste. Avoye, au coin de celle S. Merry.</ADDR>",e3508fa6-dff2-5b01-9852-2cad1535fca0
+1138d624-e03f-558b-a963-7e60145663ee,335.9.10,<SUBJ>10</SUBJ>. <ADDR>R. S. Merry.</ADDR>,e3508fa6-dff2-5b01-9852-2cad1535fca0
+5e72e4c6-15f6-5894-a283-be27f316bfc3,335.9.11,<SUBJ>11</SUBJ>. <ADDR>R. des Blancs Manteaux.</ADDR>,e3508fa6-dff2-5b01-9852-2cad1535fca0
+b45d023e-7699-57ae-b7d9-98bcab67aff6,335.9.12,<SUBJ>12</SUBJ>. <ADDR>R. des Gravilliers.</ADDR>,e3508fa6-dff2-5b01-9852-2cad1535fca0
+1d6714be-884d-5045-91a9-81791b35bbeb,335.9.13,<SUBJ>13</SUBJ>. <ADDR>R. Au maire.</ADDR>,e3508fa6-dff2-5b01-9852-2cad1535fca0
+325acc36-394c-5014-bcff-d904af093d23,335.10.1,<SUBJ>14</SUBJ>. <ADDR>R. Phelippeaux.</ADDR>,e3508fa6-dff2-5b01-9852-2cad1535fca0
+83354708-4487-529e-808b-5505957750be,335.10.2,"<SUBJ>15</SUBJ>. <ADDR>R. Grenier S. Lazare, au coin de celle Transnonain.</ADDR>",e3508fa6-dff2-5b01-9852-2cad1535fca0
+75b0889a-c77d-5271-a1a7-c55ea83babd5,335.10.3,"<SUBJ>16</SUBJ>. <ADDR>R. S. Martin, au coin de celle S. Merry.</ADDR>",e3508fa6-dff2-5b01-9852-2cad1535fca0
+da7799eb-1e86-51d3-8dd5-a06a0ef0933b,335.10.4,"<SUBJ>17</SUBJ>. <ADDR>R. S. Martin, au coin de celle aux Curs.</ADDR>",e3508fa6-dff2-5b01-9852-2cad1535fca0
+e8777dd8-953e-5b76-865f-1953417836c4,335.10.5,<SUBJ>18</SUBJ>. <ADDR>R. et vis-à-vis S. Martin.</ADDR>,e3508fa6-dff2-5b01-9852-2cad1535fca0
+ba4990b0-a2fe-5453-adf3-ece8f8cd5a98,335.10.6,<SUBJ>19</SUBJ>. <ADDR>Carré et Porte S. Martin.</ADDR>,e3508fa6-dff2-5b01-9852-2cad1535fca0
+fc7e5ab0-9ede-5c59-95d6-7a046e051a7d,335.10.7,"<SUBJ>21</SUBJ>. <ADDR>R. Bourg l'Abbé, 33.</ADDR>",e3508fa6-dff2-5b01-9852-2cad1535fca0
+ef350283-b942-5cdc-9dd1-07b273cf7642,335.10.8,"<SUBJ>22</SUBJ>. <ADDR>R. du Fb. du Temple, petite banl.</ADDR>",e3508fa6-dff2-5b01-9852-2cad1535fca0
+4b07c5fc-23f1-5d92-9659-3c7fd1f67705,335.10.9,"<SUBJ>23</SUBJ>. <ADDR>R. du Fb. du Temple, près les Maronniers, petite banlieue.</ADDR>",e3508fa6-dff2-5b01-9852-2cad1535fca0
+fc9e9050-b39a-54a0-a5f1-94d0cc72c3e9,335.10.10,"<SUBJ>24</SUBJ>. <ADDR>A la 1. Courtille, petite banlieue.</ADDR>",e3508fa6-dff2-5b01-9852-2cad1535fca0
+decb4cac-2fc4-5de4-a554-07df674b8167,335.10.11,"<SUBJ>25</SUBJ>. <ADDR>R. de Ménil Montant, pet. banl.</ADDR>",e3508fa6-dff2-5b01-9852-2cad1535fca0
+bc41708b-6aa7-5eeb-8221-05ed96418775,335.10.12,"<SUBJ>26</SUBJ>. <ADDR>A la H. Courtille, R. de Ménil Montant, petite banlieue.</ADDR>",e3508fa6-dff2-5b01-9852-2cad1535fca0
+89fb9cab-e832-537d-b791-512ae213303b,"335.12.1,335.13.1","<SUBJ>M. Graeb</SUBJ>, <DESC>*chef de Distribution*</DESC>, <ADDR>R. Beauregard.</ADDR> <DESC>Ce bureau comprend les quartiers de la Villeneuve, de Bonne Nouvelle, du Petit Carreau, du Faub. Montmartre et de la Nouvelle France.</DESC>",79899b78-1ee0-51fe-aaf2-abb285c8f267
+2dbd6359-43ba-5fd4-8b4c-d9f8785d9063,335.15.1,<SUBJ>1</SUBJ>. <ADDR>R. Pavée S. Sauveur.</ADDR>,4e7e1cd8-e6c7-5284-b952-44b774a85961
+9802cdfa-9801-552a-9f2e-dafe3661a913,335.15.2,<SUBJ>2</SUBJ>. <ADDR>R. S. Sauveur.</ADDR>,4e7e1cd8-e6c7-5284-b952-44b774a85961
+166767c9-1d27-5438-9b43-ebfb7728e0c5,335.15.3,"<SUBJ>3</SUBJ>. <ADDR>R. Montorgueil, au coin de la R. Mandar.</ADDR>",4e7e1cd8-e6c7-5284-b952-44b774a85961
+a68bcd9b-506f-54b7-8a06-27eff4e45355,335.15.4,<SUBJ>4</SUBJ>. <ADDR>R. Ne. S. Eustache.</ADDR>,4e7e1cd8-e6c7-5284-b952-44b774a85961
+8620aab1-8657-5203-b4f7-fbacf5c07ef2,335.15.5,<SUBJ>5</SUBJ>. <ADDR>R. S. Lazare.</ADDR>,4e7e1cd8-e6c7-5284-b952-44b774a85961
+74d7a179-8fe5-506f-bf75-3ffd6e4cb5f5,335.15.6,"<SUBJ>6</SUBJ>. <ADDR>R. S. Lazare, au coin de celle du M. Blanc.</ADDR>",4e7e1cd8-e6c7-5284-b952-44b774a85961
+24c2e170-132f-5598-94ff-925f4e9711c2,335.15.7,<SUBJ>7</SUBJ>. <ADDR>R. du Sentier.</ADDR>,4e7e1cd8-e6c7-5284-b952-44b774a85961
+af48dd4a-6f35-52d0-9154-dc49c86e711c,335.15.8,<SUBJ>8</SUBJ>. <ADDR>R. Cérutti.</ADDR>,4e7e1cd8-e6c7-5284-b952-44b774a85961
+4f6fba32-63c1-5442-a2eb-14eec93f2aad,335.15.9,<SUBJ>9</SUBJ>. <ADDR>R. Taitbout.</ADDR>,4e7e1cd8-e6c7-5284-b952-44b774a85961
+d2b8e01f-f50c-53e0-b220-34d1a04631c0,335.15.10,<SUBJ>10</SUBJ>. <ADDR>R. du Fb. Poissonnière.</ADDR>,4e7e1cd8-e6c7-5284-b952-44b774a85961
+17f62e5f-b654-57fc-b044-2139193d40c8,335.15.11,<SUBJ>11</SUBJ>. <ADDR>R. du Fb. Montmartre.</ADDR>,4e7e1cd8-e6c7-5284-b952-44b774a85961
+c65411b7-2466-5638-be8d-ae3c11738aed,335.15.12,<SUBJ>12</SUBJ>. <ADDR>R. Neuve Egalité.</ADDR>,4e7e1cd8-e6c7-5284-b952-44b774a85961
+a4d7ec85-a9c8-5e5b-ba04-b9f6da50f330,335.16.1,"<SUBJ>13</SUBJ>. <ADDR>R. du Fb. S. Denis, au coin de la R. de l'Échiquier.</ADDR>",4e7e1cd8-e6c7-5284-b952-44b774a85961
+83b044d4-f0d4-5e98-aa19-a320e41ca908,335.16.2,"<SUBJ>14</SUBJ>. <ADDR>R. du Fb. S. Denis, au coin de la R. de Paradis.</ADDR>",4e7e1cd8-e6c7-5284-b952-44b774a85961
+2b0a65c1-d449-562b-b31e-c5861eb5e203,335.16.3,"<SUBJ>15</SUBJ>. <ADDR>R. du Fb. S. Denis, au coin de celle S. Lazare.</ADDR>",4e7e1cd8-e6c7-5284-b952-44b774a85961
+580d52d5-15b4-5d4e-adbb-f235ea13620e,335.16.4,"<SUBJ>16</SUBJ>. <ADDR>R. du Fb. S. Martin, au coin de celle d'Orléans.</ADDR>",4e7e1cd8-e6c7-5284-b952-44b774a85961
+d46b8f92-c6bb-5983-b083-9156a04e018b,335.16.5,"<SUBJ>17</SUBJ>. <ADDR>R. du Fb. S. Martin, au milieu.</ADDR>",4e7e1cd8-e6c7-5284-b952-44b774a85961
+dab6e0d2-03a9-5009-8544-d588ac1f31ab,335.16.6,"<SUBJ>18</SUBJ>. <ADDR>R. du Fb. S. Martin, auprès des Récollets.</ADDR>",4e7e1cd8-e6c7-5284-b952-44b774a85961
+303349a5-5765-56f9-baf2-7b4448e81ece,335.16.7,<SUBJ>19</SUBJ>. <ADDR>R. du Fb. Poissonnière.</ADDR>,4e7e1cd8-e6c7-5284-b952-44b774a85961
+37b6022f-4b39-5083-ba42-dc8ed2c61454,335.16.8,<SUBJ>20</SUBJ>. <ADDR>R. Rochechouart.</ADDR>,4e7e1cd8-e6c7-5284-b952-44b774a85961
+1ba85785-5427-51ea-9f5f-32c8b342a0f9,335.16.9,"<SUBJ>21</SUBJ>. <ADDR>R. de Lanery, petite banlieue.</ADDR>",4e7e1cd8-e6c7-5284-b952-44b774a85961
+fe42d3ba-9579-55c2-a762-5949e987cf24,"336.4.1,336.5.1","<SUBJ>M. Lacour</SUBJ>, <DESC>*chef de distribution*</DESC>, <ADDR>R. S. Honoré.</ADDR> <DESC>Ce bureau comprend les quartiers S. Honoré, du Mont Blanc, du Roule, des Tuileries, de la Loi et des Petits Champs.</DESC>",a58ce09f-e736-5779-bc8b-4509c39c264e
+22d9a5e3-853f-5cf9-ad10-f49b85a2494d,336.7.1,<SUBJ>1</SUBJ>. <ADDR>R. S. Louis S. Honoré.</ADDR>,579e6304-cfa2-59c8-89a7-36e995bab825
+02226181-9a85-521a-b7e9-f93478fe768e,336.7.2,"<SUBJ>2</SUBJ>. <ADDR>R. de Langlade, au coin de celle Traversière.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+e5c3313d-7c3f-50b0-979a-241f0441c8d3,336.7.3,<SUBJ>3</SUBJ>. <ADDR>Au coin de la R. de la Sourdière.</ADDR>,579e6304-cfa2-59c8-89a7-36e995bab825
+c534a977-2e94-5975-ab61-7c5f2d8edf95,336.7.4,"<SUBJ>4</SUBJ>. <ADDR>R. du Mont Blanc, près le boulev.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+5c8caa17-744f-5c16-b9b7-bd27973a830e,336.7.5,"<SUBJ>5</SUBJ>. <ADDR>R. S. Honoré, vis-à-vis celle de Grenelle.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+cc74c9c8-32b1-5fb7-a859-ddf97c22b6b4,336.7.6,"<SUBJ>6</SUBJ>. <ADDR>R. S. Honoré, vis-à-vis celle de l'Arbre Sec.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+de1aba85-a470-540f-9512-248769953d63,336.7.7,"<SUBJ>7</SUBJ>. <ADDR>R. N. S. Augustin, au coin de celle de la Michaudière.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+e1b7de3b-e0bd-50ce-b3d3-bb63c1585180,336.7.8,"<SUBJ>8</SUBJ>. <ADDR>R. des Capucines, au coin du boulev.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+e225e4f8-dc80-5b2a-af3d-2b9ee4b858d7,336.7.9,<SUBJ>9</SUBJ>. <ADDR>R. des Orties.</ADDR>,579e6304-cfa2-59c8-89a7-36e995bab825
+c9b5cde5-6a14-5e89-82e1-a392fc1e3fbd,336.7.10,"<SUBJ>10</SUBJ>. <ADDR>R. Ne. Lepelletier, à l'Opéra.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+ee865fba-e8f6-5ced-b2f4-2ca4fffec6df,336.7.11,"<SUBJ>11</SUBJ>. <ADDR>R. de Choiseul, aux Domaines.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+16282e63-eccb-5617-b390-55faba2920aa,336.7.12,<SUBJ>12</SUBJ>. <ADDR>R. Ne. S. Marc.</ADDR>,579e6304-cfa2-59c8-89a7-36e995bab825
+b2128bfb-680a-5975-9763-1ec3420feb80,336.7.13,<SUBJ>13</SUBJ>. <ADDR>R. Thiroux.</ADDR>,579e6304-cfa2-59c8-89a7-36e995bab825
+fc37d867-5e19-5a73-9f29-a6abbdf03141,336.7.14,"<SUBJ>14</SUBJ>. <ADDR>R. du Mont Blanc, près la R. de Provence.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+41ee98e6-49a8-5587-8224-6e92d3798cec,336.8.1,<SUBJ>15</SUBJ>. <ADDR>Gr. R. du Fb. S. Honoré.</ADDR>,579e6304-cfa2-59c8-89a7-36e995bab825
+0bf45f52-5991-527e-a606-c8f54bbee951,336.8.2,"<SUBJ>16</SUBJ>. <ADDR>R. du Fb. S. Honoré, Elysée Bourb.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+0eecba88-99c7-58e0-89da-ac56a99f4511,336.8.3,<SUBJ>17</SUBJ>. <ADDR>Au coin de la R. S. Charles.</ADDR>,579e6304-cfa2-59c8-89a7-36e995bab825
+a8737498-378d-5bb5-9e10-683ab7c880d6,336.8.4,"<SUBJ>18</SUBJ>. <ADDR>R. Ville-l'Evêq., près celle d'Anou.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+be9f5062-ca11-51f0-b0c4-6d97740cf39a,336.8.5,"<SUBJ>19</SUBJ>. <ADDR>Fb. du Roule, au coin de la R. de Mousseaux, petite banlieue.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+eb1d6c1a-9e93-505d-9c9d-980a52e9559a,336.8.6,"<SUBJ>20</SUBJ>. <ADDR>R. de la Fépinière, petite banl.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+a573a061-ae36-5abe-ba61-07a6d170584d,336.8.7,<SUBJ>21</SUBJ>. <ADDR>R. du Rocher.</ADDR>,579e6304-cfa2-59c8-89a7-36e995bab825
+377bb094-d3cb-5fc2-80ec-e0a575ec07af,336.8.8,"<SUBJ>22</SUBJ>. <ADDR>A la Grille de Chaillot, pet. banl.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+3bf4ef18-455d-5890-bc0a-6e10db9d4ce9,336.8.9,"<SUBJ>23</SUBJ>. <ADDR>Gr. R. de Chaillot, petite banl.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+f91b3793-9e6d-5457-b0b1-50b412f873b1,336.8.10,<SUBJ>24</SUBJ>. <ADDR>Quai de Chaillot.</ADDR>,579e6304-cfa2-59c8-89a7-36e995bab825
+35ec1035-ef6a-5ffa-8a2f-7cb274d77f1a,336.8.11,"<SUBJ>25</SUBJ>. <ADDR>R. des Pet. Champs, au coin de celle d'Antin.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+e03deb0b-3e6b-564c-a937-4f649bc06f2c,336.8.12,"<SUBJ>26</SUBJ>. <ADDR>R. des Petits Champs, au coin de celle Chabannais.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+e741797d-5732-5b81-975a-a4d3d3853445,336.8.13,"<SUBJ>27</SUBJ>. <ADDR>R. Ne. des Petits Champs, à la Trésorerie.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+a774672a-9587-53da-933f-b7525deacdbb,336.8.14,"<SUBJ>28</SUBJ>. <ADDR>R. de la Loi, près la fontaine.</ADDR>",579e6304-cfa2-59c8-89a7-36e995bab825
+664089df-9001-52ac-92e3-d7c49dfe25a0,336.8.15,<SUBJ>29</SUBJ>. <ADDR>A la Trésorerie nationale.</ADDR>,579e6304-cfa2-59c8-89a7-36e995bab825
+c0a84a3b-31e6-5732-8abb-5284c448ae92,"336.10.1,336.11.1","<SUBJ>M. Roux</SUBJ>, <DESC>*chef de distribution*</DESC>, <ADDR>R. de Verneuil.</ADDR> <DESC>Ce bureau comprend les quartiers de la majeure partie du Faub. S. Germain, du côté des barrières</DESC>.",ca86917c-13a8-5c16-9b8f-96a24c2b6413
+6ac37199-4975-512a-8567-23ce210e802b,336.13.1,<SUBJ>1</SUBJ>. <ADDR>Quai Voltaire.</ADDR>,a22a9699-5198-5576-b7fd-8d7442b0d1e2
+87759397-04b8-5c76-99e3-ec7d0b0204ad,336.13.2,<SUBJ>2</SUBJ>. <ADDR>R. de Courti.</ADDR>,a22a9699-5198-5576-b7fd-8d7442b0d1e2
+7eddc05a-6445-572c-8d91-9f92c7e99ca1,336.13.3,<SUBJ>3</SUBJ>. <ADDR>R. de Lille.</ADDR>,a22a9699-5198-5576-b7fd-8d7442b0d1e2
+2df136a1-77bf-5580-bac8-8b36d1963eb3,336.13.4,"<SUBJ>4</SUBJ>. <ADDR>R. du Bacq, près celle de Grenelle.</ADDR>",a22a9699-5198-5576-b7fd-8d7442b0d1e2
+80ca7c92-6f3e-5b1c-a06b-0234141dae4e,336.13.5,"<SUBJ>5</SUBJ>. <ADDR>R. du Bacq, près celle de Babylone.</ADDR>",a22a9699-5198-5576-b7fd-8d7442b0d1e2
+6d104565-e950-5b31-bd2f-fa2a691f12bd,336.13.6,<SUBJ>6</SUBJ>. <ADDR>R. Taranne.</ADDR>,a22a9699-5198-5576-b7fd-8d7442b0d1e2
+ddcd5e7b-f186-5d66-aabf-d0a8533b5eeb,336.13.7,<SUBJ>7</SUBJ>. <ADDR>R. des SS. Pères.</ADDR>,a22a9699-5198-5576-b7fd-8d7442b0d1e2
+9b5f451e-e4c4-5b23-b5f9-c7e4b0bd781d,336.13.8,<SUBJ>8</SUBJ>. <ADDR>R. S. Dominique.</ADDR>,a22a9699-5198-5576-b7fd-8d7442b0d1e2
+8b979797-b241-5fab-b942-129c38d7ede4,336.13.9,"<SUBJ>9</SUBJ>. <ADDR>R. S. Dominique, près la R. de Bourgogne.</ADDR>",a22a9699-5198-5576-b7fd-8d7442b0d1e2
+beb9b3a7-9d05-59f6-8c0e-344697e00b07,336.13.10,<SUBJ>10</SUBJ>. <ADDR>R. de l'Université.</ADDR>,a22a9699-5198-5576-b7fd-8d7442b0d1e2
+eb64c613-c0e6-51c9-9c80-d2757a67efad,336.13.11,<SUBJ>11</SUBJ>. <ADDR>Au Palais du Corps Corps Législatif.</ADDR>,a22a9699-5198-5576-b7fd-8d7442b0d1e2
+bef49df9-efd4-595c-9eb4-4b619aa0ee0e,336.14.1,<SUBJ>12</SUBJ>. <ADDR>R. de Grenelle.</ADDR>,a22a9699-5198-5576-b7fd-8d7442b0d1e2
+12947a09-1625-5f37-82c8-70fc35d4c48b,336.14.2,"<SUBJ>13</SUBJ>. <ADDR>R. de Varennes, vis-à-vis l'hôtel de la guerre.</ADDR>",a22a9699-5198-5576-b7fd-8d7442b0d1e2
+1c682490-b4ab-5bf6-9d39-1340ee2339d7,336.14.3,<SUBJ>14</SUBJ>. <ADDR>R. de Sèvres.</ADDR>,a22a9699-5198-5576-b7fd-8d7442b0d1e2
+11a5cb83-f160-588c-ad2f-88b9fc18d1d1,336.14.4,"<SUBJ>15</SUBJ>. <ADDR>R. de Sèvres, près celle des Brodeurs.</ADDR>",a22a9699-5198-5576-b7fd-8d7442b0d1e2
+413a2c1d-561c-5f80-9299-ebf91b42db5b,336.14.5,"<SUBJ>16</SUBJ>. <ADDR>R. des V. Tuileries, près celle du Regard.</ADDR>",a22a9699-5198-5576-b7fd-8d7442b0d1e2
+c3cf368e-a63c-50fa-ae35-0af1b8aee663,336.14.6,<SUBJ>17</SUBJ>. <ADDR>R. du Petit Vaugirard.</ADDR>,a22a9699-5198-5576-b7fd-8d7442b0d1e2
+52b1ec29-9106-5039-a33f-363f28da4a28,336.14.7,<SUBJ>18</SUBJ>. <ADDR>Au Gros Caillou.</ADDR>,a22a9699-5198-5576-b7fd-8d7442b0d1e2
+55265733-e10c-5fa5-a41f-0c7d0e4c4466,336.14.8,<SUBJ>19</SUBJ>. <ADDR>Les portiers de l'hôtel des Invalides.</ADDR>,a22a9699-5198-5576-b7fd-8d7442b0d1e2
+dd48850a-10d0-5312-807e-cd81535016de,336.14.9,"<SUBJ>20</SUBJ>. <ADDR>A l'Ecole Militaire, pet. banlieue.</ADDR>",a22a9699-5198-5576-b7fd-8d7442b0d1e2
+48c045e6-d125-5c59-8ef2-553cffe036e8,336.14.10,"<SUBJ>21</SUBJ>. <ADDR>R. et Chaussée de Sèvres, pet. banl.</ADDR>",a22a9699-5198-5576-b7fd-8d7442b0d1e2
+aff910dd-72e7-5a34-bf0a-a3a632ef39d5,"336.16.1,336.17.1","<SUBJ>M. Lepreux</SUBJ>, <DESC>*chef de distribution*</DESC>, <ADDR>R. de l'Egalité.</ADDR> <DESC>Ce bureau comprend les quartiers S. André des Arcs, du Luxembourg, S. Michel et une partie du Faub. S. Germain.</DESC>",08335e65-affa-55eb-b657-9c7e0d024ae8
+2c642638-a75d-5f08-ab0c-6ce5db42a678,336.19.1,<SUBJ>1</SUBJ>. <ADDR>R. de Bussy.</ADDR>,8e5fa85e-2065-5505-be5c-b0531360deee
+41d9a1cb-3bd4-5900-a97b-b2331988ead9,336.19.2,<SUBJ>2</SUBJ>. <ADDR>Carrefour de Bussy.</ADDR>,8e5fa85e-2065-5505-be5c-b0531360deee
+3d2a9a19-9ffa-5901-a484-71f6d0690c25,336.19.3,<SUBJ>3</SUBJ>. <ADDR>R. des Fossés S. Germain des Prés.</ADDR>,8e5fa85e-2065-5505-be5c-b0531360deee
+74f01a86-3304-5969-94ae-955ac61d685f,336.19.4,<SUBJ>4</SUBJ>. <ADDR>R. S. André des Arcs.</ADDR>,8e5fa85e-2065-5505-be5c-b0531360deee
+963ad5a6-8490-55e4-b831-86205ab004e0,336.19.5,<SUBJ>5</SUBJ>. <ADDR>R. S. André des Arcs.</ADDR>,8e5fa85e-2065-5505-be5c-b0531360deee
+efbae9ea-27b5-5ff2-91a7-0f298d4b5878,336.19.6,<SUBJ>6</SUBJ>. <ADDR>R. S. Severin.</ADDR>,8e5fa85e-2065-5505-be5c-b0531360deee
+8d94fbf0-bb71-5224-a56f-3815c4a1a1ea,336.19.7,<SUBJ>7</SUBJ>. <ADDR>Place S. Michel.</ADDR>,8e5fa85e-2065-5505-be5c-b0531360deee
+a8c3b4e3-a351-563e-8c58-9c1191ac6aba,336.20.1,<SUBJ>8</SUBJ>. <ADDR>R. de la Harpe.</ADDR>,8e5fa85e-2065-5505-be5c-b0531360deee
+d3c67f90-687b-560e-80a2-034286b5a7a9,336.20.2,<SUBJ>9</SUBJ>. <ADDR>R. Hautefeuille.</ADDR>,8e5fa85e-2065-5505-be5c-b0531360deee
+f6a56417-d612-5dde-b572-e8ffc4630848,336.20.3,"<SUBJ>10</SUBJ>. <ADDR>Sur le quai, au coin de la R. de Thionville.</ADDR>",8e5fa85e-2065-5505-be5c-b0531360deee
+dedc22e0-1de7-5c52-a8a1-de87f35d2ee6,336.20.4,<SUBJ>11</SUBJ>. <ADDR>Quai des Augustins.</ADDR>,8e5fa85e-2065-5505-be5c-b0531360deee
+14fb5d9b-5e4d-51c9-9c75-31a1a4e4cb25,336.20.5,<SUBJ>12</SUBJ>. <ADDR>R. Mazarine.</ADDR>,8e5fa85e-2065-5505-be5c-b0531360deee
+a2f5eff0-ef08-5533-be0d-758e68df61f0,336.20.6,<SUBJ>13</SUBJ>. <ADDR>Pavillon des Quatre Nations.</ADDR>,8e5fa85e-2065-5505-be5c-b0531360deee
+f49ad563-2622-5ea5-a285-109a698f5564,337.3.1,<SUBJ>14</SUBJ>. <ADDR>R. du Colombier.</ADDR>,8e5fa85e-2065-5505-be5c-b0531360deee
+602b2442-35e4-5fb8-8603-a2233af4de24,337.3.2,<SUBJ>15</SUBJ>. <ADDR>R. du Four S. Germain.</ADDR>,8e5fa85e-2065-5505-be5c-b0531360deee
+b4f1fea8-641f-5bef-9294-60b4bbcd4099,337.3.3,<SUBJ>16</SUBJ>. <ADDR>R. du Vieux Colombier.</ADDR>,8e5fa85e-2065-5505-be5c-b0531360deee
+67b4e795-ed5b-5478-b2a2-4b027a62d194,337.3.4,"<SUBJ>17</SUBJ>. <ADDR>Carrefour de la Croix Rouge, R. du Four.</ADDR>",8e5fa85e-2065-5505-be5c-b0531360deee
+13547e63-a5a8-56ad-a3d3-3de9e89b0e84,337.4.1,"<SUBJ>18</SUBJ>. <ADDR>Au Sénat Conservateur, R. de Vaugirard.</ADDR>",8e5fa85e-2065-5505-be5c-b0531360deee
+1e409497-c292-5d6e-bbe6-a9ae8a0e3879,337.4.2,"<SUBJ>19</SUBJ>. <ADDR>R. de Vaugirard, au coin de celle N. Dame des Champs.</ADDR>",8e5fa85e-2065-5505-be5c-b0531360deee
+800d4caf-c7b9-5984-b005-8e153325e832,"337.6.1,337.7.1","<SUBJ>M. Gagnée</SUBJ>, <DESC>*chef de distribution*</DESC>, <ADDR>R. Contrescarpe-St.-Marcel.</ADDR> <DESC>Ce bureau comprend les quartiers S. Jacques, S. Marcel, S. Victor, Panthéon et de la Place Maubert.</DESC>",460bc82f-47d9-5210-be1b-f94d1faa3fa4
+4681b623-dc0b-55bb-a6bf-cbf66ef6833a,337.9.1,<SUBJ>1</SUBJ>. <ADDR>R. du Petit Pont.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+94a0f6b5-2a15-5116-8601-c9d68009ce01,337.9.2,"<SUBJ>2</SUBJ>. <ADDR>R. S. Jacques, vis-à-vis la R. des Noyers.</ADDR>",4790da72-b192-52d2-a490-00ec71c85904
+e2ad7594-753d-5d16-976d-1e4b39ce0f3c,337.9.3,<SUBJ>3</SUBJ>. <ADDR>Au Lycée R. S. Jacques.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+fcb9a7c1-58dc-50a0-a60c-f7e785df4ab5,337.9.4,<SUBJ>4</SUBJ>. <ADDR>Vis-à-vis S. Jacques.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+1eb92157-f15a-5bb5-85bc-6685e6f11a3d,337.9.5,<SUBJ>5</SUBJ>. <ADDR>Vis-à-vis le Val-de-Grâce.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+27b21928-3ebb-5428-8f54-1327eb9333f5,337.9.6,"<SUBJ>6</SUBJ>. <ADDR>R. S. Jacques, vis-à-vis la R. de la Bourbe.</ADDR>",4790da72-b192-52d2-a490-00ec71c85904
+f7ed53b5-9acb-50ee-87de-1e7ee734b4e9,337.9.7,<SUBJ>7</SUBJ>. <ADDR>R. des Charbonniers.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+3c267e91-4f0a-5f1f-84d9-c4c85aaf8d71,337.9.8,"<SUBJ>8</SUBJ>. <ADDR>R. de l'Oursine, à côté des Anglaises.</ADDR>",4790da72-b192-52d2-a490-00ec71c85904
+8ccaf24c-5215-5efe-b0cf-ec054cf9742f,337.9.9,<SUBJ>9</SUBJ>. <ADDR>A la fontaine Pot de Fer.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+a11aea64-17f9-5575-933a-ee2257163fb2,337.9.10,<SUBJ>10</SUBJ>. <ADDR>Vis-à-vis la R. de l'Arbaletré.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+a11bf10a-5458-5b88-8b55-1e446b21144b,337.9.11,<SUBJ>11</SUBJ>. <ADDR>Vis-à-vis S. Marcel.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+0b19dd38-cc7c-55d2-b433-e9f960a0daba,337.10.1,<SUBJ>12</SUBJ>. <ADDR>Aux Gobelins.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+a6609d43-a70a-56be-9446-a239d9ab673f,337.10.2,<SUBJ>13</SUBJ>. <ADDR>R. de la Clef.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+d9e641ca-455c-526b-b05a-ddebdd12201e,337.10.3,<SUBJ>14</SUBJ>. <ADDR>Vis-à-vis S. Victor.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+24223ea2-88d8-528c-8566-baa75152ab4f,337.10.4,<SUBJ>15</SUBJ>. <ADDR>R. S. Victor.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+f4dfe186-78a1-52c2-ae92-60247227604e,337.10.5,"<SUBJ>16</SUBJ>. <ADDR>R. S. Victor, vis-à-vis le Cardinal Lemoine.</ADDR>",4790da72-b192-52d2-a490-00ec71c85904
+2575eed6-269b-55a8-8070-fd2eb0f2ae33,337.10.6,<SUBJ>17</SUBJ>. <ADDR>Quai S. Bernard.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+3f784e12-fa2d-5016-a347-e7f12876cff1,337.10.7,<SUBJ>18</SUBJ>. <ADDR>Porte S. Bernard.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+a835581e-d5f3-5927-ba14-20b983724208,337.10.8,<SUBJ>19</SUBJ>. <ADDR>Quai des Miramions.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+725b4604-54fa-5049-b6fd-1b8c306e4264,337.10.9,<SUBJ>20</SUBJ>. <ADDR>Place Maubert.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+43461751-ea6c-5f27-a564-fea2a8c91aad,337.10.10,<SUBJ>21</SUBJ>. <ADDR>Dans l'enclos de S. Jean de Latran.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+a442985e-933c-5271-af48-25d7d284f39c,337.10.11,<SUBJ>22</SUBJ>. <ADDR>Au Panthéon Français.</ADDR>,4790da72-b192-52d2-a490-00ec71c85904
+aeaa5d25-86b1-505c-8556-58d48103704a,337.10.12,"<SUBJ>23</SUBJ>. <ADDR>A l'Hospice des Femmes, pet. banl.</ADDR>",4790da72-b192-52d2-a490-00ec71c85904

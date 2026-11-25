@@ -1,0 +1,92 @@
+cle,apres,uid,classe,markdown
+8eb4904a4159,,422.2.2,I-TITLE,DU CANTON DE PARIS.
+2da14ece1293,,422.3.1,B-TITLE,"## PREMIÈRE MAIRIE,"
+849e76cc1cb1,,422.7.1,B-TITLE,### *Tribunal de Paix.*
+23255a27730a,,422.9.1,B-TITLE,### *Limites de la Mairie et de la Justice de paix du deuxième Arrondissement.*
+daa6d8bb3a5f,,422.11.1,B-TITLE,### *Division des Tuileries.*
+bd579b63a6ac,,422.13.1,B-TITLE,### *Division des Champs-Elysées.*
+58132195be62,,422.15.1,B-TITLE,### *Division du Roule.*
+e3637601688e,,423.3.1,B-TITLE,### *Division de la Place Vendôme.*
+4618718474e5,,423.5.1,B-TITLE,"## I IME. MAIRIE,"
+efc76cb5cb8a,,423.8.1,B-ENTRY,"MM. Briere-Montdétour, *maire*, R. S. Honoré, 1515. — Butte des M."
+efc76cb5cb8a+1,efc76cb5cb8a,423.8.1,B-ENTRY,"Rouen, *adjoint*, R. Neuve des Petits Champs, 10. — Butte des M."
+efc76cb5cb8a+2,efc76cb5cb8a+1,423.8.1,B-ENTRY,"Picard, *adjoint*, R. Thérèse, 538. — Butte des M."
+efc76cb5cb8a+3,efc76cb5cb8a+2,423.8.1,B-ENTRY,"Moriceau, *secrétaire en chef*, à la Mairie."
+efc76cb5cb8a+4,efc76cb5cb8a+3,423.8.1,B-ENTRY,"Duclos, *chef de l'état civil*, R. Gaillon, 851."
+539b2e6876bf,,423.9.1,B-TITLE,### *Tribunal de Paix.*
+be89ea02de90,,423.18.1,B-TITLE,### *Limites de la Mairie et de la Justice de paix du deuxième Arrondissement.*
+cb2814450884,,423.20.1,B-TITLE,### *Division de la Butte des Moulins.*
+2331ca7f0185,,423.22.1,B-TITLE,### *Division Lepelletier.*
+e09a1aae3ee3,,424.3.1,B-TITLE,### *Division du Mont Blanc.*
+4307fcf61388,,424.5.1,B-TITLE,### *Division du Faubourg Montmartre.*
+3a9164e4e707,,424.7.1,B-TITLE,"## IIIme. MAIRIE,"
+2be17f83e5c3,,424.11.1,B-TITLE,### *Tribunal de paix.*
+f5dcd5d3f8a9,,424.13.1,B-TITLE,### *Limites de la Mairie et de la Justice de Paix du 3e Arrondissement.*
+7885f4b155ab,,424.15.1,B-TITLE,### *Division Poissonnière.*
+9edae7d2d435,,425.3.1,B-TITLE,### *Division de Brutus.*
+95eb63412210,,425.5.1,B-TITLE,### *Division du Mail.*
+e99f425dd0c7,,425.7.1,B-TITLE,### *Division du Contrat-Social.*
+9f833f9dc707,,425.9.1,B-TITLE,"## I Vme. MAIRIE,"
+539b2e6876bf~2,,425.17.1,B-TITLE,### *Tribunal de Paix.*
+647e08fdbc5e,,425.26.1,B-TITLE,### *Limites de la Mairie et de la Justice de Paix du 4e. Arrondissement.*
+ef37e7be4dd9,,425.28.1,B-TITLE,### *Division de la Halle au Bled.*
+a6e1d45d4e1b,,425.30.1,B-TITLE,### *Division des Gardes Françaises.*
+b3853e00555e,,426.3.1,B-TITLE,### *Division du Muséum.*
+6a9ce296711d,,426.5.1,B-TITLE,### *Division des Marchés.*
+5412c5bbbfe1,,426.7.1,B-TITLE,"## Vme. M A I R I E,"
+539b2e6876bf~3,,426.11.1,B-TITLE,### *Tribunal de Paix.*
+a74a6d215e80,,426.14.1,B-TITLE,### *Limites de la Mairie et de la Justice de Paix du 5e. Arrondissement.*
+bdf70937e9f3,,426.16.1,B-TITLE,### *Division de Bon Conseil.*
+b3a04ce66102,,426.18.1,B-TITLE,### *Division de Bonne Nouvelle.*
+daf6c969fa2e,,426.20.1,B-TITLE,### *Division du Nord.*
+b17f35e7d25b,,426.22.1,B-TITLE,### *Division de Bondy.*
+2dce145d87cf,,427.3.1,B-TITLE,"## V lme. MAIRIE,"
+539b2e6876bf~4,,427.7.1,B-TITLE,### *Tribunal de Paix.*
+be97903e7935,,427.9.1,B-TITLE,### *Limites de la Mairie et de la Justice de paix du sixième Arrondissement.*
+b47c2515bf3f,,427.11.1,B-TITLE,### *Division du Temple.*
+711beb7f07c9,,427.13.1,B-TITLE,### *Division des Amis de la Patrie.*
+7b4d49ee0276,,427.15.1,B-TITLE,### *Division des Gravilliers.*
+b88082db8a79,,427.17.1,B-TITLE,### *Division des Lombards.*
+ecd88b052789,,428.3.1,B-TITLE,"## V I Ime. MAIRIE,"
+a311ba52b0e5,,428.4.1,I-TITLE,"Composée des divisions de la Réunion, des Arcis, de l'Homme Armé et des Droits de l'Homme."
+849e76cc1cb1~2,,428.7.1,B-TITLE,### *Tribunal de Paix.*
+9b6fdaaa0a8c,,428.9.1,B-TITLE,### *Limites de la Mairie et de la Justice de paix du septième Arrondissement.*
+8db4ac2da1a4,,428.11.1,B-TITLE,### *Division de la Réunion.*
+f029b0fc1366,,428.13.1,B-TITLE,### *Division des Arcis.*
+d970eeca78ae,,428.15.1,B-TITLE,### *Division de l'Homme Armé.*
+a64aa54e7427,,428.17.1,B-TITLE,### *Division des Droits de l'Homme.*
+66ec1635433f,,429.3.1,B-TITLE,"## VIIIe. MAIRIE,"
+125ea9ad1907,,429.7.1,B-TITLE,### *Tribunal de paix.*
+8d9616d03265,,429.9.1,B-TITLE,### *Limites de la Mairie et de la justice de paix du 8e. Arrondissement.*
+028fe9309784,,429.11.1,B-TITLE,### *Division des Quinze Vingts.*
+38b72c6ee248,,429.13.1,B-TITLE,### *Division de Montreuil.*
+7493158752af,,429.15.1,B-TITLE,### *Division de Popincourt.*
+b827430be1a4,,429.17.1,B-TITLE,### *Division de l'Indivisibilité.*
+fe026b538d54,,430.3.1,B-TITLE,"## I Xme. MAIRIE,"
+4209f8be4596,,430.7.1,B-TITLE,### *Tribunal de Paix.*
+830f2bad16d7,,430.9.1,B-TITLE,### *Limite de la Mairie et de la Justice de paix du neuvième arrondissement.*
+6b520031883e,,430.11.1,B-TITLE,### *Division de la Fraternité.*
+39a0d24f2652,,430.13.1,B-TITLE,### *Division de la Cité.*
+a7ccc76f1d32,,430.15.1,B-TITLE,### *Division de la Fidélité.*
+2a0a7b44aab4,,430.17.1,B-TITLE,### *Division de l'Arsenal.*
+c69ac7036a72,,431.3.1,B-TITLE,"## XME. MAIRIE,"
+2be17f83e5c3~2,,431.7.1,B-TITLE,### *Tribunal de paix.*
+aa285aaad160,,431.9.1,B-TITLE,### *Limites de la Mairie et de la justice de paix du dixième arrondissement.*
+fb643d268583,,431.11.1,B-TITLE,### *Division des Invalides.*
+860abcabee6d,,431.13.1,B-TITLE,### *Division de la Fontaine de Grenelle.*
+7651e9ed6afe,,431.15.1,B-TITLE,### *Division de l'Unité.*
+283afe18a77f,,431.17.1,B-TITLE,### *Division de l'Ouest.*
+ee6054328360,,432.3.1,B-TITLE,## XME. MAIRIE
+539b2e6876bf~5,,432.7.1,B-TITLE,### *Tribunal de Paix.*
+9eddd8c63cc8,,432.9.1,B-TITLE,### *Limites de la Mairie et de la Justice de paix du 11e Arrondissement.*
+a7db4f47a0b8,,432.11.1,B-TITLE,### *Division du Pont-Neuf.*
+fc7a7f0fe7f9,,432.13.1,B-TITLE,### *Division du Théâtre Français.*
+69ceb47aa208,,432.15.1,B-TITLE,### *Division du Luxembourg.*
+c06e3d52e35e,,432.17.1,B-TITLE,### *Division des Thermes.*
+8885bfcf96b7,,433.3.1,B-TITLE,"## XIME. MAIRIE,"
+4209f8be4596~2,,433.7.1,B-TITLE,### *Tribunal de Paix.*
+89e0f7bc4516,,433.9.1,B-TITLE,### *Limites de la Mairie et de la Justice de paix du douzième arrondissement.*
+6ae9ad5824d0,,433.11.1,B-TITLE,### *Division du Panthéon.*
+7ad1e14a6eea,,433.13.1,B-TITLE,### *Division du Jardin des Plantes.*
+831ad9a0c346,,433.15.1,B-TITLE,### *Division de l'Observatoire.*
+110b69e41ecd,,433.17.1,B-TITLE,### *Division du Finistère.*
