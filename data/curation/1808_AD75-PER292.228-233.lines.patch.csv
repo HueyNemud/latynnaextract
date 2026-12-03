@@ -1,0 +1,67 @@
+cle,apres,uid,classe,markdown
+d9cffaf4aa5e,,228.3.6,OUT OF SCOPE,"MM. Thibaudeau, *de la Vienne*."
+fd64826dd600,,228.3.9,OUT OF SCOPE,"Thiry, *de la Meurte*."
+76e7a8b5ca71,,228.3.12,OUT OF SCOPE,"Thomas, *de la Marne*."
+a5b0815fac6a,,228.3.15,OUT OF SCOPE,"Thomas, *de la Seine-Inférieure*."
+8855c5d86a9b,,228.3.17,OUT OF SCOPE,"Thouret, *ex-tribun*."
+40273afe4760,,228.3.20,OUT OF SCOPE,"Toulongeon, *de la Nièvre*."
+34bba369a60f,,228.3.23,OUT OF SCOPE,"Trinqualie Maignan, *du Gers*."
+87dab22c5bcf,,228.3.26,OUT OF SCOPE,"Tupinier, *de Saône-et-Loire*."
+210851f3a67e,,228.3.29,OUT OF SCOPE,"Valletaux, *des Côtes-du-Nord*."
+15fad6e4f7b6,,228.3.32,OUT OF SCOPE,"Vander-Leyen, *de la Roër*."
+8df3ad74c90d,,228.3.35,OUT OF SCOPE,"Vandermeersch, *de la Lys*."
+4458dc2df787,,228.3.38,OUT OF SCOPE,"Vanrecum, *de Rhin-et-Moselle*."
+6c980e9b5a89,,228.3.41,OUT OF SCOPE,"Vantrier, *des Deux-Nèthes*."
+5afddf45e145,,228.3.44,OUT OF SCOPE,"Vigneron, *de la Haute-Saône*."
+db1fe58101e3,,228.3.47,OUT OF SCOPE,"Villiers, *de la Côte-d'Or*."
+fa983f3a6fb2,,228.3.50,OUT OF SCOPE,"Willems, *de la Dyle*."
+631a4b55c9b3,,228.4.1,OUT OF SCOPE,"MM. Gleizal,.... } *secrétaires-rédacteurs*."
+25f0a2bb0a57,,228.5.1,OUT OF SCOPE,"Levasseur, }"
+237974e9a1d2,,228.5.2,OUT OF SCOPE,"Fournier, } *messagers d'état*."
+bedafd45da89,,228.5.3,OUT OF SCOPE,"Sévestre, }"
+daca1e0dfd0b,,228.6.1,OUT OF SCOPE,"Beaupré, *chef*,..... } *huissiers*."
+336adf1a42f3,,228.6.2,OUT OF SCOPE,"Aubriet, *sous-chef*,..... }"
+6d9be3a6953d,,228.6.3,OUT OF SCOPE,"Balza, — Bertholet, — Girand jeune, }"
+86ce69e8a629,,228.6.4,OUT OF SCOPE,"Girard, — Jeunesse, — Rogat, ..... }"
+1f4d70b453b8,,228.6.5,OUT OF SCOPE,"Sal, — Tournemine, — Jean, ..... }"
+f6b9eaf7d92f,,228.7.1,OUT OF SCOPE,BUREAUX. *Procès-verbaux*.
+25ce09969391,,228.8.1,OUT OF SCOPE,"MM. Girand aîné, *chef*."
+31299ba6406c,,228.8.2,OUT OF SCOPE,"Dubois, *premier commis*."
+efd82b9168c1,,228.9.1,OUT OF SCOPE,SECRÉTARIAT DE LA QUESTURE.
+ff329c5e51c7,,228.10.1,OUT OF SCOPE,"MM. Marigné, *secrétaire général*."
+d1d0236df772,,228.10.2,OUT OF SCOPE,"De Saint, *secrétaire particulier*."
+340e01487569,,228.10.3,OUT OF SCOPE,"Hébert, *premier commis*."
+12c66876e51b,,228.11.1,OUT OF SCOPE,"MM. Parelle, *chef*,..... } *chargés de la comptabilité*."
+2e29280078ca,,228.11.2,OUT OF SCOPE,"Vié, *premier commis*, }"
+e18b8f0d037b,,228.12.1,OUT OF SCOPE,"M. Druon, *bibliothécaire*."
+f31260e13b41,,228.13.1,OUT OF SCOPE,"M. Lanjeac, *secrétaire de la présidence*."
+a8e0ecc940b8,,228.14.1,OUT OF SCOPE,"M. Poyet, *architecte*."
+b95d0e81c7c9,,228.15.1,OUT OF SCOPE,"M. Hacquart, *imprimeur*."
+5e5a3c994cc7,,228.16.1,B-TITLE,# HAUTE-COUR IMPÉRIALE.
+7ef57792eb15,,228.18.1,B-TITLE,"## PRÉSIDENT,"
+ae5e74a0a5dc,,228.20.1,B-TITLE,"## PROCUREUR GÉNÉRAL IMPÉRIAL,"
+8b9826d4b7e1,,229.3.1,I-TITLE,*Séance au palais de Justice.*
+84dc44e89cbe,,229.9.1,B-TITLE,## *Jours d'audience.*
+9849e140ebdf,,229.13.1,B-TITLE,## SECTION DES REQUÊTES.
+b07ad6091120,,229.19.1,B-TITLE,## SECTION CIVILE DE CASSATION.
+b8f03731aa52,,230.5.1,B-TITLE,### *Substituts de M. le Procureur général impérial :*
+1c4d7ed7ad9e,,230.7.1,B-TITLE,## SECTION CRIMINELLE.
+5cd42a899ba5,,230.9.1,B-TITLE,### *Juges.*
+b8f03731aa52~2,,230.11.1,B-TITLE,### *Substituts de M. le Procureur général impérial :*
+15512d6bb414,,230.13.1,B-TITLE,## *Commis-Greffiers.*
+f34eda374964,,230.15.1,B-TITLE,## *Huissiers audienciers.*
+4b4c97c6096d,,230.20.1,B-TITLE,## *Avocats près la Cour de cassation et le Conseil des prises.*
+3bf18b517aa5,,231.5.1,B-TITLE,### *Membres de la Chambre.*
+fc606155d927,,231.9.1,B-TITLE,"# COUR DES COMPTES,"
+a1c1a51c81ca,,231.10.1,I-TITLE,"*Séante à l'ancienne Chambre des Comptes, cour de la Sainte-Chapelle, près le palais de Justice.*"
+b977db41f953,,231.19.1,B-TITLE,## *Maîtres des comptes.*
+a714c62703eb~2,,232.2.1,OUT OF SCOPE,*Cour des comptes.*
+f3d361cc6483,,232.5.1,B-TITLE,## *Référendaires près la Cour des Comptes.*
+9e6952ae3739,,232.6.1,B-TITLE,### PREMIÈRE CLASSE.
+3033f5cc1e6f,,232.8.1,B-TITLE,### DEUXIÈME CLASSE.
+093817507b3f,,233.3.1,B-TITLE,## *Composition des chambres.*
+8dbee32d0255,,233.4.1,B-TITLE,### PREMIÈRE CHAMBRE.
+25c9a10c84d2,,233.7.1,B-TITLE,### DEUXIÈME CHAMBRE.
+c136d690afb1,,233.10.1,B-TITLE,### TROISIÈME CHAMBRE.
+36caf9b94607,,233.13.1,B-TITLE,"# ARCHIVES DE L'EMPIRE,"
+2c1fa3b07cf7,,233.14.1,I-TITLE,"*Palais du Corps législatif, cours Montesquieu et Daguesseau; et palais de Justice, cour de la Sainte-Chapelle.*"

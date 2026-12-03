@@ -1,0 +1,121 @@
+uuid,uid,tagged_text,parent_uuid
+48c92135-3515-581f-bc75-076b897e870c,278.7.1,"<SUBJ>M. Jampier</SUBJ>, <DESC>*directeur</DESC>, <ADDR>à l'administration*.</ADDR>",c907b32b-3c6c-5217-83d6-757e664318eb
+698fcf9f-03d6-5818-8506-fc3b7e74d45b,"278.14.1,278.14.2,278.14.3","<DESC>*Architectes.*</DESC> { <SUBJ>Coquelet</SUBJ>, <ADDR>rue Taranne, 18.</ADDR>
+{ <SUBJ>Delanneau</SUBJ>, <ADDR>rue des Foureurs, 9.</ADDR>
+{ <SUBJ>Nepveu</SUBJ>, <DESC>*ancien expert*</DESC>, <ADDR>rue Neuve-des-Mathurins, 24.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+2fdc313a-981f-505d-b55b-333106b9c704,"278.15.1,278.15.2,278.15.3","<DESC>*Banquiers.*</DESC> { <SUBJ>Behic et comp.</SUBJ>, <ADDR>rue d'Hanovre, 5.</ADDR>
+{ <SUBJ>Joel et comp.</SUBJ>, <ADDR>rue Tiquetonne, 14</ADDR>, <DESC>*ci-devant rue Montmartre*.</DESC>
+{ <SUBJ>Junca, Behic et comp.</SUBJ>, <ADDR>rue Neuve-des-Mathurins, 16.</ADDR> — <DESC>*Cette société a fini le 31 septembre 1807.*</DESC>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+8c8b5355-5f62-5137-8f6a-41102f2c03c0,278.16.1,"<SUBJ>*Beaume de vie* (dépot du)</SUBJ>, <DESC>chez M.lle Lelievre</DESC>, <ADDR>rue du Faub.-S.-Germain, 30.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+15b63368-172a-50fd-bcfe-d9f70e9bbfde,278.17.1,"<DESC>*Bijoutier, pour la croix-d'honneur*</DESC>, <SUBJ>Houel (F.)</SUBJ>, <ADDR>rue Coquillière, 38.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+38c00599-2bab-55fe-8655-9c2371f42b29,"278.18.1,278.18.2,278.18.3,278.18.4,278.18.5,278.18.6,278.18.7","<DESC>*Bois (Mds. de).*</DESC> { <SUBJ>George</SUBJ>, <ADDR>boulevard de la porte Saint-Antoine.</ADDR>
+{ <SUBJ>Meret (V.e)</SUBJ>, <ADDR>chemin de la rivière, division des Quinze-Vingts.</ADDR>
+{ <SUBJ>Robert frères et comp.</SUBJ>, <ADDR>rue de Charenton, 47</ADDR>, <DESC>*ci-devant rue Culture-Sainte-Catherine*.</DESC>
+{ <SUBJ>Thierry oncle</SUBJ>, ... } <ADDR>chemin le long de la rivière, div. des Quinze-Vingts.</ADDR>
+{ <SUBJ>Thierry neveu</SUBJ>, .. }
+{ <SUBJ>Thierry fils aîné</SUBJ>, .. }
+{ <SUBJ>Thierry fils jeune</SUBJ>, }",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+c55792c1-0300-5487-8477-09534f9ced8b,278.19.1,"<DESC>*Bois des îles (Md. de)*.</DESC> <SUBJ>Bouvattier et comp.</SUBJ>, <ADDR>rue Vendôme, 9.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+e3d8e01c-a695-53c6-b81e-fff6e48bbf4a,279.3.1,"<DESC>*Bonnetier-fabricant.*</DESC> <SUBJ>Choiset</SUBJ>, <ADDR>rue Moutmartre, 58.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+5d54e685-896c-5ad7-ba3e-d3780086fc2d,"279.4.1,279.4.2","<DESC>*Bouchers.*</DESC> { <DESC>*Syndic*</DESC>, <SUBJ>Aubé</SUBJ>.
+{ <DESC>*Adjoints*</DESC>, <SUBJ>Didier</SUBJ>.—<SUBJ>Froment</SUBJ>.—<SUBJ>Rousselle</SUBJ>.—<SUBJ>Leprompt</SUBJ>.—<SUBJ>Lesbronssards</SUBJ>.—<SUBJ>Hardy</SUBJ>.—<SUBJ>Feuqueur</SUBJ>, <DESC>doyen d'âge.</DESC>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+50294cf1-1cfb-5b71-b36c-ec49e263b657,279.5.1,"<DESC>*Bronze (fabr. de) en pendules, girandoles, flambeaux, etc.*</DESC> <SUBJ>Pailly jeune</SUBJ>, <ADDR>rue Champion, 22.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+b2245003-cb4a-5a12-bc27-0720eebadeb9,279.6.1,"<DESC>*Chaudronnier.*</DESC> <SUBJ>Mongeot-Viel</SUBJ>, <ADDR>rue du Ponceau, 46</ADDR>, <DESC>*chaudronnier des ARSENAUX, au lieu de V.e Viel.*</DESC>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+2a9cdfae-ca34-5e0b-9bbf-345337d74316,279.7.1,"<DESC>*Commissionnaire.*</DESC> <SUBJ>Saint-Clair (D.) fils</SUBJ>, <ADDR>rue de la Verrerie, 59.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+13777ae4-baa6-51d3-a5eb-44d61c13622c,279.8.1,"<DESC>*Coton à broder, à tricoter et à marquer (fabr. de).*</DESC> <SUBJ>La Porte</SUBJ>, <ADDR>place du Chevalier-du-Guet, 5.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+67257b35-f882-5ac1-be05-a261379072cc,279.9.1,"<DESC>*Courtier de commerce.*</DESC> <SUBJ>Laurent</SUBJ>, <ADDR>rue Sainte-Croix-de-la-Bretonnerie, 46</ADDR>, <DESC>*ci-devant Saint-Avoye*, 14.</DESC>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+93bf116f-fa86-542e-947f-9aa0a32cfe8d,279.10.1,"<DESC>*Cuirs imperméables (manuf. de).*</DESC> <SUBJ>Getiliffe</SUBJ>, <ADDR>rue de Malte-S.-Honoré, 15.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+2e5365b1-230d-5293-8314-16c6e331d0cf,"279.11.1,279.11.2","<DESC>*Draps (Mds. de).*</DESC> { <SUBJ>Deseglise</SUBJ>, <DESC>dépôt de draps et casimirs de la Belgique, d'aiguilles de la maison de M.e V.e Beisseil et fils, d'Aix-la-Chapelle, et de rubans de velours.</DESC>
+{ <SUBJ>Lemaire Dessommes et comp.</SUBJ>, <DESC>*en gros*</DESC>, <ADDR>rue des Déchargeurs, 10.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+3bf3c01d-215d-5b38-939f-200306419ae7,279.12.1,"<DESC>*Droguiste, pharmacien, herboriste.*</DESC> <SUBJ>Mouquet et comp.</SUBJ>, <ADDR>cour Batave, 8.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+5a3ecfe9-e0f2-5b2f-bf5f-db89111f9947,279.13.1,"<DESC>*Eau pour le teint.*</DESC> <SUBJ>Mlle. Mathieu</SUBJ>, <DESC>propriétaire</DESC>, <ADDR>rue de Malte-S.-Honoré, 4</ADDR>, <DESC>*ci-dev. rue de l'Arbre-Sec*.</DESC>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+2b2f1149-ad5d-51bb-beb7-712bf3ff6749,279.14.1,"<DESC>*Ebéniste-fabr.*</DESC> <SUBJ>Myette</SUBJ>, <ADDR>boulevard du Temple, 33.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+7e105ed5-0f83-5f04-8fc5-a2dc71b3508f,279.15.1,"<DESC>*Entrepreneur de menuiserie.*</DESC> <SUBJ>Gonin</SUBJ>, <ADDR>rue Coquenard, 17.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+3a4ee04c-e9ef-552f-bc07-8151156d40af,279.16.1,"<DESC>*Épicier.*</DESC> <SUBJ>Branlard</SUBJ>, <ADDR>rue du Faub.-S.-Antoine, 1.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+0b49f930-0e56-576b-a4cf-92853a97242a,279.17.1,"<DESC>*Faïence (Manuf. à Cnil-sur-Oise, de),*</DESC> <SUBJ>Saint Cricq Casaux et Bagnall</SUBJ>; <DESC>dépôt</DESC> <ADDR>rue du Mail, 29.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+542c21b4-9cb2-5682-a46d-3085515f3eae,279.18.1,"<DESC>*Fermier général des étangs du domaine de Versailles.*</DESC> <SUBJ>Menot l'aîné</SUBJ>, <ADDR>place du Louvre, 22.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+f989d519-967a-5981-9d0d-ca66a2790edb,"279.19.1,279.19.2","<DESC>*Filat. de coton.*</DESC> { <SUBJ>Bligny, Rodier et comp.</SUBJ>, <DESC>*et fabr. de couvertures, molletons, toiles de coton et autres étoffes façon de Rouen*</DESC>, <ADDR>rue Popincourt, 61.</ADDR>
+{ <SUBJ>Charité</SUBJ>, <DESC>*et fabr. de calicots, cotons à broder et à tricoter, bonneterie superfine et broderies sur tulles*</DESC>, <ADDR>rue de Paradis, 3, au Mar.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+e289eb85-ccb6-54ec-89c1-0076425886ce,279.20.1,"<DESC>*Fondeur-doreur.*</DESC> <SUBJ>Wafflars</SUBJ>, <ADDR>rue Guérin-Boisseau, 28.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+a87f21cd-c30f-5fcc-84c6-b1563db2abca,279.21.1,"<SUBJ>*Garderobes hydrauliques de nouvelle invention*</SUBJ>, <ADDR>rue S.-Honoré, 368.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+39ea4f8d-2891-5ea2-9c23-febb8f6d893b,279.22.1,"<DESC>*Gazes (fabr. de).*</DESC> <SUBJ>Colin</SUBJ>, <DESC>liquidateur de la maison de J. B. Perney et comp.</DESC>, <ADDR>rue des Deux-Portes-S.-Sauveur, 29.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+c5fa83c1-9f58-5f78-8b4c-668cb0b18322,"279.23.1,279.23.2","<DESC>*Horlogers.*</DESC> { <SUBJ>Druyer</SUBJ>, <ADDR>rue des Vieux-Augustins, 32</ADDR>, <DESC>*ci-devant rue Coquillière*.</DESC>
+{ <SUBJ>Simon (Philippe)</SUBJ>, <DESC>*et magasin d'outils et fourniture d'horlogerie*</DESC>, <ADDR>rue S.-Méry, 18.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+4f8ab4b5-efeb-5a2a-92a8-6b2730ced21b,279.24.1,"<DESC>*Imprimeurs sur faïence et porcelaine.*</DESC> <SUBJ>Stone, Coquerel et Legros d'Anizy</SUBJ>, <ADDR>rue du Cadran, *ci-devant du Bout-du-Monde*, 17.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+da1237e9-3e22-5364-ba79-ad5fc5c8e6ae,279.25.1,"<DESC>*Imprimeur-libraire.*</DESC> <SUBJ>Tiger</SUBJ>, <ADDR>rue du Petit-Pont-S.-Jacques.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+d99149e4-4d3b-5c72-8638-f8882dd87a13,279.26.1,"<DESC>*Instituteur.*</DESC> <SUBJ>Garnier</SUBJ>, <ADDR>rue Neuve-des-Bons-Enfans, passage Radziwill.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+584a1897-b9f9-5e73-ba92-d9f0ab6d8145,279.27.1,"<DESC>*Institutrice pour les demoiselles.*</DESC> <SUBJ>M.e Petitpierre</SUBJ>, <ADDR>rue d'Anjou-S.-Honoré, 52.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+e2b73936-9a00-56dc-9424-2f795cde7bd1,"279.28.1,279.28.2,279.28.3,279.28.4,279.28.5","<DESC>*Libraires.*</DESC> { <SUBJ>Brunot Labbe</SUBJ>, <ADDR>quai des Augustins, 33</ADDR>, <DESC>*ci-dev. rue de Grenelle-S.-Honoré*.</DESC>
+{ <SUBJ>Charpentier (M.me)</SUBJ>, <ADDR>palais du Tribunat</ADDR>, <DESC>*au lieu de M. Charpentier*.</DESC>
+{ <SUBJ>Clament frères</SUBJ>, <ADDR>rue de l'Echelle, 5.</ADDR>
+{ <SUBJ>Fantin</SUBJ>, <ADDR>quai des Augustins, 55</ADDR>, <DESC>et non pas Fantin, Gravier et comp.</DESC>
+{ <SUBJ>Parsons et Galignani</SUBJ>, <ADDR>rue Vivienne</ADDR>, <DESC>*ci-devant rue des Filles-S.-Thomas*.</DESC>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+3b04766b-7bc9-5ab1-b160-6377ea34b9b5,279.29.1,"<DESC>*Linger.*</DESC> <SUBJ>Cavallon (J.) cadet</SUBJ>, <ADDR>rue Coquillière, 42.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+cf7c6b29-f18b-5208-8d5d-da66fb96e3ee,"279.30.1,279.30.2","<DESC>*Marbriers.*</DESC> { <SUBJ>Luzier l'aîné</SUBJ>, <ADDR>rue de Lappe, 42.</ADDR>
+{ <SUBJ>Luzier jeune</SUBJ>, <ADDR>rue du Harlay, 3.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+64922f48-c092-5a2d-ad63-cc179bf9b3bf,280.3.1,"<DESC>*Mécanicien pour les filatures de coton.*</DESC> <SUBJ>Albert (Charles)</SUBJ>, <ADDR>rue du Faubourg-Saint-Denis, 67.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+97d34591-c41e-5c67-9044-fc19607d5e93,280.3.2,"<DESC>*Médecin (Md. de).*</DESC> <SUBJ>Benech</SUBJ>, <ADDR>rue du Faubourg-Saint-Antoine, 29.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+ce3f317d-29c7-5c6f-b1be-ec2ce3ac7311,280.4.1,"<SUBJ>Abraham frères</SUBJ>, <DESC>*en mousselines*</DESC>, <ADDR>rue de la Réunion, 4.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+a9722e46-4561-5120-ba92-bb0c44e5c834,280.4.9,"<SUBJ>Flory (Henri)</SUBJ>, <DESC>*régent de la banque de France*</DESC>, <ADDR>ci-dev. Place Vendôme, 3, est maintenant rue de la Victoire, 54.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+c6128062-1072-572d-87c9-e0c29e6744b2,280.4.11,"<SUBJ>Geslin et De Vanteaux</SUBJ>, <DESC>*et fabr. d'huile*</DESC>, <ADDR>rue Saint-André-des-Ares, 52.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+a4e2efae-58f6-5874-b515-1db5e929d7a2,280.4.12,"<SUBJ>Gouey, et comp.</SUBJ>, <DESC>*et commissionnaires*</DESC>, <ADDR>à présent rue des Moulins, 28.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+27fc2572-4a70-5cfb-aa89-36d6be70381d,280.4.18,"<SUBJ>Montessuy (Aug.) et comp.</SUBJ>, <DESC>*munitionnaire général des Invalides*</DESC>, <ADDR>aux Invalides.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+81047fc0-ac5e-5b9b-a191-ad2f922786a0,280.4.20,"<SUBJ>Rettich (W.)</SUBJ>, <DESC>*et commissionnaire, fabr. de bas de soie et coton*</DESC>, <ADDR>rue de Tracy, 8.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+c60c0489-bcfa-5721-a41b-6d98888ac091,280.4.21,"<SUBJ>Rieussec</SUBJ>, <DESC>*munitionnaire génér. des maisons impér.*</DESC>, <ADDR>rue Charonne, 82.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+1fab09dd-7cc3-5c96-9818-3c538ae61554,280.4.22,"<SUBJ>Rigaud (J.) et comp.</SUBJ>, <DESC>*et commissionnaires*</DESC>, <ADDR>rue du Sentier, 14.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+453a54ca-edf6-5391-a6d6-049c882edf6c,280.4.23,"<SUBJ>Salandrouze jeune</SUBJ>, <DESC>*en cuirs*</DESC>, <ADDR>rue Aubry-le-Boucher, 20.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+ddb0d1a6-1192-5b1f-b8d0-d5b5ae1906c0,280.4.24,"<SUBJ>Silly père et fils</SUBJ>, <DESC>*en mousselines, toiles et draperie*</DESC>, <ADDR>rue Mauconseil, 18.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+33776847-4f0c-551f-b395-1659b4d0936f,280.4.25,"<SUBJ>Simon (Isaac)</SUBJ>, <DESC>*et fabr. de montres et pendules*</DESC>, <ADDR>rue S.-Merry, 18.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+a9581d15-524d-52d4-ab01-32bd0714f2ad,280.5.1,"<DESC>*Négocians.*</DESC> <SUBJ>Jennings</SUBJ>, <DESC>en matière première pour les manuf. de draps et étoffes de coton</DESC>, <ADDR>rue d'Amboise, 7.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+03a30733-af24-5377-ad3f-2444491b97b3,280.5.3,"<SUBJ>Wobnlich et comp.</SUBJ>, <ADDR>rue N. D. des Victoires, 40</ADDR>, <DESC>ci-devant *Boulevard Poissonnière*.</DESC>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+af65584e-014d-53ca-85e0-2cfaf4a4d909,280.6.1,"<DESC>*Nouveautés (Md. de).*</DESC> <SUBJ>Delamare et Lange</SUBJ>, <ADDR>rue de Tracy, 6.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+add30aaa-36eb-59b1-b71b-7e4be92e1dfc,280.6.2,"<DESC>*Ornemens maçonniques (fabr. d')*</DESC>, <SUBJ>Lebrun (M.me)</SUBJ>, <ADDR>rue S.-Honoré, 172.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+afd81f5e-9b7a-5638-84c8-f5cd66a22d95,280.6.3,"<DESC>*Parfumeurs.*</DESC> <SUBJ>Briard père et fils</SUBJ>, <ADDR>rue de la Grande Truanderie, 6.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+584a46d5-ec54-57cd-ab84-705cb07fb72e,280.6.4,"<DESC>*Papetier.*</DESC> <SUBJ>Houel (J.)</SUBJ>, <DESC>*papier d'emballage*</DESC>, <ADDR>passage de la Réunion, 8.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+9782843c-f344-5185-897b-23799a1e8f9a,280.6.5,"<DESC>*Passementier.*</DESC> <SUBJ>Troisceufs</SUBJ>, <ADDR>rue S.-Denis, 256.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+d5a2ba40-f8d1-5a66-9e1c-8ea7da08643e,"280.7.1,280.7.2","<DESC>*Poêles (fabr. de).*</DESC> { <SUBJ>Bail</SUBJ>, <ADDR>rue Fontaine-Nationale, 58.</ADDR>
+{ <SUBJ>Hérault (V.e) et comp.</SUBJ>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+1e8fe208-3b8d-5be9-a31b-2da545ee7b2e,280.8.1,"<DESC>*Quincaillier.*</DESC> <SUBJ>Bouillerot (J.)</SUBJ>, <ADDR>rue Bourg-l'Abbé, 29</ADDR>, <DESC>*ci-devant rue de la Réunion*.</DESC>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+14b84e0b-ce48-5bfe-99bb-4733b9d5d61d,"280.9.1,280.9.2","<DESC>*Receveur de rentes.*</DESC> { <SUBJ>Guettard Hamouy</SUBJ>, <ADDR>rue Notre-Dame-des-Victoires, 10.</ADDR>
+{ <SUBJ>Tonnelet</SUBJ>, <ADDR>rue Coq-Héron, 8</ADDR>, <DESC>*ci-dev. rue du Coq-St.-Honoré*.</DESC>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+c19268be-a33e-5fa8-86a7-857f94fcb6b3,280.10.1,"<DESC>*Tabacs (Mds. de).*</DESC> <SUBJ>Allain et comp.</SUBJ>, <ADDR>rue St.-Honoré, 121.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+71776058-9bac-5a8c-bc3e-42d6cb7da9c9,280.10.2,"<DESC>*Tableaux (Md. et restaurateur de).*</DESC> <SUBJ>Constantin</SUBJ>, <DESC>*garde des tableaux de S. M. l'Impératrice et Reine*</DESC>, <ADDR>rue S.-Lazare, 52</ADDR>, <DESC>*ci-devant rue du Colombier*.</DESC>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+ede87792-77c8-51c2-bf13-24f548659564,280.11.1,"<DESC>*Vins (Md. de).*</DESC> <SUBJ>Pinson</SUBJ>, <ADDR>à la Courtille, hors de la barrière.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+6f1db3e7-6542-53ac-9358-86e705d95d4b,"280.12.1,280.12.2,280.12.3","<DESC>*Banque de France.*</DESC> { <SUBJ>Armey</SUBJ>... } <DESC>*Conseils de la Banque.*</DESC>
+{ <SUBJ>Bonnet</SUBJ>... }
+{ <SUBJ>Periguon.</SUBJ> }",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+f248eb2d-65a0-5b0b-99d6-a67615eccea8,280.13.1,"<DESC>*Jurisconsulte.*</DESC> <SUBJ>Lauze de Peret</SUBJ>, <ADDR>rue de la Tixeranderie, 48</ADDR>, <DESC>*ci-devant rue Vieille du Temple*.</DESC>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+a7203e1b-4daa-520a-84d5-8b020c2d65b3,280.14.1,<DESC>*Ministre des cultes.*</DESC> <SUBJ>S. E. M. Bigot-Préameneu</SUBJ>.,f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+b7477d13-4cb9-554b-bd8b-9a089bab4292,"281.3.1,281.3.2,281.3.3","<DESC>*Agens de change.*</DESC> { <DESC>*Syndic.*</DESC> <SUBJ>Honard</SUBJ>.
+{ <DESC>*Adjoints.*</DESC> <SUBJ>Leroux</SUBJ>.—<SUBJ>Richard Montjoyeux</SUBJ>.—<SUBJ>Péant-de-Saint-Gilles</SUBJ>.
+{ —<SUBJ>Lecordier</SUBJ>.—<SUBJ>Guyot</SUBJ>.—<SUBJ>Goupil</SUBJ>.",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+c6f94bad-de43-56ab-9f51-fa26c7bf9c06,"281.3.4,281.3.5","<DESC>*Non-commerçans.*</DESC> { <SUBJ>Rohan (Camille de)</SUBJ>, <ADDR>rue Neuve-des-Mathurins, 66.</ADDR>
+{ <SUBJ>D'Alesme</SUBJ>, <ADDR>rue Favart, 12, et non pas Dalenne.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+0c3304b5-d634-52b9-813a-18754b63d0e1,281.3.6,"<DESC>*Huissier-audience près la cour d'appel.*</DESC> <SUBJ>Vuillemot</SUBJ>, <ADDR>rue des Fossés-Saint-Germain-Des-Pres, 18, et non pas Vuillemot.</ADDR>",f282c384-460c-5d2b-a04c-4b1cdd9af5d8
+d8bc9656-1514-59fc-ae3a-1c9b69f969fc,281.5.1,"<ADDR>Braune</ADDR>. <SUBJ>Guye et comp.</SUBJ>, <DESC>*nég. en vins, merciers et quincailliers.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+2a03a3e2-13d5-50f5-979a-1b01d224162b,281.5.2,"<ADDR>Beziers</ADDR>. <SUBJ>Rouet</SUBJ>, <DESC>*négociant.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+e009a3cf-e34f-5da3-99fe-d4cf4b4712a1,281.5.3,"<ADDR>Bordeaux</ADDR>. <SUBJ>O Finn (T.)</SUBJ>, <ADDR>place St.-Germain</ADDR>, <DESC>*au lieu de* Offin (T.), rue de la Salpêtrière.</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+7a902560-773b-5ddd-a5ab-d4f662be4dd7,281.5.4,"<ADDR>Boulogne (dép. du Pas-de-Calais)</ADDR>. <SUBJ>Ch. Choisnard</SUBJ>, <DESC>*négoc.-armateur, banquier; vins, eaux-de-vie, sels, etc.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+bfd9d2a5-6b1f-525c-8f37-54b0511f2e28,281.5.5,"<ADDR>Dijon (dép. de la Côte-d'Or)</ADDR>. <SUBJ>M. Molé</SUBJ>, <DESC>préfet, en remplacement de M. Riouffe.</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+cf08cba5-6510-5f3e-ab3e-585ed4bb2663,281.5.6,"<ADDR>Gènes</ADDR>. <SUBJ>Charbonnel frères</SUBJ>, <DESC>*nég. et directeurs des messageries de France.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+dd0a2a25-a310-5fa6-90d7-3de06f7b493c,281.5.7,"<SUBJ>Louis Celesia</SUBJ>, <DESC>*nég. et chargé du recouvrement des rentes sur l'état.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+639d6fcd-78e9-5849-8a71-5b03defe330e,281.5.8,"<ADDR>Havre (Le)</ADDR>. <SUBJ>Le Conte et comp.</SUBJ>, <DESC>*négocians.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+210fdf05-e89f-5627-8d62-d99e52406818,281.5.9,"<ADDR>Laigle</ADDR>. <SUBJ>Gaubert-Boucher</SUBJ>, <DESC>*nég. fabr. d'épingles, quincailles, clous, rubans de fil, etc.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+866f424d-2719-5102-972e-2c67f2e0d2cf,281.5.10,"<ADDR>Le Faouet, sur l'Ellé</ADDR>, <DESC>à 8 lieues de Napoléonville. 2,600 hab.</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+7dd81f81-0b37-53c1-9a6c-f3537ac3df52,281.5.11,"<SUBJ>Revel et comp.</SUBJ>, <DESC>*nég.-commissionn.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+c5d78120-f59a-54e0-80d5-77df77d2c52c,281.5.13,MM. <SUBJ>Cordon</SUBJ>.—<SUBJ>Garnier</SUBJ>.—<SUBJ>Bourdon</SUBJ>.—<SUBJ>Dugray</SUBJ>.—<SUBJ>Biotat</SUBJ>.—<SUBJ>Monistrol</SUBJ>.—<SUBJ>Galabert</SUBJ>.—<SUBJ>Bouilly</SUBJ>.—<SUBJ>Croop</SUBJ>.,28328f0b-d3d4-5227-9bec-b0182507a7b3
+867704a1-bd84-5943-af88-a0548fab186c,281.5.14,"<ADDR>Lunel</ADDR>. <SUBJ>Rouet</SUBJ>, <DESC>*négociant.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+e3af3764-c433-5ac0-b3f9-4fff149b6a3f,281.5.15,"<ADDR>Marseille</ADDR>. <SUBJ>Belon frères</SUBJ>, <DESC>*nég.-commissionn.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+133a00bb-154a-507a-ab1f-23661c3718b1,281.5.16,"<SUBJ>Cazalis Tutein</SUBJ>, <DESC>*nég.-commissionn.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+212580c1-e25b-54a3-b825-2f7c7b8b31e8,281.5.17,"<ADDR>Massevaux (dép. du Haut-Rhin, arrond. de Belfort)</ADDR>. <SUBJ>Nicolas Koehlin et comp.</SUBJ>, <DESC>*manuf. de filature et tissage de coton.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+39464d03-e7b8-5b56-b9fb-c7abce46154f,281.5.18,"<ADDR>Metz</ADDR>. <SUBJ>Ab. Fould</SUBJ>, <DESC>*march. de mousselines et impressions de Rouen.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+f659cc1f-de1a-5107-93c3-41ea0cf1dcce,281.5.19,"<ADDR>Montpellier</ADDR>. <SUBJ>Cazalis Tutein</SUBJ>, <DESC>*nég.-commissionn.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+7213fc8a-85ff-5727-b8cc-0f451c414662,281.5.20,"<ADDR>Moulins (département de l'Allier)</ADDR>. <SUBJ>M. Poujard du Limbert</SUBJ>, <DESC>préfet, en remplacement de M. Guillemardet.</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+a5538ac0-178f-5e91-9171-7c97539f60f2,281.5.21,"<ADDR>Nancy</ADDR>. <SUBJ>Benezet</SUBJ>, <DESC>*nég. en vins et liqueurs, tient l'hôtel du Petit-Paris.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+b4e2a545-a25d-5d4a-84b5-350938d1ebe1,281.5.22,"<ADDR>Napoléonville</ADDR>. <SUBJ>B. Violard</SUBJ>, <DESC>*nég.-commissionn.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+8e9ac72b-08d9-5119-9cb8-bd7d928e70e6,281.5.23,"<SUBJ>Thiebaut, Thuriot et comp.</SUBJ>, <DESC>*manufact. de tabac.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+9b5037bb-9f76-57a7-878c-feff2cacc0fd,281.5.24,"<ADDR>Périgueux</ADDR>. <SUBJ>Faure</SUBJ>, <DESC>*imprimeur-libraire.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+ebc82195-24d6-537d-ae4f-01c7fdaa65b9,281.5.25,"<ADDR>Tours</ADDR>. <SUBJ>Bournier père et fils</SUBJ>, <DESC>*fabr. et nég. de grosse draperie.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+23d4ab72-06ef-5fde-b1bd-428522370bc9,281.5.26,"<ADDR>Turin</ADDR>. <SUBJ>Mestrallet, Beiron et comp.</SUBJ>, <DESC>*expéditionnaires.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+833f61a9-c9ee-5d2d-a6b6-046ec61779fe,281.5.27,"<SUBJ>Griferi</SUBJ>, <DESC>*march. de modes.*</DESC>",28328f0b-d3d4-5227-9bec-b0182507a7b3
+f831cadf-a4d3-59cc-b457-e254c6f1d044,281.7.1,"<ADDR>Milan</ADDR>. <SUBJ>Les frères Vallardi</SUBJ>, <DESC>*march. d'estampes et livres.*</DESC>",3612d6e8-3b2a-5882-b060-e1213a93bf5e

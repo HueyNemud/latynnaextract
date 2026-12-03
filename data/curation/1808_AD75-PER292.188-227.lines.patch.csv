@@ -1,0 +1,382 @@
+cle,apres,uid,classe,markdown
+a89db172765b,,188.3.1,B-TITLE,"# PRÉFECTURE DU DÉPARTEMENT DE LA SEINE,"
+7668bf5cfc58,,188.6.1,B-TITLE,## *Conseil de préfecture.*
+990010edf636,,188.8.1,B-TITLE,"## *Conseil général de département, faisant aussi les fonctions de conseil municipal de la ville de Paris.*"
+74ba69f70bc2,,188.12.1,B-ENTRY,"*Notaires de la préfecture.* M. Marchoux, rue Vivienne, 6.—M. Noel, rue Saint-Honoré."
+0f26d92c0770,,188.13.1,B-TITLE,## *Interprète juré de la préfecture pour la traduction des pièces écrites en langues étrangères.*
+2f89070f668e,,188.15.1,B-TITLE,## *Huissier de la préfecture.*
+d1960c59c76e,,188.17.1,B-TITLE,"## *Médecin du département et des prisons, chargé du traitement des maladies épidémiques.*"
+295dc7e2894b,,188.19.1,B-TITLE,## BUREAU DE LA PRÉFECTURE.
+77777d93a134,,188.20.1,B-TITLE,### SECRÉTARIAT GÉNÉRAL.
+3ddab0ec573d,,188.21.1,B-TITLE,"#### I.er BUREAU. *Ordre général, budgets, réparations et entretien de l'Hôtel-de-ville, mobilier de la Ville, fournitures de bureaux, impressions, fêtes publiques, archives.*"
+4ac4a08fc6ea,,188.23.1,B-TITLE,"##### *Gardes des archives,*"
+0c0bfe8b37b5,,188.27.1,B-ENTRY,"*Des domaines nationaux.* M. Dupré, à l'Hôtel-de-ville."
+175bddf60e0e,,189.3.1,B-TITLE,#### II.e BUREAU. *Comptabilité*.
+175bddf60e0e+1,175bddf60e0e,189.3.1,B-ENTRY,"M. Alexandre, *chef*, rue Neuve-Ste.-Geneviève, 28."
+8d70230985de,,189.3.2,B-TITLE,#### III.e BUREAU. *Statistique*.
+8d70230985de+1,8d70230985de,189.3.2,B-ENTRY,"M. Lavaux, *rédacteur*, rue des Tournelles, 50."
+8800f774f3b9,,189.4.1,B-TITLE,### *Première division.*
+24cfccc1d0ac,,189.5.1,B-TITLE,#### *Administration générale.*
+9d4399a82bf2,,189.7.1,B-TITLE,"#### *Direction administrative de l'instruction publique, secours, hôpitaux et prisons.*"
+2b2fa287d67f,,189.9.1,B-TITLE,### *Deuxième division.*
+f67dc0fda8fb,,189.10.1,B-TITLE,#### *Travaux publics.*
+39634d9040e8,,189.12.1,B-TITLE,#### *Bureau général de vérification et règlement.*
+93cae5bfc75a,,189.14.1,B-TITLE,#### *Bureau spécial du canal de l'Ourcq et des eaux de Paris.*
+2c36f5b2fcbe,,189.16.1,B-TITLE,### *Troisième division.*
+d5c90ae58660,,189.17.1,B-TITLE,#### *Contributions.*
+9603cb680ff4,,189.18.2,B-TITLE,##### I.er BUREAU. *Administration générale des contributions directes*.
+b361e2b3bc70,,189.18.5,B-TITLE,##### II.e BUREAU. *Recouvrement des contributions de Paris*.
+82393167375a,,189.18.8,B-TITLE,##### III.e BUREAU. *Contentieux des contributions directes*.
+a1f10a2757f3,,189.18.10,B-TITLE,##### IV.e BUREAU. *Contributions indirectes*.
+81e53c33d98b,,190.3.1,B-TITLE,### Quatrième division.
+e1a9ffe59b0c,,190.4.1,B-TITLE,#### *Domaines nationaux et liquidation.*
+bcc205a53dbd,,190.8.1,B-TITLE,#### *Commissaire général aux successions.*
+02362738d9d0,,190.10.1,B-TITLE,#### *Commissaires aux scellés et inventaires.*
+bc968c49412c,,190.12.1,B-TITLE,#### *Commissaires priseurs-vendeurs attachés à la préfecture et à la régie des domaines.*
+a33638c20966,,190.14.1,B-TITLE,## CHAMBRE DE COMMERCE DE PARIS.
+36fb2b72bec3,,190.18.1,B-TITLE,### *Membres composant la chambre.*
+fb8155e55d04,,190.20.1,B-TITLE,"### *Secrétariat de la chambre, à la préfecture.*"
+d38568a0633f,,190.23.1,B-TITLE,## ADMINISTRATION DES HOSPICES CIVILS DE PARIS.
+852286b90ef2,,191.4.1,B-TITLE,### *Conseil général d'administration.*
+5deea1afe17e,,191.7.1,B-TITLE,"### *Commission administrative, composée de cinq membres.*"
+585c15651960,,191.10.1,B-TITLE,### *Direction des nourrices.*
+58f5adfc4ce5,,191.12.1,B-TITLE,## MONT-DE-PIÉTÉ. — *Rue des Blancs-Manteaux*.
+85fb338a2cfd,,191.13.1,B-TITLE,### *Conseil d'administration.*
+c56042f326d1,,191.15.1,B-TITLE,## *Société d'agriculture du département de la Seine.*
+fb0abd1c4107,,192.3.1,B-TITLE,"## COMMISSION DES CONTRIBUTIONS,"
+5623970b73d5,,192.8.1,B-TITLE,### *Commissaires.*
+2d18bbec7dda,,192.14.1,B-TITLE,## DIRECTION DES CONTRIBUTIONS DIRECTES
+006a714ff70d,,192.15.1,I-TITLE,"DU DÉPARTEMENT DE LA SEINE,"
+8b3defa4f319,,192.19.1,B-TITLE,### *Bureaux de la direction.*
+a6d95820265e,,192.27.1,B-TITLE,### *Inspecteur.*
+aeaa587edf8d,,192.30.1,B-TITLE,### *Contrôleurs des Contributions.*
+44b7bef68908,,193.6.4,SUPPRIMÉE,I.er...
+df01db163ed0,,193.6.5,B-ENTRY,"I.er... { Tuileries..... } Cuynet, place des Italiens, 1."
+dad18057714a,,193.6.6,SUB-ENTRY,{ Champs-Elysées ..... }
+1b8cc9ab2568,,193.6.7,SUB-ENTRY,"{ Place Vendôme..... } Besnard, rue des Lions-St. Paul, 8."
+e9473e056f0d,,193.6.8,SUB-ENTRY,{ Roule ..... }
+2d8e2bf3b637,,193.6.9,SUPPRIMÉE,"Cuynet, place des Italiens, 1."
+549370af6ab0,,193.6.10,SUPPRIMÉE,"Besnard, rue des Lions-St. Paul, 8."
+7349af274289,,193.6.11,SUPPRIMÉE,II.e...
+1116fb039857,,193.6.12,B-ENTRY,"II.e... { Lepelletier ..... Cuynet, place des Italiens, 1."
+3bee2dedf18c,,193.6.13,SUB-ENTRY,"{ Mont-Blanc..... Charles, rue Helvétius, 57."
+08b59feaa04e,,193.6.14,SUB-ENTRY,"{ Faubourg Montmartre. } Hoche, rue de Hanovre, 8."
+ea16c375ee94,,193.6.15,SUB-ENTRY,{ Butte des Moulins..... }
+2d8e2bf3b637~2,,193.6.16,SUPPRIMÉE,"Cuynet, place des Italiens, 1."
+c5ede3bc16ec,,193.6.17,SUPPRIMÉE,"Charles, rue Helvétius, 57."
+cf88b5907141,,193.6.18,SUPPRIMÉE,"Hoche, rue de Hanovre, 8."
+cca35b1f7b77,,193.6.19,SUPPRIMÉE,III.e...
+a9a6d271b14d,,193.6.20,B-ENTRY,"III.e... { Brutus..... Levillain jeune, rue de Tracy, 8."
+df53e9f1d63c,,193.6.21,SUB-ENTRY,"{ Mail ..... Barat, quai des Ormes, 60."
+b37b280c50b1,,193.6.22,SUB-ENTRY,"{ Contrat-Social..... Messieux, rue des Francs-Bourgeois-S.-Germ., 18."
+bc551013e2e3,,193.6.23,SUB-ENTRY,"{ Poissonnière..... Charles, rue Helvétius, 57."
+bf10af4b6a98,,193.6.24,SUPPRIMÉE,"Levillain jeune, rue de Tracy, 8."
+077ede05c5cb,,193.6.25,SUPPRIMÉE,"Barat, quai des Ormes, 60."
+9818085c8c51,,193.6.26,SUPPRIMÉE,"Messieux, rue des Francs-Bourgeois-S.-Germ., 18."
+c5ede3bc16ec~2,,193.6.27,SUPPRIMÉE,"Charles, rue Helvétius, 57."
+0c77b1e24655,,193.6.28,SUPPRIMÉE,IV.e...
+fa1bf43395cd,,193.6.29,B-ENTRY,"IV.e... { Halle-aux-Blés ..... } Sandrier, rue du Monceau-St.-Gervais, 1."
+116cb8029df8,,193.6.30,SUB-ENTRY,{ Gardes-Françaises..... }
+4a559ce707f0,,193.6.31,SUB-ENTRY,"{ Muséum ..... } Voyenne, rue de Cléry, 47."
+5b30ab61d02f,,193.6.32,SUB-ENTRY,{ Marchés ..... }
+9f2772beac75,,193.6.33,SUPPRIMÉE,"Sandrier, rue du Monceau-St.-Gervais, 1."
+c9032212a830,,193.6.34,SUPPRIMÉE,"Voyenne, rue de Cléry, 47."
+0ab161269475,,193.6.35,SUPPRIMÉE,V.e...
+c1622a255b61,,193.6.36,B-ENTRY,"V.e... { Bonne-Nouvelle..... } Moderat, rue Mandar, 10."
+26d7f4e1f815,,193.6.37,SUB-ENTRY,{ Bondy..... }
+e8750920db8c,,193.6.38,SUB-ENTRY,"{ Bon-Conseil ..... } Champagne, rue N.-d'Orléans, Porte St.-Denis, 22."
+facccdf2f98e,,193.6.39,SUB-ENTRY,{ Nord ..... }
+30dafa3637eb,,193.6.40,SUPPRIMÉE,"Moderat, rue Mandar, 10."
+ed76079f7d5a,,193.6.41,SUPPRIMÉE,"Champagne, rue N.-d'Orléans, Porte St.-Denis, 22."
+514d3f672506,,193.6.42,SUPPRIMÉE,VI.e...
+1571c268c24e,,193.6.43,B-ENTRY,"VI.e... { Gravilliers ..... Filleul, rue Favart, 8."
+b1b78913b7f8,,193.6.44,SUB-ENTRY,"{ Temple..... Messieux, rue des Francs-Bourgeois-St.-Germ., 18."
+70c341d06c25,,193.6.45,SUB-ENTRY,"{ Lombards..... Barat, quai des Ormes, 60."
+a36607a587e1,,193.6.46,SUB-ENTRY,"{ Amis de la Patrie..... Levillain jeune, rue de Tracy, 8."
+967c2a5d0a26,,193.6.47,SUPPRIMÉE,"Filleul, rue Favart, 8."
+1d4628cc5ba0,,193.6.48,SUPPRIMÉE,"Messieux, rue des Francs-Bourgeois-St.-Germ., 18."
+077ede05c5cb~2,,193.6.49,SUPPRIMÉE,"Barat, quai des Ormes, 60."
+bf10af4b6a98~2,,193.6.50,SUPPRIMÉE,"Levillain jeune, rue de Tracy, 8."
+188d6830c9d8,,193.6.51,SUPPRIMÉE,VII.e...
+1758ee52975f,,193.6.52,B-ENTRY,"VII.e... { Réunion ..... } Lemoine, rue des Rosiers, 34."
+5e4944d6b1a8,,193.6.53,SUB-ENTRY,{ Droits-de-l'Homme.... }
+3d5f27054602,,193.6.54,SUB-ENTRY,"{ Arcis ..... } Navet, rue Vieille-du-Temple, 31."
+7f894a209ddf,,193.6.55,SUB-ENTRY,{ Homme-Armé..... }
+d9f3b48160a9,,193.6.56,SUPPRIMÉE,"Lemoine, rue des Rosiers, 34."
+755c7c3fb6a8,,193.6.57,SUPPRIMÉE,"Navet, rue Vieille-du-Temple, 31."
+2d3a4e539e97,,193.6.58,SUPPRIMÉE,VIII.e...
+26de43aacd1a,,193.6.59,B-ENTRY,"VIII.e... { Quinze-Vingts..... } Munier, rue Amelot, 30."
+ae27187ab4ce,,193.6.60,SUB-ENTRY,{ Popincourt..... }
+2b12cf2869f3,,193.6.61,SUB-ENTRY,"{ Indivisibilité ..... } Feuchère, rue Jarente, 8."
+466f72d01f3d,,193.6.62,SUB-ENTRY,{ Montreuil..... }
+931f31fc8162,,193.6.63,SUPPRIMÉE,"Munier, rue Amelot, 30."
+a597f31351f4,,193.6.64,SUPPRIMÉE,"Feuchère, rue Jarente, 8."
+292cb89941d1,,193.6.65,SUPPRIMÉE,IX.e...
+f22af1488107,,193.6.66,B-ENTRY,"IX.e... { Fidélité..... Despechbach, rue St.-Honoré, 314."
+da35a84c8e51,,193.6.67,SUB-ENTRY,"{ Arsenal..... } De Gré, rue Basse-St.-Denis, 16."
+f1a0a8c6ca50,,193.6.68,SUB-ENTRY,{ Cité ..... }
+0856a105afbf,,193.6.69,SUB-ENTRY,"{ Fraternité..... Gardin, rue de la Tabletterie, 6."
+b05755c18c67,,193.6.70,SUPPRIMÉE,"Despechbach, rue St.-Honoré, 314."
+88c21e26f75b,,193.6.71,SUPPRIMÉE,"De Gré, rue Basse-St.-Denis, 16."
+96bcb4c87ea5,,193.6.72,SUPPRIMÉE,"Gardin, rue de la Tabletterie, 6."
+63e47d70b4e4,,193.6.73,SUPPRIMÉE,X.e...
+94f75d005cbe,,193.6.74,B-ENTRY,"X.e... { Fontaine-de-Grenelle.. Bouchenel, rue de Cléry, 38."
+4d43a2abcb1a,,193.6.75,SUB-ENTRY,"{ Ouest..... } Mathis, cour de l'Abbaye-St.-Germain-des-Prés, 8."
+2eabb3988e6d,,193.6.76,SUB-ENTRY,{ Invalides..... }
+568742bb7b5e,,193.6.77,SUB-ENTRY,"{ Unité..... Gardin, rue de la Tabletterie, 6."
+19dc8e59a6f3,,193.6.78,SUPPRIMÉE,"Bouchenel, rue de Cléry, 38."
+5ef6f02567bb,,193.6.79,SUPPRIMÉE,"Mathis, cour de l'Abbaye-St.-Germain-des-Prés, 8."
+96bcb4c87ea5~2,,193.6.80,SUPPRIMÉE,"Gardin, rue de la Tabletterie, 6."
+e481fc0b9654,,193.6.81,SUPPRIMÉE,XI.e...
+6a4db662cf85,,193.6.82,B-ENTRY,"XI.e... { Théâtre-Français..... Lassus, rue Salle-au-Comte, 7."
+5a7ba06884f9,,193.6.83,SUB-ENTRY,"{ Thermes..... Bouchenel, rue de Cléry, 38."
+b3f505b7d77a,,193.6.84,SUB-ENTRY,"{ Luxembourg..... } Pihet, rue du Four-Saint-Germain, 26."
+82e7dcc3d4ab,,193.6.85,SUB-ENTRY,{ Pont-Neuf..... }
+fc45497d07fd,,193.6.86,SUPPRIMÉE,"Lassus, rue Salle-au-Comte, 7."
+19dc8e59a6f3~2,,193.6.87,SUPPRIMÉE,"Bouchenel, rue de Cléry, 38."
+83857ef305bf,,193.6.88,SUPPRIMÉE,"Pihet, rue du Four-Saint-Germain, 26."
+56161b02b985,,193.6.89,SUPPRIMÉE,XII.e...
+fda17afe9139,,193.6.90,B-ENTRY,"XII.e... { Panthéon..... Lassus, rue Salle-au-Comte, 7."
+5f49359037bc,,193.6.91,SUB-ENTRY,"{ Finistère..... Despechbach, rue St.-Honoré, 314."
+50c313a342ba,,193.6.92,SUB-ENTRY,"{ Jardin-des-Plantes.... } Bajard, rue des SS.-Pères."
+eec76d34bd2f,,193.6.93,SUB-ENTRY,{ Observatoire..... }
+fc45497d07fd~2,,193.6.94,SUPPRIMÉE,"Lassus, rue Salle-au-Comte, 7."
+b05755c18c67~2,,193.6.95,SUPPRIMÉE,"Despechbach, rue St.-Honoré, 314."
+4ad5e55e1d85,,193.6.96,SUPPRIMÉE,"Bajard, rue des SS.-Pères."
+9c238f0db71d,,194.3.1,B-TITLE,"## *Receveur général du département de la Seine, et Receveurs particuliers percepteurs des Contributions foncière, mobiliare et somptuaire, des portes et fenêtres, et des patentes de la ville de Paris.*"
+6e6a832f2318,,194.7.1,B-TITLE,# MAIRIES DU CANTON DE PARIS.
+1e7b337335f9,,194.8.1,B-TITLE,## PREMIÈRE MAIRIE.
+be3aa788a008,,194.10.1,I-TITLE,"*Chef-lieu, rue d'Aguesseau, 18.*"
+19b36a45f686,,194.12.1,B-TITLE,### *Tribunal de paix.*
+67c1bb51248c,,195.3.1,B-TITLE,### *Limites de la Mairie et de la Justice de paix du premier Arrondissement.*
+885744417926,,195.5.1,B-TITLE,### *Commissaires de police.*
+002df116eee1,,195.7.1,B-TITLE,"## II.e MAIRIE,"
+2be17f83e5c3,,195.11.1,B-TITLE,### *Tribunal de paix.*
+ebec0121f575,,195.12.3,SUB-ENTRY,"{ M. Defresne, rue du Mont-Blanc."
+be89ea02de90,,195.14.1,B-TITLE,### *Limites de la Mairie et de la Justice de paix du deuxième Arrondissement.*
+885744417926~2,,195.16.1,B-TITLE,### *Commissaires de police.*
+324a8a853199,,196.3.1,B-TITLE,"## III.e MAIRIE,"
+2be17f83e5c3~2,,196.8.1,B-TITLE,### *Tribunal de paix.*
+da03ed4b0527,,196.15.1,B-ENTRY,"*Receveur des droits de l'enregistrement, des exploits, des actes judiciaires du tribunal et des effets de commerce.* M. Becuve, rue J.-J. Rousseau, 15."
+25046b821239,,196.16.1,B-TITLE,### *Limites de la Mairie et de la Justice de paix du troisième Arrondissement.*
+9e734eb8460f,,196.18.1,B-TITLE,### *Commissaires de Police.*
+a37f2223ffa8,,196.20.1,B-TITLE,"## IV.e MAIRIE,"
+a455fae908fb,,196.22.1,I-TITLE,"*Chef-lieu, place du Chevalier-du-Guet, 4.*"
+2be17f83e5c3~3,,197.4.1,B-TITLE,### *Tribunal de paix.*
+e6f6400d8d46,,197.8.1,B-TITLE,### *Limites de la Mairie et de la Justice de Paix du quatrième Arrondissement.*
+885744417926~3,,197.10.1,B-TITLE,### *Commissaires de police.*
+ffcbdd6ca40d,,197.12.1,B-TITLE,"## V.e MAIRIE,"
+2be17f83e5c3~4,,197.16.1,B-TITLE,### *Tribunal de paix.*
+48cf30bd93e1,,197.17.4,OUT OF SCOPE,*Audiences.* Les mercredis.
+97f7d60b707f,,198.3.1,B-TITLE,### *Limites de la Mairie et de la Justice de Paix du cinquième Arrondissement.*
+885744417926~4,,198.5.1,B-TITLE,### *Commissaires de police.*
+11a51c5d8597,,198.7.1,B-TITLE,"## VI.e MAIRIE,"
+2be17f83e5c3~5,,198.11.1,B-TITLE,### *Tribunal de paix.*
+e09839fa2264,,198.13.1,OUT OF SCOPE,"*Conciliations.* Les mardis et les samedis à dix heures du matin, chez le juge de paix."
+30ec0664c68b,,198.13.2,OUT OF SCOPE,"*Audiences.* Les mardi et vendredi à 11 heures du matin, à la mairie et rue Saint-Martin, 85."
+79017b99d0c1,,198.16.1,B-TITLE,### *Limites de la Mairie et de la Justice de Paix du sixième Arrondissement.*
+885744417926~5,,198.18.1,B-TITLE,### *Commissaires de police.*
+7881bf5b2ec3,,199.3.1,B-TITLE,"## VII.e MAIRIE,"
+2be17f83e5c3~6,,199.7.1,B-TITLE,### *Tribunal de paix.*
+7f524e98719c,,199.14.1,B-TITLE,### *Limites de la Mairie et de la Justice de paix du septième arrondissement.*
+885744417926~6,,199.16.1,B-TITLE,### *Commissaires de police.*
+55fe3b96435d,,199.18.1,B-TITLE,"## VIII.e MAIRIE,"
+2be17f83e5c3~7,,199.22.1,B-TITLE,### *Tribunal de paix.*
+5b50961aad5e,,200.5.1,B-TITLE,### *Limites de la Mairie et de la Justice de Paix du huitième arrondissement.*
+885744417926~7,,200.7.1,B-TITLE,### *Commissaires de police.*
+8ccb976aae83,,200.10.1,I-TITLE,"Composée des divisions de la Fraternité, de la Cité, de la Fidélité, et de l'Arsenal."
+b5caa80d6c0d,,200.11.1,I-TITLE,"*Chef-lieu, rue de Jouy, 9.*"
+2be17f83e5c3~8,,200.13.1,B-TITLE,### *Tribunal de paix.*
+1b4f5f5fa436,,200.18.1,B-TITLE,### *Limites de la Mairie et de la Justice de paix du neuvième Arrondissement.*
+885744417926~8,,201.3.1,B-TITLE,### *Commissaires de police.*
+cbafd5d5debc,,201.4.1,B-ENTRY,"*Division de la Fraternité.* M. Brion, quai d'Orléans, 24."
+99a950b9ad0e,,201.4.2,B-ENTRY,"*Division de la Cité.* M. Violet, cloître Notre-Dame, 4."
+eb2d125e33d7,,201.4.3,B-ENTRY,"*Division de la Fidélité.* M. Taine, rue des Barres, 4."
+bbf50da04f18,,201.4.4,B-ENTRY,"*Division de l'Arsenal.* M. Arnould, rue des Lions, 12."
+e8532f85c8be,,201.5.1,B-TITLE,"## X.e MAIRIE,"
+de617946c346,,201.7.1,I-TITLE,"*Chef-lieu, rue de Verneuil, 13.*"
+2be17f83e5c3~9,,201.9.1,B-TITLE,### *Tribunal de paix.*
+ff270103ae80,,201.15.1,B-TITLE,### *Limites de la Mairie et de la Justice de paix du dixième Arrondissement.*
+885744417926~9,,201.17.1,B-TITLE,### *Commissaires de police.*
+575b08095842,,201.19.1,B-TITLE,"## XI.e MAIRIE,"
+8864c8e42d4d,,201.21.1,I-TITLE,"*Chef-lieu, rue du Vieux-Colombier, 29.*"
+2be17f83e5c3~10,,202.3.1,B-TITLE,### *Tribunal de paix.*
+11df02c08fad,,202.13.1,B-TITLE,### *Limites de la Mairie et de la Justice de paix du onzième Arrondissement.*
+885744417926~10,,202.15.1,B-TITLE,### *Commissaires de police.*
+34f48ae4a1a6,,202.20.1,B-TITLE,"## XII.e MAIRIE,"
+3b74c58509e1,,202.22.1,I-TITLE,"*Chef-lieu, rue Saint-Jacques, 262.*"
+2be17f83e5c3~11,,202.28.1,B-TITLE,### *Tribunal de paix.*
+7a2e8b6c1240,,202.33.1,OUT OF SCOPE,"*Conciliations.* Tous les jours à la Mairie, ou chez le juge de paix."
+fb9f4f2d460f,,202.34.1,OUT OF SCOPE,"*Audiences.* Les mardis et samedis, depuis 11 heures jusqu'à 2."
+16d484fe653b,,203.3.1,B-TITLE,### *Limites de la Mairie et de la Justice de paix du douzième Arrondissement.*
+885744417926~11,,203.5.1,B-TITLE,### *Commissaires de police.*
+b27a191f293f,,203.7.1,B-TITLE,"# TRIBUNAL DE POLICE DE LA VILLE DE PARIS,"
+5ae9cdcdb116,,203.14.1,B-TITLE,"# PRÉFECTURE DE POLICE,"
+cab7d7b757d1,,203.17.1,B-TITLE,## *Secrétariat.*
+8800f774f3b9~2,,203.20.1,B-TITLE,## *Première division.*
+2b2fa287d67f~2,,203.22.1,B-TITLE,## *Deuxième division.*
+c60c7c2c6b3b,,204.3.1,B-TITLE,## Troisième division.
+7ca461bd84f7,,204.6.4,B-ENTRY,"Magin, inspecteur général de la navigation."
+25110f7d7a7e,,204.6.5,B-ENTRY,"Margana, commissaire des halles et marchés."
+5a98ded84941,,204.6.6,B-ENTRY,"Caylus, adjoint."
+6b8a84b2cb4e,,204.6.7,B-ENTRY,"Pitra, inspecteur général des chantiers."
+e96c47ad73de,,204.7.1,B-TITLE,# HALLES DE PARIS.
+2c56e36a80e4,,204.8.1,B-ENTRY,"Blés (aux), farines, grains et graines de toute espèce, près l'église Saint-Eustache."
+5d957382eaf0,,204.8.2,B-ENTRY,"Carreau de la Halle, entre l'église Saint-Eustache et la rue de la Ferronnerie; *arrivée générale de tous les légumes, beurres, fruits, œufs, poissons, etc.*"
+68485d8f7f41,,204.9.1,B-TITLE,# MARCHÉS DE PARIS.
+2b370315e1d5,,205.4.1,B-TITLE,"# PORTS SUR LA SEINE, A PARIS."
+16124b5e7a9e,,205.6.1,B-TITLE,"# RÉGIE DE L'OCTROI MUNICIPAL ET DE BIENFAISANCE DE LA COMMUNE DE PARIS,"
+b36c849d986e,,205.9.1,B-TITLE,## Régisseurs.
+f8f8b11cfc3b,,205.11.1,B-TITLE,## Comptabilité.
+64211f975d43,,205.13.1,B-TITLE,## Correspondance.
+53307ad7b294,,205.15.1,B-TITLE,## Contentieux.
+49c42108a55f,,205.17.1,B-TITLE,## Inspecteurs.
+2967c619deae,,205.19.1,B-TITLE,## Receveurs des ports.
+6ef6cfc073a0,,205.21.1,B-TITLE,## Bureaux des barrières principales.
+3b8bc7b7c0b2,,206.3.1,B-TITLE,"## TARIF des droits d'octroi qui sont perçus dans la commune de Paris, d'après l'arrêté du Gouvernement du 4.e jour complémentaire an 11."
+f96946b665fa,,206.4.1,B-TITLE,### Boissons.
+cc2039074794,,206.6.1,B-TITLE,### Comestibles.
+7ab468865426,,206.8.1,B-TITLE,### Fourrages.
+3e8d0c424c1f,,206.10.1,B-TITLE,### Matériaux.
+dbdbff893cb6,,206.11.12,OUT OF SCOPE,"Pierre à liais, Saint-Leu, Trossy et Verget, par *idem*....."
+d6dcde103d6c,,206.12.1,B-TITLE,### Combustibles.
+55fbae573a31,,207.3.1,B-TITLE,### *Orge et houblon.*
+51c6a5f59a9b,,207.5.1,B-TITLE,# RÉGIE DES DROITS DU POIDS PUBLIC
+9cc6b503757d,,207.8.2,SUB-ENTRY,"{ Panay-Latorette, rue de Bouloy, 23."
+4b977cf2bebb,,207.8.3,SUB-ENTRY,"{ Pelletier, rue de l'Ancry, 22."
+bda98d6f8889,,207.10.1,B-TITLE,## *Emplacement des bureaux d'arrondissement.*
+b36c7cfb5c86,,207.11.6,B-ENTRY,Halles { aux cuirs..... Dépôt Ste.-Elisabeth.
+d4fa98a8cce7,,207.11.8,SUB-ENTRY,{ à la Viande..... } Places Charbon. d'Aval. Cisalpine.
+1224c8d0b38b,,207.11.9,SUB-ENTRY,{ au Beurre ..... }
+a31d3b90a3e0,,207.13.1,B-TITLE,# ÉCOLE GRATUITE DE JAUGEAGE ET DE QUADRATURE.
+76f69f1354e7,,207.14.2,SUB-ENTRY,"Donne un cours public de stéréométrie appliqué au jaugeage, de deux jours l'un, à midi précis, dans la salle des séances de l'Athénée des arts, à l'Oratoire, et des leçons particulières, à son domicile, rue du Pont-de-Lodi, 1."
+ca87515ae11f,,207.15.1,B-TITLE,"# MONT-DE-PIÉTÉ,"
+42081a570495,,207.17.2,OUT OF SCOPE,"*Division succursale*, rue Vivienne, 18."
+85fb338a2cfd~2,,207.18.1,B-TITLE,## *Conseil d'administration.*
+a8bb01c16802,,208.3.1,B-TITLE,## DIRECTION GÉNÉRALE.
+c6c072840942,,208.7.1,B-TITLE,## Appréciateurs.
+9f3279e3a121,,208.9.1,B-TITLE,## Officiers de l'administration.
+9eb119b229b2,,208.11.1,B-TITLE,## Commissionnaires au Mont-de-Piété.
+2aca1f95dbf2,,209.2.1,B-TITLE,"# *Administration des trois ponts sur Seine, rue Neuve-des-Petits-Champs, 99.*"
+c9b117235db3,,209.4.1,B-TITLE,"# CONSERVATOIRE DES ARTS ET MÉTIERS,"
+855d62eff12a,,209.11.1,B-TITLE,"# SOCIÉTÉ D'ENCOURAGEMENT POUR L'INDUSTRIE NATIONALE,"
+cf4cdb588910,,209.15.1,B-TITLE,## CONSEIL D'ADMINISTRATION.
+8eb7dd56ad23,,209.16.1,I-TITLE,*LISTE des membres et adjoints composant les divers comités du conseil d'administration de la Société d'encouragement.*
+2fabcb939de8,,209.17.1,B-TITLE,### BUREAU.
+46153162eda5,,209.18.2,B-ENTRY,"Guyton de Morveau, membre de l'institut, rue de Lille, 63,.... } *vice-présidens.*"
+c2ca08d59b42,,209.18.3,SUB-ENTRY,"Dupont (de Nemours), membre de l'institut, rue de Provence, 1, }"
+deccf8b5cf7f,,209.18.4,B-ENTRY,"Degerando, membre de l'institut, secrétaire général du ministère de l'intérieur,"
+08c5ab33b66c,,209.18.5,I-ENTRY,"*secrétaire*, rue de Grenelle, faubourg Saint-Germain."
+b9d6150cf2bb,,209.18.6,B-ENTRY,"Costaz, chef du bureau des arts et manufactures au ministère de l'intérieur,..... } *vice-secrétaires.*"
+09ae6a9a3e6d,,209.18.7,SUB-ENTRY,"Montmorency (Mathieu de), rue Saint-Dominique, 33..... }"
+09f5bc2b8164,,210.3.3,SUB-ENTRY,"Garran - Coulon, sénateur, cour des Fontaines, palais du Sénat, ... }"
+feafcf741d35,,210.4.1,B-TITLE,### COMMISSION DES FONDS.
+19ec9a0eed64,,210.6.1,B-TITLE,### COMITÉ DES ARTS MÉCANIQUES.
+9ca640492e9e,,210.7.11,SUB-ENTRY,"Delanz, commissaire des guerres au service de S. M. Catholique, rue des Vieux-Augustins, passage du Vigan, ..... }"
+5c0abbbd4444,,210.7.12,SUB-ENTRY,"De Récicourt, colonel du génie, rue Saint-Dominique, 58, ..... }"
+7c376aeb7a66,,210.7.13,SUB-ENTRY,"Gingembre, inspecteur général des monnaies, ..... }"
+44b0928982c3,,210.7.14,SUB-ENTRY,"Ampère, secrétaire du bureau consultatif au ministère de l'intérieur, et professeur à l'école polytechnique, ..... }"
+21aa0c715804,,210.8.1,B-TITLE,### COMITÉ DES ARTS CHIMIQUES.
+56ff7f3a8bc3,,210.9.9,SUB-ENTRY,"Boullay, pharmacien, rue des Fossés-Montmartre, 17, ..... }"
+d75dbbd13a5f,,210.9.10,SUB-ENTRY,"Cadet (C. L.), pharmacien de l'Empereur, rue Saint-Honoré, 108, ... }"
+8473e6af674b,,210.9.11,SUB-ENTRY,"Darcet, vérificateur des essais à la monnaie, ..... }"
+abb0905abc37,,210.9.12,SUB-ENTRY,"Roard, directeur des teintures des manufactures impériales, aux Gobelins, ..... }"
+072d71f857c0,,210.10.1,B-TITLE,### COMITÉ DES ARTS ÉCONOMIQUES.
+2b2f6c781c1a,,211.4.1,B-TITLE,### COMITÉ D'AGRICULTURE.
+aa19b2f552f4,,211.5.10,B-ENTRY,"Gillet Laumont, membre du conseil des mines, rue de l'Université, 68, ..... } *adjoints.*"
+9d3ec3a168b6,,211.6.1,B-TITLE,### COMITÉ DE COMMERCE.
+35367635a8f8,,211.8.1,B-TITLE,### COMMISSION DU BULLETIN.
+7e7807b78c75,,211.10.1,B-ENTRY,"MM. Molard, pour les arts mécaniques."
+95f07af77eb0,,211.10.2,B-ENTRY,"Guyton de Morveau, pour les arts chimiques."
+5e2c2cb4ab97,,211.10.3,B-ENTRY,"Bouriat, pour les arts économiques."
+0ae54e463efd,,211.10.4,B-ENTRY,"Lasteynie (de), pour l'agriculture."
+f0078c8de342,,211.10.5,B-ENTRY,"Magnien, pour le commerce."
+ce5d2d9a591d,,211.10.6,B-ENTRY,"Petit, pour les fonds."
+5bc2b527cf3b,,211.11.1,B-TITLE,## *Rédacteur du Bulletin de la Société.*
+877cf640ca3b,,211.13.1,B-TITLE,## *Agent de la Société.*
+ba10d9a10e2a,,212.2.1,B-TITLE,"# CAISSE D'AMORTISSEMENT,"
+8b479ae0a0b2,,212.3.1,I-TITLE,*Rue et maison de l'Oratoire.*
+4d001eaf08db,,212.5.1,B-TITLE,## *Administrateurs.*
+ba75a236a74b,,212.7.1,B-TITLE,## *Caisse générale.*
+9c32c6e3f3b7,,212.8.2,SUB-ENTRY,"Mignotte, *sous-caissier-payeur*, }"
+28976bd50172,,212.9.1,B-TITLE,## *Secrétariat général.*
+b945bbfb48d1,,212.10.2,SUB-ENTRY,"Accarias, *secrétaire particulier, chef du bureau des Oppositions*, }"
+ab07623f2df1,,212.11.1,B-TITLE,## *Comptabilité générale.*
+e8f38e3fab21,,213.2.1,B-TITLE,"# BANQUE DE FRANCE,"
+b688e3475eef,,213.3.1,I-TITLE,"*Place des Victoires, hôtel Massiac*"
+184d63d9f4bd,,213.19.1,B-TITLE,## COMITÉS PERMANENS.
+3e03362c7f89,,214.3.1,B-TITLE,### *Comité des relations avec le trésor public et les receveurs généraux des contributions publiques.*
+2ec2cf9ee328,,214.6.1,B-TITLE,## *Secrétaire général.*
+545a5f367f32,,214.8.1,B-TITLE,## CONSEIL D'ESCOMPTE.
+79779e3c6ca0,,214.10.1,B-TITLE,## *Secrétaire du gouvernement de la banque.*
+a8bb01c16802~2,,214.12.1,B-TITLE,## DIRECTION GÉNÉRALE.
+c779e73c1f23,,214.14.1,B-TITLE,## DIRECTEURS PARTICULIERS.
+963de9366cc1,,214.16.1,B-TITLE,## CAISSIERS PARTICULIERS.
+c0b2dc15673e,,214.18.1,B-ENTRY,"MM. Armey, *conseil*, rue de la Place-Vendôme, 3,. } *à la Banque.*"
+dd066092fa19,,214.19.1,SUB-ENTRY,"Marchoux, *notaire*, rue Vivienne, 6,..... }"
+d6acc17ebb08,,214.20.1,SUB-ENTRY,"Millard, *huissier*, rue St.-Martin, 71,..... }"
+0b74bbe13c82,,214.21.1,SUB-ENTRY,"Delannoy, *architecte*, rue Bergère 2, au Conservatoire de Musique,..... }"
+89167b0af5e0,,214.22.1,SUPPRIMÉE,} *à la Banque.*
+ba74ad457573,,215.2.1,B-TITLE,"# COMPTOIR COMMERCIAL,"
+b1a622e2a00a,,215.4.1,B-ENTRY,"MM. Jacquemart et fils, et Doulcet d'Egligny, *directeurs, à l'hôtel Jabach.*"
+143b43865f29,,215.15.1,B-TITLE,# CAISSE D'ÉPARGNES ET DE BIENFAISANCE
+a5ea7d4ffbd1,,216.5.1,B-TITLE,## *Administration.*
+8f93cb59eae1,,216.7.1,B-TITLE,## *Commissaires des actionnaires.*
+3a47b86db3f2,,216.9.1,B-TITLE,"# CAISSE DES EMPLOYÉS ET DES ARTISANS,"
+1972faa70c06,,217.3.1,B-TITLE,# FAMILLE IMPÉRIALE.
+fe86fcd4ea14,,217.10.1,B-TITLE,# GRANDS-DIGNITAIRES DE L'EMPIRE.
+493f87323831,,217.19.1,B-TITLE,# MINISTRES.
+c4671081dad8,,217.22.1,B-TITLE,# GRANDS-OFFICIERS DE L'EMPIRE.
+b75b02bd0ed9,,217.23.1,B-TITLE,## MARÉCHAUX DE L'EMPIRE.
+3aefa7168cdb,,218.4.1,B-TITLE,## SÉNATEURS AYANT LE TITRE DE MARÉCHAUX.
+30211c448e17,,218.6.1,B-TITLE,## INSPECTEURS ET COLONELS GÉNÉRAUX.
+c37627428404,,218.7.7,B-ENTRY,"Marmont, colonel général des chasseurs à cheval."
+c15f8211a76b,,218.8.1,B-TITLE,# MAISON DE L'EMPEREUR.
+27862b63175c,,218.9.1,B-TITLE,## GRANDS-OFFICIERS CIVILS DE LA COURONNE.
+b7049de98fcf,,218.10.5,B-ENTRY,"Le maréchal Berthier, prince et duc de Neuchâtel, grand-veneur."
+643bc44cd2d0,,218.10.6,B-ENTRY,"Ségur, conseiller d'état, grand-maître des cérémonies."
+9fa0a05d79d6,,218.11.1,B-TITLE,## CHAPELLE DE L'EMPEREUR.
+74ecc980a36c,,218.13.1,B-TITLE,## CHAMBELLANS.
+772fe286debd,,219.3.1,B-TITLE,### *Chambellans ordinaires.*
+9a7472a54812,,219.10.1,B-TITLE,## *Ecuyers.*
+3eba9c4766df,,220.5.1,B-TITLE,## *Payeurs du trésor de la couronne.*
+e6ca0280e0e8,,220.9.1,B-TITLE,# MAISON DE L'IMPÉRATRICE.
+ffb90e46cd74,,220.10.3,B-ENTRY,"De Lavalette, *dame d'atour*."
+19c935f59b66,,220.11.1,B-TITLE,## *Dames du Palais.*
+9a7472a54812~2,,221.4.1,B-TITLE,## *Ecuyers.*
+26de4b8997cf,,221.8.1,B-TITLE,# SÉNAT CONSERVATEUR.
+bdce30036ac2,,221.9.1,B-ENTRY,L'EMPEREUR.
+5536a28a5cf3,,221.11.1,B-TITLE,## BUREAU DU SÉNAT.
+e90b81b011e6,,221.13.1,B-TITLE,## ADMINISTRATION DU SÉNAT.
+1bba47f9dd51,,221.14.1,B-ENTRY,"MM. le maréchal Lefebvre, } *préteurs*."
+04db6bba4ccc,,221.15.1,B-TITLE,"## GRAND-CONSEIL D'ADMINISTRATION, *présidé par l'Empereur*."
+8464df82dc4e~2,,221.16.1,B-ENTRY,"MM. Ferino, ..... } *secrétaires*."
+60405b34c3bb,,221.19.1,B-TITLE,### *Conseil particulier.*
+3d6a49a0cafd,,221.21.1,B-TITLE,### *Commission sénatoriale de la liberté individuelle.*
+3232a7d44fa8,,221.24.1,B-TITLE,### *Commission sénatoriale de la liberté de la presse.*
+337746204c80,,222.3.1,B-TITLE,### Sénateurs.
+2db4a3d5c726,,224.2.1,B-TITLE,# CONSEIL D'ÉTAT.
+15df46fcf9d0,,224.3.1,OUT OF SCOPE,"Le Conseil d'Etat est divisé en cinq sections. Il est présidé par l'Empereur et Roi, ou par un des princes qu'il désigne spécialement."
+3176e77de575,,224.4.1,B-ENTRY,L'EMPEREUR.
+d8a38d37a27d,,224.5.1,B-ENTRY,LES PRINCES DE LA FAMILLE IMPÉRIALE.
+777264193f82,,224.7.1,B-ENTRY,*Les ministres.*
+acab613d5e2c,,224.8.1,B-TITLE,## CONSEILLERS D'ÉTAT.
+34708b1df491,,224.9.1,B-TITLE,### *Section de législation.*
+224926227ff4,,224.11.1,B-TITLE,### *Section de l'intérieur.*
+ed721df35ed5,,224.13.1,B-TITLE,### *Section des finances.*
+79ad3dae2ae3,,224.15.1,B-TITLE,### *Section de la guerre.*
+078112428532,,225.3.1,B-TITLE,### Section de la marine.
+21a7fd7efd71,,225.5.1,B-TITLE,### Service ordinaire hors des Sections.
+96e08a19fedb,,225.7.1,B-TITLE,### Service extraordinaire.
+402108456bd6,,225.9.1,B-TITLE,## MAÎTRES DES REQUÊTES.
+4369dc98ff44,,225.10.1,B-TITLE,### Service ordinaire.
+96e08a19fedb~2,,225.12.1,B-TITLE,### Service extraordinaire.
+514039caa9af,,226.3.1,B-TITLE,## *Auditeurs près les ministres et les sections du Conseil d'état.*
+f87ab8d943b0,,226.4.1,B-TITLE,### *Service ordinaire.*
+2da4ef297b8d,,226.5.7,B-ENTRY,"Chaillou, au ministère des relations extérieures, ..... } *près le ministre et la section de l'intérieur.*"
+4073e7f9ec37,,226.5.29,B-ENTRY,"Anglès Jules, rue de l'Université, 25, ..... } *près le ministre et la section de la marine.*"
+e6626d66e53d,,226.6.1,B-TITLE,### *Service extraordinaire.*
+02c8b1b4c35d,,226.8.1,B-TITLE,### *Commission des pétitions.*
+2de65cd7ffd2,,226.10.1,B-TITLE,### *Commission chargée de l'instruction et du rapport des affaires contentieuses.*
+90acb7cda26c,,227.4.1,B-TITLE,## BUREAUX.
+214842b5e52d,,227.24.1,B-TITLE,## AVOCATS AU CONSEIL D'ÉTAT.
