@@ -46,6 +46,7 @@ d3c983c0858a+1,d3c983c0858a,808.14.3,B-ENTRY,Nauche.
 16aca580ea09+1,16aca580ea09,808.14.6,B-ENTRY,Paroisse.
 c43506134629,,808.15.1,B-TITLE,"# SOCIÉTÉ D'ENCOURAGEMENT,"
 1a03bf111781,,808.16.1,I-TITLE,"POUR L'INDUSTRIE NATIONALE,"
+69e6177f4397,,808.17.1,I-TITLE,"*Rue du Bacq, 249. — Fontaine de Grenelle.*"
 a5f3a7bb7c43,,808.18.1,B-TITLE,"## *Président de la Société,*"
 d0af2e9341f4,,809.4.1,B-TITLE,## *Commission des fonds.*
 63d04e0e444a,,809.7.1,B-TITLE,### *Adjoints.*
@@ -60,6 +61,8 @@ dacf08bfd879,,809.28.1,B-TITLE,## *Comité d'agriculture.*
 9c6b37f4d5bd,,809.34.1,B-TITLE,## *Comité de commerce.*
 63d04e0e444a~6,,810.5.1,B-TITLE,### *Adjoints.*
 ca87515ae11f,,810.8.1,B-TITLE,"# MONT-DE-PIÉTÉ,"
+534fe4246422,,810.10.1,I-TITLE,"Le bureau général est R. des Blancs Manteaux et de Paradis, Div. de l'Homme Armé."
+d386a856c7d7,,810.11.1,I-TITLE,"Division succursale, R. Vivienne, 45."
 75553f9bdc8d,,810.12.1,B-TITLE,## *Conseil d'Administration.*
 a8bb01c16802,,810.15.1,B-TITLE,## DIRECTION GÉNÉRALE.
 ac579ff0d476,,810.17.1,B-TITLE,## *Gardes-magasins.*
@@ -82,23 +85,51 @@ d3b341436fff,,812.19.1,B-TITLE,## *Commissaires des Actionnaires.*
 d5a210848ff9,,813.19.1,B-TITLE,## *Administrateurs.*
 cab7d7b757d1,,813.21.1,B-TITLE,## *Secrétariat.*
 d33fd40364e6,,814.3.1,B-TITLE,## *Correspondance générale.*
+3db8d62690aa,,814.4.7,SUB-ENTRY,"{ M. Ruelle, *chef*, R. de Grammont, 701."
 e85beddf398a,,814.5.1,B-TITLE,## *Comptabilité.*
+ea3285d21e5a,,814.6.3,SUB-ENTRY,"{ M. Andrieux jeune, *chef*, R. No. des Petits Champs, au coin de celle S. Roch."
+01d7d5603191,,814.6.5,SUB-ENTRY,"{ M. Galisset, *chef*, Palais Egalité, 18."
+21b3a3568757,,814.6.6,SUB-ENTRY,"{ M. Valentin, *chef*, R. S. Honoré, près la Pl. Vend."
 cb307714ef08,,814.7.1,B-TITLE,## *Contentieux et cautionnement.*
+4749080bcf94,,814.8.7,SUB-ENTRY,"{ M. Lesur, Q. Voltaire, 3."
+203021931d17,,814.8.8,SUB-ENTRY,"{ M. Thirion, R. Ste. Apoline, 35."
+cf718be1a9d9,,814.8.9,SUB-ENTRY,"{ M. Guerey, R. de la Sourdière, 47."
+3b82dcf2ae35,,814.8.10,SUB-ENTRY,"{ M. Lheureux, R. Thionville, 56."
+ec5903d866fb,,814.8.11,SUB-ENTRY,"{ M. Gasse, R. Ventadour, 11."
 59ad1b653f8f,,814.9.1,B-TITLE,## *Caisse générale.*
+f2cf1c2c8073,,814.10.4,SUB-ENTRY,"{ M. Varigny, R. Quincampoix, 25."
+791350cf0f10,,814.10.6,OUT OF SCOPE,"La Caisse générale et la Salle des Tirages, sont R. Neuve des Petits Champs, près le Ministère des finances."
 cb8dc7d22feb,,815.3.1,B-TITLE,"## *Receveurs de la Loterie dans le département de la Seine, avec les numéros de leurs bureaux.*"
+229cf9d00566,,817.3.53,SUB-ENTRY,"165 Collet, à Sèvres, près Paris. }"
 2bbcdadce31b,,818.3.1,B-TITLE,# SPECTACLES DE PARIS.
 8f5b4036a0f9,,818.4.1,B-TITLE,"## *Académie impériale de musique* (connu sous le nom d'Opéra), R. de la Loi, en face de la Bibliothèque impériale."
+cbf114c81fdf,,818.6.1,B-TITLE,"### *Prix des Places, l'impôt compris.*"
 bf849e2fe755,,818.8.1,B-TITLE,"## *Théâtre Français*, R. de la Loi, près la R. S. Honoré."
+08e2f8e1f519,,818.11.1,B-TITLE,### *Prix des Places.*
 36fd14fcdb1e,,818.13.1,B-TITLE,"## *Théâtre de l'Opéra Comique*, Place Favart, sous la surveillance de M. de Cramyel, introduiteur des ambassadeurs, R. N. des Mathurins, 33."
+cfc9ae12b414~2,,819.2.1,OUT OF SCOPE,*Spectacles de Paris.*
+08e2f8e1f519~2,,819.2.2,B-TITLE,### *Prix des Places.*
 7363ea970161,,819.4.1,B-TITLE,"## *Théâtre de l'Impératrice, rue de Louvois.*"
+1f0ba735e967,,819.6.1,B-TITLE,"### *Prix des Places, compris l'impôt.*"
 1245884cee9b,,819.8.1,B-TITLE,"## *Théâtre italien Opéra Buffa, actuellement R. de Louvois, au théâtre de l'Impératrice.*"
+6ddb9326c48f,,819.10.1,B-TITLE,### *Prix des Places :*
 a5f193dff1c3,,819.12.1,B-TITLE,"## *Théâtre du Vaudreville, R. de Malte et de S. Thomas du Louvre, — Tuil.*"
+08e2f8e1f519~3,,819.14.1,B-TITLE,### *Prix des Places.*
 f2fa07b17833,,819.16.1,B-TITLE,"## *Théâtre de la Porte Saint-Martin, Boulevard S. Martin.*"
 872ef23e884e,,819.18.1,B-TITLE,"## *Théâtre Montansier-Variétés, au Palais du Tribunat.*"
+3ba6280c5d6e,,819.19.1,B-ENTRY,*Administrateurs*. MM. Amiel. —
+3ba6280c5d6e+1,3ba6280c5d6e,819.19.1,B-ENTRY,César. —
+3ba6280c5d6e+2,3ba6280c5d6e+1,819.19.1,B-ENTRY,Crétu. —
+3ba6280c5d6e+3,3ba6280c5d6e+2,819.19.1,B-ENTRY,Foignet. —
+3ba6280c5d6e+4,3ba6280c5d6e+3,819.19.1,B-ENTRY,Simon.
 62fd8132df06,,820.3.1,B-TITLE,"## *Théâtre de l'Ambigu Comique, Boulevard du Temple.*"
+079fd7ff1500,,820.4.1,B-ENTRY,*Administrateurs-directeurs.* MM. Labenetto Corsse.—
+079fd7ff1500+1,079fd7ff1500,820.4.1,B-ENTRY,Alexandre Puissaye.
 4190986e8018~2,,820.5.1,B-TITLE,### *Cassier.*
 2c3d146be8c7,,820.7.1,B-TITLE,"## *Théâtre de la Gaité, Boulevard du Temple.*"
 e6dd9c8bf0f7,,820.9.1,B-TITLE,# ADMINISTRATION
+88520fd7063e,,820.14.1,OUT OF SCOPE,Arrondiss.
+1c8c3c4ee9fd,,820.15.1,B-TITLE,## Ordonnateurs particuliers.
 22a0fc2598de,,821.2.2,B-TITLE,# SUPPLÉMENT ET AVIS TARDIFS.
 8f248d2198bf,,821.3.1,B-TITLE,## *Paris.*
 ef47877be3e8,,821.5.1,B-TITLE,### *Banquiers.*

@@ -1,38 +1,42 @@
 cle,apres,uid,classe,markdown
-947dadeb4515,,780.3.1,B-TITLE,"## ZURICH, l'une des plus considérables villes de Suisse, est la capitale du canton qui porte le même nom. Elle est sur deux collines, dans une position très-agréable, au bord du lac de Zurich. Cette ville est très-commerçante; elle renferme des fabriques de toutes sortes d'étoffes en soie: il y a également des manufactures de mousselines, d'indiennes, etc. Elle est à 123 lieues de Paris."
-2d27500046f3,,780.4.1,B-TITLE,### *Principales maisons de commerce.*
 e57b0ee56d58,,780.7.2,B-TITLE,# LISTE
 35ee8f824ad6,,782.5.1,B-TITLE,# COMMISSAIRES-PRISEURS.
 13d9a721abee,,783.5.1,B-TITLE,## *Chambre de Discipline.*
+a4de2f1d5337,,783.6.7,B-ENTRY,Verpy.
+5932ddb3242c,,783.6.8,B-ENTRY,Leroy l'aîné.
+ef861c4435ac,,783.7.1,B-ENTRY,Genest.
+d40accf24cdb,,783.7.2,B-ENTRY,Baibastre.
+b673f1a322a4,,783.7.3,B-ENTRY,Mergault.
+5acba282829a,,783.7.4,B-ENTRY,Mallet.
+e49dce7126ac,,783.7.7,B-ENTRY,Turgau.
+e2f498a5a352,,783.7.8,B-ENTRY,Bohain.
 46420cca7347,,783.8.1,B-TITLE,## *Honoraires.*
 9948c4dcbbe1,,783.11.1,B-TITLE,## *Conseils de la Chambre.*
+623b8aa7d5da,,783.13.1,OUT OF SCOPE,"*Nota.* On trouve l'agent tous les jours, depuis 9 h. du matin jusqu'à 3, au local de la Chambre des commissaires-priseurs, bâtiment du ci-devant Châtelet."
 abdce79613e5,,783.14.1,B-TITLE,# DIRECTION GÉNÉRALE
 fecf12c53f17,,783.16.1,B-TITLE,## *Conseil général de liquidation.*
-c9b66079f562,,784.6.1,B-TITLE,## PREMIERE DIVISION.
 9ff4f78a46ca,,784.7.1,I-TITLE,*Place Vendôme.*
-e9df6825d4bd,,784.12.1,B-TITLE,## DEUXIEME DIVISION.
 41baa8dc950e,,784.13.1,I-TITLE,*A Panthemont.*
-191059c0e603,,784.19.1,B-TITLE,## TROISIEME DIVISION.
 41baa8dc950e~2,,784.20.1,I-TITLE,*A Panthemont.*
-32fe45ef93ed,,784.26.1,B-TITLE,## QUATRIEME DIVISION.
 41baa8dc950e~3,,784.27.1,I-TITLE,*A Panthemont.*
 697fce05332e,,785.6.1,B-TITLE,## CINQUIÈME DIVISION.
+3c5327e0657a,,785.7.1,I-TITLE,*A Panthemont.*
 77777d93a134,,785.12.1,B-TITLE,## SECRÉTARIAT GÉNÉRAL.
+67224eb10417~2,,785.14.1,I-TITLE,*Place Vendôme.*
 e6dd9c8bf0f7,,785.16.1,B-TITLE,# ADMINISTRATION
 348ffe6138b1,,785.18.1,B-TITLE,## *Directeur général.*
 d5a210848ff9,,785.20.1,B-TITLE,## *Administrateurs.*
 f7390f8cd8a1,,786.5.1,B-TITLE,## *Direction des Domaines nationaux dans l'intérieur de Paris.*
-1e08beae0b15,,786.7.1,B-TITLE,### *Receveurs des Domaines nationaux.*
-9338c4b6bf8d,,786.10.1,B-TITLE,### *Receveur des saisies réelles et des amendes de la Cour d'appel.*
+1e08beae0b15,,786.7.1,B-TITLE,## *Receveurs des Domaines nationaux.*
+9338c4b6bf8d,,786.10.1,B-TITLE,## *Receveur des saisies réelles et des amendes de la Cour d'appel.*
 fd6afb4b6750,,786.12.1,B-TITLE,## *Conservateurs des hypothèques établis par la loi du 11 brumaire an VII.*
-5b455d0c40ea,,786.14.1,B-TITLE,### *Liste alphabétique des communes composant l'arrondissement communal de Saint-Denis.*
-bb1197a061d2,,787.3.1,B-TITLE,### *Liste alphabétique des communes composant l'arrondissement communal de Sceaux.*
+5b455d0c40ea,,786.14.1,B-TITLE,## *Liste alphabétique des communes composant l'arrondissement communal de Saint-Denis.*
+bb1197a061d2,,787.3.1,B-TITLE,## *Liste alphabétique des communes composant l'arrondissement communal de Sceaux.*
 0a19f456e17f,,787.6.1,B-TITLE,"## *Direction des droits d'enregistrement, timbres et amendes du département de la Seine.*"
 c5eab4614278,,787.10.1,B-TITLE,"### *Receveurs des droits d'enregistrement des actes de Notaires, et des actes sous signatures privées, dans la commune de Paris.*"
-3d8b55c3ad4a,,787.17.1,B-ENTRY,"*Septième arrond.* { Cibot, } R. Geoffroy l'Angevin, 328."
-f11bfd9bd66d,,787.17.2,SUB-ENTRY,"{ Guérin, }"
+6515d9ead559,,788.3.1,B-ENTRY,"*Neuvième arrond.* Guérin, R. S. Antoine, près celle de Jouy, 3tr.;"
+6515d9ead559+1,6515d9ead559,788.3.1,B-ENTRY,"Gibert, Q. et Isle de la Fraternité."
 5eef7b3763ac,,788.7.1,B-TITLE,### *Receveurs des droits d'enregistrement des exploits et des actes judiciaires des tribunaux de paix et des effets de commerce.*
-10521bcdcde9,,788.27.1,B-TITLE,"### *Receveurs des droits d'enregistrement des déclarations de successions, maison des Capucines, vis-à-vis la place Vendôme.*"
 21935654008e,,788.34.1,B-TITLE,### *Huissier des domaines et de l'enregistrement.*
 46704a634a62,,789.3.1,B-TITLE,### *Bureaux de distribution de papier timbré.*
 0d4930283286,,789.6.1,B-TITLE,### *Receveurs du timbre extraordinaire.*
@@ -42,10 +46,8 @@ a0ab54207f12,,790.4.1,I-TITLE,"*Rue Montmartre, Hôtel d'Uzès.*"
 d5a210848ff9~2,,790.6.1,B-TITLE,## *Administrateurs.*
 38cee4742d25,,790.12.1,B-TITLE,## *Receveur général.*
 ec76fb9b1157,,790.14.1,B-TITLE,## *Division des Côtes et frontières de la République entre les Administrateurs.*
-52befc2a795c,,790.15.3,B-TITLE,### 1re. Division.
-460289c73f6c,,790.15.17,B-TITLE,### 2e. Division.
-8fb93575198c,,790.15.33,B-TITLE,### 3e. Division.
-8ad93e4e521b,,791.3.3,B-TITLE,### 4e. Division.
+7457e9f11e5d,,791.3.17,OUT OF SCOPE,Inspect. de l'île de Corse.
+a15c9eb3d753,,791.3.18,OUT OF SCOPE,Mondot.
 2be98417090f,,791.4.1,B-TITLE,## *Comptabilité des retraites.*
 2a842092957b,,791.6.1,B-TITLE,## *Secrétariat général.*
 cf5d62bb157a,,791.9.1,B-TITLE,## *Service actif et perceptions.*
@@ -55,8 +57,17 @@ d8c6af3d4be1,,791.21.1,B-TITLE,"# ADMINISTRATION DES DROITS RÉUNIS,"
 d5a210848ff9~3,,792.3.1,B-TITLE,## *Administrateurs.*
 2a842092957b~2,,792.5.1,B-TITLE,## *Secrétariat général.*
 8800f774f3b9,,792.7.1,B-TITLE,## *Première division.*
+a6282adff851,,792.8.1,B-ENTRY,"M. Moustelon, *administrateur*. —"
+a6282adff851+1,a6282adff851,792.8.1,B-ENTRY,"M. Breban, *chef*."
 2b2fa287d67f,,792.9.1,B-TITLE,## *Deuxième division.*
+5ee8f354ff36,,792.10.1,B-ENTRY,"M. Colin, *administrateur*. —"
+5ee8f354ff36+1,5ee8f354ff36,792.10.1,B-ENTRY,"M. Daudignac, *chef*."
 2c36f5b2fcbe,,792.11.1,B-TITLE,## *Troisième division.*
+62573ae65603,,792.12.1,B-ENTRY,"M. Frignet, *administrateur*. —"
+62573ae65603+1,62573ae65603,792.12.1,B-ENTRY,"M. Lemaître, *chef*."
 3c6d4de7c578,,792.13.1,B-TITLE,## *Quatrième division.*
+112dc234feda,,792.14.1,B-ENTRY,"M. Delarue, *administrateur*. —"
+112dc234feda+1,112dc234feda,792.14.1,B-ENTRY,"M. Romme, *chef*."
 42eb7beceb32,,792.15.1,B-TITLE,## *Cinquième division.*
+15d10409e6a1,,792.17.1,OUT OF SCOPE,"*Nota.* Les cinq administrateurs sont chargés de la surveillance des parties ci-dessus désignées, dans toute l'étendue de la France."
 4bf033f3803c,,792.18.1,B-TITLE,## *Conseil pour le contentieux.*

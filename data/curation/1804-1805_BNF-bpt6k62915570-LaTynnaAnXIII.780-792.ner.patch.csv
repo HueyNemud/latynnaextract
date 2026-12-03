@@ -1,54 +1,34 @@
 uuid,uid,tagged_text,parent_uuid
-4ea39c5c-3533-5c61-be66-de4736b84669,"782.3.3,782.4.1","<SUBJ>Vincendon</SUBJ>, <ADDR>Q. de la République, hôtel Jassau, fl. S. Louis.</ADDR>",8022c742-98e0-558c-aec0-03b4169f6138
-42ac1b99-5958-5f77-bcd8-5589b4b5bd1a,783.6.2,"<SUBJ>Violet-Leduc</SUBJ>, <DESC>*président*.</DESC>",87ba4cc9-3e9f-5384-8bef-8f231d7499cf
-b76b0fcf-12ba-5a1d-9326-93385f689230,783.6.3,"<SUBJ>Dubus-Brice</SUBJ>, <DESC>*syndic*.</DESC>",87ba4cc9-3e9f-5384-8bef-8f231d7499cf
-0d333b79-7d87-5d74-b8b4-d4d24dd0919f,783.6.4,"<SUBJ>Commendeur</SUBJ>, <DESC>*rapporteur*.</DESC>",87ba4cc9-3e9f-5384-8bef-8f231d7499cf
-82900f0a-aae7-5fad-9dbc-b87514986674,783.6.5,<SUBJ>Vincent (P. L.)</SUBJ> <DESC>*secrétaire*.</DESC>,87ba4cc9-3e9f-5384-8bef-8f231d7499cf
-dde682ac-aa8f-549c-9d29-b9155cb05500,783.6.6,"<SUBJ>Blondel</SUBJ>, <DESC>*trésorier*.</DESC>",87ba4cc9-3e9f-5384-8bef-8f231d7499cf
-d5f31254-99d9-5253-812c-c322603a8c0d,783.17.1,"<SUBJ>M. Defermon</SUBJ>, <DESC>*conseiller d'état, directeur général* (1).</DESC>",00510c23-6103-5b55-8830-cd4a54b6313d
+9322a6bd-1e24-5a0e-9cc6-3b2c3b292737,781.2.31,<SUBJ>Lacalprade</SUBJ>. . . .,8022c742-98e0-558c-aec0-03b4169f6138
+d5f31254-99d9-5253-812c-c322603a8c0d,783.17.1,"<SUBJ>M. Defermon</SUBJ>, <DESC>*conseiller d'état, directeur général* (1)</DESC>.",00510c23-6103-5b55-8830-cd4a54b6313d
 ad3d271a-9df1-5afd-8a85-f65c48edb25a,"784.3.1,784.3.2,784.3.3,784.3.4,784.3.5","<SUBJ>Denormandie</SUBJ>, } <DESC>*Directeurs particuliers.*</DESC>
 <SUBJ>Agier</SUBJ>, }
 <SUBJ>Segretain</SUBJ>, }
 <SUBJ>Guillaume</SUBJ>, }
 <SUBJ>Buftault</SUBJ>, }",00510c23-6103-5b55-8830-cd4a54b6313d
-2ae7d3cb-c24d-5e9d-9137-e354015afb0d,784.4.1,"<SUBJ>Crespeaux</SUBJ>, <DESC>*secrétaire général.*</DESC>",00510c23-6103-5b55-8830-cd4a54b6313d
-e2a106bf-69ae-5b3c-9ba8-82c1d6c58677,784.9.1,"<SUBJ>Denormandie</SUBJ>, <DESC>*directeur.*</DESC>",023cb82a-88f3-5fdd-8cc1-7252e0a3b779
-3f8e1873-e809-53af-8efa-821bfa54ce85,784.9.2,"<SUBJ>Guyard</SUBJ>, <DESC>*premier commis.*</DESC>",023cb82a-88f3-5fdd-8cc1-7252e0a3b779
 b6340f7c-9ba4-5632-b9c8-2d9f4e3308c8,"784.10.1,784.10.2,784.10.3,784.10.4","<SUBJ>Fleurot</SUBJ>, } <DESC>*Chefs.*</DESC>
 <SUBJ>Pajot</SUBJ>, }
 <SUBJ>Tardif</SUBJ>, }
 <SUBJ>Vauremoire</SUBJ>, }",023cb82a-88f3-5fdd-8cc1-7252e0a3b779
-22bdbf81-23f7-5229-bd43-47d7c7306046,784.15.1,"<SUBJ>Agier</SUBJ>, <DESC>*directeur.*</DESC>",b736a0a1-4c59-5dd4-b930-ac8c4c0ac6dc
-d7d705a0-4850-59aa-af37-d7088ad11cb4,784.16.1,"<SUBJ>Marteau</SUBJ>, <DESC>*premier commis.*</DESC>",b736a0a1-4c59-5dd4-b930-ac8c4c0ac6dc
 81794db0-5fb9-5c15-8f63-241adb05b0ac,"784.17.1,784.17.2,784.17.3,784.17.4","<SUBJ>Forestier</SUBJ>, } <DESC>*Chefs.*</DESC>
 <SUBJ>Desrenaudes</SUBJ>, }
 <SUBJ>Lalende</SUBJ>, }
 <SUBJ>Cugnet</SUBJ>, }",b736a0a1-4c59-5dd4-b930-ac8c4c0ac6dc
-3540a9e9-1e25-52b5-a75a-ac818f3d761a,784.22.1,"<SUBJ>Segretain</SUBJ>, <DESC>*directeur.*</DESC>",252aabfe-ca63-5502-81da-49250976196b
-0c92c53a-5664-5f8d-af72-d1b65f9437b2,784.23.1,"<SUBJ>Clément</SUBJ>, <DESC>*premier commis.*</DESC>",252aabfe-ca63-5502-81da-49250976196b
 a43af191-bb47-5031-a2b6-81e298526196,"784.24.1,784.24.2,784.24.3","<SUBJ>Lœuillet</SUBJ>, } <DESC>*Chefs.*</DESC>
 <SUBJ>Vincent</SUBJ>, }
 <SUBJ>Vallet</SUBJ>, }",252aabfe-ca63-5502-81da-49250976196b
-29dcf09d-ad86-5b77-8ad0-c295aea967dc,784.29.1,"<SUBJ>Guillaume</SUBJ>, <DESC>*directeur.*</DESC>",854f66d0-457d-5de9-886b-1c2b19543921
-654c779c-1c35-528f-8fe1-3da8f37f7c91,784.30.1,"<SUBJ>Moreau</SUBJ>, <DESC>*premier commis.*</DESC>",854f66d0-457d-5de9-886b-1c2b19543921
 448c03df-9ca9-5d2b-bf75-bfd5ad9237b3,"785.4.1,785.4.2,785.4.3","<SUBJ>Delaroche</SUBJ>, } <DESC>*Chefs.*</DESC>
 <SUBJ>Loison</SUBJ>, }
 <SUBJ>Boyard</SUBJ>, }",854f66d0-457d-5de9-886b-1c2b19543921
-d589fa0b-b88c-5700-bb9c-457583070602,785.9.1,"<SUBJ>Buffault</SUBJ>, <DESC>*directeur.*</DESC>",cc16cdaa-1deb-5ebc-8229-f5f5fb1bc749
-bb91058a-1b02-5c39-9035-09e36c8d3df5,785.9.2,"<SUBJ>Girard</SUBJ>, <DESC>*premier commis.*</DESC>",cc16cdaa-1deb-5ebc-8229-f5f5fb1bc749
 124aaeb7-f43e-5735-9627-8f841945edb5,"785.10.1,785.10.2,785.10.3,785.10.4","<SUBJ>Papigny</SUBJ>, } <DESC>*Chefs.*</DESC>
 <SUBJ>Jourdan</SUBJ>, }
 <SUBJ>Debré</SUBJ>, }
 <SUBJ>Mouilleseaux</SUBJ>, }",cc16cdaa-1deb-5ebc-8229-f5f5fb1bc749
-1df5bb2f-c927-53c6-9ab4-84e2437a77eb,785.15.1,"<SUBJ>Crespeaux</SUBJ>, <DESC>*secrétaire général.*</DESC>",f3f0764b-66b0-5b62-b559-dcf667507fe8
 a875c5a7-6b70-5940-b6c6-454ccbf1ae21,"785.15.2,785.15.3,785.15.4","<SUBJ>Husson</SUBJ>, } <DESC>*Chefs.*</DESC>
 <SUBJ>Beauchet</SUBJ>, }
 <SUBJ>Dutheil</SUBJ>, }",f3f0764b-66b0-5b62-b559-dcf667507fe8
 ef928289-2f86-51d7-bc46-241aae40d903,785.19.1,"<SUBJ>M. Duchatel</SUBJ> <DESC>(conseiller d'état)</DESC>, <ADDR>à la direction, R. de Choiseul.</ADDR>",daf2a8a9-0712-5fa2-a449-585adbd0be1a
-a103ab8a-2feb-5eaa-a420-3f9347ff6e2f,785.19.2,"<SUBJ>M. Pajot</SUBJ>, <DESC>*secrétaire génér.*</DESC>, <ADDR>R. de Grammont, au coin de celle N. S. Augustin.</ADDR>",daf2a8a9-0712-5fa2-a449-585adbd0be1a
-b9b1accf-f132-5f3c-bd2e-59deb62dc8a3,786.4.1,"<SUBJ>Renesson</SUBJ>, <DESC>*directeur de correspondance de l'administration*.</DESC>",294536e8-872e-5b28-8408-96b48cf2c269
-0dce0620-1700-5bc2-aa87-3456319e33b5,786.6.1,"<SUBJ>M. Eparvier</SUBJ>, <DESC>*directeur*</DESC>, <ADDR>R. de la Victoire, 29.</ADDR>",f59d5bf2-b76e-5461-b034-85c1cc5366bb
-138baf26-3e92-5537-a5b9-ab6b66752ebe,786.9.1,"<DESC>Ier et IIe. *Arrondis*.</DESC> — <SUBJ>Vallon-Villeneuve</SUBJ>, <ADDR>R. de Surène, 20.</ADDR>",8a16a352-dd99-57a3-a9a3-a21baae407dc
+138baf26-3e92-5537-a5b9-ab6b66752ebe,786.9.1,"<DESC>Ier et IIe. *Arrondis*</DESC>. — <SUBJ>Vallon-Villeneuve</SUBJ>, <ADDR>R. de Surène, 20.</ADDR>",8a16a352-dd99-57a3-a9a3-a21baae407dc
 cec43d64-1991-5a6d-a2f3-64f6399fb40a,786.9.2,"<DESC>IIIe. et IVe. *Arr.*</DESC> — <SUBJ>Cornebizo</SUBJ>, <ADDR>R. des Vieux Augustins, 232.</ADDR>",8a16a352-dd99-57a3-a9a3-a21baae407dc
 0243f2a9-df8c-538d-b331-c9fdfdbbfa92,"786.9.3,786.9.4","<DESC>Ve. et VIe. *Arr.*</DESC> } <SUBJ>Debellavaine</SUBJ>, <ADDR>R. de la Réunion, 198.</ADDR>
 <DESC>VIIe. et VIIIe. *Arr.*</DESC> }",8a16a352-dd99-57a3-a9a3-a21baae407dc
@@ -57,10 +37,7 @@ e33cda2f-9dcc-56fa-983d-8429dd672107,786.9.6,"<DESC>XIe. et XIIe. *Arr.*</DESC> 
 01cdb682-a4ac-5c37-bd92-3e64bc8001c1,786.13.1,"<DESC>*Pour Paris*</DESC>, <SUBJ>Guichard</SUBJ>, <ADDR>R. Michel Lepelletier, 222.</ADDR>",874ec02e-696f-5419-8c52-857f22d90598
 1a8ca631-a9fe-5fc7-9dc0-f4fc8be8e720,786.13.2,"<DESC>*Pour S. Denis*</DESC>, <SUBJ>Lechevalier-Froideville</SUBJ>, <ADDR>à S. Denis.</ADDR>",874ec02e-696f-5419-8c52-857f22d90598
 6897ae11-a62c-55e5-8066-d64b534d29d2,786.13.3,"<DESC>*Pour Sceaux*</DESC>, <SUBJ>Androu</SUBJ>, <ADDR>à Sceaux.</ADDR>",874ec02e-696f-5419-8c52-857f22d90598
-c8253da6-e8f3-54ad-8897-0284a8eaf593,786.15.2,"<SUBJ>Aubervilliers, ou les Vertus</SUBJ>.",1f6f374e-66f3-5fd0-8da0-38c055c8361b
-92aba043-dfe8-562a-8d0a-09d4f52d129f,786.15.9,<SUBJ>Bourget (le)</SUBJ>.,1f6f374e-66f3-5fd0-8da0-38c055c8361b
-9ab817a5-edc1-59ab-98e3-003ea1c76035,786.16.11,<SUBJ>Prés-S.-Gervais (le)</SUBJ>.,1f6f374e-66f3-5fd0-8da0-38c055c8361b
-0ed47486-c582-597b-8786-fa5f14e08c78,787.8.1,"<SUBJ>M. Gentil</SUBJ>, <DESC>*directeur*</DESC>, <DESC>à la direction.</DESC>",01058ba4-5ca1-5809-a49c-c3157b41d171
+0ed47486-c582-597b-8786-fa5f14e08c78,787.8.1,"<SUBJ>M. Gentil</SUBJ>, <DESC>*directeur*</DESC>, <ADDR>à la direction.</ADDR>",01058ba4-5ca1-5809-a49c-c3157b41d171
 3b3259c0-9eeb-5e30-acea-1a73716cb4c8,787.11.1,"<DESC>*Premier arrondissement.*</DESC> <SUBJ>M. Maldan</SUBJ>, <ADDR>R. S. Florentin, 668.</ADDR>",cecc117d-9688-528a-a9c4-8aa2ad906138
 11686ce9-72b7-53bc-961f-bed816b7315a,"787.12.1,787.12.2,787.12.3","<DESC>*Deuxième arrond.*</DESC> { <SUBJ>Ducrenx</SUBJ>, } <ADDR>R. Neuve Lepelletier.</ADDR>
 { <SUBJ>Lambert</SUBJ>, }
@@ -69,11 +46,11 @@ e76d0ce7-0d08-5da1-9bf2-e6820f865dd7,787.13.1,"<DESC>*Troisième arrond.*</DESC>
 6fd7db77-6229-506e-a987-e267b0944822,787.14.1,"<DESC>*Quatrième arrond.*</DESC> <SUBJ>Lezan</SUBJ>, <ADDR>R. des Fossés S. Germain l'Auxerrois, 231.</ADDR>",cecc117d-9688-528a-a9c4-8aa2ad906138
 73ccac6d-6ac5-5d1f-a4c5-f8b1bcdccac1,787.15.1,"<DESC>*Cinquième arrond.*</DESC> <SUBJ>Delaguette</SUBJ>, <ADDR>R. du Faub. St. Denis, 49.</ADDR>",cecc117d-9688-528a-a9c4-8aa2ad906138
 95bfd522-956a-5072-ba2c-94395cf0dbd6,787.16.1,"<DESC>*Sixième arrond.*</DESC> <SUBJ>Dulyon</SUBJ>, <ADDR>R. Bourg l'Abbé, 42. — Amis de la Patrie.</ADDR>",cecc117d-9688-528a-a9c4-8aa2ad906138
-90a3c760-5831-530d-b1b8-a6fde476e127,"787.17.1,787.17.2,787.17.3","<DESC>*Septième arrond.*</DESC> { <SUBJ>Cibot</SUBJ>, } <ADDR>R. Geoffroy l'Angevin, 328.</ADDR>
-{ <SUBJ>Guérin</SUBJ>, }
+90a3c760-5831-530d-b1b8-a6fde476e127,"787.17.1,787.17.2,787.17.3","<DESC>*Septième arrond.*</DESC> { <SUBJ>Cibot</SUBJ>, }
+{ <SUBJ>Guérin</SUBJ>, } <ADDR>R. Geoffroy l'Angevin, 328.</ADDR>
 { <SUBJ>Jacotot</SUBJ>, }",cecc117d-9688-528a-a9c4-8aa2ad906138
 1231af15-c2d3-5c17-b549-33185f900425,787.18.2,"<DESC>*Huitième arrond.*</DESC> <SUBJ>Lettricheux</SUBJ>, <ADDR>R. Jartente, 616.</ADDR>",cecc117d-9688-528a-a9c4-8aa2ad906138
-a388f3ab-1426-59a0-97d1-e1e64aabe3df,788.3.1,"<DESC>*Neuvième arrond.*</DESC> <SUBJ>Guérin</SUBJ>, <ADDR>R. S. Antoine, près celle de Jouy, 3tr.</ADDR>; <SUBJ>Gibert</SUBJ>, <ADDR>Q. et Isle de la Fraternité.</ADDR>",cecc117d-9688-528a-a9c4-8aa2ad906138
+a388f3ab-1426-59a0-97d1-e1e64aabe3df,788.3.1,"<DESC>*Neuvième arrond.*</DESC> <SUBJ>Guérin</SUBJ>, <ADDR>R. S. Antoine, près celle de Jouy, 3tr.</ADDR>;",cecc117d-9688-528a-a9c4-8aa2ad906138
 08bc2900-fbd2-5e81-a656-69dd6c9c4a56,"788.4.1,788.4.2","<DESC>*Dixième arrond.*</DESC> { <SUBJ>Hennequin</SUBJ>, } <ADDR>Abbaye S. Germain.</ADDR>
 { <SUBJ>Fourquier</SUBJ>, }",cecc117d-9688-528a-a9c4-8aa2ad906138
 a84ed11e-28fa-55bc-aad5-ea6cbb0109aa,"788.5.1,788.5.2,788.5.3","<DESC>*Onzième arrond.*</DESC> { <SUBJ>Maillet</SUBJ>, } <ADDR>Place de l'Observance, 6.</ADDR>
@@ -93,70 +70,28 @@ dbcb2c3a-aaf6-5607-809e-438fba781ed4,788.17.1,"<DESC>*Xe. Arr.*</DESC> — <SUBJ
 4913388a-42ec-5d7d-8085-1c585303ae5b,788.18.1,"<DESC>*XIe. Arr.*</DESC> — <SUBJ>Pillon</SUBJ>, <ADDR>R. Mignon, à la Municipalité.</ADDR>",906919a4-9baa-58a2-b0e1-fc8b81c07be0
 ba229d13-af69-520d-898e-e32dba483952,788.19.1,"<DESC>*XIIe. Arr.*</DESC> — <SUBJ>Dastier</SUBJ>, <ADDR>R. des Carmes, 26.</ADDR>",906919a4-9baa-58a2-b0e1-fc8b81c07be0
 5104726b-1725-549d-b872-3248f50d06e9,788.20.1,"<SUBJ>Boizard</SUBJ>, <DESC>receveur de l'enregistrement des actes judiciaires du tribunal civil du département de la Seine, chargé de l'insinuation des donations</DESC>, <ADDR>au Palais de Justice.</ADDR>",906919a4-9baa-58a2-b0e1-fc8b81c07be0
-e30c1b87-73e1-5763-8919-4adf01db4534,788.22.1,"<SUBJ>Gelin</SUBJ>, <DESC>receveur de l'enregistrement des actes judiciaires de la cour de cassation</DESC>, <ADDR>au Palais de Justice.</ADDR>",906919a4-9baa-58a2-b0e1-fc8b81c07be0
 befdde3f-4dbe-5068-9fa1-0d14df2ba444,788.23.1,"<SUBJ>Arnould</SUBJ>, <DESC>receveur de l'enregistrement des actes judiciaires et des amendes du tribunal de police correctionnelle et de l'enregistrement des exploits des huissiers de la division du Pont Neuf</DESC>, <ADDR>au Palais de Justice.</ADDR>",906919a4-9baa-58a2-b0e1-fc8b81c07be0
-c79bf321-ce57-58be-a16d-1f491844c0f7,788.24.1,"<SUBJ>Bazenerie</SUBJ>, <DESC>receveur de l'enregistrement des actes judiciaires du tribunal de commerce</DESC>, <ADDR>maison du tribunal, cloître S. Méry.</ADDR>",906919a4-9baa-58a2-b0e1-fc8b81c07be0
 9f3a0f73-18df-53c4-a4f1-05a6ef11021e,788.26.1,"<SUBJ>Paccalin</SUBJ>, <DESC>receveur des droits d'enregistrement des procès-verbaux de ventes et autres actes du département de la Seine</DESC>, <ADDR>R. du Monceau S. Gervais, 22.</ADDR>",906919a4-9baa-58a2-b0e1-fc8b81c07be0
-78ecea45-4bd0-5dd5-a967-cbe5317972d9,788.28.1,<DESC>Pour le Ier. et le IIe. arrondissement.</DESC> — <SUBJ>Génissieux</SUBJ>.,05f9ee94-73bb-5efb-9436-e68644775091
-278b6ab2-e907-51ce-b78c-aeb581b8998c,788.29.1,<DESC>Pour le IIIe. et IVe. Arr.</DESC> — <SUBJ>Caillot</SUBJ>.,05f9ee94-73bb-5efb-9436-e68644775091
-9d7ab44d-0edb-5f0d-ae89-321faed7c6f8,788.30.1,<DESC>Pour le Ve. et VIe. Arr.</DESC> — <SUBJ>Baudet</SUBJ>.,05f9ee94-73bb-5efb-9436-e68644775091
-eb32e511-91e6-5387-8781-bfba9871e216,788.31.1,<DESC>Pour le VIIe. et VIIIe. Arr.</DESC> — <SUBJ>Sombreuil</SUBJ>.,05f9ee94-73bb-5efb-9436-e68644775091
-d3138599-c048-5d56-92b4-dccd072724cc,788.32.1,<DESC>Pour le IXe. et Xe. Arr.</DESC> — <SUBJ>Morel</SUBJ>.,05f9ee94-73bb-5efb-9436-e68644775091
-d0e7bf29-8007-5224-bc98-d4c5a2b29908,788.33.1,<DESC>Pour le XIe. et XIIe. Arr.</DESC> — <SUBJ>Trouvé</SUBJ>.,05f9ee94-73bb-5efb-9436-e68644775091
+78ecea45-4bd0-5dd5-a967-cbe5317972d9,788.28.1,<DESC>Pour le Ier. et le IIe. arrondissement</DESC>. — <SUBJ>Génissieux</SUBJ>.,906919a4-9baa-58a2-b0e1-fc8b81c07be0
+278b6ab2-e907-51ce-b78c-aeb581b8998c,788.29.1,<DESC>Pour le IIIe. et IVe. Arr.</DESC> — <SUBJ>Caillot</SUBJ>.,906919a4-9baa-58a2-b0e1-fc8b81c07be0
+9d7ab44d-0edb-5f0d-ae89-321faed7c6f8,788.30.1,<DESC>Pour le Ve. et VIe. Arr.</DESC> — <SUBJ>Baudet</SUBJ>.,906919a4-9baa-58a2-b0e1-fc8b81c07be0
+eb32e511-91e6-5387-8781-bfba9871e216,788.31.1,<DESC>Pour le VIIe. et VIIIe. Arr.</DESC> — <SUBJ>Sombreuil</SUBJ>.,906919a4-9baa-58a2-b0e1-fc8b81c07be0
+d3138599-c048-5d56-92b4-dccd072724cc,788.32.1,<DESC>Pour le IXe. et Xe. Arr.</DESC> — <SUBJ>Morel</SUBJ>.,906919a4-9baa-58a2-b0e1-fc8b81c07be0
+d0e7bf29-8007-5224-bc98-d4c5a2b29908,788.33.1,<DESC>Pour le XIe. et XIIe. Arr.</DESC> — <SUBJ>Trouvé</SUBJ>.,906919a4-9baa-58a2-b0e1-fc8b81c07be0
 f388d204-0733-5d35-adce-a40c8e4de812,"789.7.1,789.7.2,789.7.3","<SUBJ>M. André</SUBJ>, } <ADDR>Aux ci-devant Capucines, Place Vendôme.</ADDR>
 <SUBJ>M. Galler</SUBJ>, }
 <SUBJ>M. Lambert</SUBJ>, }",63f581b9-9fa4-5ad2-9748-82d5186b0e6a
-8801d542-b951-521a-9f26-81d0b7ffa147,790.5.1,"<SUBJ>MM. Collin</SUBJ> <DESC>(conseiller d'état)</DESC>, <DESC>*directeur général*.</DESC>",148668ad-e2ed-535a-9219-b7d36f45fe45
-e95206f7-f1a1-560f-9dea-6775e18e5b68,790.8.1,"<SUBJ>Delavigerie</SUBJ>, <DESC>*secrétaire général*</DESC>, <ADDR>R. S. Honoré, 9, près celle S. Florentin.</ADDR>",462c79f2-6ef5-5097-a4a5-b0b3187dafcf
-7f3f5c19-29e8-528e-8167-605827cc87d6,790.13.1,"<SUBJ>M. Thierriat</SUBJ>, <DESC>*receveur de la douane de Paris*</DESC>, <ADDR>R. du Fb. Poissonnière, 18.</ADDR>",f42ca6ca-3cd5-5235-929a-875025c34c31
-e984fbfe-a476-5c4a-9528-a99d830978f3,"790.15.5,790.15.6",<ADDR>Anvers</ADDR>. . . . . <SUBJ>Blutel</SUBJ>.,cf0a15e3-9718-57cb-b4af-677f3022d58e
-cf12dff2-360d-5c82-8955-5501b97dfce9,"790.15.7,790.15.8",<ADDR>Clèves</ADDR>. . . . . <SUBJ>Turc</SUBJ>.,cf0a15e3-9718-57cb-b4af-677f3022d58e
-0fd4dc37-b06b-5d53-89a3-9c5816a74028,"790.15.9,790.15.10",<ADDR>Cologne</ADDR>. . . . . <SUBJ>Gorsas</SUBJ>.,cf0a15e3-9718-57cb-b4af-677f3022d58e
-6a87eccf-7353-5b8d-b193-4188c641da1c,"790.15.11,790.15.12",<ADDR>Mayence</ADDR>. . . . . <SUBJ>Lamar</SUBJ>.,cf0a15e3-9718-57cb-b4af-677f3022d58e
-776b94cd-0097-555a-add5-9ee4409b4ba5,"790.15.13,790.15.14",<ADDR>Strasbourg</ADDR>. . . . . <SUBJ>Magnier</SUBJ>.,cf0a15e3-9718-57cb-b4af-677f3022d58e
-c3c05ec9-0a23-509e-bac2-b407f839d1b0,"790.15.15,790.15.16",<ADDR>Besançon</ADDR>. . . . . <SUBJ>Faurie</SUBJ>.,cf0a15e3-9718-57cb-b4af-677f3022d58e
-b9053914-9525-5816-993f-ce4f301b4eef,"790.15.19,790.15.20",<ADDR>Aix</ADDR>. . . . . <SUBJ>Maillot</SUBJ>.,e9528756-66dd-57d5-af62-cfa790429979
-6994ea63-dfe5-5e6d-a364-9933bad676e3,"790.15.21,790.15.22",<ADDR>Bayonne</ADDR>. . . . . <SUBJ>Galien</SUBJ>.,e9528756-66dd-57d5-af62-cfa790429979
-e2ddc8bf-cc18-5f79-b328-e27350a70e44,"790.15.23,790.15.24",<ADDR>Bordeaux</ADDR>. . . . . <SUBJ>Vallois</SUBJ>.,e9528756-66dd-57d5-af62-cfa790429979
-d1d549b5-a683-55db-98ba-214f999bdc29,"790.15.25,790.15.26",<ADDR>La Rochelle</ADDR>. . . . . <SUBJ>De Lioncourt</SUBJ>.,e9528756-66dd-57d5-af62-cfa790429979
-ec703890-92c4-575f-9c13-0cbd0b6cf9b5,"790.15.27,790.15.28",<ADDR>Nantes</ADDR>. . . . . <SUBJ>Villers</SUBJ>.,e9528756-66dd-57d5-af62-cfa790429979
-a436d58a-d37a-5fe2-8703-f37456c02e41,"790.15.29,790.15.30",<ADDR>L'Orient</ADDR>. . . . . <SUBJ>Lafontaine</SUBJ>.,e9528756-66dd-57d5-af62-cfa790429979
-7e2b4e4a-ed74-510f-89cc-1992953a2a8f,"790.15.31,790.15.32",<ADDR>Brest</ADDR>. . . . . <SUBJ>Davignon</SUBJ>.,e9528756-66dd-57d5-af62-cfa790429979
-084c72ef-3322-5d60-be54-cb7c1a3fab55,"790.15.35,790.15.36",<ADDR>Saint-Malo</ADDR>. . . . . <SUBJ>Casseau-Major</SUBJ>.,cc3b91a4-fcb2-55e3-a27a-afad030e4141
-bc327e06-b353-5a07-bb4d-09bd631c43d8,"790.15.37,790.15.38",<ADDR>Cherbourg</ADDR>. . . . . <SUBJ>Eudel</SUBJ>.,cc3b91a4-fcb2-55e3-a27a-afad030e4141
-5e414d38-30af-5f4c-87d9-e4ebb0c23e43,"790.15.39,790.15.40",<ADDR>Ronen</ADDR>. . . . . <SUBJ>Gruyer</SUBJ>.,cc3b91a4-fcb2-55e3-a27a-afad030e4141
-c2171434-2f02-59bf-a9ad-4c94b70149dd,"790.15.41,790.15.42",<ADDR>Abbeville</ADDR>. . . . . <SUBJ>Boucher</SUBJ>.,cc3b91a4-fcb2-55e3-a27a-afad030e4141
-6a21479a-a9e1-571f-a148-0d537227b4b8,"790.15.43,790.15.44",<ADDR>Boulogne</ADDR>. . . . . <SUBJ>Georges</SUBJ>.,cc3b91a4-fcb2-55e3-a27a-afad030e4141
-b671d956-3fae-52f5-b69a-c56c086a4584,"790.15.45,790.15.46",<ADDR>Dunkerque</ADDR>. . . . . <SUBJ>Duverger</SUBJ>.,cc3b91a4-fcb2-55e3-a27a-afad030e4141
-8970cc74-82b6-5ee3-8ee9-32f50f8a2159,"790.15.47,790.15.48",<ADDR>Vercil</ADDR>. . . . . <SUBJ>Souiris</SUBJ>.,cc3b91a4-fcb2-55e3-a27a-afad030e4141
-c98a68b8-6a3f-5db5-a219-091f021b03b5,"790.15.49,790.15.50",<ADDR>Voghere</ADDR>. . . . . <SUBJ>Badon</SUBJ>.,cc3b91a4-fcb2-55e3-a27a-afad030e4141
-ba443656-ccb6-54c1-8990-f6904c67b98c,"790.15.51,790.15.52",<ADDR>Mondovi</ADDR>. . . . . <SUBJ>Mayan</SUBJ>.,cc3b91a4-fcb2-55e3-a27a-afad030e4141
-d7604570-77b8-553f-ad08-d1ac5a5ca447,"791.3.4,791.3.5",<ADDR>Genève</ADDR>. . . . . <SUBJ>Adine</SUBJ>.,c714c878-9f95-5324-9a0f-7db14a01c6e6
-64924602-3353-5a48-8143-5b4a38ce80fd,"791.3.6,791.3.7",<ADDR>Nice</ADDR>. . . . . <SUBJ>D'Hervigny</SUBJ>.,c714c878-9f95-5324-9a0f-7db14a01c6e6
-111e6295-c3f4-5290-bbe6-dc18e7a6cc9f,"791.3.8,791.3.9",<ADDR>Toulon</ADDR>. . . . . <SUBJ>Hains</SUBJ>.,c714c878-9f95-5324-9a0f-7db14a01c6e6
-665a5aa6-0886-59d7-ad1f-6ab79ee570e6,"791.3.10,791.3.11",<ADDR>Marseille</ADDR>. . . . . <SUBJ>Brack</SUBJ>.,c714c878-9f95-5324-9a0f-7db14a01c6e6
-f214b3a9-402f-515b-9282-4549170a04a2,"791.3.13,791.3.14",<ADDR>Cette</ADDR>. . . . . <SUBJ>Roussel</SUBJ>.,c714c878-9f95-5324-9a0f-7db14a01c6e6
-8e41c0e7-24ee-5ba0-abc3-f01e4ac2e053,"791.3.15,791.3.16",<ADDR>Perpignan</ADDR>. . . . . <SUBJ>Tiffon-Saint-Surin</SUBJ>.,c714c878-9f95-5324-9a0f-7db14a01c6e6
-ab2f8b0e-5856-556f-b005-1e741b7ae9e3,"791.3.17,791.3.18",<DESC>Inspect. de l'île de Corse</DESC>. <SUBJ>Mondot</SUBJ>.,c714c878-9f95-5324-9a0f-7db14a01c6e6
-d6e3f200-019c-5a2c-b48a-566706c74eab,791.5.1,"<SUBJ>M. Delapierre</SUBJ>, <DESC>*administrateur*.</DESC>",093e8c28-714d-588c-93ed-4abd3024f488
-13b536e9-b8cc-54ab-94b6-9acfd9aee91c,791.7.1,"<SUBJ>M. Delavigerie</SUBJ>, <DESC>*secrétaire général*.</DESC>",fa376fae-5941-5654-84b6-aeb1a40410ea
+8801d542-b951-521a-9f26-81d0b7ffa147,790.5.1,"<SUBJ>MM. Collin</SUBJ> <DESC>(conseiller d'état), *directeur général*</DESC>.",148668ad-e2ed-535a-9219-b7d36f45fe45
 1aed74d8-fbf2-5741-9e52-330acfe4235b,"791.10.1,791.10.2","<SUBJ>MM. Bertin</SUBJ>, } <DESC>*directeurs de correspondance*</DESC>.
 <SUBJ>Colasson</SUBJ>, }",1aa35ed1-b8c8-5986-8cf9-2731fc575ab6
-145f2a1b-8fca-5835-986a-9d1d98a9503b,791.13.1,"<SUBJ>M. Ciavarelli</SUBJ>, <DESC>*directeur*.</DESC>",b286b9fc-712b-52bc-8d45-5ef2ecf906e3
-bf4d4601-9296-5cac-bcb2-36b7d67ded14,791.16.1,"<DESC>*Première division.*</DESC> <SUBJ>M. Clerget</SUBJ>, <DESC>*directeur*.</DESC>",fbaafd9a-f266-5be5-84e2-e99fb78bf0fa
-c71d2e55-f2b7-5ee3-bacd-a411224691a8,791.18.1,"<DESC>*Seconde division.*</DESC> <SUBJ>M. Gros</SUBJ>, <DESC>*directeur*.</DESC>",fbaafd9a-f266-5be5-84e2-e99fb78bf0fa
-200bfcfb-3fd6-53fc-b0c1-dae5c28599bb,791.20.1,"<SUBJ>M. Racine</SUBJ>, <DESC>*chef de bureau des retraites*.</DESC>",fbaafd9a-f266-5be5-84e2-e99fb78bf0fa
-b2bd52c4-5a10-5b9f-af39-31d35e08ca98,792.6.1,"<SUBJ>Bergerot</SUBJ>, <DESC>*secrétaire général*.</DESC>",9aeaec69-622e-5171-8095-ee96104ad272
-84c4b8be-c5ab-565a-9f34-84bd25d90a31,792.8.1,"<SUBJ>M. Moustelon</SUBJ>, <DESC>*administrateur*</DESC>. — <SUBJ>M. Breban</SUBJ>, <DESC>*chef*</DESC>.",7b73b53e-2c9d-54b4-9019-d705d806033b
-40c0c646-f56a-5704-9516-9a27e929e817,792.10.1,"<SUBJ>M. Colin</SUBJ>, <DESC>*administrateur*</DESC>. — <SUBJ>M. Daudignac</SUBJ>, <DESC>*chef*</DESC>.",61e8dde2-1707-5ba8-b9fc-64d9765af8eb
-66cae303-42db-52b9-bc4e-0b980abeda43,792.12.1,"<SUBJ>M. Frignet</SUBJ>, <DESC>*administrateur*</DESC>. — <SUBJ>M. Lemaître</SUBJ>, <DESC>*chef*</DESC>.",649a4fd7-2c93-5698-b946-2ece6bc72215
-07d4588c-19c9-5728-8b7e-49ee195e4f8a,792.14.1,"<SUBJ>M. Delarue</SUBJ>, <DESC>*administrateur*</DESC>. — <SUBJ>M. Romme</SUBJ>, <DESC>*chef*</DESC>.",bb5fbe0c-71cd-58ef-b654-07ccb03c49ae
+84c4b8be-c5ab-565a-9f34-84bd25d90a31,792.8.1,"<SUBJ>M. Moustelon</SUBJ>, <DESC>*administrateur*</DESC>. —",7b73b53e-2c9d-54b4-9019-d705d806033b
+04d8b9c8-759c-5442-b8b4-a2ebbef6f7d6,792.8.1,"<SUBJ>M. Breban</SUBJ>, <DESC>*chef*</DESC>.",7b73b53e-2c9d-54b4-9019-d705d806033b
+40c0c646-f56a-5704-9516-9a27e929e817,792.10.1,"<SUBJ>M. Colin</SUBJ>, <DESC>*administrateur*</DESC>. —",61e8dde2-1707-5ba8-b9fc-64d9765af8eb
+4940405b-8deb-558b-ae2f-afe329a612a0,792.10.1,"<SUBJ>M. Daudignac</SUBJ>, <DESC>*chef*</DESC>.",61e8dde2-1707-5ba8-b9fc-64d9765af8eb
+66cae303-42db-52b9-bc4e-0b980abeda43,792.12.1,"<SUBJ>M. Frignet</SUBJ>, <DESC>*administrateur*</DESC>. —",649a4fd7-2c93-5698-b946-2ece6bc72215
+450e5f40-9fbe-5710-ad27-e1f22cdf171f,792.12.1,"<SUBJ>M. Lemaître</SUBJ>, <DESC>*chef*</DESC>.",649a4fd7-2c93-5698-b946-2ece6bc72215
+07d4588c-19c9-5728-8b7e-49ee195e4f8a,792.14.1,"<SUBJ>M. Delarue</SUBJ>, <DESC>*administrateur*</DESC>. —",bb5fbe0c-71cd-58ef-b654-07ccb03c49ae
+ee5aea54-412a-5c2f-82ac-122a43fb9a4e,792.14.1,"<SUBJ>M. Romme</SUBJ>, <DESC>*chef*</DESC>.",bb5fbe0c-71cd-58ef-b654-07ccb03c49ae
 2f733f18-a3d8-5495-bd85-566378a208d3,"792.16.1,792.16.2,792.16.3","<SUBJ>MM. Gamot</SUBJ>, <DESC>*administrateur*</DESC>. } <DESC>Les tabacs.</DESC>
 <SUBJ>Alexandre</SUBJ>, <DESC>*chef*</DESC>. }
 <SUBJ>Jame</SUBJ>, <DESC>*receveur général*</DESC>. }",3e497a26-7894-5f64-b12d-eb37e1e64c2b
-f0e1e3a0-27b2-5803-a350-4b54dae3eeac,792.16.4,"<SUBJ>Loquet</SUBJ>, <DESC>*chef du bureau des octrois*.</DESC>",3e497a26-7894-5f64-b12d-eb37e1e64c2b
-03c07eea-184e-5d9f-b2b3-be3bd0c8e755,792.19.4,"<SUBJ>Becquet-Beaupré</SUBJ>, <DESC>*avocat en la cour de cassation*.</DESC>",e02f17ed-22c4-5b04-9eb2-717fe72eec41
-53bffeef-35a0-5e59-8ed2-37f94022dfa5,792.19.5,"<SUBJ>Gairal</SUBJ>, <DESC>*défenseur près les tribunaux*.</DESC>",e02f17ed-22c4-5b04-9eb2-717fe72eec41
-75cc3581-0b2d-5a7d-ad9f-c2032614356a,792.19.6,"<SUBJ>Heuvrard</SUBJ>, <DESC>*avoué près la cour d'appel*.</DESC>",e02f17ed-22c4-5b04-9eb2-717fe72eec41
-b1f8a2b4-7b85-58c2-9971-1130000fbdd3,792.19.7,"<SUBJ>Pélin</SUBJ>, <DESC>*avoué près le tribunal de première instance*.</DESC>",e02f17ed-22c4-5b04-9eb2-717fe72eec41
-d033fab5-ee12-5009-9239-cb1dcf13c94b,792.19.8,"<SUBJ>Colin</SUBJ>, <DESC>*notaire de l'administration*.</DESC>",e02f17ed-22c4-5b04-9eb2-717fe72eec41

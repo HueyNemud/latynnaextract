@@ -1,43 +1,90 @@
 cle,apres,uid,classe,markdown
-debut+1,,,B-TITLE,# UNIVERSITÉ DE JURISPRUDENCE.
-debut+2,debut+1,,B-TITLE,## *Membres de l'Université.*
-35a696ce61ee,,459.1.1,OUT OF SCOPE,338 *Université de Jurisprudence et Institut Nat. de France.*
+677c059d7776,,459.2.1,OUT OF SCOPE,"M. Gin, ancien magistrat, Président de l'association de bienfaisance."
+19e1792075d5,,459.2.2,OUT OF SCOPE,"*Jurisconsultes membres de l'association.* — Girodolle, *avoué*."
+01f955048767,,459.3.1,OUT OF SCOPE,MM. Roustel-Rouret.
+15e535ad16d0,,459.3.2,OUT OF SCOPE,Marcilly.
+43a1171fe25f,,459.3.3,OUT OF SCOPE,Sohier.
+3149622de352,,459.3.4,OUT OF SCOPE,Polle-de-Cresne.
+4876d9545daf,,459.3.5,OUT OF SCOPE,Doulcet.
+4628f49dccb6,,459.3.6,OUT OF SCOPE,Laurent de Courville.
+ddd1af6ff7aa,,459.3.7,OUT OF SCOPE,"Leroy, père."
+2d4cb960c023,,459.3.8,OUT OF SCOPE,Prévost de S.-Lucien.
+3161fa1452c2,,459.4.1,OUT OF SCOPE,Mazade.
+520990d59844,,459.4.2,OUT OF SCOPE,Perrin.
+8d213e940dc5,,459.4.3,OUT OF SCOPE,Saladin.
+841def328188,,459.4.4,OUT OF SCOPE,Deherain.
+cd9595226820,,459.4.5,OUT OF SCOPE,Flament.
+91cc3ccb1a7e,,459.4.6,OUT OF SCOPE,Lepelletier.
+d6037be67659,,459.4.7,OUT OF SCOPE,Tucante.
 1c0dc7ee9efa,,459.5.1,B-TITLE,# INSTITUT NATIONAL.
 c9751f2742a5,,459.6.1,B-TITLE,## PREMIERE CLASSE.
 1028cbbee0b4,,459.7.1,I-TITLE,"SCIENCES, MATHÉMATIQUES ET PHYSIQUES."
 7fd179a767e9,,459.8.1,B-TITLE,### PREMIERE SECTION.
+799b844aafda,,459.9.1,OUT OF SCOPE,MM.
+799b844aafda+1,799b844aafda,459.9.1,I-TITLE,*Géométrie.*
 335e2da6b1e0,,459.11.1,B-TITLE,### DEUXIEME SECTION.
+331894034448,,459.12.1,OUT OF SCOPE,MM.
+331894034448+1,331894034448,459.12.1,I-TITLE,*Mécanique.*
 092c74b66b27,,459.14.1,B-TITLE,### TROISIEME SECTION.
+560e991dc219,,459.15.1,OUT OF SCOPE,MM.
+560e991dc219+1,560e991dc219,459.15.1,I-TITLE,*Astronomie.*
+72c858114847,,459.16.2,B-ENTRY,"Lalande neveu, au Collège de France,"
+72c858114847+1,72c858114847,459.16.2,B-ENTRY,"Bouvard, à l'Observatoire."
 d1e599a3131c,,459.17.1,B-TITLE,### QUATRIEME SECTION.
+35ebc539395d,,459.18.1,OUT OF SCOPE,MM.
+35ebc539395d+1,35ebc539395d,459.18.1,I-TITLE,*Géographie.*
 eda155053819,,459.20.1,B-TITLE,### CINQUIEME SECTION.
+2172094c1504,,459.21.1,OUT OF SCOPE,MM.
+2172094c1504+1,2172094c1504,459.21.1,I-TITLE,*Physique générale.*
 3f1b672ccd3d,,460.3.1,B-TITLE,### SIXIÈME SECTION.
+a57ec98cdd7f,,460.4.1,I-TITLE,*Chimie.*
 ed5ec42e625f,,460.7.1,B-TITLE,### SEPTIÈME SECTION.
+aff8ebb41a13,,460.8.1,I-TITLE,*Minéralogie.*
 7c9da831c607,,460.11.1,B-TITLE,### HUITIÈME SECTION.
+f8bf6f70d068,,460.12.1,I-TITLE,*Botanique.*
 ae3e7a795a07,,460.15.1,B-TITLE,### NEUVIÈME SECTION.
+c374c0929d48,,460.16.1,I-TITLE,*Economie rurale et art vétérinaire.*
 452e8e4a0942,,460.19.1,B-TITLE,### DIXIÈME SECTION.
+65a52b10920a,,460.20.1,I-TITLE,*Anatomie et zoologie.*
 bc345a91d28d,,460.23.1,B-TITLE,### ONZIÈME SECTION.
+817e0f776268,,460.24.1,I-TITLE,*Médecine et chirurgie.*
 263d3868f7aa,,460.27.1,B-TITLE,### *Secrétaires perpétuels.*
+74c16f317e6f,,460.28.1,B-ENTRY,"MM. Delambre, R. de Paradis, au Marais, 1. —"
+74c16f317e6f+1,74c16f317e6f,460.28.1,B-ENTRY,"Cuvier, au Jardin des Plantes."
+670ee6d7f51d,,460.29.1,B-TITLE,"### Les associés étrangers de la première classe de l'Institut, sont :"
 3033f5cc1e6f,,460.32.1,B-TITLE,## DEUXIÈME CLASSE.
+4feb8a3d77ff,,460.33.1,I-TITLE,*Classe de la langue et de la littérature française.*
 161644b967a2,,461.5.1,B-TITLE,## TROISIÈME CLASSE.
-0e62c0541a84,,462.7.1,B-TITLE,## U A T R I E M E CLASSE.
+3b24123b6068,,461.6.1,I-TITLE,*Classe d'histoire et de littérature ancienne.*
+163ad0c9440d,,462.4.1,B-TITLE,### Les associés étrangers de la troisième classe sont :
+a87d6b42b6ef~9,,462.5.1,OUT OF SCOPE,MM.
+0e62c0541a84,,462.7.1,B-TITLE,## QUATRIEME CLASSE.
+85b1077b69a3,,462.8.1,I-TITLE,*Classe des Beaux-Arts.*
 7fd179a767e9~2,,462.9.1,B-TITLE,### PREMIERE SECTION.
-22134c24b75c,,462.11.1,I-TITLE,*Peinture.*
+7fd179a767e9~2+1,7fd179a767e9~2,462.11.1,I-TITLE,*Peinture.*
+22134c24b75c,,462.11.1,SUPPRIMÉE,*Peinture.*
 335e2da6b1e0~2,,462.13.1,B-TITLE,### DEUXIEME SECTION.
-0da60c14aab1,,462.15.1,I-TITLE,*Sculpture.*
+335e2da6b1e0~2+1,335e2da6b1e0~2,462.15.1,I-TITLE,*Sculpture.*
+0da60c14aab1,,462.15.1,SUPPRIMÉE,*Sculpture.*
 092c74b66b27~2,,462.17.1,B-TITLE,### TROISIEME SECTION.
-e9d6f51fc2ce,,462.19.1,I-TITLE,*Architecture.*
+092c74b66b27~2+1,092c74b66b27~2,462.19.1,I-TITLE,*Architecture.*
+e9d6f51fc2ce,,462.19.1,SUPPRIMÉE,*Architecture.*
 d1e599a3131c~2,,462.21.1,B-TITLE,### QUATRIEME SECTION.
-ac8efb6bc56b,,462.23.1,I-TITLE,*Gravure.*
+d1e599a3131c~2+1,d1e599a3131c~2,462.23.1,I-TITLE,*Gravure.*
+ac8efb6bc56b,,462.23.1,SUPPRIMÉE,*Gravure.*
 eda155053819~2,,462.25.1,B-TITLE,### CINQUIEME SECTION.
-59f4f4eb4593,,462.27.1,I-TITLE,*Musique.* (Composition.)
+eda155053819~2+1,eda155053819~2,462.27.1,I-TITLE,*Musique.* (Composition.)
+59f4f4eb4593,,462.27.1,SUPPRIMÉE,*Musique.* (Composition.)
+8170f0235dee,,462.30.1,B-TITLE,### Les associés étrangers de la quatrième classe sont :
+a87d6b42b6ef~15,,462.31.1,OUT OF SCOPE,MM.
 eb058f1b0bf8,,463.3.1,B-TITLE,"# BANQUE DE FRANCE,"
 0f9a4b527dcb,,463.13.1,B-TITLE,## *Régence.*
 8010ee06d16c,,463.15.1,B-TITLE,## *Censeurs.*
 455d8e933211,,464.3.1,B-TITLE,## *Comités permanens.*
-6c364087cb7c,,464.4.1,B-TITLE,## *Central.*
-d149b5e38d83,,464.6.1,B-TITLE,## *Des billets.*
-4187cfb3c88c,,464.8.1,B-TITLE,## *Suppléans du Comité central.*
-1a96b3786ff2,,464.10.1,B-TITLE,## *Des livres et porte-feuilles.*
+6c364087cb7c,,464.4.1,B-TITLE,### *Central.*
+d149b5e38d83,,464.6.1,B-TITLE,### *Des billets.*
+4187cfb3c88c,,464.8.1,B-TITLE,### *Suppléans du Comité central.*
+1a96b3786ff2,,464.10.1,B-TITLE,### *Des livres et porte-feuilles.*
 361bdb505bdd,,464.12.1,B-TITLE,## *Conseil d'Escompte.*
 7c37c3bc4c4a,,464.14.1,B-TITLE,## *Direction générale.*
 2cc3a745b56f,,464.16.1,B-TITLE,## *Directeurs particuliers.*
@@ -45,23 +92,14 @@ d551d39793b8,,464.18.1,B-TITLE,## *Caisseurs particuliers.*
 5b469c4ee2b8,,464.20.1,B-TITLE,## *Conseils de la Banque.*
 3c5451ad4dc4,,465.1.1,OUT OF SCOPE,344 *Banq. de France. Régie intéressée des droits de pesage.*
 48f8a7a87398,,465.3.1,B-TITLE,# RÉGIE INTÉRESSÉE
-220d052bcdd9,,465.4.1,I-TITLE,"*Des droits de pesage, mesurage et jaugeage, dans la ville de Paris.*"
+220d052bcdd9+1,220d052bcdd9,465.13.1,I-TITLE,"Au Bureau principal, R. du Bowloy, No. 24."
 ca5872009da7,,465.8.1,B-TITLE,## *Régisseurs.*
 02b5b47d7a4d,,465.10.1,B-TITLE,## *Agent communal.*
-bfdd4c877924,,465.13.1,OUT OF SCOPE,"} Au Bureau principal, R. du Bowloy, No. 24."
+bfdd4c877924,,465.13.1,SUPPRIMÉE,"} Au Bureau principal, R. du Bowloy, No. 24."
 bf2260da7b99,,465.14.1,B-TITLE,## *Emplacements des Bureaux d'arrondissement.*
-c57a25a382f5,,465.15.1,OUT OF SCOPE,Ports { S. Bernard. } Rive gauche } de la Seine.
-49885e9eb604,,465.15.2,OUT OF SCOPE,{ des SS. Pères. } { Rive droite }
-ab3b693f9d67,,465.15.3,OUT OF SCOPE,{ S. Paul. } {
-f11b0d794d21,,465.15.4,OUT OF SCOPE,{ au Bled. } {
-4aeb615065a0,,465.15.5,OUT OF SCOPE,{ S. Nicolas. } {
-7aeaf6b2bc10,,466.3.1,OUT OF SCOPE,Halles { aux Cuirs.
-7f49f6549aba,,466.3.2,OUT OF SCOPE,{ aux Toiles et aux Draps.
-598d53e81006,,466.3.3,OUT OF SCOPE,{ à la Viande.
-2b045a79575b,,466.3.4,OUT OF SCOPE,{ aux Beurre.
-8f1f06445ad0,,466.3.5,OUT OF SCOPE,{ aux Grains et Farines.
-1d9238540a60,,466.3.8,OUT OF SCOPE,Places { d'Aval.
-6624b7ff6769,,466.3.9,OUT OF SCOPE,{ Cisalpine.
+ea414411fd87,,466.3.7,B-ENTRY,Marchés des Innocents.
+1d9238540a60,,466.3.8,B-ENTRY,Places { d'Aval.
+6624b7ff6769,,466.3.9,SUB-ENTRY,{ Cisalpine.
 6e0a847354b3,,466.5.1,B-TITLE,# COMPTOIR COMMERCIAL.
 a68232af9d34,,466.6.1,I-TITLE,"*Hôtel Jabach, rue S.-Médéric.*"
 0871a12eb559,,466.15.1,B-TITLE,"# CAISSE D'ESCOMPTE DU COMMERCE,"
@@ -77,49 +115,37 @@ b8f117d5b74a,,467.13.1,B-TITLE,## *Contenieux.*
 6dfb1eadc4d4,,467.17.1,B-TITLE,## *Inspecteurs.*
 1d475a63f87e,,467.19.1,B-TITLE,## *Receveurs des ports.*
 fcd8c01bb033,,467.21.1,B-TITLE,## *Bureaux des barrières de première ligne.*
-de52536fe7c8,,467.25.1,OUT OF SCOPE,#### *Boissons.*
-1940d12e1c50,,467.26.1,OUT OF SCOPE,"Vins en tonneaux, par hectolitre . . . . . 13 f. 60 c."
-12fa45c9b7d8,,468.3.2,OUT OF SCOPE,"Vendange, par hectolitre. . . . . 9 f."
-d7b237bd8f18,,468.3.3,OUT OF SCOPE,"Eaux-de-vie ou esprit en tonneaux, par hectolitre. . . . . 25 f."
-860b5832e72b,,468.3.4,OUT OF SCOPE,"Eaux-de-vie ou liquurs en bouteilles, la bouteille. . . . . 30 c."
-822435247116,,468.3.6,OUT OF SCOPE,"Cidre et poire, par hectolitre. . . . . 4 f."
-58af671026e1,,468.3.7,OUT OF SCOPE,"Bière, à l'entrée, *idem*. . . . . 4 f."
-cc2039074794,,468.4.1,OUT OF SCOPE,Comestibles.
-5b9a6bc59dae,,468.5.1,OUT OF SCOPE,"Bœuf, par tête. . . . . 18 f."
-eb5659196690,,468.5.2,OUT OF SCOPE,"Vaches, *idem*. . . . . 9 f."
-6bab3c65e9ac,,468.5.3,OUT OF SCOPE,"Veaux, *idem*. . . . . 3 f. 60 c."
-503e68fe5006,,468.5.4,OUT OF SCOPE,"Moutons, *idem*. . . . . 60 c."
-f0c1dd1e84f4,,468.5.5,OUT OF SCOPE,"Poés, *idem*. . . . . 3 f. 60 c."
-dfcc0bc8e72d,,468.5.6,OUT OF SCOPE,"Viandes à la main, saucissons, jambons et toute charcuterie, par kilogramme. . . . . 6 c."
-7ab468865426,,468.6.1,OUT OF SCOPE,Fourrages.
-8a1f3b8fe72c,,468.7.1,OUT OF SCOPE,"Foin et luzerne, par cent bottes de cinq kilogrammes. . . . . 4 f."
-c436d35e26b7,,468.7.2,OUT OF SCOPE,"Paille, par *idem*. . . . . 1 f."
-cb2cb3648ea3,,468.7.3,OUT OF SCOPE,"Avoine, par hectolitre. . . . . 50 c."
-3e8d0c424c1f,,468.8.1,OUT OF SCOPE,Matériaux.
-31e484db3217,,468.9.1,OUT OF SCOPE,"Chaux, par hectolitre. . . . . 1 f. 20 c."
-ca01f475f8ca,,468.9.2,OUT OF SCOPE,"Plâtre cuit, par *idem*. . . . . 35 c."
-248baea0611f,,468.9.3,OUT OF SCOPE,"Moëllon brut, par mètre cube. . . . . 60 c."
-64844cee910c,,468.9.4,OUT OF SCOPE,"Moëllon piqué, le cent. . . . . 1 f. 60 c."
-d99a5c9f47d8,,468.9.5,OUT OF SCOPE,"Pierre dure et de liège, par mètre cube. . . . . 1 f. 60 c."
-b1b5bde7436f,,468.9.6,OUT OF SCOPE,"Pierre à liais, S. Leu, Troussy et Verget, par *idem*. . . . . 2 f."
-ca6c7eab4b4f,,468.9.7,OUT OF SCOPE,"Chêne en brin, bois de charpente en brin, grume ou écarris, par stère. . . . . 9 f."
-4b5db9a0dc3f,,468.9.8,OUT OF SCOPE,"Solive, par *idem*. . . . . 7 f."
-b4b1852b4134,,468.9.9,OUT OF SCOPE,"Foteaux, par *idem*. . . . . 6 f."
-afce6bd8ba7e,,468.9.10,OUT OF SCOPE,"Chevrons et membrures, par stère. . . . . 5 f."
-843d81e5332b,,468.9.11,OUT OF SCOPE,"Planches de chêne de 3 centimètres d'épaisseur sur 4, par cent mètres. . . . . 9 f. 50 c."
-36541b2d8d9d,,468.9.14,OUT OF SCOPE,"Planches de hêtre, sapin et autres de même matière, sous dénomination de bois blancs, par cent mètres. . . . . 7 f."
-f924a59b911a,,468.9.15,OUT OF SCOPE,"Merrain, panneaux, courson et parquet, par *idem*. . . . . 8 f."
-d6dcde103d6c,,468.10.1,OUT OF SCOPE,Combustibles.
-689b1e9137cf,,468.11.1,OUT OF SCOPE,"Bois dur, par stère. . . . . 1 f. 20 c."
-f5d816c47fb9,,468.11.2,OUT OF SCOPE,"Bois blanc, *idem*. . . . . 60 c."
-8c6e6f4ec95a,,468.11.3,OUT OF SCOPE,"Charbon de bois, par sac ou voie. . . . . 20 c."
-c74c1fc211c8,,468.12.1,OUT OF SCOPE,Orge et houblon.
-5947b2332a49,,468.13.1,OUT OF SCOPE,"Orge, par hectolitre. . . . . 2 f. 50 c."
-c447b8b7f310,,468.13.2,OUT OF SCOPE,"Houblon, par 50 kilogrammes. . . . . 3 f."
+de52536fe7c8,,467.25.1,B-TITLE,## *Boissons.*
+cc2039074794,,468.4.1,B-TITLE,## Comestibles.
+7ab468865426,,468.6.1,B-TITLE,## Fourrages.
+3e8d0c424c1f,,468.8.1,B-TITLE,## Matériaux.
+d6dcde103d6c,,468.10.1,B-TITLE,## Combustibles.
+c74c1fc211c8,,468.12.1,B-TITLE,## Orge et houblon.
+ffcfdeaa4de9,,469.2.1,B-TITLE,# NOUVELLE NOMENCLATURE
+15a71ddb50e6,,470.3.1,B-TITLE,## MESURES ET POIDS
+93486edd1784,,470.4.1,I-TITLE,EN MESURES ET POIDS
 a0df8d9735d4,,473.3.1,B-TITLE,"# ADMINISTRATION FORESTIÈRE,"
 d5a210848ff9,,473.6.1,B-TITLE,## *Administrateurs.*
 2ec2cf9ee328,,473.8.1,B-TITLE,## *Secrétaire général.*
 2e16b9961495,,473.10.1,B-TITLE,## *Conservateurs.*
+a525f1759b59,,473.11.3,B-ENTRY,"2 Belgrand, à Troyes, pour les départemens de l'Aube, de la Marne et de l'Yonne."
+09082623de29,,473.11.4,B-ENTRY,"3 Goube, à Rouen, pour les départemens de la Seine Inférieure et de l'Eure."
+89196baeb543,,473.11.5,B-ENTRY,"4 Le général Songis, à Caen, pour les départemens du Calvados, l'Orne et la Manche."
+ff50cf71dafc,,473.11.6,B-ENTRY,"5 Parsy, à Rennes, pour les départemens d'Ille et Vilaine, la Loire Inférieure, le Finistère, le Morbihan, les Côtes du Nord."
+f8263bb9e97b,,473.11.7,B-ENTRY,"6 Delorme, à Angers, pour les départemens de Maine et Loire, la Mayenne, la Sarthe."
+066b592491e2,,473.11.8,B-ENTRY,"7 Lecauchoix, à Orléans, pour les départemens du Loiret, Loir et Cher, Indre et Loire."
+14ffc9632a45,,473.11.9,B-ENTRY,"8 Dumont-la-Chartnaye, à Bourges, pour les départemens du Cher, la Nièvre, l'Indre."
+b3cf40cc2172,,473.11.10,B-ENTRY,"9 Mallet, à Poitiers, pour les départemens de la Vienne, les Deux-Sèvres, la Vendée, la Charente Inférieure."
+33a53be6686a,,473.11.11,B-ENTRY,"10 Niepce, à Moulins, pour les départemens du Puy-de-Dôme, le Cantal, la Creuse, l'Allier, la Haute-Vienne, la Corrèze."
+5cf77e660c8c,,473.11.12,B-ENTRY,"11 Guyet-la-Prade, à Bordeaux, pour les départemens de la Gironde, la Dordogne, la Charente, Lot et Garonne, le Lot."
+f99e67f9386b,,473.11.13,B-ENTRY,"12 Bernadotte, à Pau, pour les départemens des Hautes Pyrénées, des Basses Pyrénées, du Gers, des Landes."
+c0b7ad274a64,,473.11.14,B-ENTRY,"13 Drallet, à Toulouse, pour les départemens de la Haute Garonne, du Tarn, de l'Arriège."
+556b2c651ec0,,473.11.15,B-ENTRY,"14 Marsol, à Montpellier, pour les départemens de l'Hérault, de l'Aude, des Pyrénées Orientales, de l'Aveyron."
+272a9bfa14c8,,473.11.16,B-ENTRY,"15 Pagand, à Nismes, pour les départemens du Gard, l'Ardèche, la Lozère, Vaucluse."
+7372400298e1,,473.11.18,B-ENTRY,"17 Cullet, à Grenoble, pour les départemens de l'Isère, de la Drôme, des Alpes Maritimes, du Mont Blanc, du Léman, de l'Ain, de la Loire, du Rhône."
+c64076f645ad,,473.11.19,B-ENTRY,"18 Junod, à Dijon, pour les départemens de la Côte d'Or, de Saône et Loire, de la Haute Marne."
+aa29fb10115a,,473.11.20,B-ENTRY,"19 Monnot, à Besançon, pour les départemens du Doubs, Haute Saône, Jura."
+6c03d232282d,,473.11.21,B-ENTRY,"20 Koib, à Colmar, pour les départemens du Haut Rhin, du Bas-Rhin."
 be55fdfe05be,,474.3.1,B-TITLE,# LIQUIDATION DE L'AGENCE
 927fdb701ed3,,474.3.2,I-TITLE,"DES RECEVEURS GÉNÉRAUX,"
 d8457a7cf1c9,,474.5.1,B-TITLE,## *Membres composant la Liquidation.*
@@ -139,82 +165,128 @@ b66525fee5e8,,478.11.1,B-TITLE,## *Administration du Sénat.*
 dbeaa4d17aed,,478.13.1,B-TITLE,## *Commission sénatoriale de la liberté individuelle.*
 366de2c9e8af,,478.16.1,B-TITLE,## *Commission sénatoriale de la liberté de la presse.*
 adafea8d7916,,478.19.1,B-TITLE,## *Conseil d'administration du Sénat pour l'an 13.*
+344235601946,,478.21.3,B-ENTRY,De Viry.
 7c23ee50174a,,479.3.1,B-TITLE,## *Membres du Sénat.*
 2db4a3d5c726,,480.5.1,B-TITLE,# CONSEIL D'ÉTAT.
+3cbd840aced4,,480.6.1,OUT OF SCOPE,*Nota.* Le Conseil d'Etat est présidé par S. M. I. ou par un des grands dignitaires de l'Empire spécialement désigné.
 3176e77de575,,480.8.1,B-TITLE,## L'EMPEREUR.
+eeb24ece7663,,480.9.6,B-ENTRY,Le Grand Amiral.
 95643c0b652c,,481.3.1,B-TITLE,## *Section de Législation.*
+a87d6b42b6ef~18,,481.4.1,OUT OF SCOPE,MM.
 846d887a910d,,481.6.1,B-TITLE,## *Section de l'intérieur.*
+a87d6b42b6ef~19,,481.7.1,OUT OF SCOPE,MM.
 9503abbe02cd,,481.9.1,B-TITLE,## *Section des finances.*
+a87d6b42b6ef~20,,481.10.1,OUT OF SCOPE,MM.
 088179be12dd,,481.12.1,B-TITLE,## *Section de la guerre.*
 269cefd9c6e9,,481.14.1,B-TITLE,## *Section de la marine.*
+a87d6b42b6ef~21,,481.15.1,OUT OF SCOPE,MM.
 82adc6fa409d,,482.3.1,B-TITLE,## *Section du commerce.*
 0c18a5307de9,,482.5.1,B-TITLE,## *Service ordinaire hors des sections.*
+56e37842d675,,482.7.1,B-ENTRY,"Dubois, préfet de police, chargé du quatrième arrondissement de la police générale de l'Empire, hôtel de la préfecture de police."
 e6626d66e53d,,482.8.1,B-TITLE,## *Service extraordinaire.*
 66d862c0737b,,482.11.1,B-TITLE,## *Service hors d'Europe.*
+62cc4ca21b63,,482.13.1,B-ENTRY,Lescalier.
 311cc81f889b,,482.15.1,B-TITLE,## *Auditeurs près les Ministres et les sections du conseil d'Etat.*
-b8deb9433622,,482.18.1,OUT OF SCOPE,"} Prés le grand-juge ministre de la justice, et la section de législation."
-3ccca34ccf44,,482.20.1,OUT OF SCOPE,} Prés le ministre et la section de l'intérieur.
-48596c82b852,,482.22.1,OUT OF SCOPE,} Prés le ministre et la section des finances.
+c902b99062e0,,482.17.1,B-ENTRY,"Régnier fils, quai des Théatins. } Prés le grand-juge ministre de la justice, et la section de législation."
+bba7a22ac244,,482.17.2,SUB-ENTRY,"Nougaredé, rue de l'Echelle, 567. }"
+2d8270b33a98,,482.17.3,SUB-ENTRY,"Dudon, rue des Saussayes, 12. }"
+b74d3a475d93,,482.17.4,SUB-ENTRY,"Chabrol-Crouzol, président de la cour d'appel d'Orléans, à Orléans. }"
+b8deb9433622,,482.18.1,SUPPRIMÉE,"} Prés le grand-juge ministre de la justice, et la section de législation."
+90dcd3797f50,,482.19.1,B-ENTRY,"Hely Doissel, rue des Fossés St.-Germain-l'Auxerrois. } Prés le ministre et la section de l'intérieur."
+31c7119244f9,,482.19.2,SUB-ENTRY,"Goyon-Matignon, R. de Babylone, 625. }"
+9e95b5ebc44e,,482.19.3,SUB-ENTRY,"Goswin de Stassart, R. du Bacq, 558. }"
+3ccca34ccf44,,482.20.1,SUPPRIMÉE,} Prés le ministre et la section de l'intérieur.
+c4fca830babe,,482.21.1,B-ENTRY,"Lecouteulx, boulevard Cérutti, 15. } Prés le ministre et la section des finances."
+1a835a61ed99,,482.21.2,SUB-ENTRY,"Leblanc Pommard, R. de Paradis-Sou-bise, 1. }"
+48596c82b852,,482.22.1,SUPPRIMÉE,} Prés le ministre et la section des finances.
 fc0cdd7d061c,,483.5.1,B-TITLE,## *Bureaux.*
-9098615ebb81,,483.7.1,B-TITLE,## *Bureau particulier du secrétaire général.*
-d43846675a15,,483.9.1,B-TITLE,## *Bureau des archives.*
-e2e258a2bcfe,,483.11.1,B-TITLE,## *Bureau d'enregistrement.*
-bdf19c00c4d2,,483.13.1,B-TITLE,## *Bureau d'expédition.*
-d0d694d9ac3f,,483.15.1,B-TITLE,## *Bibliothèque.*
+9098615ebb81,,483.7.1,B-TITLE,### *Bureau particulier du secrétaire général.*
+d43846675a15,,483.9.1,B-TITLE,### *Bureau des archives.*
+e2e258a2bcfe,,483.11.1,B-TITLE,### *Bureau d'enregistrement.*
+bdf19c00c4d2,,483.13.1,B-TITLE,### *Bureau d'expédition.*
+d0d694d9ac3f,,483.15.1,B-TITLE,### *Bibliothèque.*
 016bd7f8a42a,,484.3.1,B-TITLE,"# CORPS LEGISLATIF,"
+5a5ea4db6824,,484.6.1,B-ENTRY,"*Questeurs*, MM. Delattre,"
+5a5ea4db6824+1,5a5ea4db6824,484.6.1,B-ENTRY,"Vienot-Vaublane,"
+5a5ea4db6824+2,5a5ea4db6824+1,484.6.1,B-ENTRY,"Jacopin,"
+5a5ea4db6824+3,5a5ea4db6824+2,484.6.1,B-ENTRY,Terrasson.
 b35b089be1d3,,484.7.1,B-TITLE,## *Tableau alphabétique des membres du corps-législatif.*
-ac084f31b960,,484.8.1,OUT OF SCOPE,Séries.
-ac9994ada8a4,,484.8.2,OUT OF SCOPE,Années de sortie.
-ac084f31b960~2,,487.3.1,OUT OF SCOPE,Séries.
-ac9994ada8a4~2,,487.3.2,OUT OF SCOPE,Années de sortie.
-6e2520a33beb,,489.3.1,OUT OF SCOPE,Séries. Années de sortie.
-63f429c92321,,490.3.1,OUT OF SCOPE,Série.
-ac9994ada8a4~3,,490.3.2,OUT OF SCOPE,Années de sortie.
+f05902871cc5,,488.3.1,OUT OF SCOPE,*Séries. Années de sortie.*
+7c64c5bd360f,,489.5.35,B-ENTRY,» » Talhouet (Loire Inférieure).
 3168bdb36756,,490.4.1,B-TITLE,## DÉPENDANCES DU CORPS LÉGISLATIF.
 323f616d09dd,,490.5.1,B-TITLE,### *Secrétaires-Rédacteurs.*
 d533248d0d6a,,490.7.1,B-TITLE,### *Messagers d'Etat.*
 cece42920d69,,490.9.1,B-TITLE,### *Huissiers.*
+2c20845ab335,,490.10.1,B-ENTRY,"MM. Aubriet, Au Palais du Corps-Législatif."
+a8dc92b2ccaf,,490.10.2,B-ENTRY,"Balza, R. Neuve S. Roch, 155."
+2574c3830ce0,,490.11.1,B-ENTRY,"Bertholet, } Au Palais du Corps-Législatif."
+d43629f5230e,,490.11.2,SUB-ENTRY,"Jeunesse, }"
 564b85dd26f4,,490.12.1,B-TITLE,### *Secrétariat du Corps-Législatif. — Procès-Verbaux.*
 476315e320a4,,490.14.1,B-TITLE,### *Secrétariat de la Questure.*
 ed726cfbb5ea,,490.16.1,B-TITLE,### *Bibliothèque du Corps-Législatif.*
 1e38aac58014,,491.3.1,B-TITLE,"# TRIBUNAT,"
 95643c0b652c~2,,491.7.1,B-TITLE,## *Section de Législation.*
+8ba8b4b3604d,,491.8.1,OUT OF SCOPE,Bureau.
 2c5ffa5d4a15,,491.13.1,B-TITLE,## *Section de l'Intérieur.*
+8ba8b4b3604d~2,,491.14.1,OUT OF SCOPE,Bureau.
 1c8affd5043b,,492.3.1,B-TITLE,## *Section des Finances.*
+8ba8b4b3604d~3,,492.4.1,OUT OF SCOPE,Bureau.
+f7b4b7f88f46,,492.8.1,I-ENTRY,"Petits-Champs, 12—45."
 d533248d0d6a~2,,492.9.1,B-TITLE,## *Messagers d'Etat.*
 cece42920d69~2,,492.11.1,B-TITLE,## *Huissiers.*
 dff168b47db2,,492.13.1,B-TITLE,## BUREAU
+b3e5fddb9547,,492.14.1,B-TITLE,### *Secrétariat général et archives du Tribunat.*
 488964863492,,492.16.1,B-TITLE,### *Questure.*
 d0d694d9ac3f~2,,492.18.1,B-TITLE,### *Bibliothèque.*
 52b6318cb1cc,,493.3.1,B-TITLE,"# COUR DE CASSATION,"
 496c6ab98ea3,,493.4.1,I-TITLE,*Séant au Palais de Justice.*
 3f17672f2bc3,,493.10.1,B-TITLE,## *Jours d'audience.*
 edac8c81654a,,493.12.1,B-TITLE,## *Section des requêtes.*
-5cd42a899ba5,,493.15.1,B-TITLE,## *Juges.*
+a87d6b42b6ef~36,,493.14.1,OUT OF SCOPE,MM.
+5cd42a899ba5,,493.15.1,B-TITLE,### *Juges.*
 ba6ee1d2876e,,493.17.1,B-TITLE,## *Section civile.*
-5cd42a899ba5~2,,493.20.1,B-TITLE,## *Juges.*
+a87d6b42b6ef~37,,493.19.1,OUT OF SCOPE,MM.
+5cd42a899ba5~2,,493.20.1,B-TITLE,### *Juges.*
 28157d95ffcc,,494.4.1,B-TITLE,## *Section criminelle.*
-5cd42a899ba5~3,,494.6.1,B-TITLE,## *Juges.*
+5cd42a899ba5~3,,494.6.1,B-TITLE,### *Juges.*
+a87d6b42b6ef~38,,494.7.1,OUT OF SCOPE,MM.
 d58a931fcabf,,494.9.1,B-TITLE,## *Procureur général impérial.*
 99114d7c5b60,,494.11.1,B-TITLE,## *Substituts du procureur général impérial.*
+a87d6b42b6ef~39,,494.12.1,OUT OF SCOPE,MM.
 576a6b2d4fda,,494.14.1,B-TITLE,## *Secrétaire du parquet.*
 559d707e5884,,494.16.1,B-TITLE,## *Greffier en chef.*
 78c6d2ba05c6,,494.18.1,B-TITLE,## *Commis-greffiers.*
+a87d6b42b6ef~40,,494.19.1,OUT OF SCOPE,MM.
+6805a6cf4f85~3,,495.2.1,OUT OF SCOPE,*Cour de Cassation.*
 4a6561407938,,495.4.1,B-TITLE,## *Huissiers-audienciers.*
+a87d6b42b6ef~41,,495.5.1,OUT OF SCOPE,MM.
 8a9921f8f833,,495.11.1,B-TITLE,## *Avocats près la cour de cassation et le conseil des prises.*
-84a5243541f4,,496.3.1,B-TITLE,## *Membres de la chambre.*
+84a5243541f4,,496.3.1,B-TITLE,### *Membres de la chambre.*
+b49db49e1037,,496.5.4,B-ENTRY,Gournay.
 9c9df44f43be,,496.7.1,B-TITLE,# COMPTABILITÉ NATIONALE
 ade207a30e55,,496.9.1,B-TITLE,## COMMISSAIRES.
-2ec2cf9ee328~2,,496.12.1,B-TITLE,### *Secrétaire général.*
-a2b1ec15fd03,,496.14.1,B-TITLE,### *Chefs de division.*
-d8b09da75171,,496.17.1,B-TITLE,### *Archiviste.*
-f9be11389288,,496.19.1,B-TITLE,### *Caissier.*
+a87d6b42b6ef~42,,496.10.1,OUT OF SCOPE,MM.
+2ec2cf9ee328~2,,496.12.1,B-TITLE,## *Secrétaire général.*
+a2b1ec15fd03,,496.14.1,B-TITLE,## *Chefs de division.*
+a87d6b42b6ef~43,,496.15.1,OUT OF SCOPE,MM.
+d8b09da75171,,496.17.1,B-TITLE,## *Archiviste.*
+f9be11389288,,496.19.1,B-TITLE,## *Caissier.*
 3b6732627903,,497.2.1,B-TITLE,# GRANDS OFFICIERS DU PALAIS
 2de265ddfc02,,497.2.2,I-TITLE,ET MAISON DE L'EMPEREUR.
 e6ca0280e0e8,,497.4.1,B-TITLE,# MAISON DE L'IMPÉRATRICE.
 3e900536f628,,497.5.1,B-TITLE,## *Dame d'Honneur.*
 f399915a38b9,,497.7.1,B-TITLE,## *Dame d'Atour.*
 19c935f59b66,,497.9.1,B-TITLE,## *Dames du Palais.*
+0eada0eabd43,,497.11.1,B-ENTRY,LUCAY.
+399e9a0c3533,,497.11.2,B-ENTRY,REMUSAT.
+0aafc6752e4e,,497.11.3,B-ENTRY,TALLOQUETTE.
+be39b05dc1d5,,497.11.4,B-ENTRY,LAURISTON.
+5611fc095acd,,497.12.1,B-ENTRY,LASUE.
+f36dff66e63b,,497.12.2,B-ENTRY,DUCHATEL.
+2c1e1dfa295d,,497.12.3,B-ENTRY,SERAN.
+73a7f5c1d766,,497.12.4,B-ENTRY,COLBERT.
+496d1929152c,,497.12.5,B-ENTRY,SAVARY.
+8237cc642e41,,497.12.6,B-ENTRY,SÉGUR.
 36caf9b94607,,498.3.1,B-TITLE,"# ARCHIVES DE L'EMPIRE,"
 78d4c2225249,,498.6.1,B-TITLE,## *Bureau des archives de la bibliothèque du Corps Législatif.*
 91b1842158e6,,498.8.1,B-TITLE,# MINISTRES.
@@ -223,54 +295,63 @@ b34f1058ff25,,498.12.1,B-TITLE,### *Auditeurs près du Grand Juge et de la secti
 90acb7cda26c,,498.14.1,B-TITLE,### BUREAUX.
 be8303657f99,,498.15.1,B-TITLE,#### *Secrétariat-général.*
 216bc97ee193,,499.5.1,B-TITLE,#### *Bureau de consultation et de revision.*
-73f52deceed3,,499.7.1,B-TITLE,#### *Jurisconsultes.*
-3d778e4032b1,,499.9.1,B-TITLE,### DIVISION CENTRALE.
-c88231c5562d,,499.11.1,B-TITLE,"#### *Bureau des dépêches, d'analyse, d'enregistrement et de renseignemens.*"
-be72000ad608,,499.12.1,B-TITLE,### PREMIERE DIVISION.
-4dfba87bbe4a,,499.15.1,B-TITLE,### BUREAU DES ARCHIVES.
-f9a9e915ae73,,499.16.1,B-TITLE,#### *Première section.*
-4cc350f3fe7d,,499.19.1,B-TITLE,#### *Deuxième section.*
-aac2784b9299,,499.22.1,B-TITLE,#### *Troisième section.*
+b98b425fb7eb,,499.6.1,B-ENTRY,Dalmassy. } *Jurisconsultes.*
+0528437be5ca,,499.6.2,SUB-ENTRY,Guyot. }
+91f72d633024,,499.6.3,SUB-ENTRY,Gorguereau. }
+5d939e8ddeb8,,499.6.4,SUB-ENTRY,Decomberousse. }
+8ba80835f3b9,,499.6.5,SUB-ENTRY,Duport. }
+73f52deceed3,,499.7.1,SUPPRIMÉE,*Jurisconsultes.*
+3d778e4032b1,,499.9.1,B-TITLE,#### DIVISION CENTRALE.
+c88231c5562d,,499.11.1,B-TITLE,"##### *Bureau des dépêches, d'analyse, d'enregistrement et de renseignemens.*"
+be72000ad608,,499.12.1,B-TITLE,#### PREMIERE DIVISION.
+9a85ddff4928,,499.13.1,B-TITLE,##### *Bureau des graces.*
+4dfba87bbe4a,,499.15.1,B-TITLE,#### BUREAU DES ARCHIVES.
+f9a9e915ae73,,499.16.1,B-TITLE,##### *Première section.*
+4cc350f3fe7d,,499.19.1,B-TITLE,##### *Deuxième section.*
+aac2784b9299,,499.22.1,B-TITLE,##### *Troisième section.*
 0a80c8730f1b,,499.25.1,B-TITLE,#### *Bureau d'expédition et du départ.*
 2c5a69667235,,499.27.1,B-TITLE,"#### *Bureau de l'envoi des lois, rue de la Vrillière.*"
-6bd82ba55e3e,,499.29.1,B-TITLE,### DIVISION CIVILE
-e87f9fecab25,,500.3.1,B-TITLE,#### *Chefs Adjoint.*
-b60b3b9868de,,500.6.1,B-TITLE,#### *Bureau d'organisation judiciaire.*
-0cb56d2c69ed,,500.11.1,B-TITLE,### DIVISION CRIMINELLE.
-bb6f9e532d6d,,500.12.1,OUT OF SCOPE,"Divisée en trois bureaux relatifs à la correspondance avec les commissaires du Gouvernement près les tribunaux, sur toutes les matières criminelles."
-17d13cdbfce2,,500.14.1,B-TITLE,#### PREMIER BUREAU.
-90339afde0de,,500.16.1,B-TITLE,#### DEUXIEME BUREAU.
-2e3b9e5e01a6,,500.19.1,B-TITLE,#### TROISIEME BUREAU.
+6bd82ba55e3e,,499.29.1,B-TITLE,#### DIVISION CIVILE
+e87f9fecab25,,500.3.1,B-TITLE,##### *Chefs Adjoint.*
+b60b3b9868de,,500.6.1,B-TITLE,##### *Bureau d'organisation judiciaire.*
+0cb56d2c69ed,,500.11.1,B-TITLE,#### DIVISION CRIMINELLE.
+17d13cdbfce2,,500.14.1,B-TITLE,##### PREMIER BUREAU.
+90339afde0de,,500.16.1,B-TITLE,##### DEUXIEME BUREAU.
+2e3b9e5e01a6,,500.19.1,B-TITLE,##### TROISIEME BUREAU.
 3bde4f902c94,,500.22.1,B-TITLE,#### *Bureau de cassation.*
 ec1749ee20f8,,500.25.1,B-TITLE,#### *Bureau de législation étrangère.*
-0d3f3dcf21c1,,500.27.1,B-TITLE,### *Bureau particulier du Ministre.*
-dbd6085c78c0,,500.30.1,B-TITLE,### *Bureau de la comptabilité.*
-1029d9efbf2f,,501.3.1,B-TITLE,"## IMPRIMERIE IMPÉRIALE,"
-9711e5568e17,,501.7.1,B-TITLE,### *Vérification et correction des épreuves.*
+0d3f3dcf21c1,,500.27.1,B-TITLE,#### *Bureau particulier du Ministre.*
+dbd6085c78c0,,500.30.1,B-TITLE,#### *Bureau de la comptabilité.*
+1029d9efbf2f,,501.3.1,B-TITLE,"### IMPRIMERIE IMPÉRIALE,"
+b20e3099fbcf,,501.4.1,I-TITLE,*Hôtel ci-devant Penthièvre.*
+9711e5568e17,,501.7.1,B-TITLE,#### *Vérification et correction des épreuves.*
 ca775fc94900,,501.11.1,B-TITLE,"## MINISTÈRE DES RELATIONS EXTÉRIEURES,"
 bf7f1c325b41,,501.14.1,B-TITLE,### *Divisions Politiques.*
 60064e7d3cea,,501.15.1,B-TITLE,#### PREMIÈRE DIVISION.
+b7d6c2199531,,501.17.1,OUT OF SCOPE,La correspondance politique avec les puissances du Nord.
 dcd513e78ebd,,501.18.1,B-TITLE,#### DEUXIÈME DIVISION.
+b755277a435f,,501.20.1,OUT OF SCOPE,La correspondance politique avec les puissances du Midi.
 a57aecaffbf2,,501.21.1,B-TITLE,### *Division des relations commerciales.*
 353195cb1286,,501.24.1,B-TITLE,"### *Archives, rue de Grenelle, hôtel Maurepas.*"
 bdb8f8923c43,,501.26.1,B-TITLE,### *Fonds et comptabilité.*
 c879461bdca5,,501.28.1,B-TITLE,### *Bureau des passeports.*
+d53e0f09e5af,,501.29.1,B-ENTRY,"Brulé jeune, chef, R. de Sèvres, 1107."
 5e2a4bdfaf3e,,502.8.1,B-TITLE,"### *Ambassadeurs, ministres des puissances étrangères, résidans près le Gouvernement français.*"
 aa6c079c7b58,,502.9.1,B-TITLE,#### AUTRICHE.
-706c396a8f46,,502.11.1,B-TITLE,#### RÉPUBLICUE BATAVE.
+706c396a8f46,,502.11.1,B-TITLE,#### RÉPUBLIQUE BATAVE.
 d9cece4d9deb,,502.13.1,B-TITLE,#### DANEMARCK.
 6959e0015ba4,,502.15.1,B-TITLE,#### EMPIRE.
 fd9aec034d19,,502.16.1,B-TITLE,##### Bade.
 e67b49a3fb83,,502.18.1,B-TITLE,##### Bavière.
-f117debcb030,,502.20.1,B-TITLE,##### He se-Cassel.
-9ccd9ee08a1b,,502.22.1,B-TITLE,##### Ratshbonne.
+f117debcb030,,502.20.1,B-TITLE,##### Hesse-Cassel.
+9ccd9ee08a1b,,502.22.1,B-TITLE,##### Ratisbonne.
 cf9d4cd433a6,,502.24.1,B-TITLE,##### Saxe.
 f8824715884d,,502.26.1,B-TITLE,##### Wurtemberg.
 36e2deaeee8b,,503.3.1,B-TITLE,##### *Hesse-Darmstadt.*
 1ec08f332a37,,503.5.1,B-TITLE,#### ESPAGNE.
 9510efe973a5,,503.7.1,B-TITLE,#### ÉTATS-UNIS D'AMÉRIQUE.
-c825b06a0d02,,503.9.1,B-TITLE,#### RÉPUBLICUE HELVÉTIQUE.
-2796ab6e3452,,503.11.1,B-TITLE,#### RÉPUBLICUE LIGURIENNE.
+c825b06a0d02,,503.9.1,B-TITLE,#### RÉPUBLIQUE HELVÉTIQUE.
+2796ab6e3452,,503.11.1,B-TITLE,#### RÉPUBLIQUE LIGURIENNE.
 e8ab2c0f83df,,503.13.1,B-TITLE,#### MALTE.
 8b795c62bd55,,503.15.1,B-TITLE,#### PORTUGAL.
 6fd77e98b84e,,503.17.1,B-TITLE,#### PRUSSE.
@@ -284,27 +365,27 @@ e7a9febc3884,,503.31.1,B-TITLE,#### VILLES LIBRES DE L'EMPIRE.
 4be6c5f6e5e4,,503.33.1,B-TITLE,### *Ambassadeurs et Ministres du Gouvernement français résidans*
 ee264e404288,,503.33.2,I-TITLE,*près les puissances étrangères.*
 aa6c079c7b58~2,,503.34.1,B-TITLE,#### AUTRICHE.
-706c396a8f46~2,,504.3.1,B-TITLE,#### RÉPUBLICUE BATAVE.
+706c396a8f46~2,,504.3.1,B-TITLE,#### RÉPUBLIQUE BATAVE.
 d9cece4d9deb~2,,504.5.1,B-TITLE,#### DANEMARCK.
 6959e0015ba4~2,,504.7.1,B-TITLE,#### EMPIRE.
 5caa95a95e12,,504.8.1,B-TITLE,##### *Diète de l'Empire.*
-6831e0580f46,,504.10.1,B-TITLE,##### *Bade.*
 655ea05f556d,,504.12.1,B-TITLE,##### *Bavière.*
 8b97c1e6a42d,,504.14.1,B-TITLE,##### *Hesse-Cassel.*
 223e169f2cec,,504.17.1,B-TITLE,##### *Ratisbonne.*
 9c5bd073c86c,,504.20.1,B-TITLE,##### *Saxe.*
 522df9c8c6dd,,504.22.1,B-TITLE,##### *Wurtemberg.*
 0eba5e69eaa7,,504.25.1,B-TITLE,##### *Souabe.*
-17070dad9c48,,504.27.1,B-TITLE,##### *Hesse-Darmstad.*
-c34a89525bdc,,504.29.1,B-TITLE,##### *Françfort.*
+17070dad9c48,,504.27.1,B-TITLE,##### *Hesse-Darmstadt.*
+c34a89525bdc,,504.29.1,B-TITLE,##### *Francfort.*
 522768a56e44,,504.31.1,B-TITLE,##### *Basse-Saxe.*
 1ec08f332a37~2,,504.33.1,B-TITLE,#### ESPAGNE.
 9510efe973a5~2,,505.3.1,B-TITLE,#### ÉTATS-UNIS D'AMÉRIQUE.
-c825b06a0d02~2,,505.5.1,B-TITLE,#### RÉPUBLICUE HELVÉTIQUE.
-2796ab6e3452~2,,505.7.1,B-TITLE,#### RÉPUBLICUE LIGURIENNE.
-e1ed441cc2f5,,505.9.1,B-TITLE,#### RÉPUBLICUE DE LUCQUES.
+c825b06a0d02~2,,505.5.1,B-TITLE,#### RÉPUBLIQUE HELVÉTIQUE.
+2796ab6e3452~2,,505.7.1,B-TITLE,#### RÉPUBLIQUE LIGURIENNE.
+e1ed441cc2f5,,505.9.1,B-TITLE,#### RÉPUBLIQUE DE LUCQUES.
 e8ab2c0f83df~2,,505.11.1,B-TITLE,#### MALTE.
 8b795c62bd55~2,,505.13.1,B-TITLE,#### PORTUGAL.
+61cdf41dc3d7,,505.14.2,I-ENTRY,le prince régent de Portugal.
 6fd77e98b84e~2,,505.15.1,B-TITLE,#### PRUSSE.
 125c15af5e44~2,,505.17.1,B-TITLE,#### ROME.
 74ddc455860d~2,,505.19.1,B-TITLE,#### RUSSIE.
@@ -312,55 +393,60 @@ e8ab2c0f83df~2,,505.11.1,B-TITLE,#### MALTE.
 56329c68d5ca~2,,505.22.1,B-TITLE,#### SUÈDE.
 f8481f472b71~2,,505.23.1,B-TITLE,#### TOSCANE.
 1aa3bfd08720~2,,505.25.1,B-TITLE,#### TURQUIE.
-d09be4c17075,,505.26.3,B-ENTRY,"M. Parandier, premier } Secrétaires de légation."
-e16f2a43843c,,505.26.4,SUB-ENTRY,"M. Lamarre, second. }"
-7ae6e3ff749d,,505.26.5,SUB-ENTRY,"M. Recordin, troisième }"
 be5c2d935286,,506.3.1,B-TITLE,### *Commissaires généraux et Agens des relations commerciales des puissances étrangères dans les ports de France.*
-706c396a8f46~3,,506.4.1,B-TITLE,#### RÉPUBLICUE BATAVE.
+706c396a8f46~3,,506.4.1,B-TITLE,#### RÉPUBLIQUE BATAVE.
 d9cece4d9deb~3,,506.6.1,B-TITLE,#### DANEMARCK.
 1ec08f332a37~3,,506.8.1,B-TITLE,#### ESPAGNE.
-c825b06a0d02~3,,506.10.1,B-TITLE,#### RÉPUBLICUE HELVÉTIQUE.
+c825b06a0d02~3,,506.10.1,B-TITLE,#### RÉPUBLIQUE HELVÉTIQUE.
 d283634063e3,,507.3.1,B-TITLE,#### ITALIE.
 ebbce3c9cebd,,507.4.1,B-TITLE,##### *République Ligurienne.*
 09c58b78f6a4,,507.6.1,B-TITLE,##### *Toscane.*
 8b795c62bd55~3,,507.8.1,B-TITLE,#### PORTUGAL.
 6fd77e98b84e~3,,507.10.1,B-TITLE,#### PRUSSE.
-c4575e2e87a5,,507.12.1,B-TITLE,#### RÉPUBLICUE DE RAGUSE.
-485206e63a00,,507.14.1,B-TITLE,#### RÉPUBLICUE DES SEPT ÎLES.
+c4575e2e87a5,,507.12.1,B-TITLE,#### RÉPUBLIQUE DE RAGUSE.
+485206e63a00,,507.14.1,B-TITLE,#### RÉPUBLIQUE DES SEPT ÎLES.
 74ddc455860d~3,,507.16.1,B-TITLE,#### RUSSIE.
 56329c68d5ca~3,,507.18.1,B-TITLE,#### SUÈDE.
 571448cdc5f2,,507.20.1,B-TITLE,#### SAXE (Basse).
 36134d2902c1,,507.22.1,B-TITLE,#### AMÉRIQUE.
 15b186327bfe,,507.23.1,B-TITLE,##### ÉTATS-UNIS.
 e9826464b831,,507.25.1,B-TITLE,### *Commissaires généraux et agens des relations commerciales du Gouvernement français dans les villes et ports des nations étrangères.*
-f423187e75d6,,510.3.1,B-TITLE,"## MINISTÈRE DE L'INTÉRIEUR,"
-ac9a4d9a8fd2,,510.7.1,B-TITLE,### PREMIÈRE DIVISION.
-47c21b3c1d2b,,510.12.1,B-TITLE,### DEUXIÈME DIVISION.
-a7b1e50b94a0,,510.17.1,B-TITLE,### TROISIÈME DIVISION.
+e5c7215ad0ce,,510.8.1,I-TITLE,*Administration générale.*
+6e18f094c217,,510.13.1,I-TITLE,"*Agriculture, Arts mécaniques, Commerce, Subsistances.*"
+2e652a44ba04,,510.16.4,B-ENTRY,"Costaz jeune, chef du bureau des arts et manufactures."
+118dfe4ddac6,,510.18.1,I-TITLE,"*Hospices, secours publics, établissemens de bienfaisance, bâtimens civils, prisons, sciences et arts.*"
 bb5394488ea9,,511.3.1,B-TITLE,### QUATRIÈME DIVISION.
+bdb8f8923c43~2,,511.4.1,I-TITLE,*Fonds et comptabilité.*
+a87d6b42b6ef~47,,511.5.1,OUT OF SCOPE,MM.
 697fce05332e,,511.10.1,B-TITLE,### CINQUIÈME DIVISION.
 53661d72b491,,511.11.1,I-TITLE,"*Archives, dépôts géographiques et littéraires, bibliothèque du ministère.*"
 83c57de0fcec,,511.16.1,B-TITLE,### *Conseil général de commerce auprès du Ministre.*
 af39f641a674,,511.17.1,B-TITLE,#### *Membres du Conseil.*
+a87d6b42b6ef~48,,511.18.1,OUT OF SCOPE,MM.
+a87d6b42b6ef~49,,511.20.1,OUT OF SCOPE,MM.
 ecbc323fb7c6,,511.22.1,B-TITLE,"### *Conseil des Mines de France, R. de l'Université, 293.*"
+a87d6b42b6ef~50,,511.23.1,OUT OF SCOPE,MM.
 d3fd4265d435,,511.25.1,B-TITLE,### *Conseil des bâtiments civils.*
-601def426d7c,,512.3.1,B-TITLE,"## MINISTÈRE DES FINANCES,"
-227128468bd1,,512.6.1,B-TITLE,### BUREAUX DU MINISTÈRE DES FINANCES.
+a87d6b42b6ef~51,,511.26.1,OUT OF SCOPE,MM.
 2a842092957b,,512.7.1,B-TITLE,#### *Secrétariat général.*
-11dbbbbec7ad,,512.9.1,B-TITLE,### PREMIERE DIVISION.
-b9e54755ed14,,512.12.1,B-TITLE,#### *Bureau des soumissions des receveurs généraux.*
-5c415e0e5c3b,,512.14.1,B-TITLE,#### *Commissariat pour la répartition de la contribution foncière.*
-d4a24ba8f5f0,,512.16.1,B-TITLE,### DEUXIEME DIVISION.
-fc58905eac54,,512.19.1,B-TITLE,"#### *Première section.* — Enregistrement, timbre et douanes."
-b1042e985c55,,512.21.1,B-TITLE,"#### *Deuxième section.* — Monnaies, droit de garantie, poste et loterie."
-680a4760200b,,513.3.1,B-TITLE,### TROISIÈME DIVISION.
-f9a9e915ae73~2,,513.6.1,B-TITLE,#### *Première section.*
-1c8d3339e5cc,,513.8.1,B-TITLE,"#### *Deuxième section.* — Bois, forêts, forges, usines et salines."
-bb5394488ea9~2,,513.10.1,B-TITLE,### QUATRIÈME DIVISION.
-983d1963f30f,,513.14.1,B-TITLE,"### *Contentieux des domaines nationaux, formant le département de l'un des membres du conseil d'état.*"
-acd5b870df48,,513.16.1,B-TITLE,#### *Secrétariat et bureau de dépêches.*
-60064e7d3cea~2,,513.18.1,B-TITLE,#### PREMIÈRE DIVISION.
-dcd513e78ebd~2,,513.22.1,B-TITLE,#### DEUXIÈME DIVISION.
+5951c7ea114f,,512.10.1,I-TITLE,"*Contributions directes, maison du ministre.*"
+b9e54755ed14,,512.12.1,B-TITLE,##### *Bureau des soumissions des receveurs généraux.*
+5c415e0e5c3b,,512.14.1,B-TITLE,##### *Commissariat pour la répartition de la contribution foncière.*
+9f951f8e0e5e,,512.17.1,I-TITLE,*Contributions et produits indirects.*
+fc58905eac54,,512.19.1,B-TITLE,"##### *Première section.* — Enregistrement, timbre et douanes."
+b1042e985c55,,512.21.1,B-TITLE,"##### *Deuxième section.* — Monnaies, droit de garantie, poste et loterie."
+680a4760200b,,513.3.1,B-TITLE,#### TROISIÈME DIVISION.
+17ed4b432950,,513.4.1,I-TITLE,"*Administration des domaines nationaux, bois et salines.*"
+f9a9e915ae73~2,,513.6.1,B-TITLE,##### *Première section.*
+1c8d3339e5cc,,513.8.1,B-TITLE,"##### *Deuxième section.* — Bois, forêts, forges, usines et salines."
+bb5394488ea9~2,,513.10.1,B-TITLE,#### QUATRIÈME DIVISION.
+680ac15bacfd,,513.11.1,I-TITLE,*Comptabilité et liquidations.*
+983d1963f30f,,513.14.1,B-TITLE,"#### *Contentieux des domaines nationaux, formant le département de l'un des membres du conseil d'état.*"
+acd5b870df48,,513.16.1,B-TITLE,##### *Secrétariat et bureau de dépêches.*
+60064e7d3cea~2,,513.18.1,B-TITLE,##### PREMIÈRE DIVISION.
+aeb8194d7d64,,513.19.1,I-TITLE,*Sequestres et restitutions.*
+dcd513e78ebd~2,,513.22.1,B-TITLE,##### DEUXIÈME DIVISION.
+c358211b439e,,513.23.1,I-TITLE,"*Aliénation des domaines nationaux, et vente du mobilier national.*"
 3c861e7c1e04,,513.27.1,B-TITLE,"## MINISTÈRE DU TRÉSOR PUBLIC,"
 2a842092957b~2,,514.6.1,B-TITLE,### *Secrétariat général.*
 9c21ae0d0655,,514.8.1,B-TITLE,### SECTION DES CAISSES ET DE LA RECETTE.
@@ -371,35 +457,37 @@ f6b1c8063677,,514.13.1,B-TITLE,#### *Caisse des recettes journalières.*
 07f12ef8bb2c,,514.20.1,B-TITLE,"#### *Contrôle des recettes de toute nature, et de la fabrication des monnaies.*"
 ffe73470e4a8,,514.24.1,B-TITLE,### SECTION DES DÉPENSES.
 07a740fdac41,,514.25.1,B-TITLE,#### *Dépenses générales.*
-7ec408673789,,514.26.1,B-TITLE,"#### *Contrôle central, divisé en trois sections, savoir:*"
 b801bb355dc8,,515.3.1,B-TITLE,### PAYEURS GÉNÉRAUX.
 42358c0e0c65,,515.6.1,B-TITLE,#### *Contrôle des mandats de paiement délivrés sur la caisse des dépenses.*
 9928c8f8a387,,515.8.1,B-TITLE,### DETTE PUBLIQUE.
 c9b53f784854,,515.12.1,B-TITLE,#### *Contrôle et visa des états d'arréages.*
 eba9f590c6cf,,515.14.1,B-TITLE,#### *Section du grand livre du contentieux et des comptabilités.*
-5e8ebf3d5f69,,515.15.1,B-TITLE,#### *Direction de la dette publique.*
-63ca1765576c,,515.17.1,B-TITLE,#### *Sous-directeurs.*
+5e8ebf3d5f69,,515.15.1,B-TITLE,##### *Direction de la dette publique.*
+63ca1765576c,,515.17.1,B-TITLE,##### *Sous-directeurs.*
 62cdfc7c5382,,515.21.1,B-TITLE,"#### *Bureau des pensions, organisé comme celui du grand-livre.*"
 ffd2225d819d,,515.23.1,B-TITLE,"#### *Bureau des consignations, dépôts et oppositions.*"
-89175db89519,,515.25.1,B-TITLE,#### *Agence du trésor public.*
-897f2ced9bc6,,515.28.1,B-TITLE,#### *Comptabilité centrale.*
-7176a08b59f6,,515.31.1,B-TITLE,#### *Comptabilité arriérée.*
-8522cb36e1e7,,516.6.1,B-TITLE,"## MINISTÈRE DE LA GUERRE,"
+89175db89519,,515.25.1,B-TITLE,### *Agence du trésor public.*
+897f2ced9bc6,,515.28.1,B-TITLE,### *Comptabilité centrale.*
+7176a08b59f6,,515.31.1,B-TITLE,### *Comptabilité arriérée.*
 2a842092957b~3,,516.9.1,B-TITLE,### *Secrétariat général.*
-80dbddbce09d,,516.11.1,B-TITLE,### PREMIERE DIVISION.
-7ab1a2bd1175,,516.15.1,B-TITLE,### DEUXIEME DIVISION.
-4fae3779b9d4,,516.18.1,B-TITLE,### TROISIEME DIVISION
-1187d30602a5,,516.21.1,B-TITLE,### QUATRIEME DIVISION.
-f4514d5461fe,,516.24.1,B-TITLE,### CINQUIÈME DIVISION.
+27d35c9610ae,,516.13.1,I-TITLE,*Fonds.*
+6b10eb03dfd0,,516.16.1,I-TITLE,*Personnel.*
+64890d57d976,,516.19.1,I-TITLE,*Opérations militaires et mouvemens des troupes.*
+523d662ff0f4,,516.22.1,I-TITLE,*Organisation et inspection des troupes.*
+ba3a3cc48971,,516.25.1,I-TITLE,*Pensions et retraites.*
 198dafbfa919,,517.2.1,OUT OF SCOPE,*Administration de la Guerre.*
 19bf103ca31c,,517.2.2,B-TITLE,### SIXIÈME DIVISION.
-8ec871b96283,,517.5.1,B-TITLE,"## DÉPÔT GÉNÉRAL DE LA GUERRE,"
-88483f970afe,,517.8.1,B-TITLE,"## ADMINISTRATION DE LA GUERRE,"
-686a5b704881,,517.11.1,B-TITLE,### ATTRIBUTION DES BUREAUX.
-f9a9e915ae73~3,,517.12.1,B-TITLE,#### *Première section.*
-4cc350f3fe7d~2,,517.16.1,B-TITLE,#### *Deuxième section.*
-aac2784b9299~2,,517.22.1,B-TITLE,#### *Troisième section.*
-ca4ac1d9c647,,518.5.1,B-TITLE,## MINISTÈRE DE LA MARINE
+1c2a2607dd20,,517.3.1,I-TITLE,*Artillerie et génie.*
+8ec871b96283,,517.5.1,B-TITLE,"### DÉPÔT GÉNÉRAL DE LA GUERRE,"
+88483f970afe,,517.8.1,B-TITLE,"### ADMINISTRATION DE LA GUERRE,"
+bfcaac1fc07e,,517.10.1,B-ENTRY,"M. Le général DEJEAN, *ministre-directeur* (1)."
+686a5b704881,,517.11.1,B-TITLE,#### ATTRIBUTION DES BUREAUX.
+f9a9e915ae73~3,,517.12.1,B-TITLE,##### *Première section.*
+478267c8c509,,517.13.1,B-ENTRY,M. Gau (conseiller d'état). Les bureaux sont à l'administration.
+4cc350f3fe7d~2,,517.16.1,B-TITLE,##### *Deuxième section.*
+aac2784b9299~2,,517.22.1,B-TITLE,##### *Troisième section.*
+fc48357690ea,,517.23.1,B-ENTRY,M. Bourcier (conseiller d'état). Les bureaux sont à l'administration.
+1f80ff434ec3,,518.4.1,B-ENTRY,"Secrétaire général du conseil, M. Sartelon commissaire-ordonnateur."
 915802eca29e,,518.6.1,I-TITLE,"ET DES COLONIES,"
 583a37cb7a88,,518.7.1,I-TITLE,*Rue de la Concorde.*
 28976bd50172,,518.9.1,B-TITLE,### *Secrétariat général.*
@@ -408,37 +496,26 @@ ac9a4d9a8fd2~2,,518.13.1,B-TITLE,#### PREMIÈRE DIVISION.
 47c21b3c1d2b~2,,518.16.1,B-TITLE,#### DEUXIÈME DIVISION.
 110934953af2,,518.18.1,OUT OF SCOPE,"Force navale, construction, police des ports, pêches, lettres-de-marques; tribunaux maritimes, chiourmes, administration sanitaire."
 a7b1e50b94a0~2,,518.19.1,B-TITLE,#### TROISIÈME DIVISION.
+e38c41418ec5,,518.22.1,OUT OF SCOPE,"Approvisionnemens, munitions, vivres, artillerie; forges, fonderies et manufactures d'armes; hôpitaux, etc."
 335f7996972d,,518.23.1,B-TITLE,#### QUATRIÈME DIVISION.
 2cbb10b5681c,,518.25.1,OUT OF SCOPE,"Finances, comptabilité, liquidation générale pour le service de la marine."
 f4514d5461fe~2,,518.26.1,B-TITLE,#### CINQUIÈME DIVISION.
-908c42d34dac,,519.6.1,OUT OF SCOPE,"Colonies orientales et occidentales, police, législation, commerce, sûreté, défense et conservation des colonies; expéditions des troupes, leurs appointemens et soldes; approvisionnemens de toute espèce, etc."
+bb7298de270e,,519.3.1,B-TITLE,#### *Administration des colonies.*
+ece35282beeb,,519.8.1,OUT OF SCOPE,Le contentieux de la marine et des colonies.
 274fa88a5d4d,,519.9.1,B-TITLE,"### *Dépot général des cartes et plans de la marine et des colonies, des chartes et archives,*"
-51dd1073789c,,519.10.1,I-TITLE,"Rue de la Place Vendôme, maison d' Egmont."
 b2dd1d293e78,,519.14.1,B-TITLE,### *Examineurs de la marine.*
 6e8f0950e0c0,,519.17.1,B-TITLE,### *Conseil des travaux maritimes.*
-7a6dc994949c,,519.23.1,B-TITLE,"## MINISTÈRE DE LA POLICE GÉNÉRALE,"
 3e9ad7107e07,,519.27.1,B-TITLE,### PREMIER ARRONDISSEMENT.
-954880d4f09d,,519.29.1,OUT OF SCOPE,"Cet arrondissement se compose des départemens suivans : Lys, Pas-de-Calais, Nord, Eure, Somme, Seine-Inférieure, Manche, Calvados, Orne, Seine et Oise, (excepté les communes de St.-Cloud, Meudon et Sèvres), Aisne, Seine et Marne, Oise, Loiret, Eure et Loire, Sarthe, Indre et Loire, Maine et Loire, Mayenne, Loir et Cher, Charente-Inférieure, Deux-Sèvres, Vendée, Loire-Inférieure, Vienne, Ille et Vilaine, Morbihan, Finistère, Côtes du Nord, Cher, Indre, Allier, Nièvre, Creuse, Haute Vienne."
 9886f10ba078,,519.30.1,B-TITLE,### DEUXIÈME ARRONDISSEMENT.
-4133aad25d04,,520.3.1,OUT OF SCOPE,"Cet arrondissement se compose des départemens suivans: Dyle, Escaut, Jemmapes, Deux Nethes, Sambre et Meuse, Ourthe, Meuse Inférieure, Mont Tonnerre, Sarre Rhin et Moselle, Roer, Ardennes, Meuse, Marne, Moselle, Forêts, Meurthe, Vosges, Bas Rhin, Haut Rhin, Haute Saône, Doubs, Jura, Ain, Aube, Haute Marne, Yonne, Côtes d'Or, Saône et Loire."
-0c55013374ab,,520.4.1,B-TITLE,### TROISIEME ARRONDISSEMENT.
-dec6613df865,,520.6.1,OUT OF SCOPE,"Cet arrond. se compose des départem. suivans: Basses Pyrénées, Landes, Gironde, Corrèze, Lot, Lot et Garonne, Dordogne, Charente, Aude, Pyrénées Orientales, Ariège, Haute Garonne, Hautes Pyrénées, Gers, Ardèche, Card, Lozère, Hérault, Tarn, Aveyron, Rhône, Loire, Cantal, Puy de Dôme, Haute Loire, Basses Alpes, Alpes Maritimes, Vaucluse, Bouche du Rhône, Var, Mont Blanc, Isère, Drôme, Hautes Alpes, Léman, Golo, Liamone, Pô, Marengo, Doire, Sesia, Stura, Tanaro."
-9a5511d31749,,520.7.1,B-TITLE,### QUATRIEME ARRONDISSEMENT.
-332e0f1b89a5,,520.9.1,OUT OF SCOPE,"Cet arrondissement se compose du département de la Seine et des communes de St.-Cloud, Meudon et Sèvres (département de Seine et Oise)."
-e68c8c4ece90,,520.10.1,B-TITLE,"## MINISTÈRE DES CULTES,"
 52d3fd76737b,,520.13.1,B-TITLE,### *Secrétariat général réuni à la première division.*
 4365c45781d9,,520.15.1,B-TITLE,### *Secrétariat particulier.*
 c035ef7ac57c,,520.17.1,B-TITLE,### *Secrétaire intime.*
-80dbddbce09d~2,,520.19.1,B-TITLE,### PREMIERE DIVISION.
-eed7b32fd527,,520.20.1,B-TITLE,#### CULTE CATHOLIQUE.
-7c6effdd7ab4,,520.21.1,B-TITLE,##### *Chef des Bureaux.*
-7ab1a2bd1175~2,,520.23.1,B-TITLE,### DEUXIEME DIVISION.
-da2588a79b25,,520.24.1,B-TITLE,#### CULTE PROTESTANT.
-ee06203b6da0,,520.27.1,B-TITLE,### TROISIEME DIVISION.
+eed7b32fd527,,520.20.1,I-TITLE,CULTE CATHOLIQUE.
+7c6effdd7ab4,,520.21.1,B-TITLE,#### *Chef des Bureaux.*
+da2588a79b25,,520.24.1,I-TITLE,CULTE PROTESTANT.
 adb59e1f82cb~2,,520.28.1,I-TITLE,*Comptabilité.*
 36632bfcf912,,521.3.1,B-TITLE,# TRIBUNAUX.
 a87b0a5c7654,,521.4.1,B-TITLE,"## COUR D'APPEL,"
-24bf95826e42,,521.9.1,OUT OF SCOPE,Loi du 27 ventôse an 8.
 5cd42a899ba5~4,,521.13.1,B-TITLE,### *Juges.*
 d7a9b96dd050,,522.4.1,B-TITLE,### PREMIÈRE SECTION.
 419d733fe0eb,,522.7.1,B-TITLE,### DEUXIÈME SECTION.
@@ -447,13 +524,19 @@ d7a9b96dd050,,522.4.1,B-TITLE,### PREMIÈRE SECTION.
 b7384fa16afc,,522.16.1,B-TITLE,### *Secrétaires du Parquet.*
 f0035ccec794,,522.18.1,B-TITLE,### *Huissiers-Audienciers.*
 a554a70e91d7,,523.5.1,B-TITLE,### *Bureau des Audienciers.*
+a87d6b42b6ef~64,,523.6.1,OUT OF SCOPE,MM.
 cc6978695158,,523.8.1,B-TITLE,### *Concierge.*
 d25c83142514,,523.10.1,B-TITLE,### *Défenseurs-Avoués de la Cour d'Appel.*
-8d5461d5ae98,,524.5.1,B-TITLE,## CHAMBRE DES AVOUÉS
-53d3a5cffdd3,,524.9.1,B-TITLE,### *Anciens Membres.*
-aa4b5793a949,,524.12.1,B-TITLE,### *Jours des Séances ordinaires de la Chambre.*
+fb4b57a5158a,,523.11.1,B-ENTRY,"Aubert-du-Bourg, R. des Marais, 19. —"
+8d5461d5ae98,,524.5.1,B-TITLE,### CHAMBRE DES AVOUÉS
+53d3a5cffdd3,,524.9.1,B-TITLE,#### *Anciens Membres.*
+7088f7a98895,,524.11.1,B-ENTRY,Grasset.
+61eb31c58741,,524.11.2,B-ENTRY,Colmer de Santerre.
+9488ece35ae0,,524.11.3,B-ENTRY,Chastener.
+ad739776f2e5,,524.11.4,B-ENTRY,Hardy de Juine.
+aa4b5793a949,,524.12.1,B-TITLE,#### *Jours des Séances ordinaires de la Chambre.*
+54e03b9e06db,,524.13.1,OUT OF SCOPE,"Les lundis, jeudis, à une heure."
 e328b035b54e,,524.13.2,OUT OF SCOPE,"En vacations, les jeudis seulement."
-9f577cb0ec1d,,525.3.1,B-TITLE,"## COUR CRIMINELLE,"
 720efe523629,,525.4.1,I-TITLE,*Au Palais de Justice.*
 e458acbca512,,525.12.1,B-TITLE,### *Premier président.*
 68c64b2fda99,,525.14.1,B-TITLE,### *Président.*
@@ -461,37 +544,54 @@ c3bdec42b327,,525.16.1,B-TITLE,### *Juges.*
 cd549692a3b4,,525.18.1,B-TITLE,### *Suppléans.*
 da9aba49813b,,525.20.1,B-TITLE,### *Procureur général impérial.*
 1f0a1ce4c631,,526.3.1,B-TITLE,### *Substituts.*
+a87d6b42b6ef~67,,526.4.1,OUT OF SCOPE,MM.
 1c39c4ca556d,,526.6.1,B-TITLE,### *Parquet du procureur général.*
+a87d6b42b6ef~68,,526.7.1,OUT OF SCOPE,MM.
 171d3f03d0bc,,526.9.1,B-TITLE,### *Greffier.*
 78c6d2ba05c6~2,,526.11.1,B-TITLE,### *Commis-greffiers.*
+a87d6b42b6ef~69,,526.12.1,OUT OF SCOPE,MM.
 4a6561407938~2,,526.14.1,B-TITLE,### *Huissiers-audienciers.*
+a87d6b42b6ef~70,,526.15.1,OUT OF SCOPE,MM.
 8299ad4ee953,,526.17.1,B-TITLE,### *Secrétaire-commis-d'ordre.*
 cc6978695158~2,,526.19.1,B-TITLE,### *Concierge.*
 d94036c6d4a7,,526.21.1,B-TITLE,### *Garçon du parquet.*
 7fd139c8e585,,526.23.1,B-TITLE,### *Experts-écrivains-vérificateurs exerçant près le tribunal.*
-da0aede13535,,527.3.1,B-TITLE,"## *Avoués de la cour d'appel et du tribunal de première instance qui sont inscrits sur le registre du greffe, aux termes de la loi du 29 pluviose an 9, et qui exercent près la cour criminelle.*"
+a87d6b42b6ef~71,,526.24.1,OUT OF SCOPE,MM.
 e63cf6a35ba9,,527.4.1,B-TITLE,### *Avoués de la cour d'appel.*
 8be52d012ba0,,527.7.1,B-TITLE,### *Avoués du tribunal de première instance.*
-90802a6798d1,,527.10.1,OUT OF SCOPE,NOTA. Les adresses se trouvent à la liste des avoués de la cour d'appel et du tribunal de première instance.
-a3b1cc1827f4,,527.11.1,B-TITLE,"## TRIBUNAL DE PREMIÈRE INSTANCE,"
-6c054cfc4a22,,527.16.1,OUT OF SCOPE,"Chaque section du tribunal donne audience tous les jours, le lundi excepté, attendu que ce jour est destiné à procéder aux interrogatoires à fin d'interdiction, ou sur fait et articles, aux confections d'ordres, aux partages judiciaires, et aux assemblées générales du tribunal pour son régime intérieur."
 924ed751fc48,,528.3.1,B-TITLE,### *Président.*
 67b8290f0583,,528.5.1,B-TITLE,### *Vice-présidents.*
+a87d6b42b6ef~73,,528.6.1,OUT OF SCOPE,MM.
 5cd42a899ba5~5,,528.8.1,B-TITLE,### *Juges.*
+a87d6b42b6ef~74,,528.9.1,OUT OF SCOPE,MM.
+a87d6b42b6ef~75,,528.11.1,OUT OF SCOPE,MM.
 549b0d55d357,,528.12.1,B-TITLE,### *Suppléans.*
 132ddf65a414,,528.14.1,B-TITLE,### *Procureur impérial.*
 38275716502b,,528.16.1,B-TITLE,"### *Premier substitut, spécialement chargé de la police correctionnelle.*"
 1f0a1ce4c631~2,,529.4.1,B-TITLE,### *Substituts.*
 5af58e43b0ff,,529.6.1,B-TITLE,"### *Magistrats de sûreté substituts du procureur général impérial près la cour criminelle, établis par la loi du 7 pluviose an 9.*"
-be33c508ca0d,,529.8.1,B-TITLE,"### *Substituts du procureur impérial près les directeurs du jury, au Palais de Justice, bâtimens de la police correctionnelle.*"
+be33c508ca0d,,529.8.1,B-TITLE,"#### *Substituts du procureur impérial près les directeurs du jury, au Palais de Justice, bâtimens de la police correctionnelle.*"
 8800f774f3b9,,529.10.1,B-TITLE,#### *Première division.*
+74c93df006e2,,529.12.1,OUT OF SCOPE,*Noms des sections et des cantons.*
+d500cfc28cab,,529.14.1,OUT OF SCOPE,*Cantons.*
 2b2fa287d67f,,529.15.1,B-TITLE,#### *Deuxième division.*
+74c93df006e2~2,,529.17.1,OUT OF SCOPE,*Noms des sections et des cantons.*
+d500cfc28cab~2,,529.19.1,OUT OF SCOPE,*Cantons.*
 2c36f5b2fcbe,,529.20.1,B-TITLE,#### *Troisième division.*
+4a434ea056a8,,529.22.1,OUT OF SCOPE,*Noms des sections.*
 3c6d4de7c578,,530.3.1,B-TITLE,#### *Quatrième division.*
+74c93df006e2~3,,530.5.1,OUT OF SCOPE,*Noms des sections et des cantons.*
+aee6eeaf96eb,,530.6.1,OUT OF SCOPE,Popincourt.
+56cd46100c61,,530.6.2,OUT OF SCOPE,Montreuil.
+6b5959a74a99,,530.6.3,OUT OF SCOPE,Quinze Vingts.
 42eb7beceb32,,530.8.1,B-TITLE,#### *Cinquième division.*
+6e613dacc060,,530.10.1,OUT OF SCOPE,*Noms des Sections et des Cantons.*
 4fb0ed247572,,530.13.1,B-TITLE,#### *Sixième division.*
+4a434ea056a8~2,,530.15.1,OUT OF SCOPE,*Noms des sections.*
+4cfd99ab600a,,530.17.1,OUT OF SCOPE,Pont-Neuf.
+4e0cb07282de,,530.17.2,OUT OF SCOPE,Théâtre Français.
 559d707e5884~2,,530.18.1,B-TITLE,### *Greffier en chef.*
-58555fb59814,,530.20.1,B-TITLE,### *Greffiers plumeufs.*
+58555fb59814,,530.20.1,B-TITLE,### *Greffiers plumitifs.*
 ad68f6453415,,530.24.1,B-TITLE,### *Commis-greffier pour la recette des dépôts de police correctionnelle et du jury d'accusation.*
 5f3c1e8f46d7,,530.26.1,B-TITLE,### *Commis-greffiers près les directeurs du jury d'accusation.*
 ea159cb38df6,,531.4.1,B-TITLE,### *Secrétaire du Parquet pour les affaires civiles.*
@@ -503,10 +603,11 @@ b54ba2d53cae,,531.11.1,B-TITLE,#### *Sections de la police correctionnelle.*
 cc6978695158~3,,531.15.1,B-TITLE,### *Concierge.*
 140b0179a09b,,532.3.1,B-TITLE,### *Défenseurs avoués près le tribunal de première instance.*
 dcb778159ee8,,535.5.1,B-TITLE,"### *Défenseurs-avoués près la cour criminelle, ayant le droit de postuler au tribunal de première instance.*"
-db64af8a2671,,535.8.1,B-TITLE,## CHAMBRE DES AVOUÉS
-38ec27dd7ae0,,535.14.1,B-TITLE,### *Notaire de la compagnie.*
-cc41dff8f5c2,,535.16.1,B-TITLE,### *Clerc de la chambre.*
-cc6978695158~4,,535.18.1,B-TITLE,### *Concierge.*
+db64af8a2671,,535.8.1,B-TITLE,### CHAMBRE DES AVOUÉS
+38ec27dd7ae0,,535.14.1,B-TITLE,#### *Notaire de la compagnie.*
+cc41dff8f5c2,,535.16.1,B-TITLE,#### *Clerc de la chambre.*
+cc6978695158~4,,535.18.1,B-TITLE,#### *Concierge.*
+2ee377af95c7,,535.19.1,B-ENTRY,"Fessin fils, au Palais de Justice."
 6f4716c348ba,,536.3.1,B-TITLE,## TRIBUNAL DE COMMERCE.
 924ed751fc48~2,,536.5.1,B-TITLE,### *Président.*
 5cd42a899ba5~6,,536.7.1,B-TITLE,### *Juges.*
@@ -516,7 +617,6 @@ cc6978695158~4,,535.18.1,B-TITLE,### *Concierge.*
 4a6561407938~3,,536.15.1,B-TITLE,### *Huissiers-audienciers.*
 d14d590fb845,,536.17.1,B-TITLE,### *Défenseurs officieux.*
 5d48e495476c,,537.6.1,B-TITLE,### *Officiers-gardes du commerce enregistrés au tribunal.*
-2cf16bc49de4,,537.9.1,B-TITLE,"## CONSEIL DES PRISES MARITIMES,"
 924ed751fc48~3,,537.18.1,B-TITLE,### *Président.*
 5b23cb35b423,,537.20.1,B-TITLE,### *Membres du conseil.*
 5a53054df6dc,,538.4.1,B-TITLE,### *Procureur général imperial.*
@@ -524,14 +624,16 @@ d14d590fb845,,536.17.1,B-TITLE,### *Défenseurs officieux.*
 c7cb431a8635,,538.8.1,B-TITLE,### *Huissiers près le conseil.*
 ea70bc997168,,538.11.1,B-TITLE,### *Interprètes.*
 a57efb5bf260,,538.14.1,B-TITLE,## HUISSIERS
-a1eee7d790c4,,538.15.1,I-TITLE,"*Du Tribunal de première instance, exploitant aussi près les autres tribunaux du département de la Seine.*"
-72e304e40f07,,542.4.1,B-TITLE,## CHAMBRE DE POLICE ET DE DISCIPLINE.
-7b10e26273bf,,542.8.1,B-TITLE,### Concierge.
-2b4ab6aeaa94,,542.10.1,B-TITLE,## NOTAIRES.
+59bdff46a0c6~2,,539.2.1,OUT OF SCOPE,*Huissiers du Tribunal de première instance.*
+72e304e40f07,,542.4.1,B-TITLE,### CHAMBRE DE POLICE ET DE DISCIPLINE.
+7b10e26273bf,,542.8.1,B-TITLE,#### Concierge.
+fae6332452f5,,542.9.1,B-ENTRY,"Lessoré, audit bureau."
+2b4ab6aeaa94,,542.10.1,B-TITLE,# NOTAIRES.
 d7091d6d1ad0,,544.4.1,B-TITLE,# DEPARTEMENT DE LA SEINE.
+c78a4ba33662,,544.5.2,OUT OF SCOPE,L'arrondissement de *Paris* est divisé en douze mairies.
 d24cb3fa55ce,,544.5.3,OUT OF SCOPE,"Celui de *S. Denis* est composé des cantons de S. Denis, Nanterre, Neuilly, Pantin."
 e35780652c64,,544.5.4,OUT OF SCOPE,"Et celui de *Sceaux*, des cantons de Charenton-le-Pont, Sceaux, Villejuif, Vincennes."
-5799dc8b3711,,544.6.1,B-TITLE,## P R E F E C T U R E
+5799dc8b3711,,544.6.1,B-TITLE,## PREFECTURE
 f9c5eea27308,,544.7.1,I-TITLE,DU DÉPARTEMENT DE LA SEINE.
 6b008b778a18,,544.8.1,I-TITLE,*Place de l'Hôtel-de-Ville (1).*
 7668bf5cfc58,,545.3.1,B-TITLE,### *Conseil de préfecture.*
@@ -541,29 +643,35 @@ c6914782ce49,,545.12.1,B-TITLE,### *Notaires de la préfecture.*
 cab7d7b757d1,,545.14.1,B-TITLE,### *Secrétariat.*
 24245350433e,,545.16.1,B-TITLE,### *Archivistes.*
 60064e7d3cea~3,,545.20.1,B-TITLE,### PREMIÈRE DIVISION.
+24cfccc1d0ac,,545.21.1,I-TITLE,*Administration générale.*
 9d4399a82bf2,,545.24.1,B-TITLE,"#### *Direction administrative de l'instruction publique, secours, hôpitaux et prisons.*"
 0439c88999a3,,546.4.1,B-TITLE,### DEUXIEME DIVISION.
+f67dc0fda8fb,,546.5.1,I-TITLE,*Travaux publics.*
 fae6b19080f3,,546.7.1,B-TITLE,### TROISIEME DIVISION.
+d5c90ae58660,,546.8.1,I-TITLE,*Contributions.*
 ec9e1d8af678,,546.10.1,B-TITLE,### QUATRIEME DIVISION.
+e1a9ffe59b0c,,546.11.1,I-TITLE,*Domaines nationaux et liquidation.*
 555c739c25c8,,546.13.1,B-TITLE,#### *Section des domaines nationaux.*
 2f520d5428ac,,546.15.1,B-TITLE,"#### *Archives des domaines nationaux, hotel de Ville.*"
-bcc205a53dbd,,546.17.1,B-TITLE,#### *Commissaire général aux successions.*
-02362738d9d0,,546.19.1,B-TITLE,#### *Commissaires aux scellés et inventaires.*
-4d3b4a986216,,546.21.1,B-TITLE,#### *Commissaires-priseurs-vendeurs attachés à la préfecture et à la régie des domaines.*
-d8184b3d4c56,,547.3.1,B-TITLE,## CHAMBRE DE COMMERCE DE PARIS.
-a5aaad749c56,,547.7.1,B-TITLE,### *Membres composant la chambre.*
-42e01612bcea,,547.10.1,B-TITLE,"### *Secrétariat de la chambre, à la Préfecture.*"
-483add746a74,,547.12.1,B-TITLE,## ADMINISTRATION
+bcc205a53dbd,,546.17.1,B-TITLE,### *Commissaire général aux successions.*
+02362738d9d0,,546.19.1,B-TITLE,### *Commissaires aux scellés et inventaires.*
+4d3b4a986216,,546.21.1,B-TITLE,### *Commissaires-priseurs-vendeurs attachés à la préfecture et à la régie des domaines.*
 c8d8d910c0a6,,547.12.2,I-TITLE,DES HOSPICES CIVILS DE PARIS.
-6da275d52d84,,547.16.1,B-TITLE,### *Conseil général d'administration*
 2ec2cf9ee328~4,,548.4.1,B-TITLE,### *Secrétaire général.*
 5deea1afe17e,,548.7.1,B-TITLE,"### *Commission administrative, composée de cinq membres.*"
 c3374fa6fc2d,,548.9.1,B-TITLE,### *Agence des secours.*
 585c15651960,,548.11.1,B-TITLE,### *Direction des nourrices.*
 f2a6fefd02b9,,548.13.1,B-TITLE,## MONT-DE-PIÉTÉ. — *Rue des Blancs-Manteaux.*
 85fb338a2cfd,,548.14.1,B-TITLE,### *Conseil d'administration.*
-a0e19fdf45d8,,548.24.1,OUT OF SCOPE,} *Membres du conseil d'administration des hospices et secours.*
-866f743e7800,,548.25.1,OUT OF SCOPE,} *Membres du conseil d'administration pour les actionnaires.*
+43a0785fd10e,,548.17.1,B-ENTRY,Fieffé. } *Membres du conseil d'administration des hospices et secours.*
+72a129bd75a0,,548.18.1,SUB-ENTRY,Pastoret. }
+ed5577a9212d,,548.19.1,SUB-ENTRY,Richard d'Aubigny. }
+4d05d4a86769,,548.20.1,SUB-ENTRY,Thouret. }
+15fa8705eb43~2,,548.21.1,B-ENTRY,Doyen. } *Membres du conseil d'administration pour les actionnaires.*
+34d83f5aef5d,,548.22.1,SUB-ENTRY,Fulchiron }
+fd5c00751b2c,,548.23.1,SUB-ENTRY,Micoud. }
+a0e19fdf45d8,,548.24.1,SUPPRIMÉE,} *Membres du conseil d'administration des hospices et secours.*
+866f743e7800,,548.25.1,SUPPRIMÉE,} *Membres du conseil d'administration pour les actionnaires.*
 fb0abd1c4107,,548.27.1,B-TITLE,"## COMMISSION DES CONTRIBUTIONS,"
 5623970b73d5,,549.4.1,B-TITLE,### *Commissaires.*
 be72000ad608~2,,549.8.1,B-TITLE,### PREMIERE DIVISION.
@@ -575,20 +683,12 @@ be72000ad608~3,,549.21.1,B-TITLE,### PREMIERE DIVISION.
 0439c88999a3~3,,549.24.1,B-TITLE,### DEUXIEME DIVISION.
 fae6b19080f3~2,,549.27.1,B-TITLE,### TROISIEME DIVISION.
 4c46082b673e,,549.30.1,B-TITLE,### *Inspecteurs.*
-8311092e3f94,,550.4.1,B-TITLE,### *Contrôleurs des contributions.*
-2d8cea010bf9,,550.7.1,OUT OF SCOPE,"Ils sont au nombre de vingt-quatre, pour les douze arrondissemens de Paris, et deux pour les arrondissemens ruraux."
-6596dee61199~2,,551.3.1,OUT OF SCOPE,Arrond. et Divisions.
-0f800a0d543e,,551.4.1,B-TITLE,"### *Receveur général du département de la Seine et Receveurs particuliers—percepteurs des Contributions foncière, mobiliare somptuaire, des portes et fenêtres et patentes de la ville de Paris.*"
+02b784f41f27,,550.10.1,OUT OF SCOPE,Noms et demeures.
+0f800a0d543e,,551.4.1,B-TITLE,"## *Receveur général du département de la Seine et Receveurs particuliers—percepteurs des Contributions foncière, mobiliare somptuaire, des portes et fenêtres et patentes de la ville de Paris.*"
 5080b83e21ff,,552.4.1,B-TITLE,## SOUS-PREFECTURE DE S.-DENIS.
-1345a8a40689,,552.7.1,B-TITLE,### *Justices de paix de l'arrondissement de S. Denis.*
-a5c4bc7a1829,,552.19.1,B-TITLE,## SOUS-PREFECTURE DE SCEAUX.
-b2e1eb0a8375,,552.22.1,B-TITLE,### *Justice de paix de l'arrondissement de Sceaux.*
-c2c28e7a3171,,553.3.4,OUT OF SCOPE,"Audiences, les mardis à onze heures."
-61c1613b2467,,553.3.9,OUT OF SCOPE,"Audiences, les 5, 15 et 25 de chaque mois, à dix heures du matin."
-46588a977f42,,553.3.14,OUT OF SCOPE,"Audiences, les samedis à dix heures."
-8df085ce0dc7,,553.4.1,B-TITLE,## PREFECTURE DE POLICE.
+8df085ce0dc7,,553.4.1,B-TITLE,# PREFECTURE DE POLICE.
 1fc9f709dbe2,,553.5.1,I-TITLE,*Quai des Orfèvres.*
-251260236fd7,,553.7.1,B-TITLE,### SECRETARIAT.
-2bd7eb16df85,,553.8.7,B-TITLE,#### *Première Division.*
-93c6d02a8d9a,,553.8.11,B-TITLE,#### *Deuxième Division.*
-2b56d7c5157a,,553.8.15,B-TITLE,#### *Troisième Division.*
+251260236fd7,,553.7.1,B-TITLE,## SECRETARIAT.
+2bd7eb16df85,,553.8.7,B-TITLE,## *Première Division.*
+93c6d02a8d9a,,553.8.11,B-TITLE,## *Deuxième Division.*
+2b56d7c5157a,,553.8.15,B-TITLE,## *Troisième Division.*
