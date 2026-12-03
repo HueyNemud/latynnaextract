@@ -1,0 +1,235 @@
+uuid,uid,tagged_text,parent_uuid
+4fca75fe-a7a3-50b8-ab59-656967044512,473.13.5,<SUBJ>D'Aligre</SUBJ>.,be2fad29-5a55-574d-8e89-1a0571805963
+ce4e8c65-9eed-52a6-bc2d-bd158103d37e,473.13.7,<SUBJ>Petit</SUBJ>.,be2fad29-5a55-574d-8e89-1a0571805963
+6c510f39-ad60-5150-9234-e9a6f67e74c5,473.13.11,<SUBJ>Micon</SUBJ>.,be2fad29-5a55-574d-8e89-1a0571805963
+1d3a3b8c-d951-5bb9-8c33-d90db74f0eb7,474.6.1,"<DESC>*Premier bureau.* Ordre général.</DESC> — <SUBJ>Bouhin</SUBJ>, <DESC>*chef*</DESC>.",02168939-3657-52e2-ab51-2304b934fb43
+ef82b708-3c5e-56f7-b651-812a133d0320,474.6.2,"<DESC>*Second bureau.* Comptabilité.</DESC> — <SUBJ>Alexandre</SUBJ>, <DESC>*chef*</DESC>.",02168939-3657-52e2-ab51-2304b934fb43
+70de98e0-d15d-5f30-973c-5ac53afdca8b,474.6.3,"<DESC>*Troisième bureau.* Statistique.</DESC> — <SUBJ>Delaveaux</SUBJ>, <DESC>*rédacteur*</DESC>.",02168939-3657-52e2-ab51-2304b934fb43
+448a2a91-c4a5-5ea0-9cb3-2adab9d04a24,474.8.1,"<DESC>*De la Préfecture*</DESC>, <SUBJ>Marquis</SUBJ>.",c0b5a584-6d66-5ee0-9cce-d2da5000cf9b
+74f9ca12-afa3-5a4d-917e-9c09e78b0e3e,"474.9.1,474.9.2","<DESC>*De l'Etat civil*</DESC>, { <SUBJ>Roure</SUBJ>, <ADDR>à la ci-devant Maison commune</ADDR> <DESC>pour les actes antérieurs à la formation des douze Mairies.</DESC>
+{ <SUBJ>Benoist</SUBJ>, <ADDR>au Palais de Justice</ADDR>, <DESC>pour les actes depuis la formation des Mairies.</DESC>",c0b5a584-6d66-5ee0-9cce-d2da5000cf9b
+8fb0895c-b469-5cee-9d07-2d9b8b3f78e4,474.13.1,"<DESC>*Ier. bureau.* Etat civil et politique.</DESC> — <SUBJ>Regley</SUBJ>, <DESC>*chef*</DESC>.",78349b04-f7de-5dd4-8f97-7e47ec3d4c9a
+9a967e9f-7e9c-56dd-a05d-dd3a1ff4678b,474.13.2,<DESC>*IIe. bureau.* Régime départemental et municipal.</DESC> — <SUBJ>Bourcey</SUBJ>.,78349b04-f7de-5dd4-8f97-7e47ec3d4c9a
+3d328ea8-59df-5b08-8cd2-f9aac5cb6d4d,474.13.3,"<DESC>*IIIe. bureau.* Instruction publique, commerce et arts.</DESC> — <SUBJ>Petitot</SUBJ>.",78349b04-f7de-5dd4-8f97-7e47ec3d4c9a
+5fe43feb-af15-5ef3-bd7b-e127facf6cad,474.13.4,"<DESC>*IVe. bureau.* Institutions militaires.</DESC> — <SUBJ>Delaveaux</SUBJ>, <DESC>*chef*</DESC>.",78349b04-f7de-5dd4-8f97-7e47ec3d4c9a
+29caa9cd-e73c-5411-98c1-024f477571e5,474.13.5,"<DESC>*Ve. bureau.* Secours et prisons.</DESC> — <SUBJ>Desfaucherets</SUBJ>, <DESC>*directeur*</DESC>.",78349b04-f7de-5dd4-8f97-7e47ec3d4c9a
+13ef7d5f-e1c9-568c-8956-dbf21e8f5120,474.17.1,"<DESC>*Ier. bureau.* Architecture.</DESC> — <SUBJ>Fromentin</SUBJ>, <DESC>*chef*</DESC>.",9d5ee318-4d5b-5cbc-a0de-4fd8fbe6a884
+589ac3e3-af8b-5712-8087-c6f22f8b8c42,474.17.2,"<DESC>*IIe. bureau.* Ponts et chaussées.</DESC> — <SUBJ>Navarre</SUBJ>, <DESC>*chef*</DESC>.",9d5ee318-4d5b-5cbc-a0de-4fd8fbe6a884
+939f131e-e898-5dff-ae69-485c785b7abc,474.21.1,"<DESC>*Ier. bureau.* Administr. gén. des contrib. directes.</DESC> — <SUBJ>Margotet</SUBJ>, <DESC>*chef*</DESC>.",c7578b75-f955-5018-8cfa-96605fe44881
+da47f7b4-8136-555e-85f1-172d880b1a37,474.21.2,<DESC>*IIe. bureau.* Recouvrement des contrib. de Paris.</DESC> — <SUBJ>Chabeuf</SUBJ>.,c7578b75-f955-5018-8cfa-96605fe44881
+d1995935-536d-5071-9374-055db3b50387,474.21.3,"<DESC>*IIIe. bureau.* Contentieux des contributions directes.</DESC> — <SUBJ>Brou</SUBJ>, <DESC>*chef*</DESC>.",c7578b75-f955-5018-8cfa-96605fe44881
+7258c44b-83d4-5b6b-a507-2065fa465853,474.21.4,"<DESC>*IVe. bureau.* Contributions indirectes.</DESC> — <SUBJ>Martin</SUBJ>, <DESC>*chef*</DESC>.",c7578b75-f955-5018-8cfa-96605fe44881
+56bdd38d-b094-54d6-aacb-c61a0ea38269,475.4.1,"<DESC>*Premier bureau. Immobilier.</DESC> — <SUBJ>Mayr</SUBJ>, <DESC>chef.*</DESC>",769d4c94-674e-5cb5-877d-ed383d538264
+c8167bfc-4aa2-58c5-b68f-3996f5dd943a,"475.5.1,475.6.1","<DESC>*Deuxième bureau.</DESC> — <SUBJ>Devaupré</SUBJ>, <DESC>chef.* Mobilier, partage des présuccessions d'ascendants d'émigrés et des successions indivises, unions des créances d'émigrés.</DESC>",769d4c94-674e-5cb5-877d-ed383d538264
+17425c27-dd8c-5ac4-993f-190b232d229d,475.7.1,"<DESC>*Troisième bureau. Personnel des émigrés.</DESC> — <SUBJ>Lenfant</SUBJ>, <DESC>chef.*</DESC>",769d4c94-674e-5cb5-877d-ed383d538264
+49d91f93-5cdc-55f5-a77d-da3acd9f1087,475.28.1,"<SUBJ>Trochot</SUBJ>, <DESC>Préfet, *président perpétuel*</DESC>.",7875a319-8c17-572f-af21-58250219b0be
+50d19184-3353-5da7-b7a2-00173e8d35b8,475.31.1,"<SUBJ>Damus</SUBJ>, <ADDR>aux archives nationales, Palais du Corps Législatif.</ADDR>",7875a319-8c17-572f-af21-58250219b0be
+3248c54e-201b-5f2a-a84f-683b2d36a13b,475.33.1,"<SUBJ>Debelloy</SUBJ>, <DESC>cardinal archevêque de Paris.</DESC>",7875a319-8c17-572f-af21-58250219b0be
+4401e1c0-cf18-5a67-a0fa-f7cb715e9186,476.5.1,"<SUBJ>Maison</SUBJ>, <ADDR>à la raffinerie de l'Unité, ci-devant Abbaye S. Germain.</ADDR>",0d0253fa-0773-5389-8316-b7fff766a917
+997d4e4c-ac71-5fba-a951-ac2b4da5640d,476.15.1,<SUBJ>Bros</SUBJ>.,b3847039-8e8e-5e6e-83a8-dac63a85213a
+ad46c6db-e4be-5005-8767-94989edf9e2b,476.16.2,<SUBJ>Viger-Jolival</SUBJ>.,b3847039-8e8e-5e6e-83a8-dac63a85213a
+42de43eb-e13d-564b-9869-d78a67bca61b,"478.11.1,478.11.2,478.11.3,478.11.4","<DESC>1er</DESC> { <DESC>Tuileries.</DESC> } <SUBJ>Cuynet</SUBJ>, <ADDR>R. Helvétius, 699. — B. des M.</ADDR>
+{ <DESC>Champs-Elysées.</DESC> }
+{ <DESC>Place Vendôme.</DESC> } <SUBJ>Benard</SUBJ>, <ADDR>R. des Lions S. Paul, 21.</ADDR>
+{ <DESC>Roule.</DESC> }",942c56db-0870-5582-8f57-bc40b5307d5e
+47802d98-f942-5750-a190-070cee8dbffa,"478.11.5,478.11.6,478.11.7,478.11.8","<DESC>2e.</DESC> { <DESC>Lepelletier.</DESC> } <SUBJ>Charles</SUBJ>, <ADDR>R. Helvétius, 676. — Lepel.</ADDR>
+{ <DESC>Mont Blanc.</DESC> }
+{ <DESC>Faubourg Montmartre.</DESC> } <SUBJ>Hoche</SUBJ>, <ADDR>Cloître S. Opportune, 132.</ADDR>
+{ <DESC>Butte des Moulins.</DESC> }",942c56db-0870-5582-8f57-bc40b5307d5e
+c911b568-dbd5-507f-a36a-747211549be1,"478.11.9,478.11.10,478.11.11,478.11.12","<DESC>3e.</DESC> { <DESC>Brutus.</DESC> } <SUBJ>Levillain jeune</SUBJ>, <ADDR>R. Pavée Bon Conseil, 12.</ADDR>
+{ <DESC>Mail.</DESC> } <SUBJ>Barat</SUBJ>, <ADDR>Q. des Ormes, 53.</ADDR>
+{ <DESC>Contrat Social.</DESC> } <SUBJ>Lavollée</SUBJ>, <ADDR>R. Pot de Fer, 943.</ADDR>
+{ <DESC>Poissonnière.</DESC> } <SUBJ>Cuynet</SUBJ>, <ADDR>R. Helvétius, 699. — B. des M.</ADDR>",942c56db-0870-5582-8f57-bc40b5307d5e
+1b9a4ea1-ab81-5735-b277-63ec453825f8,"478.11.13,478.11.14,478.11.15,478.11.16","<DESC>4e.</DESC> { <DESC>Halle au Bled.</DESC> } <SUBJ>Sandrier</SUBJ>, <ADDR>R. du Monceau S. Gervais, 2.</ADDR>
+{ <DESC>Gardes Françaises.</DESC> }
+{ <DESC>Muséum.</DESC> } <SUBJ>Voyenne</SUBJ>, <ADDR>R. de Cléry, 257.</ADDR>
+{ <DESC>Marchés.</DESC> }",942c56db-0870-5582-8f57-bc40b5307d5e
+c95681f3-f3e3-5a25-9628-c8b4412c3f7e,"478.11.17,478.11.18,478.11.19,478.11.20","<DESC>5e.</DESC> { <DESC>Bonne Nouvelle.</DESC> } <SUBJ>Modérat</SUBJ>, <ADDR>R. Mandar, 12.</ADDR>
+{ <DESC>Bondy.</DESC> }
+{ <DESC>Bon Conseil.</DESC> } <SUBJ>Champagne</SUBJ>, <ADDR>R. de la Loi, 255—66.</ADDR>
+{ <DESC>Nord.</DESC> }",942c56db-0870-5582-8f57-bc40b5307d5e
+938f9ad6-eeab-5973-9b4f-d43488bb21bc,"478.11.21,478.11.22,478.11.23,478.11.24","<DESC>6e.</DESC> { <DESC>Gravilliers.</DESC> } <SUBJ>Filleul</SUBJ>, <ADDR>R. Favart, 419. — Lepel.</ADDR>
+{ <DESC>Temple.</DESC> } <SUBJ>Lavollée</SUBJ>, <ADDR>R. Pot de Fer, 943.</ADDR>
+{ <DESC>Lombards.</DESC> } <SUBJ>Barat</SUBJ>, <ADDR>Q. des Ormes, 53.</ADDR>
+{ <DESC>Amis de la Patrie.</DESC> } <SUBJ>Levillain jeune</SUBJ>, <ADDR>R. Pavée Bon Conseil, 12.</ADDR>",942c56db-0870-5582-8f57-bc40b5307d5e
+11354821-1aee-520c-a59d-4d8fd680b903,"478.11.25,478.11.26,478.11.27,478.11.28","<DESC>7e.</DESC> { <DESC>Réunion.</DESC> } <SUBJ>Lemoine</SUBJ>, <ADDR>R. des Rosiers, 9. — D. de l'H.</ADDR>
+{ <DESC>Droits de l'Homme.</DESC> }
+{ <DESC>Arcis.</DESC> } <SUBJ>Navet</SUBJ>, <ADDR>R. Ste. Avoie, 29.</ADDR>
+{ <DESC>Homme Armé.</DESC> }",942c56db-0870-5582-8f57-bc40b5307d5e
+1940a962-314f-5679-bdb5-34710f749c6c,"478.11.29,478.11.30,478.11.31,478.11.32","<DESC>8e.</DESC> { <DESC>Quinze-Vingts.</DESC> } <SUBJ>Munier</SUBJ>, <ADDR>R. Amelot, 34. — Popincourt.</ADDR>
+{ <DESC>Popincourt.</DESC> }
+{ <DESC>Indivisibilité.</DESC> } <SUBJ>Feuchere</SUBJ>, <ADDR>R. Culture Ste. Catherine.</ADDR>
+{ <DESC>Montreuil.</DESC> }",942c56db-0870-5582-8f57-bc40b5307d5e
+3be1324b-f84f-5e9f-b164-9ee4b6ee616a,"479.4.1,479.4.2,479.4.3,479.4.4","<DESC>9e.</DESC> { <DESC>Fidélité.</DESC> <SUBJ>Despechbach</SUBJ>, <ADDR>R. de la Monnoie. — Mus.</ADDR>
+{ <DESC>Arsenal.</DESC> } <SUBJ>Quesnay</SUBJ>, <ADDR>R. Cit-le-Cœur, 18.</ADDR>
+{ <DESC>Cité.</DESC> }
+{ <DESC>Fraternité.</DESC> <SUBJ>Gardin</SUBJ>, <ADDR>R. de la Tabletterie, 106.</ADDR>",942c56db-0870-5582-8f57-bc40b5307d5e
+55d55695-e467-5dd3-b7bf-4e7b6a939c70,"479.4.5,479.4.6,479.4.7,479.4.8","<DESC>10e.</DESC> { <DESC>Fontaine de Grenelle.</DESC> <SUBJ>Bouchenel</SUBJ>, <ADDR>R. Chabannais, 662.</ADDR>
+{ <DESC>Ouest.</DESC> } <SUBJ>Mathis</SUBJ>, <ADDR>Cour de l'Abbaye S. Germain des Prés, 1059.</ADDR>
+{ <DESC>Invalides.</DESC> }
+{ <DESC>Unité.</DESC> <SUBJ>Gardin</SUBJ>, <ADDR>R. de la Tabletterie, 106.</ADDR>",942c56db-0870-5582-8f57-bc40b5307d5e
+8a5c5ff1-9cd6-56e0-a7d9-2f164c9fcbf7,"479.4.9,479.4.10,479.4.11,479.4.12","<DESC>11e.</DESC> { <DESC>Théâtre Français.</DESC> <SUBJ>Despechbach</SUBJ>, <ADDR>R. de la Monnoie. — Mus.</ADDR>
+{ <DESC>Thermes.</DESC> <SUBJ>Bouchenel</SUBJ>, <ADDR>R. Chabannais, 662.</ADDR>
+{ <DESC>Luxembourg.</DESC> } <SUBJ>Pihet</SUBJ>, <ADDR>R. du Four S. Germain, 181.</ADDR>
+{ <DESC>Pont Neuf.</DESC> }",942c56db-0870-5582-8f57-bc40b5307d5e
+94d91e8c-0b4c-5618-903c-48d558fc008b,"479.4.13,479.4.14,479.4.15,479.4.16","<DESC>12e.</DESC> { <DESC>Panthéon.</DESC> } <SUBJ>Messieux</SUBJ>, <ADDR>R. des Francs Bourgeois, 785.</ADDR>
+{ <DESC>Finistère.</DESC> }
+{ <DESC>Jardin des Plantes.</DESC> } <SUBJ>Renandin</SUBJ>, <ADDR>place de l'Estrapade, 13.</ADDR>
+{ <DESC>Observatoire.</DESC> }",942c56db-0870-5582-8f57-bc40b5307d5e
+33ed9317-cacd-53a3-8109-c7bb4243e22b,479.10.1,"<DESC>*Ier Arrondissement.*</DESC> <SUBJ>Goetz</SUBJ>, <ADDR>R. S. Honoré, près celle de l'Echelle, 121, pour les divisions des Tuileries, Ch. Elysées, Pl. Vendôme et Roule.</ADDR>",27ebad42-9fe8-5577-aff9-1379e3f12b8c
+07b9b7df-fbd2-55a4-9f1f-b2e417fdf7fa,479.11.1,"<DESC>*IIe. Arrond.*</DESC> <SUBJ>Ledoux</SUBJ>, <ADDR>R. de la Loi, près le boulevard, 333, pour les div. Lepelletier, M. Blanc, Faub. Montmartre et Butte des Moulins.</ADDR>",27ebad42-9fe8-5577-aff9-1379e3f12b8c
+3f0f70d0-0d49-5cc9-9e42-ac2e1bb1718a,479.12.1,"<DESC>*IIIe. Arrond.*</DESC> <SUBJ>Tiron</SUBJ>, <ADDR>R. Helvétius, 679. — Lepelletier, pour les divisions de Brutus, Mail, Contrat Social et Poissonnière.</ADDR>",27ebad42-9fe8-5577-aff9-1379e3f12b8c
+70668c6a-fbd5-54c9-b15e-d2c76d39ec1a,479.13.1,"<DESC>*IVe. Arrond.*</DESC> <SUBJ>Blondel</SUBJ>, <ADDR>Cloître S. Germain l'Auxerrois, 35, pour les div. de la Halle au Bled, Gardes Françaises, Muséum et Marchés.</ADDR>",27ebad42-9fe8-5577-aff9-1379e3f12b8c
+9333a15d-6239-5d28-92ea-f162cdf591b5,479.14.1,"<DESC>*Ve. Arrond.*</DESC> <SUBJ>Vander Linden</SUBJ>, <ADDR>R. des Deux Portes S. Sauveur, 3, pour les div. de Bonne Nouvelle, Bondy, Bon Conseil et du Nord.</ADDR>",27ebad42-9fe8-5577-aff9-1379e3f12b8c
+56ea0450-bc5a-5f9a-a9bc-70459b9a1ad2,479.15.1,"<DESC>*VIe. Arrond.*</DESC> <SUBJ>Potier</SUBJ>, <ADDR>R. Charlot, près le boulevard, 28e, pour les div. des Gravilliers, du Temple, des Lombards et des Amis de la Patrie.</ADDR>",27ebad42-9fe8-5577-aff9-1379e3f12b8c
+e422adf2-b928-5ece-b7e3-4ce0e435c905,479.16.1,"<DESC>*VIIe. Arrond.*</DESC> <SUBJ>Delamery</SUBJ>, <ADDR>R. des Juifs, 17, pour les div. de la Réunion, des Droits de l'Homme, des Arcis et Homme Armé.</ADDR>",27ebad42-9fe8-5577-aff9-1379e3f12b8c
+f556fc55-889a-5531-8eff-24e292184399,479.17.1,"<DESC>*VIIIe. Arrond.*</DESC> <SUBJ>Ducret</SUBJ>, <ADDR>R. du Chemin Verd, Pont aux Choux, 7, pour les div. des Quinze-Vingts, Popincourt, Indivisibilité et Montreuil.</ADDR>",27ebad42-9fe8-5577-aff9-1379e3f12b8c
+697bf0e2-f67a-518a-a37c-5f6e5f9fff38,479.18.1,"<DESC>*IXe. Arrond.*</DESC> <SUBJ>Robert</SUBJ>, <ADDR>R. S. Antoine, près celle de Fourcy, 311, pour les div. de la Fidélité, Arsenal, Cité et Fraternité.</ADDR>",27ebad42-9fe8-5577-aff9-1379e3f12b8c
+ad2572cd-b8f6-55e6-a280-e00109ff4132,479.19.1,"<DESC>*Xe. Arrond.*</DESC> <SUBJ>Dutremblay</SUBJ>, <ADDR>R. de Seine, près celle de Bussy, 1064, pour les div. de la Fontaine de Grenelle, de l'Ouest, des Invalides et Unité.</ADDR>",27ebad42-9fe8-5577-aff9-1379e3f12b8c
+45a8a9b3-7dff-5a53-8f2e-92d19273c085,480.3.1,"<DESC>XIe. Arrond.</DESC> <SUBJ>Chenié</SUBJ>, <ADDR>R. du Cherche-Midi, 275, pour les divisions du Théâtre Français, des Thermes, du Luxembourg et du Pont Neuf.</ADDR>",27ebad42-9fe8-5577-aff9-1379e3f12b8c
+3671533f-94f2-5c9a-b32c-0682ade4f5f6,480.3.2,"<DESC>XIIe. Arrond.</DESC> <SUBJ>Puissan</SUBJ>, <ADDR>Q. des Miramionnes, 275, pour les divisions du Panthéon, du Finistère, du Jardin des Plantes et Observatoire.</ADDR>",27ebad42-9fe8-5577-aff9-1379e3f12b8c
+f0777843-6930-51f4-a135-22e9eb9b67fe,"484.7.1,484.8.1","<DESC>*Greffier.*</DESC> <SUBJ>Duchauffour</SUBJ>, <ADDR>R. Bourtibourg, 31.</ADDR>",d781a7f4-1d68-567d-bf24-93c4019260bb
+faef41da-f7f3-500e-bcd2-012e617e6d96,"484.9.1,484.10.1","<DESC>*Commiss-greffier.*</DESC> <SUBJ>Auzolles</SUBJ>, <ADDR>R. Bourtibourg, 37.</ADDR>",d781a7f4-1d68-567d-bf24-93c4019260bb
+f3c05c58-b570-5655-9f9a-272d6edb6ad6,484.15.1,"*<DESC>Chef-lieu</DESC>: <ADDR>Rue d'Aguesseau, no. 1343, Division du Roule.</ADDR>*",cd328464-0ef7-55a7-9b94-ce952d5e0208
+b6bdebe0-7fb7-5c84-8fb7-8b2d5ce99746,"485.4.1,485.5.1","<DESC>*Juge de paix.*</DESC> <SUBJ>Lamaignère</SUBJ>, <ADDR>R. de la Concorde, 688.—Tuil.</ADDR>",a6e71df0-d054-5e48-ba6a-a1855e9940bd
+aba78439-4f43-59da-960a-5ab6f88bfaec,"485.6.1,485.7.1","<DESC>*Greffier.*</DESC> <SUBJ>Eve Vandemont</SUBJ>, <ADDR>même demeure.</ADDR>",a6e71df0-d054-5e48-ba6a-a1855e9940bd
+a6ad2226-e36c-5c24-ab97-94998b3d9ecd,"485.8.1,485.9.1","<DESC>*Huissier.*</DESC> <SUBJ>Masson père</SUBJ>, <ADDR>même demeure.</ADDR>",a6e71df0-d054-5e48-ba6a-a1855e9940bd
+46a86630-7dcb-570a-993c-3983db16d7bd,485.10.1,"<SUBJ>Poltré</SUBJ>, <ADDR>Petite, R. S. Louis, 537.—Tuileries.</ADDR>",a6e71df0-d054-5e48-ba6a-a1855e9940bd
+f819d818-576f-5e68-abba-9f5ae1eb849a,"485.18.1,485.19.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Chazor</SUBJ>, <ADDR>R. de Malte.</ADDR>",dccce215-70e2-59ef-a074-0b3d48d8a0e9
+e055c059-d63e-5ebf-b5ec-2fb55a261169,"485.25.1,485.26.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Fonrainé</SUBJ>, <ADDR>R. du Faub. du Roule, en face de l'Eglise, 766.—Roule.</ADDR>",67877976-08ac-5343-92cd-f34658d7a9a0
+9789bcdb-3cb2-5e08-8783-0204d0b49996,"486.6.1,486.7.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Renault</SUBJ>, <ADDR>R. du Faub. du Roule, vis-à-vis l'hospice Banjon.</ADDR>",0d0e99b7-e686-5e9b-be7f-2e97ddb51d59
+d50005c2-f270-5595-beab-fc565c66afff,"486.13.1,486.14.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Alletz</SUBJ>, <ADDR>R. Basse du Rempart, au coin de celle Caumartin. — Mont Bl.</ADDR>",61347412-f65f-5939-af0c-5068f0c9aff4
+3dbd6fa4-94bf-5dd4-89b4-579ff78f993d,487.5.1,"*<DESC>Chef-lieu</DESC> : <ADDR>R. d'Antin, no. 926, Div. Lepelletier.</ADDR>*",37ba938b-c8ed-5930-beae-b99e3fd8f300
+9e2712e4-c3f6-511a-bdaf-4f94410e467c,"487.8.1,487.9.1","<DESC>*Juge de paix.*</DESC> <SUBJ>Delorme</SUBJ>, <ADDR>R. Feydeau, 22.—Lepelletier.</ADDR>",7dac1467-8653-57bd-baaf-6f17f91436c8
+4d1152e8-ec87-55ba-a02d-dcdcfaab7087,"487.10.1,487.11.1","<DESC>*Greffier.*</DESC> <SUBJ>Patent</SUBJ>, <ADDR>R. de Ménars, 9.</ADDR>",7dac1467-8653-57bd-baaf-6f17f91436c8
+1c80a776-db82-5723-bc5b-cb33d624c0dd,"487.12.1,487.13.1","<DESC>*Huissier.*</DESC> <SUBJ>Miller</SUBJ>, <ADDR>Place des Jacobins.</ADDR>",7dac1467-8653-57bd-baaf-6f17f91436c8
+6e127f2b-d622-5392-b90e-111664d1cf23,"487.19.1,487.20.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Comminge</SUBJ>, <ADDR>R. Villedot, 13.</ADDR>",26b4e287-3cea-5ab7-8336-56a60eca551b
+20157c88-8144-5a97-a1f9-17844b6d558e,"488.5.1,488.6.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Meunier</SUBJ>, <ADDR>R. de Grétry, en face celle de Marivaux, 440.</ADDR>",66458fd3-4bb8-5d77-8f5a-e1ca73ffd3c7
+62b65a11-045c-56df-93bc-f9cbfcd89b41,"488.12.1,488.13.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Beffara</SUBJ>, <ADDR>R. S. Lazare, 120.</ADDR>",6c88f7a4-1885-55f2-a6c0-ccd4bc2c8bb2
+6cc20ed4-7411-592c-b882-f71a61d4f0e9,"489.5.1,489.6.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Saudras</SUBJ>, <ADDR>R. du Faub. Montmartre, près celle Richer, 909.</ADDR>",c8ab9a14-e355-59db-b7bd-afa34267422e
+7c3d29dd-01e7-5aad-87d9-6a14b1b9ee77,489.13.1,*<DESC>Chef-lieu</DESC>: <ADDR>Aux Petits Pères de la Place des Victoires.</ADDR>*,54549599-b91a-53c3-9c01-4ea6c1de2916
+e3b43692-0799-5eed-b2aa-d56c7821b985,"489.16.1,489.17.1","<DESC>*Juge de paix*</DESC> <SUBJ>Véron</SUBJ>, <ADDR>R. Neuve S. Eustache, 39. — Brutus.</ADDR>",c3bf0e64-b4ac-546c-b136-308c864973cb
+fa7d2b78-59c6-5007-b248-16eb87733466,"489.18.1,489.19.1","<DESC>*Greffier.*</DESC> <SUBJ>Champagne</SUBJ>, <ADDR>R. du Bout du Monde, 142.</ADDR>",c3bf0e64-b4ac-546c-b136-308c864973cb
+566dd6dd-47aa-50ae-9cd8-1f13a33b4324,"489.20.1,489.21.1","<DESC>*Huissiers.*</DESC> <SUBJ>Fleury</SUBJ>, <ADDR>R. Tiquetonne, 126, pour les Divisions du Mail et Contrat Social.</ADDR>",c3bf0e64-b4ac-546c-b136-308c864973cb
+b4154400-de79-5a83-be87-ee3c3d0778bd,"490.12.1,490.13.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Bauve</SUBJ>, <ADDR>R. du Faub. S. Denis, 56.</ADDR>",06a0a821-161b-5f2a-a5d3-f32eb831eb35
+a539b221-b2c4-5198-89cf-bd184c297f0e,"490.19.1,490.20.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Leroux</SUBJ>, <ADDR>R. du Petit Carreau, au coin de celle du Bout du Monde.</ADDR>",0b7d0f9f-74df-5467-b951-a24f62d13cef
+145ce769-4845-590d-99d3-a9b7ddd3fff8,"491.4.1,491.5.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Noël</SUBJ>, <ADDR>R. de la Jussienne, près l'Entré de la Cour de la Jussienne, 165, au coin de celle Montmartre. — Mail.</ADDR>",ccd909d7-636d-5263-bdd8-5bf7f162d194
+f42c5d55-5c94-5d86-9e82-b318f17c40cb,"491.11.1,491.12.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Becquet</SUBJ>, <ADDR>R. du Jour, 304, près la R. Montmartre, côté de l'Eglise Saint Eustache.</ADDR>",e6c05875-92fd-5ef8-9136-f1ac700c7f91
+d2e073e4-8f6e-516a-9fd2-4688ebbb39b6,492.5.1,"*<DESC>Chef-lieu</DESC> : <ADDR>Place du Chevalier du Guet, no. 14.</ADDR>*",890dcbed-4858-5cd2-afe3-8b54a312ca5a
+447118cc-58d2-5084-8b4d-bc0112a6e935,"492.8.1,492.9.1","<DESC>*Juge de paix.*</DESC> <SUBJ>Lesevre</SUBJ>, <ADDR>R. Bailleul, 234.</ADDR>",d6261593-8424-5cf2-9761-1ff6acc778a9
+6ae81bb8-a1c6-52b7-964c-f38ca73279e5,"492.10.1,492.11.1","<DESC>*Greffier.*</DESC> <SUBJ>Aumont</SUBJ>, <ADDR>R. des Poulies, 156. — Gardes Françaises.</ADDR>",d6261593-8424-5cf2-9761-1ff6acc778a9
+5e9f188b-9612-5a3e-a0e3-fb5b97262966,"492.12.1,492.13.1","<DESC>*Huissiers.*</DESC> <SUBJ>Tavernier</SUBJ>, <ADDR>R. de la Monnoie, 11, pour les Divisions du Muséum et des Gardes Françaises.</ADDR>",d6261593-8424-5cf2-9761-1ff6acc778a9
+498269a3-dd03-5590-8943-c0d87e7efe7d,"492.17.1,492.18.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Sauttray</SUBJ>, <ADDR>R. des Bons Enfans, 19.</ADDR>",0739f3ea-1d2f-5281-827a-c4fa623c5562
+c67c125c-743d-58da-adda-0c0a4323dc5d,"493.7.1,493.8.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Couté</SUBJ>, <ADDR>R. du Champ Fleury, au coin de la Pl. du Muséum.</ADDR>",a93c7b35-8e5f-5ecc-a3e6-f99bf73662ad
+3c0aa54e-13a4-5baa-9524-6b912768798e,"493.14.1,493.15.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Couvreur</SUBJ>, <ADDR>R. des Deux Boules Ste. Opportune, 13. Son bureau est au Château de la Samaritaine.</ADDR>",24df931b-2a6f-5f6f-89dd-dee494c6d642
+bd1b6bd8-64ff-5a62-b72a-c844d460231f,"494.6.1,494.7.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Masson</SUBJ>, <ADDR>R. de l'Aiguillerie, Cloître S. Opportune. Son bureau est à la Halle aux Draps.</ADDR>",2b661785-4e05-5b69-bb66-0252d3578a68
+30d17db5-debb-5d53-baae-dac4f6b445d5,494.14.1,"*<DESC>Chef-lieu</DESC>: <ADDR>Rue et Division de Bondy, no 30.</ADDR>*",ca5c7941-db95-557b-a25f-05b877686117
+39cf855c-52e1-55c1-9804-3346e39df61b,"495.4.1,495.5.1","<DESC>*Juge de paix.*</DESC> <SUBJ>Leblond</SUBJ>, <ADDR>R. Thévenot, 32. — Bon Conseil.</ADDR>",9d4fdeb3-b16b-58eb-988b-8204895c3fb3
+7ae1c4c0-0717-5e6f-95ea-6222f23e59df,"495.6.1,495.7.1","<DESC>*Greffier.*</DESC> <SUBJ>Cochet</SUBJ>, <ADDR>R. du Petit Carreau, 74. — Bonne Nouvelle.</ADDR>",9d4fdeb3-b16b-58eb-988b-8204895c3fb3
+2957ba9a-6517-5878-8dfe-be44c36b45cd,"495.8.1,495.9.1","<DESC>*Huissier.*</DESC> <SUBJ>Godin</SUBJ>, <ADDR>R. No. Egalité, 6. — Bonne Nouv.</ADDR>",9d4fdeb3-b16b-58eb-988b-8204895c3fb3
+9a46e153-d421-55e0-8019-621bec2aae46,"495.18.1,495.19.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Quint</SUBJ>, <ADDR>R. S. Sauveur, 39.</ADDR>",0dd95fd0-f343-5944-bbf6-de54a326309e
+f2522420-ce74-5e99-bd94-b6df443a5a40,"495.25.1,495.26.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Jacquemin</SUBJ>, <ADDR>R. S. Claude, 393.</ADDR>",b48cf6b1-50ff-556b-b038-0ee7a955d4c7
+85e31667-9bd4-5e6f-a6ac-a8662e40d38a,"496.6.1,496.7.1","<DESC>*Commissaire de Police.*</DESC> <SUBJ>Oger</SUBJ>, <ADDR>R. du Faub. S. Martin, 177.</ADDR>",485e9714-acb0-576f-b913-784ab0cca7cb
+912863be-bc8c-5513-a3a9-7768cad31897,"496.13.1,496.14.1","<DESC>*Commissaire de Police.*</DESC> <SUBJ>Vaugeois</SUBJ>, <ADDR>R. de Lancry.</ADDR>",4e2259ec-34e3-51fa-8011-5fba23929116
+9120b4f9-024a-581e-b545-9a90d002b6b3,497.5.1,"*<DESC>Chef-lieu</DESC> : <ADDR>à l'Abbaye St. Martin, Rue S. Martin, division des Gravilliers.</ADDR>*",4c3460cf-e262-576c-9219-0189cfed4063
+ae659a6b-d17b-5bc7-ab51-ed412962bacc,"497.12.1,497.13.1","<DESC>*Juge de paix.*</DESC> <SUBJ>Lamouque</SUBJ>, <ADDR>R. S. Martin, 67. — Lombards.</ADDR>",8ae9ca0d-1bde-5cce-9b60-1f8fef8f53bd
+0173b422-307d-53ff-be46-af0573b08e67,"497.14.1,497.15.1","<DESC>*Greffier.*</DESC> <SUBJ>Boucher</SUBJ>, <ADDR>R. des Cinq Diamans, 19. — Lomb.</ADDR>",8ae9ca0d-1bde-5cce-9b60-1f8fef8f53bd
+215cee3f-9844-50b9-8a71-6cd78040a8f6,"497.16.1,497.17.1","<DESC>*Huissiers.*</DESC> <SUBJ>Lhermite</SUBJ>, <ADDR>R. de la Vieille Monnaie, 10. — Lombards.</ADDR>",8ae9ca0d-1bde-5cce-9b60-1f8fef8f53bd
+99608bf4-654f-536d-b502-9a901e0bc48b,"497.27.1,497.28.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Dusser</SUBJ>, <ADDR>Boulev. du Temple, 57.</ADDR>",27799994-5e15-58e7-9e55-a541c9803c36
+5521897a-f704-55f7-bbbf-ccd0508a5662,"498.7.1,498.8.1","<DESC>*Commissaire de Police.*</DESC> <SUBJ>Lemonnier</SUBJ>, <ADDR>R. Neuve S. Denis, 1, près l'égoût.</ADDR>",402bd48a-4ba6-5d34-a7f8-c64bb754933c
+19f76767-9717-5f88-81bf-ac9ae0c9710b,"498.14.1,498.15.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Droulot</SUBJ>, <ADDR>R. des Fontaines, 11.</ADDR>",a86a1501-2a60-502b-8121-7a68acdb2dea
+b8bf6797-dcb9-5984-8cb7-8cec47c9e0ca,"498.21.1,498.22.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Gandillaud</SUBJ>, <ADDR>R. Quincampoix, 31.</ADDR>",8e4f82b3-9c2b-5b53-b038-9425ed75863f
+430f80c2-0bd6-5c41-a4bb-13307022b314,499.9.1,"*<DESC>Chef-lieu</DESC>: <ADDR>R. Ste. Avoie, n° 160, Division de la Réunion.</ADDR>*",00c542e4-6cea-5e50-8202-9242af52de52
+5e616125-88b3-55a8-947d-57ebd390a412,"499.12.1,499.13.1","<DESC>*Juge de paix.*</DESC> <SUBJ>Fariau</SUBJ>, <ADDR>R. Ste. Avoie, 36. — Homme Armé.</ADDR>",c1ceab10-7de8-5d81-afe3-31aa85ce3b15
+7c2971a9-24f1-538b-9640-a9e11915d219,"499.14.1,499.15.1","<DESC>*Greffiers.*</DESC> <SUBJ>Huet</SUBJ>, <ADDR>R. des Singes, 3. — Homme Armé.</ADDR>",c1ceab10-7de8-5d81-afe3-31aa85ce3b15
+046295c1-4d61-53cd-b124-7c6a5c5bcc4e,"499.16.1,499.17.1","<DESC>*Huissiers.*</DESC> <SUBJ>Simonnot</SUBJ>, <ADDR>cul-de-sac Pequet. — Homme Armé.</ADDR>",c1ceab10-7de8-5d81-afe3-31aa85ce3b15
+313e2e01-f83a-5ec1-a45f-de31ad889149,"500.4.1,500.5.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Allemain</SUBJ>, <ADDR>R. du Cimetière S. Nicolas, 3—24.</ADDR>",b29f96bd-596e-53cc-a151-462902f31f58
+fe4fa02b-c273-5fe6-a7c3-e114a7e80880,"500.11.1,500.12.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Fremy</SUBJ>, <ADDR>R. de la Tixeranderie, 111. — Arcis.</ADDR>",c735a9aa-fb0d-597b-8d46-b927307073fa
+5442b4ed-529a-5921-a145-0d374238cf22,"500.18.1,500.19.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Martin-Gibergue</SUBJ>, <ADDR>R. Ste. Croix de la Bretonnerie, 51.</ADDR>",f6af2493-5dcc-5d63-a7a4-32db636891a8
+d4878cef-e8a4-5287-96bf-984b7fabcc94,"501.7.1,501.8.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Chapuis</SUBJ>, <ADDR>R. des Juifs, 20.</ADDR>",0fd13a62-d873-53e1-8802-999a58a14d5a
+445e810a-5028-5eb1-8ace-377366f6c28f,501.15.1,"<DESC>*Chef-lieu*</DESC> : <ADDR>Place des Vosges, 289. — *Indivisibilité*.</ADDR>",d9bb04fb-776c-52e7-b862-e0252e4d5092
+af17913c-403e-5d2b-8948-e960a7e662eb,"502.5.1,502.6.1","<DESC>*Juge de paix.*</DESC> <SUBJ>Pinatel</SUBJ>, <ADDR>R. S. Bernard, 13. — Montreuil.</ADDR>",2299daae-72d9-55a0-a740-968d4f492cef
+7766c446-ea5b-5c57-91d9-aea6c981d96a,"502.7.1,502.8.1","<DESC>*Greffier.*</DESC> <SUBJ>Duhamel</SUBJ>, <ADDR>R. S. Bernard, 12. — Montreuil.</ADDR>",2299daae-72d9-55a0-a740-968d4f492cef
+d3a3db72-c43b-5823-af58-fd90867a2d74,"502.9.1,502.10.1","<DESC>*Huissier.*</DESC> <SUBJ>Braulard</SUBJ>, <ADDR>Porte S. Antoine, 2.</ADDR>",2299daae-72d9-55a0-a740-968d4f492cef
+1159fbf4-76f9-5ada-b599-92b9ccc3f03b,"502.19.1,502.20.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Coutans</SUBJ>, <ADDR>R. de Charenton, 190.</ADDR>",a8c36cba-7dc8-5fd6-adb4-b09bd2470132
+8e6ba4d3-2a18-5b12-a834-ae4d2920470a,"502.26.1,502.27.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Laurent</SUBJ>, <ADDR>R. du Faub. S. Antoine, 88, près celle S. Bernard.</ADDR>",c669d18b-d80c-5943-b1ed-5aba425c707b
+5b295c33-8214-543d-b7f7-34ae0b80bcb3,"503.8.1,503.9.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Bagnard</SUBJ>, <ADDR>R. S. Sébastien, 18.</ADDR>",b93aaed2-c48f-508e-abf9-2956102e3f2f
+86869abe-b37c-503d-b51f-24a54128419f,"503.15.1,503.16.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Lafontaine</SUBJ>, <ADDR>R. Neuve S. François, 573.</ADDR>",547eb305-3045-5b5a-8321-823396a8cd5c
+3bf485f5-77a1-55a3-98c6-af60c747c96e,504.6.1,"<DESC>*Chef-lieu*</DESC> : <ADDR>R. de Jouy, no. 6.</ADDR>",e36b7d48-8df8-57da-bbdb-2c6dae258de5
+4e080771-26ea-5185-b2d5-32ca1e586a89,"504.10.1,504.11.1","<DESC>*Suppléans.*</DESC> <SUBJ>Fruncher</SUBJ>, <ADDR>R. de l'Etoile, 31. — Arsenal.</ADDR>",41d46bc8-759c-5e25-9a0f-79bec23dfe68
+34326b62-35ce-54a7-8f4d-3858aabf3cb5,"504.12.1,504.13.1","<DESC>*Greffier.*</DESC> <SUBJ>Bordier</SUBJ>, <ADDR>R. des Barres, 28. — Fidélité.</ADDR>",41d46bc8-759c-5e25-9a0f-79bec23dfe68
+61ccfa4e-9479-5b4e-aa28-b97961329844,"504.14.1,504.15.1","<DESC>*Huissier.*</DESC> <SUBJ>Bourroux</SUBJ>, <ADDR>R. de la Mortellerie, 128. — Fidélité.</ADDR>",41d46bc8-759c-5e25-9a0f-79bec23dfe68
+540dfa6a-b7a5-5a42-8133-2e479997f970,"504.21.1,504.22.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Mondor</SUBJ>, <ADDR>Q. de l'Egalité, 7.</ADDR>",d1db68dc-68f6-5d28-a35d-8486e0e79dad
+e05bfea0-3664-5e83-888d-10708e66bf12,"505.8.1,505.9.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Violette</SUBJ>, <ADDR>Cloître Notre Dame, 45.</ADDR>",498f3bd1-3bbb-56df-9bb5-777a98278d7e
+51fa4162-7e48-53aa-82d0-94ee85a27d56,"505.15.1,505.16.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Taine</SUBJ>, <ADDR>R. des Barres, 28. — Fidélité.</ADDR>",e058801d-00d7-5eef-a200-f2e4d510e3a6
+50037719-7383-5a93-a1df-5b8f4dd33a62,"505.22.1,505.23.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Arnould</SUBJ>, <ADDR>R. S. Paul, 42.</ADDR>",26943da5-1e4a-5dbd-8bcd-a25784572d50
+39ac7c83-38dd-55bc-812a-9fc61d6d4177,506.9.1,"*<DESC>Chef-lieu</DESC>: <ADDR>R. S. Dominique, 238. — Grenelle.</ADDR>*",22b1a6b0-223e-5b87-aa49-a9ebfd6ad3b8
+906883b8-db4d-512c-bfa1-723fedcc5fa4,"506.12.1,506.13.1","<DESC>*Juge de paix.*</DESC> <SUBJ>Jeanson</SUBJ>, <ADDR>R. du Colombier, 1156. — Unité.</ADDR>",42ba3f5e-7919-5eae-8e38-fd1bcf928e5b
+97e67135-4fb2-5c0e-bbb0-1a45d7240fc3,"506.14.1,506.15.1","<DESC>*Greffier.*</DESC> <SUBJ>Choquet jeune</SUBJ>, <ADDR>R. de Taranne, près la Fontaine.</ADDR>",42ba3f5e-7919-5eae-8e38-fd1bcf928e5b
+7fc92ef1-2f79-5ce0-803b-d5bf027d1525,"506.16.1,506.17.1","<DESC>*Huissiers.*</DESC> <SUBJ>Choquet aîné</SUBJ>, <ADDR>R. du Sépulcre, 728.</ADDR>",42ba3f5e-7919-5eae-8e38-fd1bcf928e5b
+c60ecb80-e834-5a49-923b-843f0818fd89,"507.5.1,507.6.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Blavier</SUBJ>, <ADDR>R. de la Boucherie, Gros Caillou, 1317.</ADDR>",02c592c0-e8d5-52e0-8a81-8cce3772b731
+cd5adaa9-3ee7-5fe3-8e03-ec286de9fc0c,"507.12.1,507.13.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Sobry</SUBJ>, <ADDR>R. du Bacq, au couvent des Filles Ste. Marie.</ADDR>",259c8488-2977-5db5-8e99-9691af8c04bb
+c13328ad-013a-5002-aaa6-88fbae9ded24,"507.19.1,507.20.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Pessonneaux</SUBJ>, <ADDR>R. des Marais, 4.</ADDR>",f6e10a33-5281-59c6-8d33-cfac64d91ea7
+ed2fea5e-a62e-5058-b572-31836def5629,"508.8.1,508.9.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Genest</SUBJ>, <ADDR>R. de Sèvres, 1261, en face des Incurables.</ADDR>",60b468e1-70b4-50c6-914b-5e8ea23089b6
+2653820b-7c7f-5019-bb53-fa1e7efb457c,508.16.1,*<DESC>Chef-lieu</DESC>: <ADDR>Rue Mignon — Théâtre Français.</ADDR>*,00462e3b-ca33-5c63-9e3a-f63c3731e7fb
+f846427d-d8cf-5388-aa55-1034e908bc3f,"509.5.1,509.6.1","<DESC>*Juge de paix.*</DESC> <SUBJ>Guérin</SUBJ>, <ADDR>R. des Quatre-Vents, 649. — Luxemb.</ADDR>",58e7ebe8-9596-5e24-8bbb-7f2597522c6b
+2fe0e693-9810-5be4-847c-ed40e97a42c0,"509.7.1,509.8.1","<DESC>*Greffier.*</DESC> <SUBJ>Thibault</SUBJ>, <ADDR>R. des Quatre-Vents, 649.</ADDR>",58e7ebe8-9596-5e24-8bbb-7f2597522c6b
+d90c1376-258f-59f2-a88e-d160ceee317e,"509.9.1,509.10.1","<DESC>*Huissier.*</DESC> <SUBJ>Tavernier</SUBJ>, <ADDR>R. du Four, 283. — Luxemb.</ADDR>",58e7ebe8-9596-5e24-8bbb-7f2597522c6b
+217a5db1-5bf2-5f25-9c67-3574cd527441,"509.16.1,509.17.1","<DESC>*Commissaire de Police.*</DESC> <SUBJ>Clément</SUBJ>, <ADDR>R. S. Louis, 29, près la caserne.</ADDR>",0fc7bdd7-080c-5f1a-847c-af9421994376
+09acda07-d01a-5483-9f4e-af611824957d,"509.23.1,509.24.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Renouf</SUBJ>, <ADDR>R. Pavée, 7.</ADDR>",76f84096-e947-5ec2-9324-82829098e8a4
+ebacfc52-f876-50f0-8878-47f6fd9f2325,"510.7.1,510.8.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Daubanel</SUBJ>, <ADDR>R. des Canettes, 475.</ADDR>",2883bfb7-61c1-592e-bbc7-bc5018b7fbcf
+154c8614-673d-52d3-bff5-e8cffe5cd95f,"510.14.1,510.15.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Larcher</SUBJ>, <ADDR>R. S. Séverin, 109, vis-à-vis l'Eglise.</ADDR>",63f752f5-4347-5626-84e3-e77c9d7a8928
+9e42fc72-5326-5914-9999-657e37a910d0,511.9.1,"*<DESC>Chef-lieu</DESC>: <ADDR>Aux anciennes Ecoles de Droit, place du Panthéon.</ADDR>*",87213328-2def-5e52-a40f-cd595412ea23
+236665a9-aec7-5561-a37e-87c408fc8082,"511.12.1,511.13.1","<DESC>*Juge de paix.*</DESC> <SUBJ>Thorillon</SUBJ>, <ADDR>R. des Fossés S. Marcel, 12. — Finistère.</ADDR>",6b74ea07-53b1-5396-8c85-791eb1f44ea2
+a19f22a9-ac9b-52f0-b737-fc7cd0ca7f2a,"511.14.1,511.15.1","<DESC>*Greffier.*</DESC> <SUBJ>Devillers</SUBJ>, <ADDR>R. du Faub. S. Jacques, 180.</ADDR>",6b74ea07-53b1-5396-8c85-791eb1f44ea2
+ae78efa2-539e-5ed5-8bc8-b0e01c9aaf5e,"511.16.1,511.17.1","<DESC>*Huissiers.*</DESC> <SUBJ>Carrel</SUBJ>, <ADDR>R. et Porte S. Jacques, 87.</ADDR>",6b74ea07-53b1-5396-8c85-791eb1f44ea2
+302b4942-e153-538d-8413-98ff4c53564c,"512.5.1,512.6.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Brouet</SUBJ>, <ADDR>R. de Bièvre, 36.</ADDR>",6ae9868a-c1bf-5eac-858f-a5b39a6c05c6
+9796824b-cb73-5b78-886e-97fe39a1f1bb,"512.12.1,512.13.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Naudon</SUBJ>, <ADDR>R. des Fossés S. Bernard.</ADDR>",80b445e4-b18c-5f55-b766-619ae210ff7d
+4f299225-c3f9-5e46-874d-bb09a63a02b5,"513.6.1,513.7.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Legoy</SUBJ>, <ADDR>R. du Faub. S. Jacques, 244, près l'égoût.</ADDR>",34419def-cba2-5401-b1f7-789e52204163
+59f28d28-3e39-5ba3-b673-45b25b4fa3e8,"513.13.1,513.14.1","<DESC>*Commissaire de police.*</DESC> <SUBJ>Brion</SUBJ>, <ADDR>Cloître S. Marcel, 16, maison presbytérale.</ADDR>",cb6f6a81-4d40-5a90-b555-3b3a9c20d1bd
+36cab7dd-a691-5758-a39d-58ce0fa8d41e,515.8.2,"<SUBJ>Corboran</SUBJ>, <ADDR>*idem* du Roule.</ADDR>",cab019ec-b596-5d8e-8dea-1f521fb68eeb
+4ed73d84-16dc-5e0e-9a43-16885c11f07d,515.8.3,"<SUBJ>Leboucher</SUBJ>, <ADDR>*idem* de Neuilly.</ADDR>",cab019ec-b596-5d8e-8dea-1f521fb68eeb
+23d73fdb-68ab-59e7-9f4d-33308b35f730,515.8.4,"<SUBJ>Lecerf</SUBJ>, <ADDR>*idem* de Passy.</ADDR>",cab019ec-b596-5d8e-8dea-1f521fb68eeb
+7d9c2585-805a-58c8-a0bb-11357d224ba3,515.8.5,"<SUBJ>Dhervilly</SUBJ>, <ADDR>*idem* des Gobelins.</ADDR>",cab019ec-b596-5d8e-8dea-1f521fb68eeb
+8f52491a-8163-53b4-b8b2-609958d884cd,515.8.6,"<SUBJ>Gonchon</SUBJ>, <ADDR>*idem* de Charenton.</ADDR>",cab019ec-b596-5d8e-8dea-1f521fb68eeb
+5275d496-e34f-5029-8cb7-eb98e9bc0725,515.8.7,"<SUBJ>Bellicard</SUBJ>, <ADDR>*idem* de Vincennes.</ADDR>",cab019ec-b596-5d8e-8dea-1f521fb68eeb
+80595ec6-ab9e-5344-bd4f-1ea601012898,515.8.8,"<SUBJ>Pontard</SUBJ>, <ADDR>*idem* de Bercy.</ADDR>",cab019ec-b596-5d8e-8dea-1f521fb68eeb
+5a3e8b78-ff64-5218-8b18-98373995325d,515.8.9,"<SUBJ>Groisier</SUBJ>, <ADDR>*idem* de S. Denis.</ADDR>",cab019ec-b596-5d8e-8dea-1f521fb68eeb
+7c7b99c9-1ac4-5df4-8306-048ec2b1c661,515.8.10,"<SUBJ>Raudoulet</SUBJ>, <ADDR>*idem* de la Villette.</ADDR>",cab019ec-b596-5d8e-8dea-1f521fb68eeb
+6e288db7-30c6-5c47-ae95-37d40c5a8f12,517.10.1,"<SUBJ>Collin</SUBJ> <DESC>(conseiller d'état)</DESC>, <DESC>*directeur général.*</DESC>",ea7588fd-2d6c-57b9-8af1-5c6d9b7302ef
+1f9308a3-e357-5ca2-849d-8d8c589f4314,"518.4.3,518.4.4",<DESC>1re. Division.</DESC> <SUBJ>Magnien</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+70382bd2-80ab-5e71-b9e9-9102c6d0a60a,"518.4.5,518.4.6",<DESC>Anvers</DESC>. . . . . <SUBJ>Blutel</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+e5548f91-6d6e-5f39-a7bd-5ea28cde6107,"518.4.7,518.4.8",<DESC>Clèves</DESC>. . . . . <SUBJ>Ture</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+e76c4224-588b-55a4-b947-f208d79b8d98,"518.4.9,518.4.10",<DESC>Cologne</DESC>. . . . . <SUBJ>Gorsas</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+bde4f87b-7b1a-5977-9488-9526645c0499,"518.4.11,518.4.12",<DESC>Mayence</DESC>. . . . . <SUBJ>Lamar</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+b951406c-a6bc-5ec6-b2b8-b7c9acbaea82,"518.4.13,518.4.14",<DESC>Strasbourg</DESC>. . . . . <SUBJ>Magnier</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+5ec24361-0e20-5e0a-834e-2905296b9af8,"518.4.15,518.4.16",<DESC>Bezançon</DESC>. . . . . <SUBJ>Faurie</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+0bdc78aa-1ab2-5d7a-80e4-2f3dd9ca96dd,"518.4.17,518.4.18",<DESC>2e. Division.</DESC> <SUBJ>Chaslon</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+d5d4eeaf-470e-5887-a71d-c20940d78fb0,"518.4.19,518.4.20",<DESC>Aix</DESC>. . . . . <SUBJ>Dellioncourt</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+957ef9d4-c0fc-5c29-aced-da99a3f03112,"518.4.21,518.4.22",<DESC>Bayonne</DESC>. . . . . <SUBJ>Galien</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+9fff7761-2abf-595b-883b-2a80fd93624c,"518.4.23,518.4.24",<DESC>Bordeaux</DESC>. . . . . <SUBJ>Vallois</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+56f44ccd-f76e-5077-b205-f7223a8fdd2b,"518.4.25,518.4.26",<DESC>La Rochelle</DESC>. . . . . <SUBJ>Alauzet</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+bc6f6600-5af4-5a57-8bf4-d35dc66ab07a,"518.4.27,518.4.28",<DESC>Nantes</DESC>. . . . . <SUBJ>Villers</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+fd41c4ff-1b75-59ba-bf64-39bf5d5c6471,"518.4.29,518.4.30",<DESC>L'Orient</DESC>. . . . . <SUBJ>Dauverny</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+b9851222-5dcd-5d5c-af14-a40d9bccc242,"518.4.31,518.4.32",<DESC>Brest</DESC>. . . . . <SUBJ>Davignon</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+159a5284-62af-506e-a3ad-198ad2e33c31,"518.4.33,518.4.34",<DESC>3e. Division.</DESC> <SUBJ>Delapierre</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+2fb66238-64c9-5f26-9285-77511d67fec8,"518.4.35,518.4.36",<DESC>Saint-Malo</DESC>. . . . . <SUBJ>Casseau-Major</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+514384bc-8efa-5fbe-beb5-885dad115354,"518.4.37,518.4.38",<DESC>Cherbourg</DESC>. . . . . <SUBJ>Eudel</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+481547f4-f3bd-5f1c-b63e-ea7424d30f0d,"518.4.39,518.4.40",<DESC>Rouen</DESC>. . . . . <SUBJ>Gruyer</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+a539847d-e054-5c41-b279-110b72d455c0,"518.4.41,518.4.42",<DESC>Abbeville</DESC>. . . . . <SUBJ>Boucher</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+bd1359fc-b96a-55be-847a-36446054763d,"518.4.43,518.4.44",<DESC>Boulogne</DESC>. . . . . <SUBJ>Georges</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+59bf8536-3ffb-5e5e-9e62-3e9d92242982,"518.4.45,518.4.46",<DESC>Dunkerque</DESC>. . . . . <SUBJ>Duverger</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+afc4402f-87ec-593c-92c2-5534fb161fca,"518.4.47,518.4.48",<DESC>Turin</DESC>. . . . . <SUBJ>Souiris</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+7005ae05-acc2-554e-be6c-bf5e13dd9dc3,"518.4.49,518.4.50",<DESC>4e. Division.</DESC> <SUBJ>Dubois</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+8dd50772-e90b-5635-b2fe-7ed0972dc715,"518.4.51,518.4.52",<DESC>Genève</DESC>. . . . . <SUBJ>Adine</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+c6385be4-7ae9-5788-a519-508fa7637687,"518.4.53,518.4.54",<DESC>Nice</DESC>. . . . . <SUBJ>D'Hervigny</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+07a7b64c-310d-5cfe-8456-4619897818e8,"518.4.55,518.4.56",<DESC>Toulon</DESC>. . . . . <SUBJ>Hains</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+41a3d899-6b2d-5022-9295-453057c7ab82,"518.4.57,518.4.58",<DESC>Marseille</DESC>. . . . . <SUBJ>Brack</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+9ab7cbc6-2949-51e3-82c9-5bb163eb8775,"518.4.59,518.4.60",<DESC>Cette</DESC>. . . . . <SUBJ>Roussel</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+007253f6-2929-5083-adea-8ffc2d7e2d2c,"518.4.61,518.4.62",<DESC>Perpignan</DESC>. . . . . <SUBJ>Tiffon-Saint-Surin</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+cd3cb767-e34b-536c-8f51-4281c7abbb6c,"518.4.63,518.4.64",<DESC>Inspections de { Briançon</DESC>. . . . . <SUBJ>Coblence</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+d490d5e3-0230-592d-bac7-58f423532954,"518.4.65,518.4.66",<DESC>L'île de Corse</DESC>. { <SUBJ>Mondor</SUBJ>.,1a2e0d8d-928e-5435-a2ba-c3128bdd8d31
+fc4793f8-f491-5d43-89be-c4103b0c458e,"518.11.1,518.11.2","<SUBJ>Bertin</SUBJ>, } <DESC>*directeurs de correspondance.*</DESC>
+<SUBJ>Colasson</SUBJ>, }",78dc43df-f010-5bb4-9811-bb1c08cd7143
+87c6e874-d90a-503e-a8ae-308e0873ba32,519.7.1,"<DESC>*Première division.*</DESC> <SUBJ>Clerget</SUBJ>, <DESC>*directeur*</DESC>.",e93993a0-ac97-5cd8-b9c4-f0343a32bd55
+27cf5b8b-233b-5b6f-a88e-8d551e23a0ce,519.9.1,"<DESC>*Seconde division.*</DESC> <SUBJ>Gros</SUBJ>, <DESC>*directeur*</DESC>.",e93993a0-ac97-5cd8-b9c4-f0343a32bd55

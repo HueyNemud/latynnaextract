@@ -1,0 +1,45 @@
+cle,apres,uid,classe,markdown
+dec9f0cfb871,,430.3.1,I-TITLE,GÉNÉRALE DES POSTES.
+f422a33087d3,,430.4.1,B-TITLE,## *Commissaire central du Gouvernement près les Postes.*
+a9483f45bcab,,430.6.1,B-TITLE,## *Administrateurs généraux des Postes.*
+ad72d61dfe09,,430.10.1,B-TITLE,"## CONSEIL d'administration des Relais et Postes aux Chevaux, créé par la loi du 19 frimaire an 7, Maison des Postes, rue Coq-Héron."
+f422a33087d3~2,,430.11.1,B-TITLE,### *Commissaire central du Gouvernement près les Postes.*
+ad06ee671d99,,430.13.1,B-TITLE,### *Inspecteurs principaux membres du Conseil d'Administration.*
+7add42f7449c,,430.16.1,B-TITLE,### *Division du travail de l'Administration des Postes aux Lettres.*
+03708664160c,,430.18.1,B-TITLE,### *Division du Départ et Tarif.*
+d568fade3a66,,431.2.1,OUT OF SCOPE,*Administration et Départ*
+a2a08bed6917,,431.3.1,B-TITLE,### *Bureaux des affranchissemens pour les Départemens et l'Etranger.*
+876557d2aaca,,431.7.1,B-TITLE,### *Bureau des Chargemens pour les Départemens et l'Etranger.*
+99e2134c11fa,,431.9.1,B-TITLE,### *Division de l'Arrivée.*
+5cded50aedee,,431.11.1,B-TITLE,### *Envois d'argent de et pour Paris.*
+82f132e51bb7,,431.13.1,B-TITLE,### *Envois de Départemens à Départemens.*
+0d86a97e4c28,,431.15.1,B-TITLE,### *Division des Déboursés et Rebuts.*
+8abe0a6f4ed7,,431.17.1,B-TITLE,## *Service des Postes dans le département de la Seine.*
+d736717fb1f6,,431.18.1,B-TITLE,### DIVISION DE PARIS.
+3f4da71e4a0b,,431.22.1,B-TITLE,"#### *Bureau du Chef de la Division de Paris, Maison des Postes.*"
+8dffc9c01070,,431.25.1,B-TITLE,#### *Bureaux de distribution.*
+7ebfa1183c7e,,432.5.1,B-TITLE,#### *Bureaux de distribution dans Paris.*
+db97b85da8e9,,432.9.1,B-TITLE,"#### *Bureau A, rue des Déchargeurs.*"
+bf653dc7ea33,,432.12.1,B-TITLE,##### *Position des Boîtes dans l'arrondissement de ce bureau.*
+d568fade3a66~2,,433.2.1,OUT OF SCOPE,*Administration et Départ*
+af1502de5d23,,433.4.1,B-TITLE,"#### *Bureau B, rue des Ballets S. Antoine.*"
+e8b5ddcab78b,,433.7.1,B-TITLE,##### *Position des Boites.*
+5012ee1c26ee,,433.9.1,B-TITLE,"#### *Bureau C, rue du Grand-Chantier.*"
+e8b5ddcab78b~2,,433.12.1,B-TITLE,##### *Position des Boites.*
+a8837cf3b1cf,,434.4.1,B-TITLE,"#### *Bureau D, rue Poissonnière.*"
+8478060bbceb,,434.7.1,B-TITLE,##### *Position des Boîtes.*
+378124c027ac,,434.9.1,B-TITLE,"#### *Bureau E, rue S. Honoré, vis-à-vis la caserne de la Garde des Consuls.*"
+e8b5ddcab78b~3,,435.3.1,B-TITLE,##### *Position des Boites.*
+73bf836a88f4,,435.4.5,B-ENTRY,"Rue des Orties, Butte des Moulins."
+678b0674d6c9,,435.5.1,B-TITLE,"#### *Bureau R, rue de Verneuil.*"
+e8b5ddcab78b~4,,435.8.1,B-TITLE,##### *Position des Boites.*
+fc675ad5ed6d,,436.4.1,B-TITLE,"#### *Bureau G, rue de l'Egalité.*"
+3cccceec7aa2,,436.7.1,B-TITLE,"##### *Position des Boites,*"
+0e8057921455,,436.9.1,B-TITLE,"#### *Bureau H, rue Contrescarpe-Marcel.*"
+e8b5ddcab78b~5,,436.12.1,B-TITLE,##### *Position des Boites.*
+6686db3745bb,,436.13.6,B-ENTRY,"Rue S. Victor, vis-à-vis l'ancien collège du Cardinal Lemoine."
+a3299c5313c4,,437.9.1,B-TITLE,### SERVICE DE PARIS.
+797bf4a2fa1e,,437.10.1,B-TITLE,"#### *Heures des levées des Boîtes de Paris, depuis le 1er. Vendémiaire jusqu'au 1er. Germinal.*"
+5100a6dd62b3,,437.15.1,B-TITLE,##### *Départ du jour pour les Départemens.*
+c3a0e6eea825,,437.19.1,B-TITLE,##### *Heures des distributions dans Paris.*
+61d007870ec4,,437.27.1,B-TITLE,#### *Service de la petite Banlieue.*

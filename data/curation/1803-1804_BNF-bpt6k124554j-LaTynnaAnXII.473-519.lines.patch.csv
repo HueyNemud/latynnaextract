@@ -1,0 +1,567 @@
+cle,apres,uid,classe,markdown
+568940285848,,473.3.1,B-TITLE,# DÉPARTEMENT DE LA SEINE.
+dfd06ba001d7,,473.5.1,B-TITLE,## PRÉFECTURE
+068f8ea20917,,473.6.1,I-TITLE,DU DÉPARTEMENT DE LA SEINE.
+416ec7030515,,473.7.1,I-TITLE,*Place de l'Hôtel-de-Ville.*
+98e2f84083c5,,473.8.2,B-ENTRY,"Etienne Méjean l'aîné, *Secrétaire général*."
+91a220f0a2ab,,473.9.1,B-TITLE,### *Conseil de Préfecture.*
+2d8f1999ee3c,,473.11.1,B-TITLE,### *Conseil général du Département.*
+ba52d2288c26,,473.13.5,B-ENTRY,D'Aligre.
+39b837ce2716,,473.14.1,B-TITLE,### *Conseil particulier du Préfet.*
+5fb9af452542,,474.3.1,B-TITLE,### *Notaires de la Préfecture.*
+88a3ad5409e2,,474.5.1,B-TITLE,### SECRÉTARIAT.
+87b98ac02756,,474.6.2,B-ENTRY,"*Second bureau.* Comptabilité. — Alexandre, *chef*."
+713d45cca494,,474.6.3,B-ENTRY,"*Troisième bureau.* Statistique. — Delaveaux, *rédacteur*."
+24245350433e,,474.7.1,B-TITLE,### *Archivistes.*
+604d8be33eb3,,474.10.1,B-TITLE,### PREMIÈRE DIVISION.
+24cfccc1d0ac,,474.11.1,I-TITLE,*Administration générale.*
+43385ddd82fd,,474.14.1,B-TITLE,### DEUXIÈME DIVISION.
+f67dc0fda8fb,,474.15.1,I-TITLE,*Travaux publics.*
+3e277dc31db8,,474.18.1,B-TITLE,### TROISIÈME DIVISION.
+d5c90ae58660,,474.19.1,I-TITLE,*Contributions.*
+fc6026add8b1,,474.22.1,B-TITLE,### QUATRIÈME DIVISION.
+e1a9ffe59b0c,,474.23.1,I-TITLE,*Domaines nationaux et liquidation.*
+260c658f6daa,,475.3.1,B-TITLE,#### *Section des Domaines nationaux.*
+6eed445920b9,,475.4.1,B-ENTRY,"*Premier bureau. Immobilier. — Mayr, chef.*"
+3cbf0cf9a6ac,,475.5.1,B-ENTRY,"*Deuxième bureau. — Devaupré, chef.*"
+fe6f3bd5989d,,475.6.1,I-ENTRY,"Mobilier, partage des présuccessions d'ascendants d'émigrés et des successions indivises, unions des créances d'émigrés."
+80d9aad3a85a,,475.7.1,B-ENTRY,"*Troisième bureau. Personnel des émigrés. — Lenfant, chef.*"
+344bb81b1548,,475.8.1,OUT OF SCOPE,"No.a. Ces bureaux sont ouverts au public, tous les jours pairs, depuis deux heures jusqu'à quatre."
+e31a735f03c4,,475.9.1,B-TITLE,"#### *Archives des domaines nationaux, Maison Commune, Place de Grève.*"
+bcc205a53dbd,,475.11.1,B-TITLE,### *Commissaire général aux successions.*
+2afbe75490f5,,475.13.1,B-TITLE,### *Commissaires aux inventaires et ventes.*
+3f0754222de3,,475.21.1,B-ENTRY,"Vincent le jeune, R. Pavée S. Sauveur, 6."
+e6dd9c8bf0f7,,475.22.1,B-TITLE,## ADMINISTRATION
+852286b90ef2,,475.27.1,B-TITLE,### *Conseil général d'administration.*
+2ec2cf9ee328,,476.4.1,B-TITLE,### *Secrétaire général.*
+b76871b65d42,,476.5.1,B-ENTRY,"Maison, à la raffinerie de l'Unité, ci-devant Abbaye S. Germain."
+9404fef328d7,,476.7.1,B-TITLE,"### *Direction des nourrices, rue Ste.-Avoye.*"
+5623970b73d5,,476.14.1,B-TITLE,### *Commissaires.*
+4162d89829aa,,477.3.2,I-TITLE,DES CONTRIBUTIONS DIRECTES
+f9c5eea27308,,477.4.1,I-TITLE,DU DÉPARTEMENT DE LA SEINE.
+81893ca235dd,,477.8.1,B-TITLE,### *Bureau de la Direction.*
+f12e7b8200a0,,477.10.1,B-TITLE,### *Bureau général.*
+5a6460d55a7f,,477.11.1,B-ENTRY,"Charpentier Rainssant, chargé de la correspondance générale. \"
+66d038ed1fc1,,477.13.1,B-TITLE,### *Bureaux du contentieux.*
+1cb4ee0dd752,,477.21.1,B-TITLE,### *Inspecteur des contributions.*
+02b784f41f27,,478.10.1,OUT OF SCOPE,Noms et demeures.
+5781c758645b,,478.11.2,SUB-ENTRY,{ Champs-Elysées. }
+daf57c80affd,,478.11.26,SUB-ENTRY,{ Droits de l'Homme. }
+3c8b9b8f6511,,479.4.1,B-ENTRY,"9e. { Fidélité. Despechbach, R. de la Monnoie. — Mus."
+ae38e4affbc0,,479.4.2,SUB-ENTRY,"{ Arsenal. } Quesnay, R. Cit-le-Cœur, 18."
+7d215681ee21,,479.4.3,SUB-ENTRY,{ Cité. }
+6d5f11a972cd,,479.4.4,SUB-ENTRY,"{ Fraternité. Gardin, R. de la Tabletterie, 106."
+b48ae8d875ec,,479.4.5,B-ENTRY,"10e. { Fontaine de Grenelle. Bouchenel, R. Chabannais, 662."
+13a8f3c1de36,,479.4.6,SUB-ENTRY,"{ Ouest. } Mathis, Cour de l'Abbaye S. Germain des Prés, 1059."
+c7903c9b491c,,479.4.7,SUB-ENTRY,{ Invalides. }
+dfdc3a37cdd7,,479.4.8,SUB-ENTRY,"{ Unité. Gardin, R. de la Tabletterie, 106."
+fd94e1a8ef37,,479.4.9,B-ENTRY,"11e. { Théâtre Français. Despechbach, R. de la Monnoie. — Mus."
+819df7f47e6e,,479.4.10,SUB-ENTRY,"{ Thermes. Bouchenel, R. Chabannais, 662."
+0746176076c2,,479.4.11,SUB-ENTRY,"{ Luxembourg. } Pihet, R. du Four S. Germain, 181."
+bafabee75a92,,479.4.12,SUB-ENTRY,{ Pont Neuf. }
+56199d6ff719,,479.4.13,B-ENTRY,"12e. { Panthéon. } Messieux, R. des Francs Bourgeois, 785."
+249715d6f782,,479.4.14,SUB-ENTRY,{ Finistère. }
+310d6b752467,,479.4.15,SUB-ENTRY,"{ Jardin des Plantes. } Renandin, place de l'Estrapade, 13."
+2e0ac5113de3,,479.4.16,SUB-ENTRY,{ Observatoire. }
+02b784f41f27~2,,479.5.1,OUT OF SCOPE,Noms et demeures.
+7c6279efcb4f,,479.6.1,SUPPRIMÉE,"Despechbach, R. de la Monnoie. — Mus."
+76125399aa9d,,479.6.2,SUPPRIMÉE,"} Quesnay, R. Cit-le-Cœur, 18."
+0beb88f08ecc,,479.6.3,SUPPRIMÉE,"Gardin, R. de la Tabletterie, 106."
+9a6a0830c6ba,,479.6.4,SUPPRIMÉE,"Bouchenel, R. Chabannais, 662."
+50fc8c7e20d6,,479.6.5,SUPPRIMÉE,"Mathis, Cour de l'Abbaye S. Germain des Prés, 1059."
+0beb88f08ecc~2,,479.6.6,SUPPRIMÉE,"Gardin, R. de la Tabletterie, 106."
+7c6279efcb4f~2,,479.6.7,SUPPRIMÉE,"Despechbach, R. de la Monnoie. — Mus."
+9a6a0830c6ba~2,,479.6.8,SUPPRIMÉE,"Bouchenel, R. Chabannais, 662."
+4f312743dad2,,479.6.9,SUPPRIMÉE,"Pihet, R. du Four S. Germain, 181."
+5731e790cff3,,479.6.10,SUPPRIMÉE,"Messieux, R. des Francs Bourgeois, 785."
+146551919286,,479.6.11,SUPPRIMÉE,"Renandin, place de l'Estrapade, 13."
+39cd9d865eed,,479.7.1,B-TITLE,"## *Receveur général du dép. de la Seine et Receveurs particuliers-percepteurs des Contributions foncières, mobiliaires somptuaires, des portes et fenêtres et patentes de la ville de Paris.*"
+b0de851f8cfb,,479.18.1,B-ENTRY,"*IXe. Arrond.* Robert, R. S. Antoine, près celle de Fourcy, 311, pour les div. de la Fidélité, Arsenal, Cité et Fraternité."
+a57e21048ac8,,480.10.1,B-TITLE,"# PRÉFECTURE DE POLICE,"
+2a842092957b,,480.13.1,B-TITLE,## *Secrétariat général.*
+52e46e4a6a85,,481.2.1,OUT OF SCOPE,*Préfecture de Police.*
+e85beddf398a,,481.5.1,B-TITLE,## *Comptabilité.*
+be72000ad608,,481.8.1,B-TITLE,## PREMIERE DIVISION.
+0439c88999a3,,481.12.1,B-TITLE,## DEUXIEME DIVISION.
+fae6b19080f3,,481.15.1,B-TITLE,## TROISIEME DIVISION.
+78c96092c045,,481.17.1,B-ENTRY,"Berreaux et Descourtis, *commissaires interrogateurs*."
+ec9e1d8af678,,481.19.1,B-TITLE,## QUATRIEME DIVISION.
+be0c12064e9b,,482.4.1,B-TITLE,## CINQUIÈME DIVISION.
+cc7cd7aaaed6,,482.7.1,B-TITLE,## SIXIÈME DIVISION.
+52e46e4a6a85~3,,483.2.1,OUT OF SCOPE,*Préfecture de Police.*
+aa3607dcb843,,483.7.1,B-TITLE,## SEPTIEME DIVISION.
+8adf873822e6,,483.10.1,B-TITLE,## HUITIEME DIVISION.
+151b2d44909f,,483.13.1,B-TITLE,## *Caisse.*
+2a2ea93d8115,,484.3.1,B-TITLE,# TRIBUNAL DE POLICE
+1b032eac67e8,,484.4.1,I-TITLE,DE LA VILLE DE PARIS.
+1335a435ada1,,484.7.1,B-ENTRY,*Greffier.*
+fdf49e3feda5,,484.8.1,I-ENTRY,"Duchauffour, R. Bourtibourg, 31."
+76ad66016e8f,,484.9.1,B-ENTRY,*Commiss-greffier.*
+599b977472fb,,484.10.1,I-ENTRY,"Auzolles, R. Bourtibourg, 37."
+b6cf2157bcf4,,484.12.1,B-TITLE,# MAIRIES
+8eb4904a4159,,484.12.2,I-TITLE,DU CANTON DE PARIS.
+2da14ece1293,,484.13.1,B-TITLE,"## PREMIÈRE MAIRIE,"
+e2c11bab0d71,,484.15.1,B-ENTRY,"*Chef-lieu: Rue d'Aguesseau, no. 1343, Division du Roule.*"
+dc85545d16ee,,485.3.1,B-TITLE,### TRIBUNAL DE PAIX.
+50b9c53bd709,,485.4.1,B-ENTRY,*Juge de paix.*
+a7c63b500be9,,485.5.1,I-ENTRY,"Lamaignère, R. de la Concorde, 688.—Tuil."
+171d3f03d0bc,,485.6.1,B-ENTRY,*Greffier.*
+6954651086b5,,485.7.1,I-ENTRY,"Eve Vandemont, même demeure."
+1ed4c0fd3ac2,,485.8.1,B-ENTRY,*Huissier.*
+a8fd27466b95,,485.9.1,I-ENTRY,"Masson père, même demeure."
+906c02bf53e4,,485.10.1,B-ENTRY,"Poltré, Petite, R. S. Louis, 537.—Tuileries."
+7064625a7ee7,,485.11.1,OUT OF SCOPE,*Conciliations.*
+a98cb8e1b055,,485.13.1,OUT OF SCOPE,*Jours d'audience.*
+9d72a879e255,,485.17.1,B-TITLE,### DIVISION DES TUILERIES.
+a9eebbb86e5b,,485.18.1,B-ENTRY,*Commissaire de police.*
+cebba51e6b76,,485.19.1,I-ENTRY,"Chazor, R. de Malte."
+53b41d7b1ce7,,485.20.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2,,485.22.1,B-TITLE,#### *Intérieur.*
+545f2bea5fc5,,485.24.1,B-TITLE,### DIVISION DES CHAMPS-ÉLYSÉES.
+a9eebbb86e5b~2,,485.25.1,B-ENTRY,*Commissaire de police.*
+af0ea31d1d84,,485.26.1,I-ENTRY,"Fonrainé, R. du Faub. du Roule, en face de l'Eglise, 766.—Roule."
+53b41d7b1ce7~2,,485.27.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~2,,486.3.1,B-TITLE,#### *Intérieur.*
+bcc3f62cfc9f,,486.5.1,B-TITLE,### DIVISION DU RÔULE.
+a9eebbb86e5b~3,,486.6.1,B-ENTRY,*Commissaire de police.*
+7aa572acbef1,,486.7.1,I-ENTRY,"Renault, R. du Faub. du Roule, vis-à-vis l'hospice Banjon."
+53b41d7b1ce7~3,,486.8.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~3,,486.10.1,B-TITLE,#### *Intérieur.*
+698ddc216f71,,486.12.1,B-TITLE,### DIVISION DE LA PLACE VENDÔME.
+a9eebbb86e5b~4,,486.13.1,B-ENTRY,*Commissaire de police.*
+1152b0d87aea,,486.14.1,I-ENTRY,"Alletz, R. Basse du Rempart, au coin de celle Caumartin. — Mont Bl."
+53b41d7b1ce7~4,,486.15.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~4,,486.17.1,B-TITLE,#### *Intérieur.*
+3c581a4d6ea3,,487.3.1,B-TITLE,"## IIme. MAIRIE,"
+befaf81bd35f,,487.5.1,B-ENTRY,"*Chef-lieu : R. d'Antin, no. 926, Div. Lepelletier.*"
+50b9c53bd709~2,,487.8.1,B-ENTRY,*Juge de paix.*
+f76290b88b31,,487.9.1,I-ENTRY,"Delorme, R. Feydeau, 22.—Lepelletier."
+171d3f03d0bc~2,,487.10.1,B-ENTRY,*Greffier.*
+872b20fd89f9,,487.11.1,I-ENTRY,"Patent, R. de Ménars, 9."
+1ed4c0fd3ac2~2,,487.12.1,B-ENTRY,*Huissier.*
+2cdbe255dc03,,487.13.1,I-ENTRY,"Miller, Place des Jacobins."
+7064625a7ee7~2,,487.14.1,OUT OF SCOPE,*Conciliations.*
+a98cb8e1b055~2,,487.16.1,OUT OF SCOPE,*Jours d'audience.*
+66ec26fcddd5,,487.18.1,B-TITLE,### DIVISION DE LA BUTTE DES MOULINS.
+a9eebbb86e5b~5,,487.19.1,B-ENTRY,*Commissaire de police.*
+6ebebf1f609a,,487.20.1,I-ENTRY,"Comminge, R. Villedot, 13."
+53b41d7b1ce7~5,,487.21.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~5,,487.23.1,B-TITLE,#### *Intérieur.*
+23335b0a5995,,488.3.1,OUT OF SCOPE,"derie, Ventadour, Hyacinthe, Thérèse, du Hasard, Villedot, celle Helvétius, des deux côtés, depuis la R. Neuve des Petits Champs jusqu'à la R. des Frondeurs, la R. des Frondeurs, Traversière, de la Loi, des deux côtés, depuis la R. Neuve des Petits Champs jusqu'à la R. S. Honoré, le Palais du Tribunat, les R. de Quiberon, d'Arcole et du Lycée, formant le pourtour du Palais du Tribunat, Petite R. du Rempart, la R. de la Boucherie, l'emplacement des Jacobins, et généralement toutes les rues, culs-de-sacs et places enclavés dans ces limites."
+e35ee7e5fdb3,,488.4.1,B-TITLE,### DIVISION LEPELLÈTIER.
+bd8433574e5a,,488.5.1,B-ENTRY,*Commissaire de police.*
+0cad188ee554,,488.6.1,I-ENTRY,"Meunier, R. de Grétry, en face celle de Marivaux, 440."
+b57f4cf1235a,,488.7.1,B-TITLE,#### *Limites de cette division.*
+55c56d748563,,488.9.1,B-TITLE,#### *Intérieur.*
+1ec626b769dd,,488.11.1,B-TITLE,### DIVISION DU MONT BLANC.
+bd8433574e5a~2,,488.12.1,B-ENTRY,*Commissaire de police.*
+1e648e447fa2,,488.13.1,I-ENTRY,"Beffara, R. S. Lazare, 120."
+b57f4cf1235a~2,,488.14.1,B-TITLE,#### *Limites de cette division.*
+55c56d748563~2,,488.16.1,B-TITLE,#### *Intérieur.*
+e11fe4e8f404~3,,489.2.1,OUT OF SCOPE,*Mairies*
+2db82b63fa0c,,489.4.1,B-TITLE,### DIVISION DU FAUB. MONT MARTRE.
+bd8433574e5a~3,,489.5.1,B-ENTRY,*Commissaire de police.*
+e75bbdba6d12,,489.6.1,I-ENTRY,"Saudras, R. du Faub. Montmartre, près celle Richer, 909."
+b57f4cf1235a~3,,489.7.1,B-TITLE,#### *Limites de cette division.*
+55c56d748563~3,,489.9.1,B-TITLE,#### *Intérieur.*
+b22135fcdb09,,489.11.1,B-TITLE,"## IIIme. MAIRIE,"
+bdc7d4631856,,489.13.1,B-ENTRY,*Chef-lieu: Aux Petits Pères de la Place des Victoires.*
+072bb3d9ad40,,489.16.1,B-ENTRY,*Juge de paix*
+ec7be2367ccd,,489.17.1,I-ENTRY,"Véron, R. Neuve S. Eustache, 39. — Brutus."
+1335a435ada1~2,,489.18.1,B-ENTRY,*Greffier.*
+a7df4b849c55,,489.19.1,I-ENTRY,"Champagne, R. du Bout du Monde, 142."
+eb8104a45942,,489.20.1,B-ENTRY,*Huissiers.*
+b1ec1953a062,,489.21.1,I-ENTRY,"Fleury, R. Tiquetonne, 126, pour les Divisions du Mail et Contrat Social."
+7064625a7ee7~3,,490.4.1,OUT OF SCOPE,*Conciliations.*
+83a38af1b84e,,490.6.1,OUT OF SCOPE,*Audiences.*
+81a992716948,,490.11.1,B-TITLE,### DIVISION POISSONNIÈRE.
+a9eebbb86e5b~6,,490.12.1,B-ENTRY,*Commissaire de police.*
+a49c7d20b801,,490.13.1,I-ENTRY,"Bauve, R. du Faub. S. Denis, 56."
+53b41d7b1ce7~6,,490.14.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~6,,490.16.1,B-TITLE,#### *Intérieur.*
+9c107f95353c,,490.18.1,B-TITLE,### DIVISION DE BRUTUS.
+a9eebbb86e5b~7,,490.19.1,B-ENTRY,*Commissaire de police.*
+a54af740a926,,490.20.1,I-ENTRY,"Leroux, R. du Petit Carreau, au coin de celle du Bout du Monde."
+53b41d7b1ce7~7,,490.21.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~7,,490.23.1,B-TITLE,#### *Intérieur.*
+2c5b9c79e5ab,,491.3.1,B-TITLE,### DIVISION DU MAIL.
+a9eebbb86e5b~8,,491.4.1,B-ENTRY,*Commissaire de police.*
+7375e2086549,,491.5.1,I-ENTRY,"Noël, R. de la Jussienne, près l'Entré de la Cour de la Jussienne, 165, au coin de celle Montmartre. — Mail."
+53b41d7b1ce7~8,,491.6.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~8,,491.8.1,B-TITLE,#### *Intérieur.*
+57ca9b34e05b,,491.10.1,B-TITLE,### DIVISION DU CONTRAT SOCIAL.
+a9eebbb86e5b~9,,491.11.1,B-ENTRY,*Commissaire de police.*
+db60dd39c45c,,491.12.1,I-ENTRY,"Becquet, R. du Jour, 304, près la R. Montmartre, côté de l'Eglise Saint Eustache."
+53b41d7b1ce7~9,,491.13.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~9,,491.15.1,B-TITLE,#### *Intérieur.*
+d98d798bc58a,,492.3.1,B-TITLE,"## IVme. MAIRIE,"
+670e11a6f838,,492.5.1,B-ENTRY,"*Chef-lieu : Place du Chevalier du Guet, no. 14.*"
+50b9c53bd709~3,,492.8.1,B-ENTRY,*Juge de paix.*
+fbfa94381ab9,,492.9.1,I-ENTRY,"Lesevre, R. Bailleul, 234."
+3455055a03aa,,492.11.1,I-ENTRY,"Aumont, R. des Poulies, 156. — Gardes Françaises."
+c7f9a5cb593f,,492.13.1,I-ENTRY,"Tavernier, R. de la Monnoie, 11, pour les Divisions du Muséum et des Gardes Françaises."
+da2ee03c4223,,492.14.1,OUT OF SCOPE,*Audiences et Conciliations.*
+52734d4228a8,,492.16.1,B-TITLE,### DIVISION DE LA HALLE AU BLED.
+a9eebbb86e5b~10,,492.17.1,B-ENTRY,*Commissaire de police.*
+2034827aab1f,,492.18.1,I-ENTRY,"Sauttray, R. des Bons Enfans, 19."
+3bb096a4e807,,492.19.1,B-TITLE,#### *Limites de cette Division.*
+7d182910d1d2~10,,493.4.1,B-TITLE,#### *Intérieur.*
+28efbec0f6d1,,493.6.1,B-TITLE,### DIVISION DES GARDES FRANÇAISES.
+a9eebbb86e5b~11,,493.7.1,B-ENTRY,*Commissaire de police.*
+682e8e614415,,493.8.1,I-ENTRY,"Couté, R. du Champ Fleury, au coin de la Pl. du Muséum."
+53b41d7b1ce7~10,,493.9.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~11,,493.11.1,B-TITLE,#### *Intérieur.*
+9fce2b950b41,,493.13.1,B-TITLE,### DIVISION DU MUSÉUM.
+a9eebbb86e5b~12,,493.14.1,B-ENTRY,*Commissaire de police.*
+9929a6cd1bac,,493.15.1,I-ENTRY,"Couvreur, R. des Deux Boules Ste. Opportune, 13. Son bureau est au Château de la Samaritaine."
+53b41d7b1ce7~11,,493.16.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~12,,494.3.1,B-TITLE,#### *Intérieur.*
+815c89b01044,,494.5.1,B-TITLE,### DIVISION DES MARCHÉS.
+a9eebbb86e5b~13,,494.6.1,B-ENTRY,*Commissaire de police.*
+beb184616585,,494.7.1,I-ENTRY,"Masson, R. de l'Aiguillerie, Cloître S. Opportune. Son bureau est à la Halle aux Draps."
+53b41d7b1ce7~12,,494.8.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~13,,494.10.1,B-TITLE,#### *Intérieur.*
+2e1047128973,,494.12.1,B-TITLE,"## Vme. MAIRIE,"
+436291113dec,,494.14.1,B-ENTRY,"*Chef-lieu: Rue et Division de Bondy, no 30.*"
+dc85545d16ee~2,,495.3.1,B-TITLE,### TRIBUNAL DE PAIX.
+50b9c53bd709~4,,495.4.1,B-ENTRY,*Juge de paix.*
+964bad86e2fc,,495.5.1,I-ENTRY,"Leblond, R. Thévenot, 32. — Bon Conseil."
+171d3f03d0bc~4,,495.6.1,B-ENTRY,*Greffier.*
+64cc9063c6da,,495.7.1,I-ENTRY,"Cochet, R. du Petit Carreau, 74. — Bonne Nouvelle."
+1ed4c0fd3ac2~3,,495.8.1,B-ENTRY,*Huissier.*
+07f13f702291,,495.9.1,I-ENTRY,"Godin, R. No. Egalité, 6. — Bonne Nouv."
+7064625a7ee7~4,,495.10.1,OUT OF SCOPE,*Conciliations.*
+83a38af1b84e~2,,495.12.1,OUT OF SCOPE,*Audiences.*
+e60f96236c29,,495.17.1,B-TITLE,### DIVISION DE BON CONSEIL.
+a9eebbb86e5b~14,,495.18.1,B-ENTRY,*Commissaire de police.*
+9f1761ec85e4,,495.19.1,I-ENTRY,"Quint, R. S. Sauveur, 39."
+53b41d7b1ce7~13,,495.20.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~14,,495.22.1,B-TITLE,#### *Intérieur.*
+fa4d3d0c4404,,495.24.1,B-TITLE,### DIVISION DE BONNE NOUVELLE.
+a9eebbb86e5b~15,,495.25.1,B-ENTRY,*Commissaire de police.*
+960b50365ce2,,495.26.1,I-ENTRY,"Jacquemin, R. S. Claude, 393."
+53b41d7b1ce7~14,,495.27.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~15,,496.3.1,B-TITLE,#### *Intérieur.*
+df5a3c86fc53,,496.5.1,B-TITLE,### DIVISION DU NORD.
+3653b5a5e859,,496.6.1,B-ENTRY,*Commissaire de Police.*
+bf1b38ab1ca3,,496.7.1,I-ENTRY,"Oger, R. du Faub. S. Martin, 177."
+3bb096a4e807~2,,496.8.1,B-TITLE,#### *Limites de cette Division.*
+7d182910d1d2~16,,496.10.1,B-TITLE,#### *Intérieur.*
+6cfb88dad552,,496.12.1,B-TITLE,### DIVISION DE BONDY
+3653b5a5e859~2,,496.13.1,B-ENTRY,*Commissaire de Police.*
+9f8debe53c9f,,496.14.1,I-ENTRY,"Vaugeois, R. de Lancry."
+3bb096a4e807~3,,496.15.1,B-TITLE,#### *Limites de cette Division.*
+7d182910d1d2~17,,496.17.1,B-TITLE,#### *Intérieur.*
+bc3a7686878c,,497.3.1,B-TITLE,"## VIme. MAIRIE,"
+2eb75bc739fa,,497.5.1,B-ENTRY,"*Chef-lieu : à l'Abbaye St. Martin, Rue S. Martin, division des Gravilliers.*"
+cafde2a2bc3f,,497.12.1,B-ENTRY,*Juge de paix.*
+7487e4fee010,,497.13.1,I-ENTRY,"Lamouque, R. S. Martin, 67. — Lombards."
+1335a435ada1~3,,497.14.1,B-ENTRY,*Greffier.*
+a46c58d64d2b,,497.15.1,I-ENTRY,"Boucher, R. des Cinq Diamans, 19. — Lomb."
+eb8104a45942~2,,497.16.1,B-ENTRY,*Huissiers.*
+42341aac5dae,,497.17.1,I-ENTRY,"Lhermite, R. de la Vieille Monnaie, 10. — Lombards."
+3db44b2c9882,,497.19.1,OUT OF SCOPE,*Conciliations.*
+e68835d8295d,,497.21.1,OUT OF SCOPE,*Audiences.*
+f34ec086d86d,,497.27.1,B-ENTRY,*Commissaire de police.*
+24a5f7f7bfd2,,497.28.1,I-ENTRY,"Dusser, Boulev. du Temple, 57."
+7d182910d1d2~18,,498.4.1,B-TITLE,#### *Intérieur.*
+2445a3838b18,,498.6.1,B-TITLE,### DIVISION DES AMIS DE LA PATRIE.
+3653b5a5e859~3,,498.7.1,B-ENTRY,*Commissaire de Police.*
+5c32f7371f85,,498.8.1,I-ENTRY,"Lemonnier, R. Neuve S. Denis, 1, près l'égoût."
+53b41d7b1ce7~15,,498.9.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~19,,498.11.1,B-TITLE,#### *Intérieur.*
+fbb4d03e2e06,,498.13.1,B-TITLE,### DIVISION DES GRAVILLIERS.
+a9eebbb86e5b~16,,498.14.1,B-ENTRY,*Commissaire de police.*
+b6a449012487,,498.15.1,I-ENTRY,"Droulot, R. des Fontaines, 11."
+53b41d7b1ce7~16,,498.16.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~20,,498.18.1,B-TITLE,#### *Intérieur.*
+0a3b9b920de6,,498.20.1,B-TITLE,### DIVISION DES LOMBARDS.
+a9eebbb86e5b~17,,498.21.1,B-ENTRY,*Commissaire de police.*
+b941ddbcb0c1,,498.22.1,I-ENTRY,"Gandillaud, R. Quincampoix, 31."
+53b41d7b1ce7~17,,499.3.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~21,,499.5.1,B-TITLE,#### *Intérieur.*
+682d1843982b,,499.7.1,B-TITLE,## VIIme. MAIRIE.
+5db5ed263198,,499.9.1,B-ENTRY,"*Chef-lieu: R. Ste. Avoie, n° 160, Division de la Réunion.*"
+50b9c53bd709~5,,499.12.1,B-ENTRY,*Juge de paix.*
+657db21e2aef,,499.13.1,I-ENTRY,"Fariau, R. Ste. Avoie, 36. — Homme Armé."
+4bf8c736e26c,,499.14.1,B-ENTRY,*Greffiers.*
+be4f524442f6,,499.15.1,I-ENTRY,"Huet, R. des Singes, 3. — Homme Armé."
+cece42920d69~2,,499.16.1,B-ENTRY,*Huissiers.*
+56de804bd573,,499.17.1,I-ENTRY,"Simonnot, cul-de-sac Pequet. — Homme Armé."
+3e68dc2e05f8,,499.17.5,OUT OF SCOPE,Audiences. — *Audiences.*
+166f22965329,,500.3.1,B-TITLE,### DIVISION DE LA RÉUNION.
+a9eebbb86e5b~18,,500.4.1,B-ENTRY,*Commissaire de police.*
+dace721accde,,500.5.1,I-ENTRY,"Allemain, R. du Cimetière S. Nicolas, 3—24."
+53b41d7b1ce7~18,,500.6.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~22,,500.8.1,B-TITLE,#### *Intérieur.*
+0a6d69078384,,500.10.1,B-TITLE,### DIVISION DES ARCIS.
+a9eebbb86e5b~19,,500.11.1,B-ENTRY,*Commissaire de police.*
+396e38151566,,500.12.1,I-ENTRY,"Fremy, R. de la Tixeranderie, 111. — Arcis."
+53b41d7b1ce7~19,,500.13.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~23,,500.15.1,B-TITLE,#### *Intérieur.*
+02d3d831d8fe,,500.17.1,B-TITLE,### DIVISION DE L'HOMME ARMÉ.
+a9eebbb86e5b~20,,500.18.1,B-ENTRY,*Commissaire de police.*
+4267d05ee33c,,500.19.1,I-ENTRY,"Martin-Gibergue, R. Ste. Croix de la Bretonnerie, 51."
+53b41d7b1ce7~20,,500.20.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~24,,501.4.1,B-TITLE,#### *Intérieur.*
+d7a54f5fe1f5,,501.6.1,B-TITLE,### DIVISION DES DROITS DE L'HOMME.
+a9eebbb86e5b~21,,501.7.1,B-ENTRY,*Commissaire de police.*
+7902e4113ac7,,501.8.1,I-ENTRY,"Chapuis, R. des Juifs, 20."
+53b41d7b1ce7~21,,501.9.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~25,,501.11.1,B-TITLE,#### *Intérieur.*
+2198c5e53bdc,,501.13.1,B-TITLE,"## VIIIme. MAIRIE,"
+c445a7398c85,,501.15.1,B-ENTRY,"*Chef-lieu* : Place des Vosges, 289. — *Indivisibilité*."
+671004128b4c,,501.16.2,B-ENTRY,"Eugene Bernard, *premier adjoint*, R. de Montreuil. — Popincourt."
+b9c90516ee03,,501.16.3,B-ENTRY,"Vivemans, *second adjoint*, R. et Div. de Popincourt."
+dc85545d16ee~3,,502.4.1,B-TITLE,### TRIBUNAL DE PAIX.
+50b9c53bd709~6,,502.5.1,B-ENTRY,*Juge de paix.*
+f9ed46ee459b,,502.6.1,I-ENTRY,"Pinatel, R. S. Bernard, 13. — Montreuil."
+171d3f03d0bc~5,,502.7.1,B-ENTRY,*Greffier.*
+dc4b1d235f15,,502.8.1,I-ENTRY,"Duhamel, R. S. Bernard, 12. — Montreuil."
+1ed4c0fd3ac2~4,,502.9.1,B-ENTRY,*Huissier.*
+038128c8ed1e,,502.10.1,I-ENTRY,"Braulard, Porte S. Antoine, 2."
+7064625a7ee7~5,,502.11.1,OUT OF SCOPE,*Conciliations.*
+83a38af1b84e~3,,502.13.1,OUT OF SCOPE,*Audiences.*
+e3e36f249f3a,,502.18.1,B-TITLE,### DIVISION DES QUINZE-VINGTS.
+a9eebbb86e5b~22,,502.19.1,B-ENTRY,*Commissaire de police.*
+c1635a3555c0,,502.20.1,I-ENTRY,"Coutans, R. de Charenton, 190."
+53b41d7b1ce7~22,,502.21.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~26,,502.23.1,B-TITLE,#### *Intérieur.*
+80f0bbdcac77,,502.25.1,B-TITLE,### DIVISION DE MONTREUIL.
+a9eebbb86e5b~23,,502.26.1,B-ENTRY,*Commissaire de police.*
+58abd8e36503,,502.27.1,I-ENTRY,"Laurent, R. du Faub. S. Antoine, 88, près celle S. Bernard."
+53b41d7b1ce7~23,,503.3.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~27,,503.5.1,B-TITLE,#### *Intérieur.*
+7cf583935b47,,503.7.1,B-TITLE,### DIVISION DE POPINCOURT.
+a9eebbb86e5b~24,,503.8.1,B-ENTRY,*Commissaire de police.*
+ff1b508241c7,,503.9.1,I-ENTRY,"Bagnard, R. S. Sébastien, 18."
+8d94995d547f,,503.10.1,B-TITLE,#### *Limites de cette division*
+7d182910d1d2~28,,503.12.1,B-TITLE,#### *Intérieur.*
+66d9750fe31c,,503.14.1,B-TITLE,### DIVISION DE L'INDIVISIBILITÉ.
+a9eebbb86e5b~25,,503.15.1,B-ENTRY,*Commissaire de police.*
+ecda58e9c232,,503.16.1,I-ENTRY,"Lafontaine, R. Neuve S. François, 573."
+53b41d7b1ce7~24,,503.17.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~29,,503.19.1,B-TITLE,#### *Intérieur.*
+fe96898a666b,,504.3.1,OUT OF SCOPE,"Tournelles, Jean-Beau-Sire, du Pas de la Mule, du Foin, des Minimes, Neuve S. Gilles, Petite R. S. Gilles, des Douze Portes, du Harlay, S. Claude, S. François, Dorée, S. Gervais, S. Anastase, Culture S. Gervais, de la Perle, Barbette, Payenne, des Trois Pavillons, de Torigny, Neuve de Ménil-Montant, Neuve de Breragne, et généralement toutes les rues, culs-de-sacs et places enclavés dans ces limites."
+54d4c106f43e,,504.4.1,B-TITLE,"## IXme. MAIRIE,"
+12252079c036,,504.6.1,B-ENTRY,"*Chef-lieu* : R. de Jouy, no. 6."
+cd549692a3b4,,504.10.1,B-ENTRY,*Suppléans.*
+8ee51dbd2821,,504.11.1,I-ENTRY,"Fruncher, R. de l'Etoile, 31. — Arsenal."
+1335a435ada1~4,,504.12.1,B-ENTRY,*Greffier.*
+c4144fa20933,,504.13.1,I-ENTRY,"Bordier, R. des Barres, 28. — Fidélité."
+320515cd2234,,504.14.1,B-ENTRY,*Huissier.*
+bc82ee6debe2,,504.15.1,I-ENTRY,"Bourroux, R. de la Mortellerie, 128. — Fidélité."
+3db44b2c9882~2,,504.16.1,OUT OF SCOPE,*Conciliations.*
+e68835d8295d~2,,504.18.1,OUT OF SCOPE,*Audiences.*
+e476339c7a82,,504.20.1,B-TITLE,### DIVISION DE LA FRATERNITÉ.
+f34ec086d86d~2,,504.21.1,B-ENTRY,*Commissaire de police.*
+4c4fc64e98ec,,504.22.1,I-ENTRY,"Mondor, Q. de l'Egalité, 7."
+53b41d7b1ce7~25,,505.3.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~30,,505.5.1,B-TITLE,#### *Intérieur.*
+1bed2ad18307,,505.7.1,B-TITLE,### DIVISION DE LA CITÉ.
+a9eebbb86e5b~26,,505.8.1,B-ENTRY,*Commissaire de police.*
+48278e619621,,505.9.1,I-ENTRY,"Violette, Cloître Notre Dame, 45."
+53b41d7b1ce7~26,,505.10.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~31,,505.12.1,B-TITLE,#### *Intérieur.*
+8c877948a9b3,,505.14.1,B-TITLE,### DIVISION DE LA FIDÉLITÉ.
+a9eebbb86e5b~27,,505.15.1,B-ENTRY,*Commissaire de police.*
+3efa3449234f,,505.16.1,I-ENTRY,"Taine, R. des Barres, 28. — Fidélité."
+53b41d7b1ce7~27,,505.17.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~32,,505.19.1,B-TITLE,#### *Intérieur.*
+1a472a1ea950,,505.21.1,B-TITLE,### DIVISION DE L'ARSENAL.
+a9eebbb86e5b~28,,505.22.1,B-ENTRY,*Commissaire de police.*
+6aa49a131de6,,505.23.1,I-ENTRY,"Arnould, R. S. Paul, 42."
+53b41d7b1ce7~28,,506.3.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~33,,506.5.1,B-TITLE,#### *Intérieur.*
+965139477476,,506.7.1,B-TITLE,"## Xme. MAIRIE,"
+e83634edc3c1,,506.9.1,B-ENTRY,"*Chef-lieu: R. S. Dominique, 238. — Grenelle.*"
+dc85545d16ee~4,,506.11.1,B-TITLE,### TRIBUNAL DE PAIX.
+50b9c53bd709~7,,506.12.1,B-ENTRY,*Juge de paix.*
+1412f94c0e92,,506.13.1,I-ENTRY,"Jeanson, R. du Colombier, 1156. — Unité."
+171d3f03d0bc~6,,506.14.1,B-ENTRY,*Greffier.*
+411e3810147f,,506.15.1,I-ENTRY,"Choquet jeune, R. de Taranne, près la Fontaine."
+cece42920d69~3,,506.16.1,B-ENTRY,*Huissiers.*
+2f22e1232053,,506.17.1,I-ENTRY,"Choquet aîné, R. du Sépulcre, 728."
+7064625a7ee7~6,,506.18.1,OUT OF SCOPE,*Conciliations.*
+83a38af1b84e~4,,506.20.1,OUT OF SCOPE,*Audiences.*
+f2d26ba55eda,,507.4.1,B-TITLE,### DIVISION DES INVALIDES.
+bd8433574e5a~4,,507.5.1,B-ENTRY,*Commissaire de police.*
+7183bc75ca60,,507.6.1,I-ENTRY,"Blavier, R. de la Boucherie, Gros Caillou, 1317."
+b57f4cf1235a~4,,507.7.1,B-TITLE,#### *Limites de cette division.*
+55c56d748563~4,,507.9.1,B-TITLE,#### *Intérieur.*
+f82b7cf4897b,,507.11.1,B-TITLE,### DIVISION DE LA FONTAINE DE GRENELLE.
+bd8433574e5a~5,,507.12.1,B-ENTRY,*Commissaire de police.*
+cd116325bd69,,507.13.1,I-ENTRY,"Sobry, R. du Bacq, au couvent des Filles Ste. Marie."
+b57f4cf1235a~5,,507.14.1,B-TITLE,#### *Limites de cette division.*
+55c56d748563~5,,507.16.1,B-TITLE,#### *Intérieur.*
+315bdadb245b,,507.18.1,B-TITLE,### DIVISION DE L'UNITÉ.
+bd8433574e5a~6,,507.19.1,B-ENTRY,*Commissaire de police.*
+88c1b173d7c6,,507.20.1,I-ENTRY,"Pessonneaux, R. des Marais, 4."
+53b41d7b1ce7~29,,508.3.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~34,,508.5.1,B-TITLE,#### *Intérieur.*
+0ade831bde72,,508.7.1,B-TITLE,### DIVISION DE L'OUEST.
+a9eebbb86e5b~29,,508.8.1,B-ENTRY,*Commissaire de police.*
+ffcafbdbb46b,,508.9.1,I-ENTRY,"Genest, R. de Sèvres, 1261, en face des Incurables."
+53b41d7b1ce7~30,,508.10.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~35,,508.12.1,B-TITLE,#### *Intérieur.*
+ee6054328360,,508.14.1,B-TITLE,## XIme. MAIRIE
+6cde1c251e63,,508.16.1,B-ENTRY,*Chef-lieu: Rue Mignon — Théâtre Français.*
+e11fe4e8f404~10,,509.2.1,OUT OF SCOPE,*Mairies*
+dc85545d16ee~5,,509.4.1,B-TITLE,### TRIBUNAL DE PAIX.
+50b9c53bd709~8,,509.5.1,B-ENTRY,*Juge de paix.*
+089bd2a4151c,,509.6.1,I-ENTRY,"Guérin, R. des Quatre-Vents, 649. — Luxemb."
+171d3f03d0bc~7,,509.7.1,B-ENTRY,*Greffier.*
+1c829a0f2f07,,509.8.1,I-ENTRY,"Thibault, R. des Quatre-Vents, 649."
+1ed4c0fd3ac2~5,,509.9.1,B-ENTRY,*Huissier.*
+a1e455f3f048,,509.10.1,I-ENTRY,"Tavernier, R. du Four, 283. — Luxemb."
+7064625a7ee7~7,,509.11.1,OUT OF SCOPE,*Conciliations.*
+83a38af1b84e~5,,509.13.1,OUT OF SCOPE,*Audiences.*
+b2e4da868569,,509.15.1,B-TITLE,### DIVISION DU PONT NEUF.
+3653b5a5e859~4,,509.16.1,B-ENTRY,*Commissaire de Police.*
+3db744857043,,509.17.1,I-ENTRY,"Clément, R. S. Louis, 29, près la caserne."
+8d94995d547f~2,,509.18.1,B-TITLE,#### *Limites de cette division*
+7d182910d1d2~36,,509.20.1,B-TITLE,#### *Intérieur.*
+ab496999ff5c,,509.22.1,B-TITLE,### DIVISION DU THEATRE FRANÇAIS.
+a9eebbb86e5b~30,,509.23.1,B-ENTRY,*Commissaire de police.*
+ba2ac82517ec,,509.24.1,I-ENTRY,"Renouf, R. Pavée, 7."
+53b41d7b1ce7~31,,509.25.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~37,,510.4.1,B-TITLE,#### *Intérieur.*
+8e7a297d5c88,,510.6.1,B-TITLE,### DIVISION DU LUXEMBOURG.
+a9eebbb86e5b~31,,510.7.1,B-ENTRY,*Commissaire de police.*
+a8e7269ff93f,,510.8.1,I-ENTRY,"Daubanel, R. des Canettes, 475."
+53b41d7b1ce7~32,,510.9.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~38,,510.11.1,B-TITLE,#### *Intérieur.*
+131b2f0158ad,,510.13.1,B-TITLE,### DIVISION DES THERMES.
+a9eebbb86e5b~32,,510.14.1,B-ENTRY,*Commissaire de police.*
+0cd85dbf7fe1,,510.15.1,I-ENTRY,"Larcher, R. S. Séverin, 109, vis-à-vis l'Eglise."
+53b41d7b1ce7~33,,511.3.1,B-TITLE,#### *Limites de cette division.*
+7d182910d1d2~39,,511.5.1,B-TITLE,#### *Intérieur.*
+8885bfcf96b7,,511.7.1,B-TITLE,"## XIIme. MAIRIE,"
+e42c7f738cac,,511.9.1,B-ENTRY,"*Chef-lieu: Aux anciennes Ecoles de Droit, place du Panthéon.*"
+dc85545d16ee~6,,511.11.1,B-TITLE,### TRIBUNAL DE PAIX.
+50b9c53bd709~9,,511.12.1,B-ENTRY,*Juge de paix.*
+a3b275eaf07f,,511.13.1,I-ENTRY,"Thorillon, R. des Fossés S. Marcel, 12. — Finistère."
+171d3f03d0bc~8,,511.14.1,B-ENTRY,*Greffier.*
+cd8f640fbf00,,511.15.1,I-ENTRY,"Devillers, R. du Faub. S. Jacques, 180."
+cece42920d69~4,,511.16.1,B-ENTRY,*Huissiers.*
+659e9115b744,,511.17.1,I-ENTRY,"Carrel, R. et Porte S. Jacques, 87."
+7064625a7ee7~8,,511.18.1,OUT OF SCOPE,*Conciliations.*
+83a38af1b84e~6,,511.20.1,OUT OF SCOPE,*Audiences.*
+813368fcfa66,,512.4.1,B-TITLE,### DIVISION DU PANTHEON.
+bd8433574e5a~7,,512.5.1,B-ENTRY,*Commissaire de police.*
+662ac496bd1e,,512.6.1,I-ENTRY,"Brouet, R. de Bièvre, 36."
+b57f4cf1235a~6,,512.7.1,B-TITLE,#### *Limites de cette division.*
+55c56d748563~6,,512.9.1,B-TITLE,#### *Intérieur.*
+93d4a44a1954,,512.11.1,B-TITLE,### DIVISION DU JARDIN DES PLANTES.
+bd8433574e5a~8,,512.12.1,B-ENTRY,*Commissaire de police.*
+2bbd5d20a479,,512.13.1,I-ENTRY,"Naudon, R. des Fossés S. Bernard."
+584c73983c0a,,512.14.1,B-TITLE,#### *Limites de cette Division.*
+7d182910d1d2~40,,513.3.1,B-TITLE,#### *Intérieur.*
+7e78ea955bfa,,513.5.1,B-TITLE,### DIVISION DE L'OBSERVATOIRE.
+bd8433574e5a~9,,513.6.1,B-ENTRY,*Commissaire de police.*
+a014292e1888,,513.7.1,I-ENTRY,"Legoy, R. du Faub. S. Jacques, 244, près l'égoût."
+584c73983c0a~2,,513.8.1,B-TITLE,#### *Limites de cette Division.*
+55c56d748563~7,,513.10.1,B-TITLE,#### *Intérieur.*
+6a03572b1cb7,,513.12.1,B-TITLE,### DIVISION DU FINISTÈRE.
+bd8433574e5a~10,,513.13.1,B-ENTRY,*Commissaire de police.*
+2945c6161330,,513.14.1,I-ENTRY,"Brion, Cloître S. Marcel, 16, maison presbytérale."
+584c73983c0a~3,,513.15.1,B-TITLE,#### *Limites de cette Division.*
+7d182910d1d2~41,,514.3.1,B-TITLE,#### *Intérieur.*
+6abc65bb99a8,,514.5.1,B-TITLE,# RÉGIE DE L'OCTROI MUNICIPAL
+ca5872009da7,,514.12.1,B-TITLE,## *Régisseurs.*
+e85beddf398a~2,,514.14.1,B-TITLE,## *Comptabilité.*
+cf618c55341d,,514.16.1,B-TITLE,## *Correspondance.*
+ccf6f15dc6f8,,514.18.1,B-TITLE,## *Contentieux.*
+4c46082b673e,,515.3.1,B-TITLE,## *Inspecteurs.*
+8a07befeb937,,515.4.2,B-ENTRY,"Saint-James, R. des Rats, Faub. S. Antoine."
+2324090ea671,,515.5.1,B-TITLE,## *Receveurs des Ports.*
+01029fd1b9f1,,515.7.1,B-TITLE,## *Bureaux des barrières de première ligne.*
+d1fa3e0b2192,,515.9.1,B-TITLE,"## *AGENCE de la Commune (\*) près la Régie de l'Octroi municipal, établie par arrêté du préfet du département de la Seine, du 25 brumaire an 10,*"
+26e69d99d924,,515.12.1,B-TITLE,### *Inspecteurs-vérificateurs.*
+72c423abeeb3,,515.14.1,B-TITLE,### *Chef du Bureau.*
+5b81363910b1,,516.3.1,B-TITLE,### Commis principaux.
+ba1567798282,,516.10.2,OUT OF SCOPE,"Vaches, *idem* . . . . . 9 f."
+ab8fb81a28cf,,516.10.3,OUT OF SCOPE,"Veaux, *idem* . . . . . 3 f. 60 c."
+910bd8db467b,,516.10.4,OUT OF SCOPE,"Moutons, *idem* . . . . . 60 c."
+266bd5be3f23,,516.10.5,OUT OF SCOPE,"Porcs, *idem* . . . . . 3 f. 60 c."
+380b74e80057,,517.8.1,B-TITLE,# ADMINISTRATION GÉNÉRALE
+6034173180d0,,517.8.2,I-TITLE,"DES DOUANES,"
+457421ead690,,517.10.1,B-ENTRY,"Collin (conseiller d'état), *directeur général.*"
+d5a210848ff9,,517.11.1,B-TITLE,## *Administrateurs.*
+38cee4742d25,,517.16.1,B-TITLE,## *Receveur général.*
+8b9ff666d549,,518.3.1,B-TITLE,## *Division des Côtes et frontières de la République entre les Administrateurs.*
+9c150c20db31,,518.4.1,OUT OF SCOPE,Directions.
+4ac9c33bd8f3,,518.4.2,OUT OF SCOPE,Directeurs des départem.
+52befc2a795c,,518.4.3,B-ENTRY,1re. Division.
+7d2873cfdedc,,518.4.4,I-ENTRY,Magnien.
+deac030b3c53,,518.4.5,B-ENTRY,Anvers. . . . .
+100d06fd6f7e,,518.4.6,I-ENTRY,Blutel.
+d46401b6e7ab,,518.4.7,B-ENTRY,Clèves. . . . .
+884879e38c32,,518.4.8,I-ENTRY,Ture.
+c6fb6a6a191c,,518.4.9,B-ENTRY,Cologne. . . . .
+02c2033d5750,,518.4.10,I-ENTRY,Gorsas.
+31cec60ad6bc,,518.4.11,B-ENTRY,Mayence. . . . .
+1be041b9dafc,,518.4.12,I-ENTRY,Lamar.
+8ee38103f157,,518.4.13,B-ENTRY,Strasbourg. . . . .
+05f0b364f794,,518.4.14,I-ENTRY,Magnier.
+7349b40c1f9e,,518.4.15,B-ENTRY,Bezançon. . . . .
+e8107d0a8553,,518.4.16,I-ENTRY,Faurie.
+460289c73f6c,,518.4.17,B-ENTRY,2e. Division.
+06ae762ac00b,,518.4.18,I-ENTRY,Chaslon.
+6577e978aed8,,518.4.19,B-ENTRY,Aix. . . . .
+ba52b8d9fca7,,518.4.20,I-ENTRY,Dellioncourt.
+ec0d3c4bbbb7,,518.4.21,B-ENTRY,Bayonne. . . . .
+0fb4f3c00839,,518.4.22,I-ENTRY,Galien.
+8e085c556752,,518.4.23,B-ENTRY,Bordeaux. . . . .
+ca2d6bfc16db,,518.4.24,I-ENTRY,Vallois.
+05bbab5a9f39,,518.4.25,B-ENTRY,La Rochelle. . . . .
+58f87759ea34,,518.4.26,I-ENTRY,Alauzet.
+4b745db2074a,,518.4.27,B-ENTRY,Nantes. . . . .
+c6c776f32492,,518.4.28,I-ENTRY,Villers.
+607264bcbbc7,,518.4.29,B-ENTRY,L'Orient. . . . .
+77787f03c3a2,,518.4.30,I-ENTRY,Dauverny.
+8471d24e8f9b,,518.4.31,B-ENTRY,Brest. . . . .
+1f55bca12528,,518.4.32,I-ENTRY,Davignon.
+8fb93575198c,,518.4.33,B-ENTRY,3e. Division.
+538a30cd3dd7,,518.4.34,I-ENTRY,Delapierre.
+d4eb61b5e7e0,,518.4.36,I-ENTRY,Casseau-Major.
+5b22fadf351a,,518.4.37,B-ENTRY,Cherbourg. . . . .
+ed4df380d116,,518.4.38,I-ENTRY,Eudel.
+6d3d0da077bf,,518.4.39,B-ENTRY,Rouen. . . . .
+5cb3f80cdfba,,518.4.40,I-ENTRY,Gruyer.
+6983d2cdecd6,,518.4.41,B-ENTRY,Abbeville. . . . .
+ef4fa744f346,,518.4.42,I-ENTRY,Boucher.
+1b66b432accb,,518.4.43,B-ENTRY,Boulogne. . . . .
+9db8d05f2d54,,518.4.44,I-ENTRY,Georges.
+e0f025006d58,,518.4.45,B-ENTRY,Dunkerque. . . . .
+c2e2eb90dda7,,518.4.46,I-ENTRY,Duverger.
+8bc05cd7f4d5,,518.4.47,B-ENTRY,Turin. . . . .
+c2ac7c26f351,,518.4.48,I-ENTRY,Souiris.
+8ad93e4e521b,,518.4.49,B-ENTRY,4e. Division.
+3bf1e523e9d6,,518.4.50,I-ENTRY,Dubois.
+25e0bfd74441,,518.4.51,B-ENTRY,Genève. . . . .
+59e9997279c8,,518.4.52,I-ENTRY,Adine.
+339633b56e4c,,518.4.53,B-ENTRY,Nice. . . . .
+c3f54f62c718,,518.4.54,I-ENTRY,D'Hervigny.
+7015cee8fafb,,518.4.55,B-ENTRY,Toulon. . . . .
+cb428306df8d,,518.4.56,I-ENTRY,Hains.
+15740a9392ea,,518.4.57,B-ENTRY,Marseille. . . . .
+78eb97af8c54,,518.4.58,I-ENTRY,Brack.
+41c5356a1944,,518.4.59,B-ENTRY,Cette. . . . .
+e5c78b66b0bb,,518.4.60,I-ENTRY,Roussel.
+d5b185714a01,,518.4.61,B-ENTRY,Perpignan. . . . .
+8d04e5089692,,518.4.62,I-ENTRY,Tiffon-Saint-Surin.
+92e875d2bdb2,,518.4.63,B-ENTRY,Inspections de { Briançon. . . . .
+c2c9b370dcd5,,518.4.64,I-ENTRY,Coblence.
+d9ac2d908d39,,518.4.65,B-ENTRY,L'île de Corse. {
+791cb1f07144,,518.4.66,I-ENTRY,Mondor.
+2be98417090f,,518.5.1,B-TITLE,## *Comptabilité des retraites.*
+2a842092957b~2,,518.7.1,B-TITLE,## *Secrétariat général.*
+cf5d62bb157a,,518.10.1,B-TITLE,## *Service actif et perceptions.*
+edf398aba6a8,,518.11.2,SUB-ENTRY,"Colasson, }"
+ccf6f15dc6f8~2,,519.3.1,B-TITLE,## *Contentieux.*
+e85beddf398a~3,,519.6.1,B-TITLE,## *Comptabilité.*
+9b316e7ead59,,519.7.1,B-ENTRY,"*Première division.* Clerget, *directeur*."
+8ef590f70141,,519.9.1,B-ENTRY,"*Seconde division.* Gros, *directeur*."
+c1d466c52e46,,519.12.1,B-TITLE,# AGENCE
+873bc7e43783,,519.16.1,B-TITLE,## *Membres composant l'Agence.*

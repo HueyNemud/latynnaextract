@@ -1,0 +1,75 @@
+cle,apres,uid,classe,markdown
+174ce3178f7e,,521.2.1,B-TITLE,## *Receveurs Généraux.*
+d58d51d5bf99,,521.3.1,B-ENTRY,"Rhin. (H.) — Marx, à Colmar."
+7cc863df82e3,,521.3.2,B-ENTRY,"Rhône. — Nivière-Choll, à Lyon."
+abfce0ba1723,,521.3.3,B-ENTRY,"Roer. — Gay, à Aix-la-Chapelle."
+3cd0a542ea3c,,521.3.4,B-ENTRY,"Sambre et Meuse. — Akermann, à Namur."
+5cc159d8dc80,,521.3.5,B-ENTRY,"Saône. (H.) — Junot, à Vesoul."
+e4477bd8f2de,,521.3.6,B-ENTRY,"Saône et L. — Moreau, à Mâcon."
+60d578bf9056,,521.3.7,B-ENTRY,"Sarre. — Failly, à Trèves."
+cc472c8c9b50,,521.3.8,B-ENTRY,"Sarthe. — Goupil, au Mans."
+3c81557eb9e8,,521.3.9,B-ENTRY,"Seine — Davaletie, à Paris."
+cdbe3a72da3b,,521.3.10,B-ENTRY,"Seine Inf. — Soutés, à Rouen."
+7141ff13cc49,,521.3.11,B-ENTRY,"Seine et M. — Jars, à Melun."
+0b52c8a4cc3f,,521.3.12,B-ENTRY,"Seine et Oise. — Gilles, à Versailles."
+708ffd015bce,,521.3.13,B-ENTRY,"Scisia. — Delaleuf, à Verceil."
+ccb39da38c43,,521.4.1,B-ENTRY,"Sèvres. (D.) — Proust, à Niort."
+64f70d49478b,,521.4.2,B-ENTRY,"Somme. — Louchet, à Amiens."
+72739872181e,,521.4.3,B-ENTRY,"Sura. — Drappier, à Coni."
+4ca3f1994f67,,521.4.4,B-ENTRY,"Tanaro. — Varambon, à Asti."
+37967187ce50,,521.4.5,B-ENTRY,"Tarn. — Dalter, à Alby."
+954a8c88385e,,521.4.6,B-ENTRY,"Var. — Thomas, à Draguignan."
+c03cdb9b24e5,,521.4.7,B-ENTRY,"Vacluse. — Saint-Martin-Valogne, à Avignon."
+46ed943b39f9,,521.4.8,B-ENTRY,"Vendée. — Luce, à Fontenay-le-Peuple."
+6460f62d4f77,,521.4.9,B-ENTRY,"Vienne. — Chazaud, à Poitiers."
+cf8bab89112a,,521.4.10,B-ENTRY,"Vienne (H.) — Fourrier, à Limoges."
+5accfe1905e7,,521.4.11,B-ENTRY,"Vosges. — Doublat, à Epinal."
+3f20ea2b5b76,,521.4.12,B-ENTRY,"Yonne. — Trappier, à Auxerre."
+c12d669a0e39,,521.5.1,B-TITLE,"# MONT-DE-PIÉTÉ,"
+d386a856c7d7,,521.8.1,I-TITLE,"Division succursale, R. Vivienne, 45."
+d5a210848ff9,,521.9.1,B-TITLE,## *Administrateurs.*
+dc8a5bc770a0,,521.16.1,B-TITLE,## *Gardes-Magasins.*
+4190986e8018,,521.19.1,B-TITLE,## *Caissier.*
+d4845d9c4c1e,,522.3.1,B-TITLE,## *Appréciateurs.*
+4d43a7234c77,,522.5.1,B-TITLE,## *Officiers de l'Administration.*
+ba90bb86154c,,522.7.1,B-TITLE,## *Commissionnaires au Mont-de-Piété.*
+26374f66e9ae,,522.8.23,B-ENTRY,"Toulouse, femme Beraud, R. Traversière S. Honoré, 487, cour S. Guill."
+3ee8ba2f108f,,523.3.1,B-TITLE,# LOTERIE NATIONALE.
+d5a210848ff9~2,,523.4.1,B-TITLE,## *Administrateurs.*
+cab7d7b757d1,,523.6.1,B-TITLE,## *Secrétariat.*
+d33fd40364e6,,523.8.1,B-TITLE,## *Correspondance générale.*
+bef9f3a5a204,,523.10.1,B-TITLE,### *Section de Paris.*
+69f0a0d16011,,523.12.1,B-TITLE,### *Section des départemens.*
+33d77c747033,,523.14.1,B-TITLE,## *Vérification des mises et castelet.*
+184e334d4441,,523.16.1,B-TITLE,### *Vérification des mises.*
+93564fa27392,,523.18.1,B-TITLE,### *Enregistrement des recettes et vérification.*
+4f259668c3f8,,523.20.1,B-TITLE,### *Bureau des billets faits.*
+e85beddf398a,,523.22.1,B-TITLE,## *Comptabilité.*
+69f0a0d16011~2,,523.24.1,B-TITLE,### *Section des départemens.*
+441e676cac3d,,523.26.1,B-TITLE,## *Vérification des lots.*
+bef9f3a5a204~2,,524.3.1,B-TITLE,### *Section de Paris.*
+69f0a0d16011~3,,524.5.1,B-TITLE,### *Section des départemens.*
+ddb6286a34a4,,524.7.1,B-TITLE,## *Archives.*
+589fc41d2cf4,,524.9.1,B-TITLE,## *Contentieux et cautionnemens.*
+991b03b51c29,,524.11.1,B-TITLE,### *Agent du contentieux.*
+cf427ded86e9,,524.13.1,B-TITLE,## *Bureau du Timbre.*
+3dc96f6f432a,,524.15.1,B-TITLE,## *Bureau du Magasin.*
+48bc64f25f86,,524.17.1,B-TITLE,## *Inspecteurs de Paris.*
+4c46082b673e,,524.19.1,B-TITLE,### *Inspecteurs.*
+59ad1b653f8f,,524.21.1,B-TITLE,## *Caisse générale.*
+56aec6a88896,,524.23.1,B-TITLE,### *Bureaux de la caisse*
+e8ce1e327abf,,524.25.1,B-TITLE,### *Contrôleurs de la Caisse générale.*
+cc6978695158,,524.27.1,B-TITLE,## *Concierge.*
+cb8dc7d22feb,,525.3.1,B-TITLE,"## *Receveurs de la Loterie dans le département de la Seine, avec les numéros de leurs bureaux.*"
+b71c9ca6aa5c,,526.3.3,B-ENTRY,"50. Favrol, R. et Montagne Ste Geneviève."
+16b5ca727a01,,526.3.4,B-ENTRY,"51. Jaquinot, R. Croix des Petits Champs, 17, vis-à-vis celle du Bouloy."
+15adb2ee896a,,527.3.20,B-ENTRY,"121. Malherbe (Ve.), R. des Deux Ponts, Isle de la Fraternité."
+963ae96b05b1,,527.3.29,B-ENTRY,"130. Pinchinat (Me.), R. S. Victor, 18, près la Pl. Maubert."
+64c9ef18fa2f,,528.3.1,B-TITLE,"# ADMINISTRATION FORESTIÈRE,"
+1135bbceb033,,528.4.1,I-TITLE,"*Quai Malaquais, n°. 13, au coin de la R. des SS. Pères.*"
+4d001eaf08db,,528.6.1,B-TITLE,## *Administrateurs.*
+d13d236519b8,,528.8.1,B-TITLE,## *Conservateurs.*
+95e86ac89d5b,,528.9.13,B-ENTRY,"13. Draller, à Toulouse, pour les départemens de la Haute Garonne, du Tarn, de l'Arriège."
+d7a11915b2d8,,529.2.1,OUT OF SCOPE,*Administration Forestière.*
+758a44cef37a,,529.3.15,B-ENTRY,"28. Brûnel, à Coblenz, pour les départemens du Mont Tonnerre, la Sarre, la Roër, le Rhin et Moselle."
+51ad17d23e7f,,529.3.16,B-ENTRY,"Marcotte, à Turin, pour les départemens du Piémont."

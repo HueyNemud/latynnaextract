@@ -1,0 +1,58 @@
+uuid,uid,tagged_text,parent_uuid
+6d6fd48e-a9fb-58e2-98bc-6a8485d40140,432.13.5,<ADDR>Cul-de-sac S. Pierre.</ADDR>,67aa2171-b5e1-5c77-9781-c170452166bd
+c1232316-4c53-545d-aedb-b33dae284a76,432.13.18,"<ADDR>Au Châtelet, vis-à-vis le Pont au Change.</ADDR>",67aa2171-b5e1-5c77-9781-c170452166bd
+b3ccf231-8c25-515d-95b0-27a274910d89,432.13.27,<ADDR>Pointe S. Eustache.</ADDR>,67aa2171-b5e1-5c77-9781-c170452166bd
+18beabb8-0c77-5034-b1e5-abfc6fcecbc8,433.3.1,<ADDR>Au coin de la Place Thionville.</ADDR>,67aa2171-b5e1-5c77-9781-c170452166bd
+922836de-a39b-5780-b5f7-71fe83b701dd,433.3.2,<ADDR>A la Préfecture de Police.</ADDR>,67aa2171-b5e1-5c77-9781-c170452166bd
+a73a38ce-d4e0-5ff7-bcdf-697843a7041c,433.3.4,<ADDR>Marché Neuf en la Cité.</ADDR>,67aa2171-b5e1-5c77-9781-c170452166bd
+a1689635-f834-5d4b-aea6-9956f73c6974,433.3.5,<ADDR>Parvis Notre Dame.</ADDR>,67aa2171-b5e1-5c77-9781-c170452166bd
+c0ecde12-c84d-5183-9727-b8b2632b927e,433.3.6,<ADDR>Marché Palu.</ADDR>,67aa2171-b5e1-5c77-9781-c170452166bd
+9a93e3f5-8912-593c-a5e3-5b6aecc902cf,433.8.2,"<ADDR>Vieille rue du Temple, 135.</ADDR>",6f7fa902-4fc8-55a2-a9c4-7084063346b5
+3d80c169-8a5a-5acc-a838-0bd1911ebe86,433.8.3,"<ADDR>Vieille rue du Temple, 80.</ADDR>",6f7fa902-4fc8-55a2-a9c4-7084063346b5
+7bb7a5c5-7554-56aa-8bb6-876492d38bad,433.8.6,"<ADDR>Rue de la Roquette, 23, *idem*.</ADDR>",6f7fa902-4fc8-55a2-a9c4-7084063346b5
+f3a80057-2f6c-5371-a912-d1c469d188f3,433.8.7,"<ADDR>Rue Charonne, au coin de celle S. Bernard. Petite banlieue.</ADDR>",6f7fa902-4fc8-55a2-a9c4-7084063346b5
+cd474ddc-8571-5861-9b2e-055f3cf6b8f8,433.8.11,"<ADDR>Rue de Reuilly, 74, *idem*.</ADDR>",6f7fa902-4fc8-55a2-a9c4-7084063346b5
+3aae9650-e335-5228-92ff-920edc87584b,433.8.12,"<ADDR>A la Rapée, 19, *idem*.</ADDR>",6f7fa902-4fc8-55a2-a9c4-7084063346b5
+3108e940-25b6-55fb-ac79-2677f583243d,433.8.20,"<ADDR>Port S. Paul, pres la rue S. Paul.</ADDR>",6f7fa902-4fc8-55a2-a9c4-7084063346b5
+8dfceb35-5576-50a9-b8ea-c9124c3bc957,433.8.25,<ADDR>Cimetière S. Jean</ADDR>,6f7fa902-4fc8-55a2-a9c4-7084063346b5
+1340f4cd-a8f7-58ce-b36b-583a077a2ae5,433.13.1,<ADDR>Rue et vis-à-vis Saint Martin.</ADDR>,964d3047-8053-52b1-8436-fc31358f31d0
+a3971526-ceb2-583b-bdec-8d36523fc17c,433.13.2,<ADDR>Carré et Porte S. Martin.</ADDR>,964d3047-8053-52b1-8436-fc31358f31d0
+b6284526-bb24-5e94-9781-f729d82f8ba0,433.13.3,<ADDR>Rue et Faub. du Temple. Petite banlieue.</ADDR>,964d3047-8053-52b1-8436-fc31358f31d0
+0acae378-4973-5c0c-8c5f-c6b92ec3dfce,433.13.4,"<ADDR>Faubourg du Temple, près les Maronniers *Idem*.</ADDR>",964d3047-8053-52b1-8436-fc31358f31d0
+6f81a9e7-6e8a-5b48-9ac8-52ae724734b7,434.3.1,<ADDR>À la Hure-Courtille. Petite banlieue.</ADDR>,964d3047-8053-52b1-8436-fc31358f31d0
+0205d0d0-b80a-558b-917b-4962e9402578,434.3.2,<ADDR>Rue de Menil-Montant. *Idem.*</ADDR>,964d3047-8053-52b1-8436-fc31358f31d0
+a6364224-df38-5a80-a3f1-54dce3a81ed7,434.3.3,<ADDR>Boulevard du Temple.</ADDR>,964d3047-8053-52b1-8436-fc31358f31d0
+6899c2b0-0506-5ebd-bc57-f7dd0aa8418e,434.3.16,<ADDR>Rue Philippeaux.</ADDR>,964d3047-8053-52b1-8436-fc31358f31d0
+29075789-274e-59ad-a2a6-59d629bb7ead,434.8.1,"<ADDR>Rue d'Orléans, Porte S. Martin.</ADDR>",ebb8f649-b9ec-5e54-b88c-97847f4ab376
+d2ea649d-ade2-5cf7-a41b-20136ed8e5f2,434.8.8,<ADDR>Rue Taitbout.</ADDR>,ebb8f649-b9ec-5e54-b88c-97847f4ab376
+43167031-afc7-5a42-883c-aa012f5ebe15,435.4.1,"<ADDR>Avenue de Neuilly, près Chaillot.</ADDR>",05e1fcc2-2fbe-500d-819a-ba6164bc1d64
+184000e1-06fa-5794-9738-cfb288792243,435.4.12,<ADDR>Rue Thiroux.</ADDR>,05e1fcc2-2fbe-500d-819a-ba6164bc1d64
+2cb62a49-f930-5151-9dab-585b3ddcde56,435.4.17,<ADDR>Grande R. de Chaillot. Petite banlieue.</ADDR>,05e1fcc2-2fbe-500d-819a-ba6164bc1d64
+2b596b27-a917-53c5-b4d3-fadcbf2dd036,435.4.18,<ADDR>Quai de Chaillot. *Idem.*</ADDR>,05e1fcc2-2fbe-500d-819a-ba6164bc1d64
+16ccc14c-f168-5be1-afe5-12a50a0a1e64,435.4.23,"<ADDR>Rue Neuve Lepelletier, à l'Opéra.</ADDR>",05e1fcc2-2fbe-500d-819a-ba6164bc1d64
+93eed6a1-4234-5314-a195-aab3169c5d9c,435.4.29,"<ADDR>Rue de la Loi, près la fontaine.</ADDR>",05e1fcc2-2fbe-500d-819a-ba6164bc1d64
+79817aaa-6633-5ec4-9c2c-e26c43356edc,435.9.4,<ADDR>Au Palais du Corps législatif.</ADDR>,4da1489a-fd85-54dd-bf99-eca4cf4a7647
+8d4e05f1-e916-59a2-b07b-6ba85667a3aa,435.9.5,<ADDR>Maison des Invalides.</ADDR>,4da1489a-fd85-54dd-bf99-eca4cf4a7647
+3070fbde-ec14-5c4d-ad17-1f09bc87fbe0,435.9.6,<ADDR>Au Gros Caillou.</ADDR>,4da1489a-fd85-54dd-bf99-eca4cf4a7647
+18b66271-b156-5a49-ad13-8fff43d7dca4,435.9.7,<ADDR>A l'École Militaire. Petite banlieue.</ADDR>,4da1489a-fd85-54dd-bf99-eca4cf4a7647
+865d4704-d09f-5ce0-8028-1dbc11b47e5d,435.9.8,<ADDR>Rue et Chaussée de Sèvres. *Idem.*</ADDR>,4da1489a-fd85-54dd-bf99-eca4cf4a7647
+3b0e5d1c-a829-506f-9c9a-c98b1bfb0532,435.9.12,"<ADDR>Aux Petites Maisons, R. de Sèvres.</ADDR>",4da1489a-fd85-54dd-bf99-eca4cf4a7647
+cc1fc0fe-0bd1-5056-a1a0-8aeb37c8ad22,436.3.2,"<ADDR>Rue de Grenelle, maison du ministre de l'intérieur.</ADDR>",4da1489a-fd85-54dd-bf99-eca4cf4a7647
+e4933ac6-4fd3-5b8c-8308-1cfdf9a008b3,436.8.14,<ADDR>Pavillon des Quatre-Nations.</ADDR>,58af4e48-d847-5bd2-b67e-5c56b7a6733d
+3aab7e73-4689-5f2e-9513-254b475f62d3,436.8.15,<ADDR>Rue Mazarine.</ADDR>,58af4e48-d847-5bd2-b67e-5c56b7a6733d
+db4845f3-4062-53ca-89b5-7bf7f5f12300,436.8.16,<ADDR>Rue et Carrefour de Bussy.</ADDR>,58af4e48-d847-5bd2-b67e-5c56b7a6733d
+eebe75dc-aa44-519f-9e5a-0150eff91299,436.13.1,<ADDR>Rue S. Victor.</ADDR>,2e77148d-d798-58c0-9032-1aff8cf73f4c
+1208f57f-c32d-5e61-877d-515dab9acd05,436.13.2,<ADDR>Rue et vis-à-vis S. Victor.</ADDR>,2e77148d-d798-58c0-9032-1aff8cf73f4c
+37ad0c88-ecd2-53d1-a102-2674c8d72dde,436.13.4,<ADDR>Porte S. Bernard.</ADDR>,2e77148d-d798-58c0-9032-1aff8cf73f4c
+46dcac4f-f868-5ab5-96c6-065e636c9f51,436.13.9,<ADDR>Vis-à-vis la rue des Noyers.</ADDR>,2e77148d-d798-58c0-9032-1aff8cf73f4c
+6b047f52-c086-5559-8ac2-e38af889a6df,436.13.10,<ADDR>Vis-à-vis S. Jacques.</ADDR>,2e77148d-d798-58c0-9032-1aff8cf73f4c
+f4f31255-a0f2-54e4-87c0-94cdb8ba1b44,436.13.11,<ADDR>Vis-à-vis le Val-de-Grâce.</ADDR>,2e77148d-d798-58c0-9032-1aff8cf73f4c
+0b37832e-1a2d-5248-a666-081cf137183c,436.13.12,<ADDR>Vis-à-vis la rue de la Bourbe.</ADDR>,2e77148d-d798-58c0-9032-1aff8cf73f4c
+3e8e74e4-b53a-5c41-bf99-0919850c02b2,436.13.14,<ADDR>A la Fontaine l'ot de Fer.</ADDR>,2e77148d-d798-58c0-9032-1aff8cf73f4c
+b60318f7-6d4a-5307-aa17-f76edf690c6d,436.13.15,<ADDR>Au Prytanée Français.</ADDR>,2e77148d-d798-58c0-9032-1aff8cf73f4c
+85f4800c-7d83-5a98-a8b9-b3b57f894a77,436.13.16,<ADDR>Vis-à-vis la rue de l'Arbalete.</ADDR>,2e77148d-d798-58c0-9032-1aff8cf73f4c
+13ad2294-9bdd-546c-809b-d93c6086fafd,436.13.17,<ADDR>Vis-à-vis S. Marcel.</ADDR>,2e77148d-d798-58c0-9032-1aff8cf73f4c
+6d2ab936-9313-5ed9-a2a1-fd0f3cb2c4c0,436.13.18,<ADDR>Aux Gobelins.</ADDR>,2e77148d-d798-58c0-9032-1aff8cf73f4c
+10db0474-db5e-5a65-82e6-32eb2818b7a8,437.3.1,<ADDR>Au Panthéon.</ADDR>,2e77148d-d798-58c0-9032-1aff8cf73f4c
+fd769864-580f-5fb8-b884-66ea09df8d3b,437.4.1,<ADDR>Dans S. Jean de Latran.</ADDR>,2e77148d-d798-58c0-9032-1aff8cf73f4c
+5cfaddc4-3e39-5de5-883f-bd23250b5baf,437.6.1,<ADDR>A l'Hôpital. Petite banlieue.</ADDR>,2e77148d-d798-58c0-9032-1aff8cf73f4c
