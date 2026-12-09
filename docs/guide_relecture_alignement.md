@@ -67,10 +67,8 @@ L'incertitude (faible, moyenne, forte) ne sert qu'à ordonner la relecture : ell
 - **Même adresse, ou rue renommée** entre les deux éditions (rue Neuve-Égalité → rue d'Aboukir, rue de la Loi → rue de Richelieu), ou **précision ajoutée** (quartier ajouté pour distinguer deux rues homonymes).
 - **Changement de numéro** dans la même rue, ou **déménagement**, quand le nom n'est porté par personne d'autre dans la rubrique.
 - **Désignation de la personne qui change** sans changer l'entrée, par défaut :
-  - M.e et Mad. (une femme), une femme devenue veuve ;
-  - la femme puis le mari ;
-  - le père puis le fils ;
-  - un associé ajouté ou retiré (« et comp. »).
+  - M.e et Mad. (une même femme) ;
+  - la femme puis le mari.
 - **Sous-rubrique** qui apporte de l'information : même spécialité dans les deux éditions.
 
 ## Indices qui vont vers « pas la même entrée »
@@ -79,6 +77,7 @@ L'incertitude (faible, moyenne, forte) ne sert qu'à ordonner la relecture : ell
 - **Noms différents à l'écrit comme à l'oral**, sans adresse commune. Un risque de mauvaise recopie est alors peu plausible.
 - **Remplacement au même rang** : une entrée disparaît, une autre apparaît à sa place, et rien ne les relie.
 - **Adresse incompatible** (hors de Paris dans une édition seulement), sans autre indice.
+- **Autre personne qui reprend** : la veuve qui succède à son mari (« Poulain » → « Poulain (V.e) »), le fils qui succède au père. Ce n'est pas la même entrée, même à la même adresse et dans la même rubrique.
 
 ## Quand répondre `INCERTAIN`
 
@@ -86,6 +85,7 @@ L'incertitude (faible, moyenne, forte) ne sert qu'à ordonner la relecture : ell
 - **Plusieurs entrées concurrentes** proches dans l'autre édition (deux Bourquelot rue des Noyers à des numéros différents, aucun à l'adresse attendue).
 - **Graphies assez éloignées** et adresse différente, même si aucune autre entrée ne fait concurrence.
 - **Cas qui demandent une source extérieure** : renvoi vers une société, changement de raison sociale.
+- **Associé ajouté ou retiré** (« Goëbel » → « Goëbel et Willemin », « et comp. ») : la règle reste à fixer d'après les cas rencontrés ; les signaler dans la note.
 
 ## Ordre de lecture
 

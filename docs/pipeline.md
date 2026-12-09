@@ -523,6 +523,31 @@ d'annuaires : lier d'abord les rubriques seules, puis tirer un petit gold
 (`--per-stratum 4`), l'étiqueter et lancer l'audit avant de se fier aux
 seuils.
 
+### Gold des entrées et comparaison nw / splink
+
+```bash
+uv run numrev gold entries annuaires/<A> annuaires/<B> --apply     # une fois par paire ; sorties nw et splink requises
+uv run numrev audit entries data/alignment/<A>__<B>.gold-entrees.csv
+```
+
+Le gold part des entrées **de gauche** (ce qui mesure aussi le rappel) :
+sept strates d'après la sortie de `nw` (homonyme, ancre, contexte,
+contexte-bas, résiduel, seule, hors-rubrique), plus un échantillon tiré parmi
+les entrées où `nw` et `splink` diffèrent. Chaque entrée vient avec ses
+candidates à droite ; on met `x` sur la bonne (plusieurs `x` si la personne
+figure dans plusieurs rubriques : un lien vers l'une d'elles est juste),
+`aucun` ou `exclue` (pas une entrée, par exemple une ligne mal classée) sur
+la ligne `gauche`, et la certitude. L'audit
+(`reports/alignment/<A>__<B>.entrees.md`) estime sur tout l'annuaire de
+gauche, à partir des seules strates, la précision, le rappel et l'exactitude
+de chaque méthode (sortie brute, sans patch), avec l'écart apparié
+splink − nw et un IC 95 % par bootstrap stratifié ; une seconde fois sans les
+entrées incertaines (certitude `incertain`, `très incertain`, `probable`,
+`plausible`). Il détaille les strates, l'échantillon des désaccords et la
+liste des entrées mal traitées. Un lien vers une entrée qui n'était pas
+parmi les candidates (sortie modifiée depuis le tirage) est compté faux et
+signalé.
+
 ## Audit du CRF : `numrev audit crf`
 
 ```bash

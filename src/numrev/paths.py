@@ -139,9 +139,10 @@ def curation_patch(output_path: Path, step: str) -> Path:
 # ----------------------------------------------------------------------
 PAIR_SEPARATOR = "__"
 NW_SUFFIX = ".nw.csv"
+SPLINK_SUFFIX = ".splink.csv"
 DEDUPE_SUFFIX = ".dedupe.csv"
 JOIN_SUFFIX = ".join.csv"
-ALIGNMENT_SUFFIXES = (DEDUPE_SUFFIX, NW_SUFFIX)  # sorties brutes, lues par le viewer
+ALIGNMENT_SUFFIXES = (DEDUPE_SUFFIX, NW_SUFFIX, SPLINK_SUFFIX)  # sorties brutes, lues par le viewer
 
 
 @dataclass(frozen=True)
@@ -196,6 +197,10 @@ class Pair:
     @property
     def gold_inversions(self) -> Path:
         return ALIGNMENT_DATA_DIR / f"{self.name}.gold-inversions.csv"
+
+    @property
+    def gold_entries(self) -> Path:
+        return ALIGNMENT_DATA_DIR / f"{self.name}.gold-entrees.csv"
 
     # Sorties
     def output(self, suffix: str = ".csv") -> Path:

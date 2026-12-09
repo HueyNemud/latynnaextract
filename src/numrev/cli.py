@@ -38,6 +38,11 @@ PIPELINE: dict[str, Command | dict[str, Command]] = {
     "align": {
         "nw": Command("numrev.pipeline.align_nw", "7 · alignement de deux éditions, par l'ordre des entrées", "→ <A>__<B>.nw.csv"),
         "dedupe": Command("numrev.pipeline.align_dedupe", "7 · alignement de deux éditions, par Dedupe", "→ <A>__<B>.csv"),
+        "splink": Command(
+            "numrev.pipeline.align_splink",
+            "7 · alignement de deux éditions, par Fellegi-Sunter (Splink, prototype)",
+            "→ <A>__<B>.splink.csv",
+        ),
     },
     "join": Command("numrev.pipeline.join", "8 · jointure lisible de deux éditions alignées", "→ <alignement>.join.csv"),
 }
@@ -50,6 +55,9 @@ TOOLS: dict[str, Command | dict[str, Command]] = {
     "gold": {
         "ner": Command("numrev.devtools.ner_gold", "tire l'échantillon NER à relire, pour l'évaluation", "→ data/ner/gold.ls.json"),
         "alignment": Command("numrev.devtools.alignment_gold", "tire les paires d'inversions à étiqueter", "→ data/alignment/"),
+        "entries": Command(
+            "numrev.devtools.entries_gold", "tire les entrées à étiqueter pour évaluer les alignements (nw, splink)", "→ data/alignment/"
+        ),
     },
     "train-set": Command("numrev.devtools.ner_dataset", "construit le jeu d'entraînement NER", "→ data/ner/train.ls.json"),
     "train": Command("numrev.devtools.ner_train", "entraîne un modèle NER GLiNER (machine GPU)", "→ models/"),
@@ -58,6 +66,11 @@ TOOLS: dict[str, Command | dict[str, Command]] = {
         "ner": Command("numrev.devtools.ner_audit", "audit du modèle NER sur l'échantillon relu", "→ reports/ner/"),
         "alignment": Command(
             "numrev.devtools.alignment_audit", "audit de l'alignement sur les inversions étiquetées", "→ reports/alignment/"
+        ),
+        "entries": Command(
+            "numrev.devtools.entries_audit",
+            "précision et rappel des alignements nw et splink sur les entrées étiquetées",
+            "→ reports/alignment/",
         ),
     },
 }
