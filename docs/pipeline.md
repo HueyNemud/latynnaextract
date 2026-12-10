@@ -434,12 +434,44 @@ aussitôt dans `data/alignment/<A>__<B>.training.json` et réutilisé ensuite.
 `--threshold` : score minimal (0,5). `prepare_training` prend quelques
 minutes sur ~17 000 × 16 000 entrées ; Dedupe 3.0.3 exige `btrees<6`.
 
+### Méthode probabiliste (prototype) : `numrev align splink`
+
+```bash
+uv run numrev align splink annuaires/<A> annuaires/<B> --apply
+```
+
+Modèle de Fellegi-Sunter estimé sans étiquettes par Splink, sur les deux
+annuaires entiers (ni l'ordre des entrées, ni la correspondance des
+rubriques de `align nw`) : nom, rubrique, description, voie, numéro. Aucun
+réglage propre à une paire : quand la numérotation change, l'estimation
+donne seule au numéro un poids voisin de 0. Deux passes : les liens de la
+première apprennent quelles rubriques se correspondent (au moins 3 liens,
+faisant au moins 20 % de ceux de la plus petite rubrique ; `--no-affinity` :
+une seule passe). Liens un-à-un de probabilité ≥ 0,5 (`--threshold`). Un **renvoi**
+(« Decaix ; *voyez* Hennecart, Neveu et Decaix ») n'est comparé qu'à un
+renvoi. Puis **rattrapage des entrées restées sans lien**
+(`--no-rescue-unlinked` pour s'en passer) : deux entrées libres de même nom
+sans titres ni qualificatifs (« Béliard fils » et « Béliard » le peuvent),
+dans des rubriques de même titre ou liées, sont liées s'il n'y a
+**aucune ambiguïté** (chacune seule candidate de l'autre, en comptant les
+entrées déjà liées, sauf à une entrée de nom identique) et si le risque qu'un
+homonyme figure par hasard dans la rubrique est ≤ 5 % (d'après la fréquence
+du nom et la taille de la rubrique) ; ce sont surtout des déménagés, que le
+modèle laisse sous le seuil faute d'accord sur l'adresse. Ce sont les
+**règles de liage** suivies aussi pour étiqueter golds et silvers
+(`docs/guide_relecture_alignement.md`).
+Blocage, comparaisons, estimation et seuils : en-tête de
+`alignment/fellegi_sunter.py` ; étapes et graphiques du tutoriel Splink :
+`explorations/splink_tutoriel_1807_1808.ipynb`. Évaluation : `numrev audit
+entries` (ci-dessous). Sortie `annuaires/alignments/<A>__<B>.splink.csv`.
+
 ### Format des correspondances
 
 `left_file, left_uuid, right_uuid, right_file, score, source`, puis un
 instantané pour la relecture : `left_section, right_section,
 left_tagged_text, right_tagged_text`. `source` : `dedupe`, `manuel`,
-`manuel-incertain`, `nw`, `nw-contexte`, `nw-residuel` ; `score` vide pour
+`manuel-incertain`, `nw`, `nw-contexte`, `nw-residuel`, `splink` (score =
+probabilité), `splink-rattrapage` (score = 1 − risque de coïncidence) ; `score` vide pour
 une paire saisie à la main. Une entrée absente du fichier n'a pas de
 correspondance.
 
@@ -540,13 +572,28 @@ figure dans plusieurs rubriques : un lien vers l'une d'elles est juste),
 la ligne `gauche`, et la certitude. L'audit
 (`reports/alignment/<A>__<B>.entrees.md`) estime sur tout l'annuaire de
 gauche, à partir des seules strates, la précision, le rappel et l'exactitude
-de chaque méthode (sortie brute, sans patch), avec l'écart apparié
+de chaque méthode (sortie brute, sans patch ; `dedupe` aussi si sa sortie
+existe), avec l'écart apparié
 splink − nw et un IC 95 % par bootstrap stratifié ; une seconde fois sans les
 entrées incertaines (certitude `incertain`, `très incertain`, `probable`,
 `plausible`). Il détaille les strates, l'échantillon des désaccords et la
 liste des entrées mal traitées. Un lien vers une entrée qui n'était pas
 parmi les candidates (sortie modifiée depuis le tirage) est compté faux et
 signalé.
+
+**Ensemble à valider (silver).** `numrev gold silver annuaires/<A>
+annuaires/<B> --apply` tire ~150 autres entrées de gauche (hors gold),
+stratifiées cette fois par **l'accord des méthodes** (`accord`,
+`accord-aucun`, `sans-<méthode>`, `majorite`, `<méthode>-seul`,
+`desaccord`, `rattrapage` ; `dedupe` compté si sa sortie existe), réparties
+selon Neyman (plus là où les méthodes divergent, au moins 8 par strate,
+20 pour le rattrapage).
+La réponse majoritaire y est **proposée** (candidate en premier, `role` =
+`propose`, ou `proposé : aucun` sur la ligne `gauche`) mais jamais
+pré-remplie : on étiquette comme le gold. Sortie
+`data/alignment/<A>__<B>.silver-entrees.csv`, même format ;
+`numrev audit entries` en tire des estimations indépendantes de celles du
+gold (rapport `….silver-entrees.md`).
 
 ## Audit du CRF : `numrev audit crf`
 

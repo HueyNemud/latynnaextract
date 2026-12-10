@@ -1,6 +1,6 @@
 """Mesure, sur le gold des entrées d'une paire d'annuaires, la précision et
 le rappel des alignements `numrev align nw` et `numrev align splink`, et les
-compare.
+compare ; aussi `numrev align dedupe` si sa sortie existe.
 
     uv run numrev audit entries data/alignment/<gauche>__<droite>.gold-entrees.csv
 
@@ -40,7 +40,8 @@ Un lien vers une entrée qui n'était pas parmi les candidates étiquetées (la
 sortie a changé depuis le tirage) est compté faux mais signalé : il faut le
 vérifier à la main.
 
-Rapport `reports/alignment/<gauche>__<droite>.entrees.md`.
+Rapport `reports/alignment/<gauche>__<droite>.entrees.md` ; pour l'ensemble
+à valider de `numrev gold silver` (même format), `….silver-entrees.md`.
 """
 
 import argparse
@@ -55,13 +56,14 @@ from numrev.alignment.pair import pair_of_file
 from numrev.alignment.records import read_links
 from numrev.command import CommandError, console, fine_tuning, require_file
 from numrev.curation import read_csv
-from numrev.paths import NW_SUFFIX, REPORTS_DIR, SPLINK_SUFFIX
+from numrev.paths import DEDUPE_SUFFIX, NW_SUFFIX, REPORTS_DIR, SPLINK_SUFFIX
 from numrev.reporting import fmt_ci, fmt_delta, md_code, md_table
 from numrev.stats import interval
 
-DESCRIPTION = "Précision et rappel des alignements nw et splink, estimés sur un gold d'entrées étiquetées."
+DESCRIPTION = "Précision et rappel des alignements nw, splink (et dedupe s'il existe), estimés sur un gold d'entrées étiquetées."
 REPORT_DIR = REPORTS_DIR / "alignment"
-METHODS = {"nw": NW_SUFFIX, "splink": SPLINK_SUFFIX}
+METHODS = {"nw": NW_SUFFIX, "splink": SPLINK_SUFFIX}  # sorties requises (le gold en est tiré)
+OPTIONAL_METHODS = {"dedupe": DEDUPE_SUFFIX}  # comparée si sa sortie existe
 DISAGREEMENT_ORIGIN = "desaccord splink-nw"
 CHOICE_MATCH, CHOICE_NONE, CHOICE_EXCLUDED = "x", "aucun", "exclue"
 CERTAIN = {"", "sur", "presque sur", "assez sur"}
@@ -224,7 +226,11 @@ def predicted_links(path: Path) -> dict[str, str]:
 
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("gold", type=Path, help="Gold étiqueté (data/alignment/<gauche>__<droite>.gold-entrees.csv).")
+    parser.add_argument(
+        "gold",
+        type=Path,
+        help="Gold étiqueté (data/alignment/<gauche>__<droite>.gold-entrees.csv) ou ensemble validé (….silver-entrees.csv).",
+    )
     parser.add_argument("-o", "--output", type=Path, default=None, help=f"Rapport (défaut : {REPORT_DIR}/<paire>.entrees.md).")
     fine = fine_tuning(parser)
     fine.add_argument("--bootstrap", type=int, default=2000, help="Rééchantillonnages bootstrap (défaut : 2000).")
@@ -344,8 +350,9 @@ def run(args: argparse.Namespace) -> None:
     if not entries:
         raise CommandError(f"aucune entrée étiquetée dans {args.gold}")
     paths = {name: require_file(pair.output(suffix)) for name, suffix in METHODS.items()}
+    paths |= {name: pair.output(suffix) for name, suffix in OPTIONAL_METHODS.items() if pair.output(suffix).exists()}
     links = {name: predicted_links(path) for name, path in paths.items()}
-    outcomes = {name: [outcome(e, links[name].get(e.uuid)) for e in entries] for name in METHODS}
+    outcomes = {name: [outcome(e, links[name].get(e.uuid)) for e in entries] for name in paths}
 
     sampled = [e for e in entries if not e.disagreement]
     sampled_outcomes = {name: [o for e, o in zip(entries, got) if not e.disagreement] for name, got in outcomes.items()}
@@ -379,7 +386,8 @@ def run(args: argparse.Namespace) -> None:
     report += disagreement_lines(entries, outcomes)
     report += error_lines(entries, outcomes)
 
-    output = args.output or REPORT_DIR / f"{pair.name}.entrees.md"
+    kind = "silver-entrees" if args.gold.name.endswith(".silver-entrees.csv") else "entrees"
+    output = args.output or REPORT_DIR / f"{pair.name}.{kind}.md"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text("\n".join(report), encoding="utf-8")
     console.print(f"[bold green]✅ Rapport :[/bold green] [yellow]{output}[/yellow]")

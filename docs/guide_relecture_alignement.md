@@ -69,6 +69,15 @@ L'incertitude (faible, moyenne, forte) ne sert qu'à ordonner la relecture : ell
 - **Désignation de la personne qui change** sans changer l'entrée, par défaut :
   - M.e et Mad. (une même femme) ;
   - la femme puis le mari.
+- **Qualificatif qui change**, seulement **sans aucune ambiguïté** (voir la règle ci-dessous) : fils, père, jeune, aîné, neveu, frères, « et comp. », veuve (V.e, Ve., Mad.).
+
+## Règle : qualificatif ou veuve qui change
+
+On lie « Béliard fils » à « Béliard », « Autray » à « Autray fils », « Boudier et comp. » à « Boudier », « Hiard » à « Hiard (V.e) » **uniquement s'il n'y a aucune ambiguïté** : aucune autre entrée de ce nom dans la rubrique de l'autre édition (ni dans la sienne), ou bien les autres sont déjà liées à une entrée de nom identique, qualificatif compris (« Niodot père » ↔ « Niodot père »). Dès qu'un autre porteur du nom reste possible, on ne lie pas (« Niodot fils jeune » ↔ « Niodot (V.e) » quand « Niodot fils aîné » est lié à « Niodot »).
+
+## Règle : renvois
+
+Une entrée qui renvoie à une autre (« Decaix ; *voyez* Hennecart, Neveu et Decaix », « Verdiez. V. Husson et Verdiez ») n'est liée qu'à un renvoi, jamais à l'entrée d'une personne ni à celle de la société : elle sert seulement d'index.
 - **Sous-rubrique** qui apporte de l'information : même spécialité dans les deux éditions.
 
 ## Indices qui vont vers « pas la même entrée »
@@ -77,15 +86,16 @@ L'incertitude (faible, moyenne, forte) ne sert qu'à ordonner la relecture : ell
 - **Noms différents à l'écrit comme à l'oral**, sans adresse commune. Un risque de mauvaise recopie est alors peu plausible.
 - **Remplacement au même rang** : une entrée disparaît, une autre apparaît à sa place, et rien ne les relie.
 - **Adresse incompatible** (hors de Paris dans une édition seulement), sans autre indice.
-- **Autre personne qui reprend** : la veuve qui succède à son mari (« Poulain » → « Poulain (V.e) »), le fils qui succède au père. Ce n'est pas la même entrée, même à la même adresse et dans la même rubrique.
+- **Un autre porteur du nom reste possible** quand le qualificatif change (fils, veuve, aîné…) : voir la règle ci-dessus.
+- **Un renvoi d'un côté seulement** (« *voyez* … ») : voir la règle des renvois.
 
 ## Quand répondre `INCERTAIN`
 
 - **Nom courant avec des homonymes** dans la rubrique (Martin, Garnier, Morin…) et adresses différentes : rien ne permet de dire lequel est lequel.
 - **Plusieurs entrées concurrentes** proches dans l'autre édition (deux Bourquelot rue des Noyers à des numéros différents, aucun à l'adresse attendue).
 - **Graphies assez éloignées** et adresse différente, même si aucune autre entrée ne fait concurrence.
-- **Cas qui demandent une source extérieure** : renvoi vers une société, changement de raison sociale.
-- **Associé ajouté ou retiré** (« Goëbel » → « Goëbel et Willemin », « et comp. ») : la règle reste à fixer d'après les cas rencontrés ; les signaler dans la note.
+- **Cas qui demandent une source extérieure** : changement de raison sociale.
+- **Associé ajouté** (« Goëbel » → « Goëbel et Willemin ») : la règle reste à fixer d'après les cas rencontrés ; les signaler dans la note. « et comp. » seul suit la règle des qualificatifs.
 
 ## Ordre de lecture
 

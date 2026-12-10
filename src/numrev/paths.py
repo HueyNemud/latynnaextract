@@ -202,6 +202,10 @@ class Pair:
     def gold_entries(self) -> Path:
         return ALIGNMENT_DATA_DIR / f"{self.name}.gold-entrees.csv"
 
+    @property
+    def silver_entries(self) -> Path:
+        return ALIGNMENT_DATA_DIR / f"{self.name}.silver-entrees.csv"
+
     # Sorties
     def output(self, suffix: str = ".csv") -> Path:
         return ALIGNMENTS_DIR / f"{self.name}{suffix}"

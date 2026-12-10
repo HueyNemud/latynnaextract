@@ -58,6 +58,11 @@ TOOLS: dict[str, Command | dict[str, Command]] = {
         "entries": Command(
             "numrev.devtools.entries_gold", "tire les entrées à étiqueter pour évaluer les alignements (nw, splink)", "→ data/alignment/"
         ),
+        "silver": Command(
+            "numrev.devtools.entries_silver",
+            "tire des entrées à valider, stratifiées par l'accord des alignements (nw, splink, dedupe)",
+            "→ data/alignment/",
+        ),
     },
     "train-set": Command("numrev.devtools.ner_dataset", "construit le jeu d'entraînement NER", "→ data/ner/train.ls.json"),
     "train": Command("numrev.devtools.ner_train", "entraîne un modèle NER GLiNER (machine GPU)", "→ models/"),
@@ -69,7 +74,7 @@ TOOLS: dict[str, Command | dict[str, Command]] = {
         ),
         "entries": Command(
             "numrev.devtools.entries_audit",
-            "précision et rappel des alignements nw et splink sur les entrées étiquetées",
+            "précision et rappel des alignements nw, splink (et dedupe) sur les entrées étiquetées",
             "→ reports/alignment/",
         ),
     },

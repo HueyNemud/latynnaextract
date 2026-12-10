@@ -55,8 +55,8 @@ from rapidfuzz.process import cdist
 from rich.table import Table
 
 from numrev.alignment.nw import Params
-from numrev.alignment.pair import load_pair, pair_of_dirs
-from numrev.alignment.records import SOURCE_NW, SOURCE_NW_CONTEXT, SOURCE_NW_RESIDUAL, Link, read_links, similarity_matrix
+from numrev.alignment.pair import LoadedPair, load_pair, pair_of_dirs
+from numrev.alignment.records import SOURCE_NW, SOURCE_NW_CONTEXT, SOURCE_NW_RESIDUAL, Link, Record, read_links, similarity_matrix
 from numrev.alignment.sections import segment_entries
 from numrev.command import CommandError, Writes, add_apply_argument, add_force_argument, console, fine_tuning, require_file
 from numrev.curation import read_csv, write_csv
@@ -128,6 +128,83 @@ def stratum(link: Link | None, homonym: bool) -> str:
     return {SOURCE_NW: "ancre", SOURCE_NW_RESIDUAL: "residuel"}.get(link.source, "ancre")
 
 
+def link_source(link: Link) -> str:
+    """Source et score d'un lien, pour la colonne `source`."""
+    return f"{link.source} {link.score:.3f}" if link.score is not None else link.source
+
+
+class Candidates:
+    """Candidates à droite d'une entrée de gauche tirée : les liens donnés
+    (`first`, puis `last`), entre lesquels les entrées les plus semblables
+    du segment et les noms les plus proches de toute l'édition de droite ;
+    chaque entrée de droite une seule fois."""
+
+    def __init__(self, loaded: LoadedPair, sampled: list[Record], segment_of: dict, right_views: dict[str, str]):
+        self.right, self.right_records, self.segment_of, self.right_views = loaded.right, loaded.right_records, segment_of, right_views
+        similarity = cdist(
+            [r.subj.lower() for r in sampled],
+            [r.subj.lower() for r in self.right_records],
+            scorer=JaroWinkler.normalized_similarity,
+            workers=-1,
+        )
+        self.names = {record.uuid: row for record, row in zip(sampled, similarity)}
+
+    def rows(self, record: Record, first: list[tuple[str, str, str]], last: list[tuple[str, str, str]]) -> list[dict]:
+        rows: list[dict] = []
+        listed: Counter = Counter()
+        seen: set[str] = set()
+        segment = self.segment_of.get(record.uuid)
+        column = {r.uuid: j for j, r in enumerate(segment[0])} if segment else {}
+
+        def add(role: str, other: str, source: str = "") -> None:
+            if other in seen or other not in self.right:
+                return
+            seen.add(other)
+            listed[role] += 1
+            target = self.right[other]
+            rows.append(
+                {
+                    "role": role,
+                    "texte": target.markdown,
+                    "rubrique": target.section_title,
+                    "vue": self.right_views.get(other, ""),
+                    "similarite": f"{segment[1][column[other]]:.3f}" if other in column else "",
+                    "source": source,
+                    "uuid": other,
+                }
+            )
+
+        for role, other, source in first:
+            add(role, other, source)
+        if segment:
+            for j in np.argsort(-segment[1]):
+                if listed["segment"] >= SEGMENT_CANDIDATES:
+                    break
+                add("segment", segment[0][j].uuid)
+        names = self.names[record.uuid]
+        if record.subj:
+            for j in np.argsort(-names):
+                if listed["nom"] >= NAME_CANDIDATES:
+                    break
+                add("nom", self.right_records[j].uuid, f"nom {names[j]:.3f}")
+        for role, other, source in last:
+            add(role, other, source)
+        return rows
+
+
+def segments(loaded: LoadedPair) -> tuple[dict, dict[str, Counter]]:
+    """Segment de chaque entrée de gauche (entrées de droite du segment,
+    similarités comme `numrev align nw`) et compte des noms du segment."""
+    segment_of, names_of = {}, {}
+    for segment_left, segment_right in segment_entries(loaded.sections):
+        similarity = similarity_matrix(segment_left, segment_right, Params().subj_weight)
+        names = Counter(r.subj.lower() for r in segment_left) + Counter(r.subj.lower() for r in segment_right)
+        for i, record in enumerate(segment_left):
+            segment_of[record.uuid] = (segment_right, similarity[i])
+            names_of[record.uuid] = names
+    return segment_of, names_of
+
+
 def run(args: argparse.Namespace) -> None:
     pair = pair_of_dirs(args.left, args.right)
     output = pair.gold_entries
@@ -135,18 +212,13 @@ def run(args: argparse.Namespace) -> None:
         raise CommandError(f"{output} existe déjà (étiquettes ?) ; --force pour l'écraser.")
     writes = Writes(args.apply)
     loaded = load_pair(pair, refuse=False)
-    left, right = loaded.left, loaded.right
+    left = loaded.left
     nw = {link.left_uuid: link for link in read_links(require_file(pair.output(NW_SUFFIX))) if link.left_uuid in left}
     splink = {link.left_uuid: link for link in read_links(require_file(pair.output(SPLINK_SUFFIX))) if link.left_uuid in left}
 
     # Segment, similarités et strate de chaque entrée de gauche (comme `numrev align nw`).
-    segment_of, stratum_of = {}, {}
-    for segment_left, segment_right in segment_entries(loaded.sections):
-        similarity = similarity_matrix(segment_left, segment_right, Params().subj_weight)
-        names = Counter(r.subj.lower() for r in segment_left) + Counter(r.subj.lower() for r in segment_right)
-        for i, record in enumerate(segment_left):
-            segment_of[record.uuid] = (segment_right, similarity[i])
-            stratum_of[record.uuid] = stratum(nw.get(record.uuid), bool(record.subj) and names[record.subj.lower()] > 2)
+    segment_of, names_of = segments(loaded)
+    stratum_of = {uuid: stratum(nw.get(uuid), bool(left[uuid].subj) and names_of[uuid][left[uuid].subj.lower()] > 2) for uuid in segment_of}
     for section in loaded.sections.unmatched_left:
         for record in section.records:
             stratum_of[record.uuid] = "hors-rubrique"
@@ -166,15 +238,10 @@ def run(args: argparse.Namespace) -> None:
     disputed = rng.sample(population[DISAGREEMENT], sizes[DISAGREEMENT])
     sample += [(DISAGREEMENT, uuid) for uuid in disputed]
 
-    right_records = loaded.right_records
-    sampled = [left[uuid] for _, uuid in sample]
-    name_similarity = cdist(
-        [r.subj.lower() for r in sampled], [r.subj.lower() for r in right_records], scorer=JaroWinkler.normalized_similarity, workers=-1
-    )
     left_views, right_views = views(args.left), views(args.right)
-
+    candidates = Candidates(loaded, [left[uuid] for _, uuid in sample], segment_of, right_views)
     rows: list[dict] = []
-    for n, ((name, uuid), names) in enumerate(zip(sample, name_similarity), start=1):
+    for n, (name, uuid) in enumerate(sample, start=1):
         record = left[uuid]
         base = {
             "n": n,
@@ -186,46 +253,9 @@ def run(args: argparse.Namespace) -> None:
             base
             | {"role": "gauche", "texte": record.markdown, "rubrique": record.section_title, "vue": left_views.get(uuid, ""), "uuid": uuid}
         )
-        listed: dict[str, int] = Counter()
-        seen: set[str] = set()
-        segment = segment_of.get(uuid)
-        column = {r.uuid: j for j, r in enumerate(segment[0])} if segment else {}
-
-        def candidate(role: str, other: str, source: str = "") -> None:
-            if other in seen or other not in right:
-                return
-            seen.add(other)
-            listed[role] += 1
-            similarity = f"{segment[1][column[other]]:.3f}" if other in column else ""
-            target = right[other]
-            rows.append(
-                base
-                | {
-                    "role": role,
-                    "texte": target.markdown,
-                    "rubrique": target.section_title,
-                    "vue": right_views.get(other, ""),
-                    "similarite": similarity,
-                    "source": source,
-                    "uuid": other,
-                }
-            )
-
-        if uuid in nw:
-            link = nw[uuid]
-            candidate("nw", link.right_uuid, f"{link.source} {link.score:.3f}" if link.score is not None else link.source)
-        if segment:
-            for j in np.argsort(-segment[1]):
-                if listed["segment"] >= SEGMENT_CANDIDATES:
-                    break
-                candidate("segment", segment[0][j].uuid)
-        if record.subj:
-            for j in np.argsort(-names):
-                if listed["nom"] >= NAME_CANDIDATES:
-                    break
-                candidate("nom", right_records[j].uuid, f"nom {names[j]:.3f}")
-        if uuid in splink:
-            candidate("splink", splink[uuid].right_uuid, f"splink {splink[uuid].score:.3f}")
+        first = [("nw", nw[uuid].right_uuid, link_source(nw[uuid]))] if uuid in nw else []
+        last = [("splink", splink[uuid].right_uuid, link_source(splink[uuid]))] if uuid in splink else []
+        rows += [base | row for row in candidates.rows(record, first, last)]
 
     writes.add(output, lambda: write_csv(output, FIELDS, rows))
     table = Table(title=f"Entrées tirées par strate — {len(sample)} entrées, {len(rows)} lignes")

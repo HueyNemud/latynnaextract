@@ -207,7 +207,11 @@ SOURCE_NW = "nw"  # `numrev align nw` : alignement ordonné
 SOURCE_NW_CONTEXT = "nw-contexte"  # idem, décidée par le pair-HMM entre deux ancres
 SOURCE_NW_RESIDUAL = "nw-residuel"  # idem, passe résiduelle (inversions locales)
 SOURCE_SPLINK = "splink"  # `numrev align splink` : Fellegi-Sunter (score = probabilité)
-LINK_SOURCES = (SOURCE_DEDUPE, SOURCE_MANUAL, SOURCE_MANUAL_UNCERTAIN, SOURCE_NW, SOURCE_NW_CONTEXT, SOURCE_NW_RESIDUAL, SOURCE_SPLINK)
+SOURCE_SPLINK_RESCUE = "splink-rattrapage"  # idem, rattrapage des entrées restées sans lien (score = 1 − risque de coïncidence)
+LINK_SOURCES = (
+    *(SOURCE_DEDUPE, SOURCE_MANUAL, SOURCE_MANUAL_UNCERTAIN),
+    *(SOURCE_NW, SOURCE_NW_CONTEXT, SOURCE_NW_RESIDUAL, SOURCE_SPLINK, SOURCE_SPLINK_RESCUE),
+)
 LINK_FIELDS = [
     "left_file",
     "left_uuid",

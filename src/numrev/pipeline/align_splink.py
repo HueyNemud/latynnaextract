@@ -3,13 +3,16 @@ modèle de Fellegi-Sunter estimé sans étiquettes par Splink (méthode :
 `numrev/alignment/fellegi_sunter.py`).
 
     uv run numrev align splink annuaires/1807_AD75-PER292 annuaires/1808_AD75-PER292 --apply
-    uv run numrev align splink annuaires/<an XIII> annuaires/1807_AD75-PER292 --no-numbers --apply
 
 Sortie : `annuaires/alignments/<gauche>__<droite>.splink.csv`, au format de
 `numrev align nw`. Ni l'ordre des entrées ni la correspondance des rubriques
 établie pour nw (ni son patch) ne sont utilisés : la proximité des rubriques
-est apprise sur les liens sûrs d'une première passe. Si la sortie de `numrev align nw` existe,
-la console affiche l'accord des deux méthodes.
+est apprise sur les liens d'une première passe. Aucun réglage propre à une
+paire d'éditions (le poids du numéro, par exemple, est appris). Une passe finale rattrape
+les entrées restées sans lien de même nom, seules de ce nom dans des rubriques
+qui se correspondent (déménagés ; source `splink-rattrapage`, `--no-rescue-unlinked`
+pour s'en passer). Si la sortie de `numrev align nw` existe, la console affiche
+l'accord des deux méthodes.
 """
 
 import argparse
@@ -18,7 +21,7 @@ from pathlib import Path
 
 from rich.table import Table
 
-from numrev.alignment.fellegi_sunter import ANCHOR_PROBABILITY, Params, Result, link
+from numrev.alignment.fellegi_sunter import RESCUE_RISK, Params, Result, link
 from numrev.alignment.pair import pair_of_dirs, print_matched, print_scores
 from numrev.alignment.records import Link, load_volume, read_links, write_links
 from numrev.command import Writes, add_apply_argument, console, fine_tuning
@@ -35,9 +38,6 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     defaults = Params()
     parser.add_argument("left", type=Path, help="Dossier de l'annuaire de gauche (ex. annuaires/1807_AD75-PER292).")
     parser.add_argument("right", type=Path, help="Dossier de l'annuaire de droite (ex. annuaires/1808_AD75-PER292).")
-    parser.add_argument(
-        "--no-numbers", action="store_true", help="Ignore les numéros des adresses (éditions de deux numérotations différentes)."
-    )
     fine = fine_tuning(parser)
     fine.add_argument(
         "--threshold", type=float, default=defaults.threshold, help=f"Probabilité minimale d'un lien (défaut : {defaults.threshold})."
@@ -51,7 +51,16 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     fine.add_argument(
         "--no-affinity",
         action="store_true",
-        help="Une seule passe : rubriques comparées par leurs titres seulement, sans leur proximité apprise sur les liens sûrs.",
+        help="Une seule passe : rubriques comparées par leurs titres seulement, sans leur proximité apprise sur une 1re passe.",
+    )
+    fine.add_argument(
+        "--no-rescue-unlinked",
+        action="store_true",
+        help=(
+            "Sans le rattrapage des entrées restées sans lien : passe finale qui lie deux entrées libres de même nom, "
+            "dans la même rubrique (ou une rubrique liée), seules candidates l'une de l'autre, "
+            "quand le nom est assez rare pour exclure une coïncidence (déménagés)."
+        ),
     )
     add_apply_argument(parser)
 
@@ -89,13 +98,17 @@ def run(args: argparse.Namespace) -> None:
     writes = Writes(args.apply)
     left_records, right_records = load_volume(args.left), load_volume(args.right)
     console.print("Estimation du modèle et appariement…")
-    params = Params(args.threshold, not args.no_numbers, args.match_share, not args.no_affinity)
+    params = Params(
+        threshold=args.threshold, match_share=args.match_share, affinity=not args.no_affinity, rescue=not args.no_rescue_unlinked
+    )
     result = link(left_records, right_records, params)
     left, right = {r.uuid: r for r in left_records}, {r.uuid: r for r in right_records}
     writes.add(output_path, lambda: write_links(output_path, result.links, left, right))
 
-    if result.anchors:
-        console.print(f"2e passe : {result.anchors} ancres (liens de 1re passe de probabilité ≥ {ANCHOR_PROBABILITY}).")
+    if result.first_links:
+        console.print(f"1re passe : {result.first_links} liens, d'où la proximité des rubriques de la 2e passe.")
+    if params.rescue:
+        console.print(f"Rattrapage : {result.rescued} liens entre entrées restées sans lien (risque de coïncidence ≤ {RESCUE_RISK}).")
     print_matched(pair.left, pair.right, len(left_records), len(right_records), len(result.links))
     print_scores(result.links, SCORE_BOUNDS)
     print_model(result)
