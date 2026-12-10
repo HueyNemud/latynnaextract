@@ -7,7 +7,8 @@ modèle de Fellegi-Sunter estimé sans étiquettes par Splink (méthode :
 
 Sortie : `annuaires/alignments/<gauche>__<droite>.splink.csv`, au format de
 `numrev align nw`. Ni l'ordre des entrées ni la correspondance des rubriques
-(ni leur patch) ne sont utilisés. Si la sortie de `numrev align nw` existe,
+établie pour nw (ni son patch) ne sont utilisés : la proximité des rubriques
+est apprise sur les liens sûrs d'une première passe. Si la sortie de `numrev align nw` existe,
 la console affiche l'accord des deux méthodes.
 """
 
@@ -17,7 +18,7 @@ from pathlib import Path
 
 from rich.table import Table
 
-from numrev.alignment.fellegi_sunter import Params, Result, link
+from numrev.alignment.fellegi_sunter import ANCHOR_PROBABILITY, Params, Result, link
 from numrev.alignment.pair import pair_of_dirs, print_matched, print_scores
 from numrev.alignment.records import Link, load_volume, read_links, write_links
 from numrev.command import Writes, add_apply_argument, console, fine_tuning
@@ -46,6 +47,11 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         type=float,
         default=defaults.match_share,
         help=f"Part attendue des entrées de la plus petite édition qui ont un correspondant (a priori ; défaut : {defaults.match_share}).",
+    )
+    fine.add_argument(
+        "--no-affinity",
+        action="store_true",
+        help="Une seule passe : rubriques comparées par leurs titres seulement, sans leur proximité apprise sur les liens sûrs.",
     )
     add_apply_argument(parser)
 
@@ -83,10 +89,13 @@ def run(args: argparse.Namespace) -> None:
     writes = Writes(args.apply)
     left_records, right_records = load_volume(args.left), load_volume(args.right)
     console.print("Estimation du modèle et appariement…")
-    result = link(left_records, right_records, Params(args.threshold, not args.no_numbers, args.match_share))
+    params = Params(args.threshold, not args.no_numbers, args.match_share, not args.no_affinity)
+    result = link(left_records, right_records, params)
     left, right = {r.uuid: r for r in left_records}, {r.uuid: r for r in right_records}
     writes.add(output_path, lambda: write_links(output_path, result.links, left, right))
 
+    if result.anchors:
+        console.print(f"2e passe : {result.anchors} ancres (liens de 1re passe de probabilité ≥ {ANCHOR_PROBABILITY}).")
     print_matched(pair.left, pair.right, len(left_records), len(right_records), len(result.links))
     print_scores(result.links, SCORE_BOUNDS)
     print_model(result)
