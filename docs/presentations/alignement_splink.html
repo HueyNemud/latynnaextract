@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Apparier deux éditions d'un annuaire avec Splink</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<style>
+.reveal { font-size: 30px; }
+.reveal h1, .reveal h2, .reveal h3 { text-transform: none; }
+.reveal h2 { font-size: 1.45em; }
+.reveal .small, .reveal small { font-size: 0.72em; }
+.reveal .muted { color: #666666; }
+.reveal table { font-size: 0.62em; margin: 0.6em auto; border-collapse: collapse; }
+.reveal table.small { font-size: 0.55em; }
+.reveal table.examples { font-size: 0.5em; }
+.reveal table.examples td.num { white-space: nowrap; text-align: right; }
+.reveal table th, .reveal table td { padding: 0.25em 0.6em; border-bottom: 1px solid #e0e0e0; text-align: left; vertical-align: top; }
+.reveal ul, .reveal ol { font-size: 0.85em; }
+.rubx { display: block; font-variant: small-caps; color: #666666; font-size: 0.9em; }
+.subj { background: #fff1a8; padding: 0 0.15em; border-radius: 3px; }
+.desc { background: #fdeccf; padding: 0 0.15em; border-radius: 3px; }
+.addr { background: #d5f5ec; padding: 0 0.15em; border-radius: 3px; }
+.pair { display: flex; align-items: center; justify-content: center; gap: 1em; margin: 1em 0; }
+.entry { border: 1px solid #d0d0d0; border-radius: 8px; padding: 0.6em 0.9em; text-align: left; font-size: 0.8em; width: 40%; }
+.entry .ed { color: #666; font-size: 0.75em; }
+.entry .rub { font-variant: small-caps; font-size: 0.75em; margin: 0.2em 0 0.4em; }
+.arrow { font-size: 1.6em; color: #666; }
+.tag { font-size: 0.45em; vertical-align: middle; padding: 0.15em 0.6em; border-radius: 1em; border: 2px solid; font-weight: 600; margin-left: 0.4em; }
+.reveal p .tag, .reveal li .tag { font-size: 0.9em; margin: 0 0.2em; }
+.tag.splink { background: #dbeafe; border-color: #257de0; color: #144a8a; }
+.tag.projet { background: #ece6fb; border-color: #7c5cd6; color: #4a2f9e; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5em; margin: 0.6em 0; }
+.step { border: 2px solid; border-radius: 10px; padding: 0.45em 0.55em; text-align: left; font-size: 0.6em; line-height: 1.3; }
+.step.splink { background: #dbeafe; border-color: #257de0; }
+.step.projet { background: #ece6fb; border-color: #7c5cd6; }
+.step .num { font-weight: 700; font-size: 1.3em; }
+.step .act { font-weight: 600; margin: 0.15em 0; }
+.step .det { color: #555555; font-size: 0.85em; }
+svg.diagram { width: 100%; max-height: 64vh; }
+svg.diagram text { font-family: inherit; }
+svg.diagram .dg { font-size: 16px; fill: #191919; }
+svg.diagram .dg.strong { font-weight: 700; }
+svg.diagram .dtitle { font-size: 16px; fill: #144a8a; font-weight: 700; }
+svg.diagram .dsmall { font-size: 14px; fill: #444444; }
+svg.diagram .arr { stroke: #555555; stroke-width: 2; }
+svg.chart { width: 100%; max-height: 58vh; }
+svg.chart text { font-family: inherit; }
+svg.chart .lbl { font-size: 15px; fill: #191919; dominant-baseline: middle; }
+svg.chart .val { font-size: 14px; fill: #191919; dominant-baseline: middle; }
+svg.chart .strong { font-weight: 700; }
+svg.chart .inside { fill: #ffffff; font-weight: 600; }
+svg.chart .axis { stroke: #999999; stroke-width: 1; }
+svg.chart .grid { stroke: #ececec; stroke-width: 1; }
+svg.chart .sep { stroke: #e3e3e3; stroke-width: 1; }
+svg.chart .link { stroke: #b0b0b0; stroke-width: 1; stroke-dasharray: 2 2; }
+svg.chart .ci { stroke: #191919; stroke-width: 1.5; }
+svg.chart .axislbl { font-size: 13px; fill: #666666; }
+svg.chart rect:hover { opacity: 0.8; }
+.dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 0.35em; vertical-align: middle; }
+.title h1 { font-size: 1.9em; }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section class="title">
+  <h1>Apparier deux éditions d'un annuaire</h1>
+  <h3>La méthode probabiliste de <code>numrev align splink</code>, pas à pas</h3>
+  <p class="muted">Exemple suivi : annuaires de Paris 1807 → 1808 · décembre 2026</p>
+</section>
+<section>
+  <h2>Le problème</h2>
+  <ul>
+    <li><b>20 709</b> entrées en 1807, <b>19 712</b> en 1808 : <b>408 millions</b> de paires possibles.</li>
+    <li>Pour chaque entrée de 1807, on cherche l'entrée de 1808 qui inscrit <b>la même personne</b> (ou la même maison),
+      <b>au plus une</b>, ou aucune.</li>
+    <li>D'une édition à l'autre, une même inscription change :
+      <ul>
+        <li>le nom, mal lu par l'OCR ou autrement écrit : <i>Nausouty</i> / <i>Nansouty</i> ;</li>
+        <li>l'adresse : numéro changé, rue renommée (<i>rue de la Loi</i> → <i>rue de Richelieu</i>), déménagement ;</li>
+        <li>la rubrique, renommée ou regroupée : <i>Instituteurs particuliers</i> → <i>Instituteurs et institutrices tenant maison d'éducation</i> ;</li>
+        <li>des ajouts au nom : « fils », « (V.e) », « et comp. ».</li>
+      </ul></li>
+    <li>Pas d'exemples étiquetés en quantité : le modèle s'estime <b>sans étiquettes</b>.</li>
+  </ul>
+</section>
+<section>
+  <h2>Le principe en une image</h2>
+  <svg viewBox="0 0 1200 600" class="diagram" role="img" aria-label="Le processus en deux passes"><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs><rect x="10" y="45" width="160" height="70" rx="6" fill="#f4f4f4" stroke="#b8b8b8" stroke-width="2"/><rect x="10" y="45" width="12" height="70" rx="3" fill="#b8b8b8"/><text x="96" y="75.5" class="dg" text-anchor="middle">Annuaire 1807</text><text x="96" y="94.5" class="dg" text-anchor="middle">20 709 entrées</text><rect x="10" y="130" width="160" height="70" rx="6" fill="#f4f4f4" stroke="#b8b8b8" stroke-width="2"/><rect x="10" y="130" width="12" height="70" rx="3" fill="#b8b8b8"/><text x="96" y="160.5" class="dg" text-anchor="middle">Annuaire 1808</text><text x="96" y="179.5" class="dg" text-anchor="middle">19 712 entrées</text><line x1="172" y1="115" x2="205" y2="115" class="arr" marker-end="url(#tip)"/><rect x="210" y="65" width="150" height="100" rx="10" fill="#ece6fb" stroke="#7c5cd6" stroke-width="2"/><text x="285.0" y="101.0" class="dg" text-anchor="middle">Préparer</text><text x="285.0" y="120.0" class="dg" text-anchor="middle">les champs</text><text x="285.0" y="139.0" class="dg" text-anchor="middle">de chaque entrée</text><line x1="362" y1="115" x2="386" y2="115" class="arr" marker-end="url(#tip)"/><rect x="390" y="30" width="620" height="170" rx="16" fill="#ffffff" stroke="#257de0" stroke-width="2" stroke-dasharray="6 4"/><text x="406" y="56" class="dtitle">1ʳᵉ passe : rubriques comparées par leurs titres</text><rect x="405" y="75" width="130" height="108" rx="10" fill="#dbeafe" stroke="#257de0" stroke-width="2"/><text x="470.0" y="124.5" class="dg" text-anchor="middle">Choisir les</text><text x="470.0" y="143.5" class="dg" text-anchor="middle">paires plausibles</text><line x1="536" y1="129" x2="553" y2="129" class="arr" marker-end="url(#tip)"/><rect x="555" y="75" width="130" height="108" rx="10" fill="#dbeafe" stroke="#257de0" stroke-width="2"/><text x="620.0" y="124.5" class="dg" text-anchor="middle">Comparer</text><text x="620.0" y="143.5" class="dg" text-anchor="middle">champ par champ</text><line x1="686" y1="129" x2="703" y2="129" class="arr" marker-end="url(#tip)"/><rect x="705" y="75" width="130" height="108" rx="10" fill="#dbeafe" stroke="#257de0" stroke-width="2"/><text x="770.0" y="115.0" class="dg" text-anchor="middle">Apprendre le</text><text x="770.0" y="134.0" class="dg" text-anchor="middle">poids de chaque</text><text x="770.0" y="153.0" class="dg" text-anchor="middle">accord</text><line x1="836" y1="129" x2="853" y2="129" class="arr" marker-end="url(#tip)"/><rect x="855" y="75" width="130" height="108" rx="10" fill="#dbeafe" stroke="#257de0" stroke-width="2"/><text x="920.0" y="115.0" class="dg" text-anchor="middle">Garder au plus</text><text x="920.0" y="134.0" class="dg" text-anchor="middle">un lien</text><text x="920.0" y="153.0" class="dg" text-anchor="middle">par entrée</text><line x1="1012" y1="115" x2="1036" y2="115" class="arr" marker-end="url(#tip)"/><rect x="1040" y="75" width="150" height="80" rx="10" fill="#f4f4f4" stroke="#b8b8b8" stroke-width="2"/><text x="1115.0" y="110.5" class="dg" text-anchor="middle">16 044 liens</text><text x="1115.0" y="129.5" class="dg" text-anchor="middle">provisoires</text><line x1="1115" y1="157" x2="1115" y2="228" class="arr" marker-end="url(#tip)"/><rect x="700" y="232" width="490" height="64" rx="10" fill="#ece6fb" stroke="#7c5cd6" stroke-width="2"/><text x="945.0" y="259.5" class="dg" text-anchor="middle">Repérer les rubriques qui se correspondent</text><text x="945.0" y="278.5" class="dg" text-anchor="middle">(249 paires de rubriques liées)</text><line x1="760" y1="298" x2="760" y2="336" class="arr" marker-end="url(#tip)"/><rect x="390" y="340" width="620" height="170" rx="16" fill="#ffffff" stroke="#257de0" stroke-width="2" stroke-dasharray="6 4"/><text x="406" y="366" class="dtitle">2ᵉ passe : on recommence, rubriques liées en plus</text><rect x="405" y="385" width="130" height="108" rx="10" fill="#dbeafe" stroke="#257de0" stroke-width="2"/><text x="470.0" y="434.5" class="dg" text-anchor="middle">Choisir les</text><text x="470.0" y="453.5" class="dg" text-anchor="middle">paires plausibles</text><line x1="536" y1="439" x2="553" y2="439" class="arr" marker-end="url(#tip)"/><rect x="555" y="385" width="130" height="108" rx="10" fill="#dbeafe" stroke="#257de0" stroke-width="2"/><text x="620.0" y="425.0" class="dg" text-anchor="middle">Comparer</text><text x="620.0" y="444.0" class="dg" text-anchor="middle">champ par champ</text><text x="620.0" y="463.0" class="dg" text-anchor="middle">+ rubriques liées</text><line x1="686" y1="439" x2="703" y2="439" class="arr" marker-end="url(#tip)"/><rect x="705" y="385" width="130" height="108" rx="10" fill="#dbeafe" stroke="#257de0" stroke-width="2"/><text x="770.0" y="425.0" class="dg" text-anchor="middle">Apprendre le</text><text x="770.0" y="444.0" class="dg" text-anchor="middle">poids de chaque</text><text x="770.0" y="463.0" class="dg" text-anchor="middle">accord</text><line x1="836" y1="439" x2="853" y2="439" class="arr" marker-end="url(#tip)"/><rect x="855" y="385" width="130" height="108" rx="10" fill="#dbeafe" stroke="#257de0" stroke-width="2"/><text x="920.0" y="425.0" class="dg" text-anchor="middle">Garder au plus</text><text x="920.0" y="444.0" class="dg" text-anchor="middle">un lien</text><text x="920.0" y="463.0" class="dg" text-anchor="middle">par entrée</text><line x1="1012" y1="385" x2="1036" y2="385" class="arr" marker-end="url(#tip)"/><rect x="1040" y="355" width="150" height="60" rx="10" fill="#f4f4f4" stroke="#b8b8b8" stroke-width="2"/><text x="1115.0" y="390.0" class="dg" text-anchor="middle">16 293 liens</text><line x1="1115" y1="417" x2="1115" y2="438" class="arr" marker-end="url(#tip)"/><rect x="1040" y="442" width="150" height="78" rx="10" fill="#ece6fb" stroke="#7c5cd6" stroke-width="2"/><text x="1115.0" y="467.0" class="dg" text-anchor="middle">Rattraper les</text><text x="1115.0" y="486.0" class="dg" text-anchor="middle">entrées restées</text><text x="1115.0" y="505.0" class="dg" text-anchor="middle">seules (+392)</text><line x1="1115" y1="522" x2="1115" y2="540" class="arr" marker-end="url(#tip)"/><rect x="1040" y="544" width="150" height="52" rx="10" fill="#f4f4f4" stroke="#b8b8b8" stroke-width="2"/><text x="1115.0" y="575.0" class="dg strong" text-anchor="middle">16 685 liens</text><rect x="20" y="370" width="26" height="20" rx="4" fill="#dbeafe" stroke="#257de0" stroke-width="2"/><text x="56" y="386" class="dsmall">fait par Splink (réglé par le projet)</text><rect x="20" y="405" width="26" height="20" rx="4" fill="#ece6fb" stroke="#7c5cd6" stroke-width="2"/><text x="56" y="421" class="dsmall">code propre au projet</text><rect x="20" y="440" width="26" height="20" rx="4" fill="#f4f4f4" stroke="#b8b8b8" stroke-width="2"/><text x="56" y="456" class="dsmall">données</text></svg>
+  <p class="small">La 1ʳᵉ passe ne compare les rubriques que par leurs titres. Ses liens montrent quelles rubriques
+  se correspondent, même sous des titres différents ; la 2ᵉ passe recommence en le sachant.</p>
+</section>
+<section>
+  <h2>Les étapes</h2>
+  <div class='steps'><div class='step projet'><div class='num'>1</div><div class='act'>Préparer les champs de chaque entrée</div><div class='det'>nom, rubrique, activité, voie, numéro, renvoi</div></div><div class='step splink'><div class='num'>2</div><div class='act'>Choisir les paires à comparer</div><div class='det'>trois règles de blocage, écrites pour le projet</div></div><div class='step splink'><div class='num'>3</div><div class='act'>Mesurer l'accord champ par champ</div><div class='det'>niveaux : identique, proche… (définis pour le projet)</div></div><div class='step splink'><div class='num'>4</div><div class='act'>Apprendre le poids de chaque niveau</div><div class='det'>sans exemples étiquetés (algorithme EM)</div></div><div class='step splink'><div class='num'>5</div><div class='act'>Calculer la probabilité de chaque paire</div><div class='det'>somme des poids</div></div><div class='step splink'><div class='num'>6</div><div class='act'>Retenir au plus un lien par entrée</div><div class='det'>meilleures candidates l'une de l'autre</div></div><div class='step projet'><div class='num'>7</div><div class='act'>Repérer les rubriques qui se correspondent, puis refaire 2 à 6</div><div class='det'>d'après les liens de la 1ʳᵉ passe</div></div><div class='step projet'><div class='num'>8</div><div class='act'>Rattraper les entrées restées seules</div><div class='det'>même nom, aucune ambiguïté (déménagés)</div></div></div>
+  <p class="small"><span class="tag splink">Splink</span> calcul fait par la bibliothèque <a href="https://moj-analytical-services.github.io/splink/">Splink</a>
+  (moteur DuckDB), réglé par le projet ; <span class="tag projet">projet</span> code écrit pour numrev.</p>
+  <p class="small muted">Ni l'ordre des entrées ni la correspondance des rubriques faite à la main ne sont utilisés.</p>
+</section>
+<section>
+  <h2>L'exemple suivi</h2>
+  <div class="pair">
+  <div class='entry'><div class='ed'>1807 · p. 113</div><div class='rub'>PEINTRES (ARTISTES).</div><div class='txt'><span class="subj">Vaudervalle</span>, <span class="addr">rue Sorbonne, 11.</span></div></div>
+  <div class="arrow">?</div>
+  <div class='entry'><div class='ed'>1808 · p. 121</div><div class='rub'>PEINTRES. (ARTISTES-)</div><div class='txt'><span class="subj">Vandervalie</span>, <span class="addr">rue de Sorbonne, 11.</span></div></div>
+  </div>
+  <p>Chaque entrée est déjà découpée par la reconnaissance d'entités en
+  <span class="subj">nom (SUBJ)</span>, <span class="desc">description (DESC)</span> et <span class="addr">adresse (ADDR)</span>,
+  et rangée sous sa rubrique.</p>
+  <p class="small">Le même peintre ? Deux lettres du nom diffèrent (<i>u</i>/<i>n</i>, <i>l</i>/<i>i</i> : des confusions de lecture typiques),
+  l'adresse est la même, écrite autrement. Mais en 1808, <b>13 autres peintres</b> sont inscrits rue de Sorbonne, 11 :
+  l'adresse seule ne suffit pas.</p>
+</section>
+<section>
+  <h2>1 · Préparer les champs <span class='tag projet'>projet</span></h2>
+  <table class="fields">
+    <tr><th>champ</th><th>tiré de</th><th>1807</th><th>1808</th></tr>
+    <tr><td>nom</td><td>SUBJ, en minuscules, sans accents, espaces ni ponctuation</td><td><code>vaudervalle</code></td><td><code>vandervalie</code></td></tr>
+    <tr><td>rubrique</td><td>titre de la rubrique, sans ponctuation ni accents</td><td colspan="2"><code>peintres artistes</code></td></tr>
+    <tr><td>activité</td><td>mots de DESC (3 lettres ou plus, hors mots vides)</td><td>absente</td><td>absente</td></tr>
+    <tr><td>voie</td><td>mots de ADDR, hors chiffres et mots vides (rue, de…)</td><td><code>[sorbonne]</code></td><td><code>[sorbonne]</code></td></tr>
+    <tr><td>numéro</td><td>premier nombre de ADDR</td><td><code>11</code></td><td><code>11</code></td></tr>
+    <tr><td>renvoi</td><td>« voyez », « V. Nom » : un renvoi n'est comparé qu'à un renvoi</td><td>non</td><td>non</td></tr>
+  </table>
+  <p class="muted small">Un champ absent n'apporte ni pour ni contre.</p>
+</section>
+<section>
+  <h2>2 · Choisir les paires à comparer <span class='tag splink'>Splink</span></h2>
+  <p class="small">Inutile de comparer les 408 millions de paires : on ne garde que celles qui satisfont <b>au moins une</b> de trois règles
+  (le « blocage »), chacune pensée contre un type de bruit. Barres : paires que chaque règle ajoute aux précédentes.</p>
+  <svg viewBox="0 0 880 130" class="chart" role="img" aria-label="Paires comparées par règle"><g><title>règle 1 : début du nom : 7 108 291 paires</title><rect x="300.0" y="4" width="371.78933529234155" height="26" rx="4" fill="#257de0"/></g><text x="290" y="22.0" class="lbl" text-anchor="end">règle 1 : début du nom</text><text x="679.7893352923415" y="22.0" class="val">7,11 M</text><g><title>+ règle 2 : adresse : 32 463 paires</title><rect x="671.7893352923415" y="44" width="3" height="26" rx="4" fill="#257de0"/></g><text x="290" y="62.0" class="lbl" text-anchor="end">+ règle 2 : adresse</text><text x="681.4872676352345" y="62.0" class="val">0,03 M</text><g><title>+ règle 3 : rubrique et initiale : 1 271 666 paires</title><rect x="673.4872676352345" y="84" width="66.51273236476543" height="26" rx="4" fill="#257de0"/></g><text x="290" y="102.0" class="lbl" text-anchor="end">+ règle 3 : rubrique et initiale</text><text x="748.0" y="102.0" class="val">1,27 M</text></svg>
+  <table class="small">
+    <tr><th>règle</th><th>bruit visé</th><th>Vaudervalle / Vandervalie</th></tr>
+    <tr><td>1. un groupe de 3 lettres commun parmi les 6 premières du nom (sans titres ni qualificatifs)</td><td>une lettre mal lue ne casse que quelques groupes ; la fin du nom reçoit des ajouts</td><td><code>vau aud ude <b>der</b></code> / <code>van and nde <b>der</b></code> ✓</td></tr>
+    <tr><td>2. même mot le plus long de l'adresse et même numéro</td><td>nom très abîmé, adresse stable</td><td><code>sorbonne 11</code> ✓</td></tr>
+    <tr><td>3. même premier mot de rubrique (au singulier) et même initiale du nom</td><td>nom réécrit, même métier</td><td><code>peintre v</code> ✓</td></tr>
+  </table>
+  <p class="small"><b>8,4 millions</b> de paires comparées (2,1 %) ; aucune des bonnes paires étiquetées à la main (golds et silvers) n'est écartée.</p>
+</section>
+<section>
+  <h2>3 · Mesurer l'accord champ par champ <span class='tag splink'>Splink</span></h2>
+  <table class="fields">
+    <tr><th>champ</th><th>niveaux, du plus fort au plus faible</th><th>Vaudervalle / Vandervalie</th></tr>
+    <tr><td>nom</td><td>identique · très proche (JW ≥ 0,92) · proche (≥ 0,88) · lointain (≥ 0,7) · différent</td><td><b>proche</b> (0,90)</td></tr>
+    <tr><td>rubrique</td><td>titres très proches (JW ≥ 0,9) · différente ; 2ᵉ passe : <b>rubriques liées</b> en tête (étape 7)</td><td><b>liées</b></td></tr>
+    <tr><td>activité</td><td>2 mots communs ou plus · 1 · aucun</td><td>absente : sans effet</td></tr>
+    <tr><td>voie</td><td>tous les mots de la plus courte retrouvés dans l'autre · 2 mots communs ou plus · 1 · aucun</td><td><b>tous</b> (sorbonne)</td></tr>
+    <tr><td>numéro</td><td>identique · différent</td><td><b>identique</b></td></tr>
+  </table>
+  <p class="small">JW, Jaro-Winkler : ressemblance de deux mots, de 0 (rien de commun) à 1 (identiques), qui avantage un début commun.
+  Chaque champ prend <b>le premier niveau qu'il atteint</b>.</p>
+</section>
+<section>
+  <h2>4 · Apprendre le poids de chaque niveau <span class='tag splink'>Splink</span></h2>
+  <p>Le modèle de <b>Fellegi-Sunter</b> : pour chaque niveau d'accord d'un champ, deux probabilités.</p>
+  <ul>
+    <li><b>m</b> = part des <b>bonnes paires</b> (même inscription) qui ont ce niveau</li>
+    <li><b>u</b> = part des <b>mauvaises paires</b> (inscriptions différentes) qui ont ce niveau</li>
+  </ul>
+  <p>Le niveau apporte un <b>poids</b>, en bits : $\;w = \log_2 \dfrac{m}{u}$ : positif s'il est plus fréquent chez les bonnes paires, négatif sinon.</p>
+  <p class="small">Nom « proche » : m = 0,020 (2 % des bonnes paires),
+  u = 0,00046 → $w = \log_2(0{,}020 / 0{,}00046) = 5{,}4$ bits.
+  On suppose les champs indépendants entre eux, à bonne ou mauvaise paire donnée.</p>
+</section>
+<section>
+  <h2>4 · … sans exemples étiquetés <span class='tag splink'>Splink</span></h2>
+  <table class="fields">
+    <tr><th>quoi</th><th>comment</th><th>exemple : nom identique</th></tr>
+    <tr><td><b>u</b></td><td>10 millions de paires tirées au hasard : presque toutes mauvaises</td><td>u = 0,0002</td></tr>
+    <tr><td><b>m</b></td><td>algorithme EM (espérance-maximisation) : il sépare seul les paires comparées en deux groupes, bonnes et mauvaises, et mesure chaque niveau dans le premier</td><td>m = 0,84</td></tr>
+  </table>
+  <p class="small">L'EM tourne deux fois, chaque fois sur les paires qui partagent certains champs ; ces champs-là, il ne peut pas les estimer :</p>
+  <ul class="small">
+    <li>1ʳᵉ fois : paires de <b>même nom</b> → poids de la rubrique, de l'activité, de la voie et du numéro ;</li>
+    <li>2ᵉ fois : paires de <b>même rubrique, même voie et même activité</b> → poids du nom (et du numéro, à nouveau).</li>
+  </ul>
+  <p class="small">Un nom identique compte en plus selon sa <b>rareté</b> : « Soubeiran » identique vaut plus que « Dumont » identique.</p>
+</section>
+<section>
+  <h2>Les poids appris (1807 → 1808, 2ᵉ passe)</h2>
+  <svg viewBox="0 0 880 436" class="chart" role="img" aria-label="Poids appris par niveau"><line x1="382.63157894736844" y1="0" x2="382.63157894736844" y2="414" class="grid"/><text x="382.63157894736844" y="430" class="axislbl" text-anchor="middle">-4 bits</text><line x1="487.89473684210526" y1="0" x2="487.89473684210526" y2="414" class="grid"/><text x="487.89473684210526" y="430" class="axislbl" text-anchor="middle">+0 bits</text><line x1="593.1578947368421" y1="0" x2="593.1578947368421" y2="414" class="grid"/><text x="593.1578947368421" y="430" class="axislbl" text-anchor="middle">+4 bits</text><line x1="698.421052631579" y1="0" x2="698.421052631579" y2="414" class="grid"/><text x="698.421052631579" y="430" class="axislbl" text-anchor="middle">+8 bits</text><line x1="803.6842105263158" y1="0" x2="803.6842105263158" y2="414" class="grid"/><text x="803.6842105263158" y="430" class="axislbl" text-anchor="middle">+12 bits</text><line x1="487.89473684210526" y1="0" x2="487.89473684210526" y2="414" class="axis"/><text x="8" y="15.0" class="lbl strong">nom</text><g><title>nom, identique : m = 0.8409, u = 0.000205, poids +12.00</title><rect x="487.89473684210526" y="5" width="315.78988008626663" height="16" rx="3" fill="#257de0"/></g><text x="320" y="15.0" class="lbl" text-anchor="end">identique</text><text x="808.6846169283718" y="15.0" class="val" text-anchor="start">+12,0</text><g><title>nom, très proche (JW ≥ 0,92) : m = 0.0832, u = 0.000252, poids +8.37</title><rect x="487.89473684210526" y="29" width="220.24191485658395" height="16" rx="3" fill="#257de0"/></g><text x="320" y="39.0" class="lbl" text-anchor="end">très proche (JW ≥ 0,92)</text><text x="713.1366516986892" y="39.0" class="val" text-anchor="start">+8,4</text><g><title>nom, proche (JW ≥ 0,88) : m = 0.0199, u = 0.000459, poids +5.44</title><rect x="487.89473684210526" y="53" width="143.1045908507279" height="16" rx="3" fill="#257de0"/></g><text x="320" y="63.0" class="lbl" text-anchor="end">proche (JW ≥ 0,88)</text><text x="635.9993276928332" y="63.0" class="val" text-anchor="start">+5,4</text><g><title>nom, lointain (JW ≥ 0,7) : m = 0.0089, u = 0.017745, poids -0.99</title><rect x="461.8247774254316" y="77" width="26.069959416673672" height="16" rx="3" fill="#ec4647"/></g><text x="320" y="87.0" class="lbl" text-anchor="end">lointain (JW ≥ 0,7)</text><text x="456.8247774254316" y="87.0" class="val" text-anchor="end">−1,0</text><g><title>nom, différent : m = 0.0471, u = 0.981339, poids -4.38</title><rect x="372.5986114448599" y="101" width="115.29612539724533" height="16" rx="3" fill="#ec4647"/></g><text x="320" y="111.0" class="lbl" text-anchor="end">différent</text><text x="367.5986114448599" y="111.0" class="val" text-anchor="end">−4,4</text><text x="8" y="135.0" class="lbl strong">rubrique</text><line x1="0" y1="121" x2="880" y2="121" class="sep"/><g><title>rubrique, rubriques liées : m = 0.9070, u = 0.037286, poids +4.60</title><rect x="487.89473684210526" y="125" width="121.1694186055589" height="16" rx="3" fill="#257de0"/></g><text x="320" y="135.0" class="lbl" text-anchor="end">rubriques liées</text><text x="614.0641554476642" y="135.0" class="val" text-anchor="start">+4,6</text><g><title>rubrique, titres très proches (JW ≥ 0,9) : m = 0.0037, u = 0.001038, poids +1.81</title><rect x="487.89473684210526" y="149" width="47.75238751426394" height="16" rx="3" fill="#257de0"/></g><text x="320" y="159.0" class="lbl" text-anchor="end">titres très proches (JW ≥ 0,9)</text><text x="540.6471243563692" y="159.0" class="val" text-anchor="start">+1,8</text><g><title>rubrique, différente : m = 0.0893, u = 0.961676, poids -3.43</title><rect x="397.67001891694736" y="173" width="90.22471792515792" height="16" rx="3" fill="#ec4647"/></g><text x="320" y="183.0" class="lbl" text-anchor="end">différente</text><text x="392.67001891694736" y="183.0" class="val" text-anchor="end">−3,4</text><text x="8" y="207.0" class="lbl strong">activité</text><line x1="0" y1="193" x2="880" y2="193" class="sep"/><g><title>activité, 2 mots communs ou plus : m = 0.4311, u = 0.000753, poids +9.16</title><rect x="487.89473684210526" y="197" width="241.0823517899785" height="16" rx="3" fill="#257de0"/></g><text x="320" y="207.0" class="lbl" text-anchor="end">2 mots communs ou plus</text><text x="733.9770886320837" y="207.0" class="val" text-anchor="start">+9,2</text><g><title>activité, 1 mot commun : m = 0.4843, u = 0.015519, poids +4.96</title><rect x="487.89473684210526" y="221" width="130.6246699830641" height="16" rx="3" fill="#257de0"/></g><text x="320" y="231.0" class="lbl" text-anchor="end">1 mot commun</text><text x="623.5194068251694" y="231.0" class="val" text-anchor="start">+5,0</text><g><title>activité, aucun mot commun : m = 0.0846, u = 0.983728, poids -3.54</title><rect x="394.7522707908302" y="245" width="93.14246605127506" height="16" rx="3" fill="#ec4647"/></g><text x="320" y="255.0" class="lbl" text-anchor="end">aucun mot commun</text><text x="389.7522707908302" y="255.0" class="val" text-anchor="end">−3,5</text><text x="8" y="279.0" class="lbl strong">voie</text><line x1="0" y1="265" x2="880" y2="265" class="sep"/><g><title>voie, tous les mots de la plus courte : m = 0.8557, u = 0.007374, poids +6.86</title><rect x="487.89473684210526" y="269" width="180.4880896309486" height="16" rx="3" fill="#257de0"/></g><text x="320" y="279.0" class="lbl" text-anchor="end">tous les mots de la plus courte</text><text x="673.3828264730539" y="279.0" class="val" text-anchor="start">+6,9</text><g><title>voie, 2 mots communs ou plus : m = 0.0121, u = 0.000398, poids +4.92</title><rect x="487.89473684210526" y="293" width="129.4649135957919" height="16" rx="3" fill="#257de0"/></g><text x="320" y="303.0" class="lbl" text-anchor="end">2 mots communs ou plus</text><text x="622.3596504378971" y="303.0" class="val" text-anchor="start">+4,9</text><g><title>voie, 1 mot commun : m = 0.0442, u = 0.017630, poids +1.33</title><rect x="487.89473684210526" y="317" width="34.927691200749884" height="16" rx="3" fill="#257de0"/></g><text x="320" y="327.0" class="lbl" text-anchor="end">1 mot commun</text><text x="527.8224280428551" y="327.0" class="val" text-anchor="start">+1,3</text><g><title>voie, aucun mot commun : m = 0.0880, u = 0.974598, poids -3.47</title><rect x="396.59993980321553" y="341" width="91.2947970388897" height="16" rx="3" fill="#ec4647"/></g><text x="320" y="351.0" class="lbl" text-anchor="end">aucun mot commun</text><text x="391.59993980321553" y="351.0" class="val" text-anchor="end">−3,5</text><text x="8" y="375.0" class="lbl strong">numéro</text><line x1="0" y1="361" x2="880" y2="361" class="sep"/><g><title>numéro, identique : m = 0.9308, u = 0.016821, poids +5.79</title><rect x="487.89473684210526" y="365" width="152.37132384429768" height="16" rx="3" fill="#257de0"/></g><text x="320" y="375.0" class="lbl" text-anchor="end">identique</text><text x="645.2660606864029" y="375.0" class="val" text-anchor="start">+5,8</text><g><title>numéro, différent : m = 0.0692, u = 0.983179, poids -3.83</title><rect x="387.13572213896384" y="389" width="100.7590147031414" height="16" rx="3" fill="#ec4647"/></g><text x="320" y="399.0" class="lbl" text-anchor="end">différent</text><text x="382.13572213896384" y="399.0" class="val" text-anchor="end">−3,8</text></svg>
+  <p class="small">Bleu : pour la même inscription ; rouge : contre. Survoler une barre donne m et u.
+  Un nom identique pèse le plus ; une adresse retrouvée en entier ou une même activité pèsent autant qu'un nom proche.</p>
+</section>
+<section>
+  <h2>5 · Calculer la probabilité de chaque paire <span class='tag splink'>Splink</span></h2>
+  <ul class="small">
+    <li>Poids <i>a priori</i> : chance qu'une paire prise au hasard soit bonne, si 60 % des entrées de la plus petite édition ont une correspondante :
+      $\lambda = 0{,}6 \cdot \min(n_1, n_2) / (n_1 n_2)$, soit $\log_2 \frac{\lambda}{1-\lambda} = −15{,}07$ bits.</li>
+    <li>On y ajoute les poids des champs : c'est le poids total $W$, d'où la probabilité $P = 2^W / (1 + 2^W)$.</li>
+  </ul>
+  <svg viewBox="0 0 880 268" class="chart" role="img" aria-label="Cascade du poids"><line x1="635.463871412589" y1="0" x2="635.463871412589" y2="248" class="axis"/><g><title>a priori : -15.07 bits</title><rect x="290.0" y="4" width="345.46387141258896" height="24" rx="4" fill="#ec4647"/></g><text x="274" y="17.0" class="lbl" text-anchor="end">a priori</text><text x="462.7319357062945" y="17.0" class="val inside" text-anchor="middle">−15,07</text><line x1="290.0" y1="28" x2="290.0" y2="42" class="link"/><g><title>nom : proche (JW 0,90) : +5.44 bits</title><rect x="290.0" y="38" width="124.61936375467432" height="24" rx="4" fill="#257de0"/></g><text x="274" y="51.0" class="lbl" text-anchor="end">nom : proche (JW 0,90)</text><text x="352.3096818773372" y="51.0" class="val inside" text-anchor="middle">+5,44</text><line x1="414.61936375467434" y1="62" x2="414.61936375467434" y2="76" class="link"/><g><title>rubrique : liées : +4.60 bits</title><rect x="414.61936375467434" y="72" width="105.51762010835407" height="24" rx="4" fill="#257de0"/></g><text x="274" y="85.0" class="lbl" text-anchor="end">rubrique : liées</text><text x="467.37817380885133" y="85.0" class="val inside" text-anchor="middle">+4,60</text><line x1="520.1369838630284" y1="96" x2="520.1369838630284" y2="110" class="link"/><g><title>activité : absente (sans effet) : +0.00 bits</title><rect x="520.1369838630284" y="106" width="2" height="24" rx="4" fill="#257de0"/></g><text x="274" y="119.0" class="lbl" text-anchor="end">activité : absente (sans effet)</text><text x="526.1369838630284" y="119.0" class="val" text-anchor="start">+0,00</text><line x1="520.1369838630284" y1="130" x2="520.1369838630284" y2="144" class="link"/><g><title>voie : tous les mots de la plus courte : +6.86 bits</title><rect x="520.1369838630284" y="140" width="157.17392965098605" height="24" rx="4" fill="#257de0"/></g><text x="274" y="153.0" class="lbl" text-anchor="end">voie : tous les mots de la plus courte</text><text x="598.7239486885214" y="153.0" class="val inside" text-anchor="middle">+6,86</text><line x1="677.3109135140144" y1="164" x2="677.3109135140144" y2="178" class="link"/><g><title>numéro : identique : +5.79 bits</title><rect x="677.3109135140144" y="174" width="132.68908648598557" height="24" rx="4" fill="#257de0"/></g><text x="274" y="187.0" class="lbl" text-anchor="end">numéro : identique</text><text x="743.6554567570072" y="187.0" class="val inside" text-anchor="middle">+5,79</text><rect x="635.463871412589" y="208" width="174.53612858741107" height="24" rx="4" fill="none" stroke="#257de0" stroke-width="2"/><text x="280" y="221.0" class="lbl strong" text-anchor="end">poids total W</text><text x="816.0" y="221.0" class="val strong" text-anchor="start">+7,62</text><text x="635.463871412589" y="264" class="axislbl" text-anchor="middle">0</text></svg>
+  <p>Vaudervalle / Vandervalie : <b>7,62</b> bits → probabilité <b>0,995</b>.</p>
+  <p class="small muted">Garnier (1807), même rubrique et même adresse, autre nom : −2,20 bits → 0,178 : pas de lien.</p>
+</section>
+<section>
+  <h2>6 · Retenir au plus un lien par entrée <span class='tag splink'>Splink</span></h2>
+  <p class="small">Plusieurs paires peuvent dépasser 0,5 pour une même entrée. Vandervalie (1808) a <b>deux</b> candidates :</p>
+  <table class="small">
+    <tr><th>1807</th><th>1808</th><th>probabilité</th></tr>
+    <tr><td>Vaudervalle, rue Sorbonne, 11.</td><td>Vandervalie, rue de Sorbonne, 11.</td><td>0,995</td></tr>
+    <tr><td>Vandael, <i>fleurs</i>, rue Sorbonne, 11.</td><td>Vandervalie, rue de Sorbonne, 11.</td><td>0,995</td></tr>
+    <tr><td>Vandael, <i>fleurs</i>, rue Sorbonne, 11.</td><td>Vandael, <i>fleurs</i>, rue de Sorbonne, 11.</td><td><b>1,000</b></td></tr>
+    <tr><td>Vaudervalle, rue Sorbonne, 11.</td><td>Vandael, <i>fleurs</i>, rue de Sorbonne, 11.</td><td>0,695</td></tr>
+  </table>
+  <ul class="small">
+    <li>On lie les paires dont chaque entrée est <b>la meilleure candidate de l'autre</b>, puis on recommence avec les entrées restées libres ;
+      une paire sous 0,5 n'est jamais liée.</li>
+    <li>Ici, Vandael (1807) a mieux que Vandervalie : Vandael (1808), à 1,000. Il ne reste à Vandervalie que Vaudervalle.</li>
+  </ul>
+  <p class="small">1807 → 1808 : <b>16 293</b> liens. Une personne inscrite dans deux rubriques n'est liée qu'à une seule de ses inscriptions.</p>
+</section>
+<section>
+  <h2>7 · Repérer les rubriques qui se correspondent <span class='tag projet'>projet</span></h2>
+  <p class="small">Comparer les rubriques par leur seul titre rate celles qui ont changé de nom. On les reconnaît à leurs liens :</p>
+  <ol class="small">
+    <li>1ʳᵉ passe, rubriques comparées par leurs titres : <b>16 044</b> liens.</li>
+    <li>Deux rubriques sont <b>liées</b> si au moins 3 de ces liens vont de l'une à l'autre et qu'ils font au moins 20 % des liens de la plus petite.</li>
+    <li>2ᵉ passe : on refait les étapes 2 à 6 avec le niveau « rubriques liées » (le modèle réapprend ses poids).</li>
+  </ol>
+  <table class="small">
+    <tr><th>1807</th><th>1808</th><th>liens</th></tr>
+    <tr><td>INSTITUTRICES POUR LES DEMOISELLES</td><td>INSTITUTEURS ET INSTITUTRICES TENANT MAISON D'ÉDUCATION</td><td>47</td></tr><tr><td>INSTITUTEURS PARTICULIERS</td><td>INSTITUTEURS ET INSTITUTRICES TENANT MAISON D'ÉDUCATION</td><td>46</td></tr><tr><td>DIRECTEURS D'ÉCOLES SECONDAIRES</td><td>INSTITUTEURS ET INSTITUTRICES TENANT MAISON D'ÉDUCATION</td><td>28</td></tr><tr><td>NATURALISTES</td><td>NATURALISTES, ou FABRICANS ET MARCHANDS D'OBJETS…</td><td>11</td></tr>
+  </table>
+  <p class="small muted">249 paires de rubriques liées, dont 20 aux titres différents (les autres : mêmes titres, à l'OCR près).
+  Même chose entre l'an XIII et 1807 : <i>Adresses particulières de non-commerçans</i> ↔ <i>Liste de non-commerçans</i>.</p>
+</section>
+<section>
+  <h2>La limite du modèle : le déménagé</h2>
+  <p class="small">Soubeiran, agent de change : rue Saint-Lazare, 50 (1807) → rue du Mont-Tabor, 2 (1808)</p>
+  <svg viewBox="0 0 880 302" class="chart" role="img" aria-label="Cascade du poids"><line x1="733.9601973016561" y1="0" x2="733.9601973016561" y2="282" class="axis"/><g><title>a priori : -15.07 bits</title><rect x="290.0" y="4" width="443.960197301656" height="24" rx="4" fill="#ec4647"/></g><text x="274" y="17.0" class="lbl" text-anchor="end">a priori</text><text x="511.98009865082804" y="17.0" class="val inside" text-anchor="middle">−15,07</text><line x1="290.0" y1="28" x2="290.0" y2="42" class="link"/><g><title>nom : identique : +12.00 bits</title><rect x="290.0" y="38" width="353.4040903470855" height="24" rx="4" fill="#257de0"/></g><text x="274" y="51.0" class="lbl" text-anchor="end">nom : identique</text><text x="466.70204517354273" y="51.0" class="val inside" text-anchor="middle">+12,00</text><line x1="643.4040903470855" y1="62" x2="643.4040903470855" y2="76" class="link"/><g><title>nom : rare (ajustement) : +1.05 bits</title><rect x="643.4040903470855" y="72" width="30.99381832407009" height="24" rx="4" fill="#257de0"/></g><text x="274" y="85.0" class="lbl" text-anchor="end">nom : rare (ajustement)</text><text x="680.3979086711556" y="85.0" class="val" text-anchor="start">+1,05</text><line x1="674.3979086711556" y1="96" x2="674.3979086711556" y2="110" class="link"/><g><title>rubrique : liées : +4.60 bits</title><rect x="674.3979086711556" y="106" width="135.60209132884444" height="24" rx="4" fill="#257de0"/></g><text x="274" y="119.0" class="lbl" text-anchor="end">rubrique : liées</text><text x="742.1989543355778" y="119.0" class="val inside" text-anchor="middle">+4,60</text><line x1="810.0" y1="130" x2="810.0" y2="144" class="link"/><g><title>activité : absente (sans effet) : +0.00 bits</title><rect x="810.0" y="140" width="2" height="24" rx="4" fill="#257de0"/></g><text x="274" y="153.0" class="lbl" text-anchor="end">activité : absente (sans effet)</text><text x="816.0" y="153.0" class="val" text-anchor="start">+0,00</text><line x1="810.0" y1="164" x2="810.0" y2="178" class="link"/><g><title>voie : aucun mot commun : -3.47 bits</title><rect x="707.8309415990885" y="174" width="102.16905840091148" height="24" rx="4" fill="#ec4647"/></g><text x="274" y="187.0" class="lbl" text-anchor="end">voie : aucun mot commun</text><text x="758.9154707995442" y="187.0" class="val inside" text-anchor="middle">−3,47</text><line x1="707.8309415990885" y1="198" x2="707.8309415990885" y2="212" class="link"/><g><title>numéro : différent : -3.83 bits</title><rect x="595.070368252961" y="208" width="112.76057334612759" height="24" rx="4" fill="#ec4647"/></g><text x="274" y="221.0" class="lbl" text-anchor="end">numéro : différent</text><text x="651.4506549260248" y="221.0" class="val inside" text-anchor="middle">−3,83</text><rect x="595.070368252961" y="242" width="138.88982904869505" height="24" rx="4" fill="none" stroke="#ec4647" stroke-width="2"/><text x="280" y="255.0" class="lbl strong" text-anchor="end">poids total W</text><text x="589.070368252961" y="255.0" class="val strong" text-anchor="end">−4,72</text><text x="733.9601973016561" y="298" class="axislbl" text-anchor="middle">0</text></svg>
+  <p>Probabilité <b>0,037</b> : <b>pas de lien</b>, alors que c'est la même personne.</p>
+  <p class="small">Le modèle juge chaque paire <b>isolément</b> : il ignore qu'il n'y a qu'<b>un seul</b> Soubeiran parmi les agents de change
+  de chaque édition (l'autre Soubeiran, non-commerçant, est déjà lié à son inscription de 1808).</p>
+</section>
+<section>
+  <h2>8 · Rattraper les entrées restées seules <span class='tag projet'>projet</span></h2>
+  <p class="small">On lie deux entrées <b>restées sans lien</b> si :</p>
+  <ol class="small">
+    <li>même nom, une fois retirés titres et qualificatifs : <i>Béliard fils</i> et <i>Béliard</i>, <i>Rose</i> et <i>Rose (V.e)</i> ;</li>
+    <li>même rubrique, ou rubriques liées (étape 7) ; renvoi avec renvoi seulement ;</li>
+    <li><b>aucune ambiguïté</b> : chacune est la seule candidate de l'autre (une entrée déjà liée à un nom identique ne compte plus) ;</li>
+    <li><b>risque de coïncidence</b> ≤ 5 % : chance qu'une autre personne de ce nom figure par hasard dans la rubrique,
+      $\;1-(1-f)^n$, avec <i>f</i> la fréquence du nom dans les deux éditions et <i>n</i> la taille de la rubrique.</li>
+  </ol>
+  <table class="small">
+    <tr><th>nom</th><th>rubrique</th><th>f</th><th>n</th><th>risque</th><th></th></tr>
+    <tr><td>Soubeiran</td><td>agens de change</td><td>4 / 40 421</td><td>96</td><td>0,9 %</td><td>✓ lié</td></tr>
+    <tr><td>Philibert</td><td>instituteurs particuliers → instituteurs et institutrices…</td><td>4 / 40 421</td><td>235</td><td>2,3 %</td><td>✓ lié</td></tr>
+    <tr><td>Dumont</td><td>tapissiers</td><td>32 / 40 421</td><td>194</td><td>14,2 %</td><td>✗ laissé libre</td></tr>
+  </table>
+  <p class="small">Seuil de 5 % fixé a priori (non réglé sur les étiquettes). 1807 → 1808 : <b>392</b> liens rattrapés.</p>
+</section>
+<section>
+  <h2>Comment on évalue : golds et silvers</h2>
+  <ul class="small">
+    <li>On tire au hasard des entrées <b>de gauche</b> (1807, ou an XIII), par strates ; pour chacune, on cherche à la main
+      sa correspondante à droite (<code>x</code>), ou on répond <code>aucun</code>, avec une certitude.</li>
+    <li><b>Gold</b> (~85 entrées par paire d'éditions) : strates selon ce qu'en fait l'alignement par l'ordre (nw) : lien sûr, lien de contexte, homonyme, sans lien…</li>
+    <li><b>Silver</b> (~180–200 entrées) : strates selon l'accord des méthodes (toutes d'accord, une seule donne un lien, désaccord, rattrapage…),
+      davantage tirées là où elles divergent. La réponse majoritaire est affichée, jamais pré-remplie.</li>
+    <li>Mêmes règles de liage pour tous (<code>docs/guide_relecture_alignement.md</code>) : qualificatif ou veuve qui change, renvois.</li>
+    <li>Mesures estimées sur <b>tout</b> l'annuaire de gauche : chaque entrée pèse l'effectif de sa strate ; intervalle à 95 % par bootstrap.</li>
+  </ul>
+  <table class="small">
+    <tr><th>mesure</th><th>définition</th></tr>
+    <tr><td>précision</td><td>liens justes / liens proposés</td></tr>
+    <tr><td>rappel</td><td>liens justes / entrées qui ont une correspondante</td></tr>
+    <tr><td>exactitude</td><td>entrées bien traitées (lien juste, ou pas de lien quand il n'y en a pas) / entrées</td></tr>
+  </table>
+</section>
+<section>
+  <h2>Résultats : nw, Dedupe, Splink</h2>
+  <p class="small">Exactitude estimée (barre) et intervalle à 95 % (trait), entrées étiquetées avec certitude</p>
+  <svg viewBox="0 0 880 350" class="chart" role="img" aria-label="Exactitude par méthode"><line x1="200.0" y1="0" x2="200.0" y2="330" class="grid"/><text x="200.0" y="346" class="axislbl" text-anchor="middle">0,5</text><line x1="318.0" y1="0" x2="318.0" y2="330" class="grid"/><text x="318.0" y="346" class="axislbl" text-anchor="middle">0,6</text><line x1="435.99999999999994" y1="0" x2="435.99999999999994" y2="330" class="grid"/><text x="435.99999999999994" y="346" class="axislbl" text-anchor="middle">0,7</text><line x1="554.0" y1="0" x2="554.0" y2="330" class="grid"/><text x="554.0" y="346" class="axislbl" text-anchor="middle">0,8</text><line x1="672.0" y1="0" x2="672.0" y2="330" class="grid"/><text x="672.0" y="346" class="axislbl" text-anchor="middle">0,9</text><line x1="790.0" y1="0" x2="790.0" y2="330" class="grid"/><text x="790.0" y="346" class="axislbl" text-anchor="middle">1,0</text><text x="4" y="14.0" class="lbl strong">gold an XIII → 1807</text><g><title>gold an XIII → 1807, nw : exactitude 0.796 [0.656 ; 0.937]</title><rect x="200.0" y="3" width="349.28000000000003" height="20" rx="4" fill="#f47230"/><line x1="384.08000000000004" y1="13.0" x2="715.6600000000001" y2="13.0" class="ci"/><line x1="384.08000000000004" y1="6" x2="384.08000000000004" y2="20" class="ci"/><line x1="715.6600000000001" y1="6" x2="715.6600000000001" y2="20" class="ci"/></g><text x="190" y="14.0" class="lbl" text-anchor="end">nw</text><text x="723.6600000000001" y="14.0" class="val">0,796</text><g><title>gold an XIII → 1807, splink : exactitude 0.991 [0.972 ; 1.000]</title><rect x="200.0" y="29" width="579.38" height="20" rx="4" fill="#257de0"/><line x1="756.9599999999999" y1="39.0" x2="790.0" y2="39.0" class="ci"/><line x1="756.9599999999999" y1="32" x2="756.9599999999999" y2="46" class="ci"/><line x1="790.0" y1="32" x2="790.0" y2="46" class="ci"/></g><text x="190" y="40.0" class="lbl" text-anchor="end">splink</text><text x="798.0" y="40.0" class="val">0,991</text><text x="4" y="82.0" class="lbl strong">silver an XIII → 1807</text><g><title>silver an XIII → 1807, nw : exactitude 0.744 [0.701 ; 0.784]</title><rect x="200.0" y="71" width="287.92" height="20" rx="4" fill="#f47230"/><line x1="437.17999999999995" y1="81.0" x2="535.1200000000001" y2="81.0" class="ci"/><line x1="437.17999999999995" y1="74" x2="437.17999999999995" y2="88" class="ci"/><line x1="535.1200000000001" y1="74" x2="535.1200000000001" y2="88" class="ci"/></g><text x="190" y="82.0" class="lbl" text-anchor="end">nw</text><text x="543.1200000000001" y="82.0" class="val">0,744</text><g><title>silver an XIII → 1807, splink : exactitude 0.941 [0.906 ; 0.971]</title><rect x="200.0" y="97" width="520.3799999999999" height="20" rx="4" fill="#257de0"/><line x1="679.08" y1="107.0" x2="755.78" y2="107.0" class="ci"/><line x1="679.08" y1="100" x2="679.08" y2="114" class="ci"/><line x1="755.78" y1="100" x2="755.78" y2="114" class="ci"/></g><text x="190" y="108.0" class="lbl" text-anchor="end">splink</text><text x="763.78" y="108.0" class="val">0,941</text><text x="4" y="150.0" class="lbl strong">gold 1807 → 1808</text><g><title>gold 1807 → 1808, nw : exactitude 0.907 [0.852 ; 0.960]</title><rect x="200.0" y="139" width="480.26000000000005" height="20" rx="4" fill="#f47230"/><line x1="615.3599999999999" y1="149.0" x2="742.8" y2="149.0" class="ci"/><line x1="615.3599999999999" y1="142" x2="615.3599999999999" y2="156" class="ci"/><line x1="742.8" y1="142" x2="742.8" y2="156" class="ci"/></g><text x="190" y="150.0" class="lbl" text-anchor="end">nw</text><text x="750.8" y="150.0" class="val">0,907</text><g><title>gold 1807 → 1808, dedupe : exactitude 0.795 [0.625 ; 0.940]</title><rect x="200.0" y="165" width="348.1" height="20" rx="4" fill="#00b894"/><line x1="347.5" y1="175.0" x2="719.1999999999999" y2="175.0" class="ci"/><line x1="347.5" y1="168" x2="347.5" y2="182" class="ci"/><line x1="719.1999999999999" y1="168" x2="719.1999999999999" y2="182" class="ci"/></g><text x="190" y="176.0" class="lbl" text-anchor="end">dedupe</text><text x="727.1999999999999" y="176.0" class="val">0,795</text><g><title>gold 1807 → 1808, splink : exactitude 1.000 [1.000 ; 1.000]</title><rect x="200.0" y="191" width="590.0" height="20" rx="4" fill="#257de0"/><line x1="790.0" y1="201.0" x2="790.0" y2="201.0" class="ci"/><line x1="790.0" y1="194" x2="790.0" y2="208" class="ci"/><line x1="790.0" y1="194" x2="790.0" y2="208" class="ci"/></g><text x="190" y="202.0" class="lbl" text-anchor="end">splink</text><text x="798.0" y="202.0" class="val">1,000</text><text x="4" y="244.0" class="lbl strong">silver 1807 → 1808</text><g><title>silver 1807 → 1808, nw : exactitude 0.898 [0.878 ; 0.915]</title><rect x="200.0" y="233" width="469.64000000000004" height="20" rx="4" fill="#f47230"/><line x1="646.04" y1="243.0" x2="689.7" y2="243.0" class="ci"/><line x1="646.04" y1="236" x2="646.04" y2="250" class="ci"/><line x1="689.7" y1="236" x2="689.7" y2="250" class="ci"/></g><text x="190" y="244.0" class="lbl" text-anchor="end">nw</text><text x="697.7" y="244.0" class="val">0,898</text><g><title>silver 1807 → 1808, dedupe : exactitude 0.855 [0.836 ; 0.873]</title><rect x="200.0" y="259" width="418.9" height="20" rx="4" fill="#00b894"/><line x1="596.48" y1="269.0" x2="640.14" y2="269.0" class="ci"/><line x1="596.48" y1="262" x2="596.48" y2="276" class="ci"/><line x1="640.14" y1="262" x2="640.14" y2="276" class="ci"/></g><text x="190" y="270.0" class="lbl" text-anchor="end">dedupe</text><text x="648.14" y="270.0" class="val">0,855</text><g><title>silver 1807 → 1808, splink : exactitude 0.974 [0.942 ; 0.996]</title><rect x="200.0" y="285" width="559.3199999999999" height="20" rx="4" fill="#257de0"/><line x1="721.56" y1="295.0" x2="785.28" y2="295.0" class="ci"/><line x1="721.56" y1="288" x2="721.56" y2="302" class="ci"/><line x1="785.28" y1="288" x2="785.28" y2="302" class="ci"/></g><text x="190" y="296.0" class="lbl" text-anchor="end">splink</text><text x="793.28" y="296.0" class="val">0,974</text></svg>
+  <p class="small muted">1,000 = aucune erreur parmi les entrées tirées, pas zéro erreur dans l'annuaire. Dedupe : entraîné sur 1807 → 1808 seulement.</p>
+</section>
+<section>
+  <h2>Résultats en détail</h2>
+  <p class="small">Entrées étiquetées avec certitude ; entre crochets, intervalle à 95 %</p>
+  <table class='results'><tr><th>jeu</th><th>entrées étiquetées</th><th>méthode</th><th>précision</th><th>rappel</th><th>exactitude</th></tr><tr><td>gold an XIII → 1807</td><td>84</td><td><span class='dot' style='background:#f47230'></span>nw</td><td>0,962 <small>[0,91 ; 1,00]</small></td><td>0,654 <small>[0,52 ; 0,86]</small></td><td>0,796 <small>[0,66 ; 0,94]</small></td></tr><tr><td>gold an XIII → 1807</td><td>84</td><td><span class='dot' style='background:#257de0'></span>splink</td><td><b>1,000</b> <small>[1,00 ; 1,00]</small></td><td><b>0,983</b> <small>[0,95 ; 1,00]</small></td><td><b>0,991</b> <small>[0,97 ; 1,00]</small></td></tr><tr><td>silver an XIII → 1807</td><td>177</td><td><span class='dot' style='background:#f47230'></span>nw</td><td>0,974 <small>[0,94 ; 1,00]</small></td><td>0,598 <small>[0,56 ; 0,64]</small></td><td>0,744 <small>[0,70 ; 0,78]</small></td></tr><tr><td>silver an XIII → 1807</td><td>177</td><td><span class='dot' style='background:#257de0'></span>splink</td><td><b>0,990</b> <small>[0,97 ; 1,00]</small></td><td><b>0,915</b> <small>[0,86 ; 0,96]</small></td><td><b>0,941</b> <small>[0,91 ; 0,97]</small></td></tr><tr><td>gold 1807 → 1808</td><td>85</td><td><span class='dot' style='background:#f47230'></span>nw</td><td>0,959 <small>[0,91 ; 0,99]</small></td><td>0,906 <small>[0,85 ; 0,96]</small></td><td>0,907 <small>[0,85 ; 0,96]</small></td></tr><tr><td>gold 1807 → 1808</td><td>85</td><td><span class='dot' style='background:#00b894'></span>dedupe</td><td>0,979 <small>[0,94 ; 1,00]</small></td><td>0,759 <small>[0,55 ; 0,94]</small></td><td>0,795 <small>[0,62 ; 0,94]</small></td></tr><tr><td>gold 1807 → 1808</td><td>85</td><td><span class='dot' style='background:#257de0'></span>splink</td><td><b>1,000</b> <small>[1,00 ; 1,00]</small></td><td><b>1,000</b> <small>[1,00 ; 1,00]</small></td><td><b>1,000</b> <small>[1,00 ; 1,00]</small></td></tr><tr><td>silver 1807 → 1808</td><td>197</td><td><span class='dot' style='background:#f47230'></span>nw</td><td>0,986 <small>[0,97 ; 1,00]</small></td><td>0,888 <small>[0,87 ; 0,90]</small></td><td>0,898 <small>[0,88 ; 0,92]</small></td></tr><tr><td>silver 1807 → 1808</td><td>197</td><td><span class='dot' style='background:#00b894'></span>dedupe</td><td>0,985 <small>[0,97 ; 1,00]</small></td><td>0,836 <small>[0,82 ; 0,85]</small></td><td>0,855 <small>[0,84 ; 0,87]</small></td></tr><tr><td>silver 1807 → 1808</td><td>197</td><td><span class='dot' style='background:#257de0'></span>splink</td><td><b>1,000</b> <small>[1,00 ; 1,00]</small></td><td><b>0,969</b> <small>[0,93 ; 0,99]</small></td><td><b>0,974</b> <small>[0,94 ; 1,00]</small></td></tr></table>
+</section>
+<section>
+  <h2>Résultats, toutes étiquettes</h2>
+  <p class="small">Y compris les entrées dont l'étiquette est incertaine</p>
+  <table class='results'><tr><th>jeu</th><th>entrées étiquetées</th><th>méthode</th><th>précision</th><th>rappel</th><th>exactitude</th></tr><tr><td>gold an XIII → 1807</td><td>84</td><td><span class='dot' style='background:#f47230'></span>nw</td><td>0,948 <small>[0,90 ; 1,00]</small></td><td>0,614 <small>[0,48 ; 0,83]</small></td><td>0,757 <small>[0,60 ; 0,91]</small></td></tr><tr><td>gold an XIII → 1807</td><td>84</td><td><span class='dot' style='background:#257de0'></span>splink</td><td><b>1,000</b> <small>[1,00 ; 1,00]</small></td><td><b>0,921</b> <small>[0,83 ; 0,99]</small></td><td><b>0,953</b> <small>[0,90 ; 1,00]</small></td></tr><tr><td>silver an XIII → 1807</td><td>177</td><td><span class='dot' style='background:#f47230'></span>nw</td><td>0,974 <small>[0,95 ; 0,99]</small></td><td>0,576 <small>[0,54 ; 0,62]</small></td><td>0,720 <small>[0,68 ; 0,76]</small></td></tr><tr><td>silver an XIII → 1807</td><td>177</td><td><span class='dot' style='background:#257de0'></span>splink</td><td><b>0,979</b> <small>[0,95 ; 1,00]</small></td><td><b>0,835</b> <small>[0,76 ; 0,90]</small></td><td><b>0,882</b> <small>[0,83 ; 0,93]</small></td></tr><tr><td>gold 1807 → 1808</td><td>85</td><td><span class='dot' style='background:#f47230'></span>nw</td><td>0,970 <small>[0,94 ; 0,99]</small></td><td>0,891 <small>[0,84 ; 0,95]</small></td><td>0,898 <small>[0,84 ; 0,95]</small></td></tr><tr><td>gold 1807 → 1808</td><td>85</td><td><span class='dot' style='background:#00b894'></span>dedupe</td><td>0,986 <small>[0,96 ; 1,00]</small></td><td>0,733 <small>[0,53 ; 0,91]</small></td><td>0,771 <small>[0,60 ; 0,92]</small></td></tr><tr><td>gold 1807 → 1808</td><td>85</td><td><span class='dot' style='background:#257de0'></span>splink</td><td><b>1,000</b> <small>[1,00 ; 1,00]</small></td><td><b>0,954</b> <small>[0,91 ; 0,99]</small></td><td><b>0,962</b> <small>[0,93 ; 0,99]</small></td></tr><tr><td>silver 1807 → 1808</td><td>197</td><td><span class='dot' style='background:#f47230'></span>nw</td><td>0,989 <small>[0,98 ; 1,00]</small></td><td>0,873 <small>[0,85 ; 0,89]</small></td><td>0,886 <small>[0,86 ; 0,90]</small></td></tr><tr><td>silver 1807 → 1808</td><td>197</td><td><span class='dot' style='background:#00b894'></span>dedupe</td><td>0,989 <small>[0,98 ; 1,00]</small></td><td>0,826 <small>[0,81 ; 0,84]</small></td><td>0,845 <small>[0,82 ; 0,86]</small></td></tr><tr><td>silver 1807 → 1808</td><td>197</td><td><span class='dot' style='background:#257de0'></span>splink</td><td><b>0,998</b> <small>[0,99 ; 1,00]</small></td><td><b>0,932</b> <small>[0,90 ; 0,96]</small></td><td><b>0,940</b> <small>[0,91 ; 0,97]</small></td></tr></table>
+  <ul class="small">
+    <li><b>nw</b> : alignement par l'ordre des listes (Needleman-Wunsch et pair-HMM), rubrique par rubrique appariée à la main.</li>
+    <li><b>Dedupe</b> : apprentissage actif sur des paires étiquetées en console (rubrique, nom, texte).</li>
+    <li><b>Splink</b> : ce qui précède ; ni ordre, ni étiquettes, ni rubriques appariées à la main.</li>
+  </ul>
+</section>
+<section>
+  <h2>Contrôles et essais</h2>
+  <ul class="small">
+    <li><b>Blocage</b> : 8,4 M de paires comparées (moins de 20 M, comme le conseille Splink) ; aucune bonne paire étiquetée perdue.</li>
+    <li><b>Aucun réglage propre à une paire d'éditions</b> : le poids du numéro est appris. Identique : 5,8 bits en 1807 → 1808,
+      +1,6 seulement de l'an XIII à 1807, où la numérotation change.</li>
+    <li><b>Deux passes</b> : sans la 2ᵉ, le rappel sur le silver an XIII → 1807 tombe de 0,92 à 0,85.</li>
+    <li><b>Rattrapage</b> : sans lui, l'exactitude moyenne des quatre jeux perd 1,6 point.</li>
+    <li>Essais écartés (aucun gain mesuré, ou des erreurs en plus) : clé phonétique du nom, ordre des entrées, nom comparé sans qualificatifs,
+      groupes de lettres sur l'adresse, table des rues renommées, « seule candidate plausible » à la place des règles du rattrapage,
+      autres seuils de ressemblance des noms.</li>
+  </ul>
+  <p class="small muted">Graphiques du tutoriel Splink : <code>explorations/splink_tutoriel_1807_1808.ipynb</code>.</p>
+</section>
+<section>
+  <h2>Limites et suite</h2>
+  <ul>
+    <li><b>Homonymes à la même adresse</b> : quatre Montesquiou rue de l'Université, 94, que seuls les prénoms distinguent.</li>
+    <li><b>Déménagés au nom courant</b> : laissés libres par prudence (risque de coïncidence &gt; 5 %).</li>
+    <li>Rues renommées inconnues du modèle : la voie compte alors contre ; les autres champs compensent souvent.</li>
+    <li>Hypothèse d'indépendance des champs : voie et numéro vont ensemble ; les probabilités sont un peu trop tranchées.</li>
+    <li>Échantillons petits : des écarts de quelques points ne sont pas significatifs.</li>
+    <li>Suite : valider sur une 3ᵉ paire d'éditions (an XII → an XIII) avant d'en faire la seule méthode.</li>
+  </ul>
+</section>
+<section>
+  <h2>Exemples réels de liens : 1807 → 1808</h2>
+  <table class='examples'><tr><th>1807</th><th>1808</th><th>ce qui change</th><th>probabilité</th></tr><tr><td>Nausouty, <i>général</i>, rue de Verneuil, 43.</td><td>Nansouty, (général) rue de Verneuil, 43.</td><td>une lettre du nom change</td><td class='num'>1,000</td></tr><tr><td>De la Guette (V.e), rue Neuve-S.-Méry, 22.</td><td>Delagüette, (Ve.) rue N.-St.-Méry, 22.</td><td>nom et rue écrits autrement</td><td class='num'>1,000</td></tr><tr><td>Canet, rue Hautefeuille, 12.</td><td>Callet, rue Hautefeuille, 12.</td><td>autre nom : erreur de l'annuaire</td><td class='num'>0,695</td></tr><tr><td>Dubasta, rue de la Loi, 28.</td><td>Dubasta, rue de Richelieu, 28.</td><td>rue renommée</td><td class='num'>0,968</td></tr><tr><td>Leclercq, rue Neuve-Egalité, 7.</td><td>Leclercq, rue d'Aboukir, 7.</td><td>rue renommée</td><td class='num'>0,945</td></tr><tr><td>Crosnier, rue de l'Union, 16.<span class='rubx'>DIRECTEURS D'ÉCOLES SECONDAIRES</span></td><td>Crosnier, rue d'Angoulême, 16.<span class='rubx'>INSTITUTEURS ET INSTITUTRICES TENANT MAISON D'ÉDUCATION</span></td><td>rue et rubrique renommées</td><td class='num'>0,952</td></tr><tr><td>Montaud, <i>succ. de Gibert jeune</i>, rue Saint-Honoré, 291.</td><td>Montaud, <i>succ. de Gibert jeune</i>, rue de la Place-Vendôme, 7.</td><td>déménagé (même activité)</td><td class='num'>0,978</td></tr><tr><td>Béliard fils, rue du Hurepoix, 14.<span class='rubx'>HORLOGERS</span></td><td>Béliard, rue de Thionville, 5.<span class='rubx'>HORLOGERS</span></td><td>déménagé, « fils » disparu</td><td class='num'>rattrapage</td></tr><tr><td>Philibert, rue de Sèvres, 67.<span class='rubx'>INSTITUTEURS PARTICULIERS</span></td><td>Philibert, rue Saint-Maur, 15.<span class='rubx'>INSTITUTEURS ET INSTITUTRICES TENANT MAISON D'ÉDUCATION</span></td><td>déménagé, rubrique renommée</td><td class='num'>rattrapage</td></tr></table>
+  <p class="small muted">Liens de la sortie actuelle, tous validés à la main (gold ou silver). « rattrapage » : lien de l'étape 8.
+  En petit : la rubrique, quand elle compte.</p>
+</section>
+<section>
+  <h2>Exemples réels de liens : an XIII → 1807</h2>
+  <table class='examples'><tr><th>an XIII (1804-1805)</th><th>1807</th><th>ce qui change</th><th>probabilité</th></tr><tr><td>Ladreux (menue mercerie), R. S. Denis, 178.—Am. de la Pat.</td><td>La Dreux, <i>menue mercerie</i>, rue S.-Denis, 210.</td><td>renumérotation, nom en deux mots</td><td class='num'>1,000</td></tr><tr><td>Laujon, R. S. Anastase, 549.—Indivis.<span class='rubx'>ADRESSES PARTICULIÈRES DE NON-COMMERÇANS DE PARIS</span></td><td>Laujon, rue Saint-Anastase, 1.<span class='rubx'>LISTE DE NON-COMMERÇANS</span></td><td>renumérotation, rubrique renommée</td><td class='num'>0,994</td></tr><tr><td>Nadermann (Ve.), R. de la Loi, 180.—B. des Moulins<span class='rubx'>LUTHIERS</span></td><td>Naderman (V.e), <i>luthière</i>, rue de la Loi, 46.<span class='rubx'>FACTEURS D'INSTRUMENS ET LUTHIERS</span></td><td>renumérotation, rubrique renommée</td><td class='num'>0,988</td></tr><tr><td>Lechevalier, R. Culture Ste. Catherine, hotel S. Fargeau, 513.<span class='rubx'>INSTITUTEURS ET INSTITUTRICES TENANT MAISON D'ÉDUCATION</span></td><td>Lechavalier, rue Culture-Sainte-Catherine 35.<span class='rubx'>DIRECTEURS D'ÉCOLES SECONDAIRES</span></td><td>une lettre du nom change, autre rubrique</td><td class='num'>0,989</td></tr><tr><td>Richer (fab.), R. de Tureane, 585.—Indivis.<span class='rubx'>MATHÉMATIQUE. (FAB. et MD. D'INSTRUM. DE)</span></td><td>Richer, <i>de mathématiques</i>, rue de Turenne, 43.<span class='rubx'>MATHÉMATIQUES ET PHYSIQUE (FABR. D'INSTRUM. DE)</span></td><td>rue écrite autrement, renumérotation</td><td class='num'>rattrapage</td></tr><tr><td>Rousseau, R. du Jardinier, 6.</td><td>Rousseau, rue du Jardinet, 11.</td><td>rue écrite autrement, autre numéro</td><td class='num'>rattrapage</td></tr></table>
+  <p class="small muted">Entre l'an XIII et 1807, la numérotation des maisons change entièrement (numérotation par sections révolutionnaires,
+  puis numérotation impériale) et la division (« — Indivis. » : Indivisibilité) disparaît des adresses. Liens validés à la main.</p>
+</section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
+<script>
+Reveal.initialize({ hash: true, slideNumber: 'c/t', width: 1280, height: 800, margin: 0.04, plugins: [RevealMath.KaTeX] });
+</script>
+</body>
+</html>
