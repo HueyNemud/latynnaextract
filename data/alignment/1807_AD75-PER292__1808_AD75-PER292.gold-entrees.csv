@@ -310,9 +310,9 @@ Darras, ... }","COMMISSION DES CONTRIBUTIONS, Place de l'Hôtel-de-Ville.",192,0
 49,strates,contexte-bas,24.3,segment,"Gelin, rue de Marivaux, 3.",ÉPICIERS.,52,0.669,,36a0de60-44ac-5983-af0e-95433d138203,,,
 49,strates,contexte-bas,24.3,nom,"Melin, rue des Filles-St.-Thomas, 3.","LISTES DE NON-COMMERÇANS, CONTENANT Les Noms et Adresses des principaux Habitans de PARIS, qui n'exercent aucun commerce.",179,,nom 1.000,de4d5416-3968-5a2d-bb0a-1768d020979f,,,
 49,strates,contexte-bas,24.3,nom,"Merlin, rue du Hurepoix, 5.",LIBRAIRES.,86,,nom 0.956,d3186531-82c2-5883-95aa-da994558c708,,,
-50,strates,hors-rubrique,346.3,gauche,"Philibert, rue de Sèvres, 67.",INSTITUTEURS PARTICULIERS.,74,,,d0d6bb98-1e5a-5cee-9bdb-88eb4eb6fe62,aucun,,
+50,strates,hors-rubrique,346.3,gauche,"Philibert, rue de Sèvres, 67.",INSTITUTEURS PARTICULIERS.,74,,,d0d6bb98-1e5a-5cee-9bdb-88eb4eb6fe62,,,
 50,strates,hors-rubrique,346.3,nom,"Philibert, rue de la Vieille-Bouclerie, 15.",HORLOGERS.,72,,nom 1.000,5c6dda6b-d8e0-5623-b0b9-0c6b3a7bc41c,,,
-50,strates,hors-rubrique,346.3,nom,"Philibert, rue Saint-Maur, 15.",INSTITUTEURS ET INSTITUTRICES TENANT MAISON D'ÉDUCATION.,80,,nom 1.000,ba9083ab-d656-5e92-955c-5bab71cf679d,,,
+50,strates,hors-rubrique,346.3,nom,"Philibert, rue Saint-Maur, 15.",INSTITUTEURS ET INSTITUTRICES TENANT MAISON D'ÉDUCATION.,80,,nom 1.000,ba9083ab-d656-5e92-955c-5bab71cf679d,x,sur,"Nom rare (2 Philibert par édition), seul de ce nom dans des rubriques voisines (instituteur particulier / maison d'éducation) ; déménagement"
 51,strates,contexte-bas,24.3,gauche,"Dumont, *prix fixe*, palais du Tribunat, galerie de pierre, 73, 74, 75.",TAPISSIERS ET MARCHANDS DE MEUBLES.,131,,,8c543f77-7f7c-5f24-8c7e-ed5ece51a490,aucun,,
 51,strates,contexte-bas,24.3,nw,"Dumont, passage des Panoramas, 51.",TAPISSIERS ET MARCHANDS DE MEUBLES.,142,0.733,nw-contexte 0.719,c0e69896-effb-5c53-bbda-99cf292c6298,,,"Eventuellement plausible si 0 ambiguité car même catégorie, mais franchement faible. Cas limite, peut être rejeté"
 51,strates,contexte-bas,24.3,segment,"Simon, palais du Tribunat, galerie de bois, 203.",TAPISSIERS ET MARCHANDS DE MEUBLES.,143,0.700,,025c8078-a769-5f7c-81b3-f720005548ee,,,
