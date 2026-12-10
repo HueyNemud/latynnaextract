@@ -1,7 +1,8 @@
 n,origine,strate,poids,role,texte,rubrique,vue,similarite,source,uuid,choix,certitude,note
-1,strates,hors-rubrique,346.3,gauche,"Crosnier, rue de l'Union, 16.",DIRECTEURS D'ÉCOLES SECONDAIRES.,73,,,23e928a3-22e9-5566-b8ae-56cc087d2723,aucun,sur,"Rubriques sans rapport, pas les mêmes adresses."
+1,strates,hors-rubrique,346.3,gauche,"Crosnier, rue de l'Union, 16.",DIRECTEURS D'ÉCOLES SECONDAIRES.,73,,,23e928a3-22e9-5566-b8ae-56cc087d2723,,,
 1,strates,hors-rubrique,346.3,nom,"Crosnier, Marché-Saint-Martin, 6.",VINS (MARCHANDS DE),151,,nom 1.000,af0155df-18c9-512a-bf4b-5d564d6421d9,,,
 1,strates,hors-rubrique,346.3,nom,"Crosnier, rue d'Orléans-St.-Honoré, 12.",HORLOGERS.,71,,nom 1.000,9f8ea741-4cc3-5c25-bf6c-0ab9a856aac9,,,
+1,strates,hors-rubrique,346.3,ajout,"Crosnier, rue d'Angoulême, 16.",INSTITUTEURS ET INSTITUTRICES TENANT MAISON D'ÉDUCATION.,79,,trouvée par splink (proximité des rubriques),7e5cd89b-289b-53ba-86a1-e459065ce333,x,sur,"Rue de l'Union = rue d'Angoulême, même numéro ; rubriques voisines (directeur d'école / instituteur)"
 2,strates,contexte,153.6,gauche,"Michau, rue de Grammont, 3.","LISTE DE NON-COMMERÇANS, ## CONTENANT ### Les Noms et Adresses des principaux Habitans de PARIS, qui n'exercent aucun commerce.",169,,,4d545363-db87-563d-a7ff-e8602668ea54,,,
 2,strates,contexte,153.6,nw,"Michau, rue Traversière, 39.","LISTES DE NON-COMMERÇANS, CONTENANT Les Noms et Adresses des principaux Habitans de PARIS, qui n'exercent aucun commerce.",179,0.827,nw-contexte 0.989,f5f546ad-8199-59d7-82c2-32100dad8499,x,incertain,Même rubrique même nom mais pas la même adresse + ambiguité avec « Michault » et « Michaux » dans la même rubrique. Le lien est plausible mais incertain.
 2,strates,contexte,153.6,segment,"Micard, rue de Grammont, 12.","LISTES DE NON-COMMERÇANS, CONTENANT Les Noms et Adresses des principaux Habitans de PARIS, qui n'exercent aucun commerce.",179,0.859,,4ae19345-ec81-58ce-b77c-9405f1a611b4,,,
