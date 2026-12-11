@@ -1,145 +1,126 @@
 {
  "arguments": {
   "root": "annuaires",
-  "gold": "data/ner/gold_v1.ls.json",
-  "extra": [
-   "models/sample_entry_5000_20260918_111801.ls-annotations.json"
-  ],
+  "gold": "data/ner/gold.ls.json",
   "size": 15000,
-  "sampling": "shape",
   "seed": 42,
-  "output": "data/ner/train_v2.ls.json"
+  "output": "data/ner/train.ls.json"
  },
- "candidats": 137879,
+ "candidats": 126977,
  "écartés": {
-  "gold": 648,
-  "doublon": 15000,
-  "sans SUBJ initial": 22
+  "gold": 510,
+  "sans SUBJ initial": 203,
+  "doublon": 9674
  },
- "exemples": 15008,
- "par_source": {
-  "corpus": 14986,
-  "sample_entry_5000_20260918_111801.ls-annotations": 22
- },
+ "exemples": 15002,
  "par_volume": {
-  "1804-1805_BNF_bpt6k62915570_LaTynnaAnXIII": 2024,
-  "BNF_bd6t58275556_LaTynnaAnVI_1797-1798": 1346,
-  "1808_AD75-PER292": 1332,
-  "1807_AD75-PER292": 1549,
-  "AD75_PER292-1824": 3287,
-  "1803-1804_BNF-bpt6k124554j-LaTynnaAnXII": 1852,
-  "AD75_PER292-1809": 1423,
-  "BNF_bpt6k1175057p_LaTynnaAnX_1801_1802": 2173,
-  "AD75_PER292-1808": 8,
-  "BNF_bpt6k62915570_LaTynnaAnXIII_1804_1805": 7,
-  "BNF_bpt6k124554j_LaTynnaAnXII_1803_1804": 3,
-  "AD75_PER292-1807": 4
+  "1804-1805_BNF_bpt6k62915570_LaTynnaAnXIII": 2443,
+  "1808_AD75-PER292": 1462,
+  "AD75_PER292-1809": 1467,
+  "AD75_PER292-1824": 3608,
+  "BNF_bpt6k1175057p_LaTynnaAnX_1801_1802": 2396,
+  "BNF_bd6t58275556_LaTynnaAnVI_1797-1798": 1518,
+  "1803-1804_BNF-bpt6k124554j-LaTynnaAnXII": 418,
+  "1807_AD75-PER292": 1690
  },
  "par_signature": {
-  "SUBJ,DESC,ADDR": 7756,
-  "SUBJ,ADDR": 6262,
-  "SUBJ,DESC": 843,
-  "SUBJ,ADDR,DESC": 30,
-  "SUBJ": 66,
-  "SUBJ,DESC,ADDR,DESC": 33,
-  "SUBJ,DESC,ADDR,DESC,ADDR,DESC,ADDR,DESC": 2,
+  "SUBJ,DESC,ADDR": 7626,
+  "SUBJ,ADDR": 5655,
+  "SUBJ,ADDR,DESC": 349,
+  "SUBJ,DESC,DESC,ADDR": 40,
+  "SUBJ,DESC,DESC": 83,
+  "SUBJ,DESC": 704,
+  "SUBJ,DESC,ADDR,DESC": 266,
+  "SUBJ": 264,
+  "SUBJ,DESC,DESC,ADDR,DESC": 3,
   "SUBJ,ADDR,SUBJ,ADDR": 7,
-  "SUBJ,ADDR,DESC,ADDR,DESC": 1,
-  "SUBJ,DESC,ADDR,ADDR": 1,
-  "SUBJ,DESC,SUBJ,DESC": 1,
-  "SUBJ,ADDR,DESC,ADDR": 3,
-  "SUBJ,DESC,ADDR,DESC,ADDR": 2,
+  "SUBJ,SUBJ": 1,
+  "SUBJ,DESC,ADDR,DESC,ADDR,DESC,ADDR,DESC": 1,
+  "SUBJ,ADDR,DESC,ADDR": 1,
+  "SUBJ,DESC,ADDR,DESC,ADDR": 1,
   "SUBJ,ADDR,SUBJ,DESC,ADDR": 1
  },
- "règles_appliquées": {
-  "identité→SUBJ": 538,
-  "bornes": 512,
-  "fusion": 233,
-  "orphelins": 588,
-  "localisation→ADDR": 542,
-  "voie→ADDR": 13
- },
- "formes_distinctes": 2328,
+ "formes_distinctes": 2106,
  "20_formes_principales": [
   [
    "w , w , 9",
-   734
+   819
   ],
   [
    "w , w , w , 9",
-   670
+   749
   ],
   [
    "w , w , 9 — w",
-   610
+   585
   ],
   [
    "w , w , 9 w",
-   395
+   442
   ],
   [
    "w ( w ) , w , 9",
-   328
+   363
   ],
   [
    "w , w , w , 9 — w",
-   315
-  ],
-  [
-   "w ( w ) , w , 9 — w",
-   296
+   348
   ],
   [
    "w ( w ) , w , w , 9",
-   262
+   290
   ],
   [
    "w , ( w ) w , 9",
-   244
+   272
+  ],
+  [
+   "w ( w ) , w , 9 — w",
+   258
   ],
   [
    "w ( w ) , w , 9 w",
-   213
+   238
   ],
   [
    "w , w",
-   203
+   221
   ],
   [
    "w , w , w",
-   165
+   178
   ],
   [
    "w , w et w , 9",
-   152
+   157
   ],
   [
    "w et w , w , w , 9",
-   129
+   144
   ],
   [
    "w , w — w",
-   126
+   122
   ],
   [
    "w et w , w , 9",
-   108
-  ],
-  [
-   "w ( w ) , w",
-   106
-  ],
-  [
-   "w ( w ) w , w , 9",
-   101
+   120
   ],
   [
    "w , w , w , 9 w",
-   101
+   113
+  ],
+  [
+   "w ( w ) , w",
+   111
+  ],
+  [
+   "w ( w ) w , w , 9",
+   109
   ],
   [
    "w , w , et 9 , w , 9",
-   93
+   104
   ]
  ]
 }
