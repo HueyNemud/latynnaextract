@@ -77,5 +77,8 @@ annuaires/*
 # Cache des prédictions de `numrev audit crf`
 reports/**/cache/
 
+# Graphiques écrits par explorations/splink_tutoriel_1807_1808.ipynb (régénérables)
+reports/splink/
+
 # Modèles entraînés et échantillons locaux (volumineux, hors git)
 models/
