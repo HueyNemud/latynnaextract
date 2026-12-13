@@ -1,4 +1,4 @@
-# Numérotation révolutionnaire
+# latynnaextract
 
 Chaîne de traitement qui transforme des annuaires parisiens numérisés du
 début du XIXᵉ siècle en données structurées :

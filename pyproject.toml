@@ -1,5 +1,5 @@
 [project]
-name = "numerotation-revolutionnaire"
+name = "latynnaextract"
 version = "1.0.0"
 description = "Annuaires parisiens du début du XIXe siècle : de l'OCR aux entrées structurées et alignées"
 requires-python = ">=3.12"
