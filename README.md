@@ -27,14 +27,14 @@ paquet `latynna` (projet voisin `../finetuning_chandra_for_directories`,
 `uv sync --group ocr`) et une machine GPU qui sert le modèle latynna-v4.
 
 ```bash
-uv sync            # dépendances et commande `numrev`
-uv run numrev      # liste des commandes
-uv run numrev status                  # où en est chaque plage, et la commande suivante
+uv sync            # dépendances et commande `soduco`
+uv run soduco      # liste des commandes
+uv run soduco status                  # où en est chaque plage, et la commande suivante
 ```
 
 ## Vue d'ensemble
 
-Tout passe par `numrev`, lancé depuis la racine du dépôt. Les étapes 0 à 5
+Tout passe par `soduco`, lancé depuis la racine du dépôt. Les étapes 0 à 5
 traitent une **plage de pages** d'un volume (ou toutes ses plages), l'étape
 6 un **volume**, les étapes 7 et 8 une **paire d'annuaires**. Les commandes
 qui écrivent des données simulent par défaut : `--apply` écrit.
@@ -42,17 +42,17 @@ qui écrivent des données simulent par défaut : `--apply` écrit.
 ```mermaid
 flowchart TD
     P["PDF du volume<br/><code>&lt;volume&gt;.pdf</code>"]
-    P -->|"0 · numrev ocr (latynna)"| A["<code>&lt;document&gt;.ocr.json</code>"]
-    A -->|"1 · numrev extract"| B["Lignes<br/><code>.lines.json</code>"]
-    B -->|"2 · numrev label<br/>(annotation interactive, CRF)"| C["Lignes annotées<br/><code>.labeled.json</code>"]
-    C -->|"3 · numrev tabulate"| D["Table des lignes<br/><code>.lines.csv</code>"]
+    P -->|"0 · soduco ocr (latynna)"| A["<code>&lt;document&gt;.ocr.json</code>"]
+    A -->|"1 · soduco extract"| B["Lignes<br/><code>.lines.json</code>"]
+    B -->|"2 · soduco label<br/>(annotation interactive, CRF)"| C["Lignes annotées<br/><code>.labeled.json</code>"]
+    C -->|"3 · soduco tabulate"| D["Table des lignes<br/><code>.lines.csv</code>"]
     D -.->|"curation"| D
-    D -->|"4 · numrev assemble"| E["Entrées + arbre des titres<br/><code>.entities.csv</code>"]
-    E -->|"5 · numrev tag (GLiNER)"| F["Empans SUBJ / DESC / ADDR<br/><code>.ner.csv</code>"]
+    D -->|"4 · soduco assemble"| E["Entrées + arbre des titres<br/><code>.entities.csv</code>"]
+    E -->|"5 · soduco tag (GLiNER)"| F["Empans SUBJ / DESC / ADDR<br/><code>.ner.csv</code>"]
     F -.->|"relecture"| F
-    F -->|"6 · numrev export"| V["Livrable du volume<br/><code>.document.json</code> + <code>.structure.json</code>"]
-    F -->|"7 · numrev align nw<br/>(ou align dedupe)"| G["Correspondances<br/><code>&lt;A&gt;__&lt;B&gt;.nw.csv</code>"]
-    G -->|"8 · numrev join"| H["Jointure lisible<br/><code>….join.csv</code>"]
+    F -->|"6 · soduco export"| V["Livrable du volume<br/><code>.document.json</code> + <code>.structure.json</code>"]
+    F -->|"7 · soduco align nw<br/>(ou align dedupe)"| G["Correspondances<br/><code>&lt;A&gt;__&lt;B&gt;.nw.csv</code>"]
+    G -->|"8 · soduco join"| H["Jointure lisible<br/><code>….join.csv</code>"]
 
     style F fill:#dfe,stroke:#393
     style V fill:#dfe,stroke:#393
@@ -65,20 +65,20 @@ réapplique quand on la relance, ou s'arrête sans rien écrire si une
 correction ne s'applique plus ([`docs/guide_curation.md`](docs/guide_curation.md)).
 
 ```bash
-uv run numrev ocr      annuaires/<volume>/<plage> --apply   # 0 · OCR (serveur vLLM lancé)
-uv run numrev extract  annuaires/<volume> --apply           # 1 · lignes
-uv run numrev label    annuaires/<volume>/<plage>           # 2 · annotation interactive
-uv run numrev tabulate annuaires/<volume> --apply           # 3 · table des lignes, à corriger
-uv run numrev assemble annuaires/<volume> --apply           # 4 · entrées et titres
-uv run numrev tag      annuaires/<volume> --apply           # 5 · empans NER, à relire
-uv run numrev export   annuaires/<volume> --apply           # 6 · livrable du volume
-uv run numrev align nw annuaires/<A> annuaires/<B> --apply  # 7 · alignement de deux éditions
-uv run numrev join annuaires/alignments/<A>__<B>.nw.csv --excel --apply   # 8 · jointure CSV
-uv run numrev view directory annuaires/<volume>             # livrable posé sur le PDF (aussi : view ocr, view alignment)
+uv run soduco ocr      annuaires/<volume>/<plage> --apply   # 0 · OCR (serveur vLLM lancé)
+uv run soduco extract  annuaires/<volume> --apply           # 1 · lignes
+uv run soduco label    annuaires/<volume>/<plage>           # 2 · annotation interactive
+uv run soduco tabulate annuaires/<volume> --apply           # 3 · table des lignes, à corriger
+uv run soduco assemble annuaires/<volume> --apply           # 4 · entrées et titres
+uv run soduco tag      annuaires/<volume> --apply           # 5 · empans NER, à relire
+uv run soduco export   annuaires/<volume> --apply           # 6 · livrable du volume
+uv run soduco align nw annuaires/<A> annuaires/<B> --apply  # 7 · alignement de deux éditions
+uv run soduco join annuaires/alignments/<A>__<B>.nw.csv --excel --apply   # 8 · jointure CSV
+uv run soduco view directory annuaires/<volume>             # livrable posé sur le PDF (aussi : view ocr, view alignment)
 ```
 
 Modèles et évaluation (`gold`, `train-set`, `train`, `audit`) : voir
-`uv run numrev` et [`docs/pipeline.md`](docs/pipeline.md).
+`uv run soduco` et [`docs/pipeline.md`](docs/pipeline.md).
 
 ## Documentation
 
@@ -113,7 +113,7 @@ Modèles et évaluation (`gold`, `train-set`, `train`, `audit`) : voir
 
 | Chemin | Contenu |
 |---|---|
-| `src/numrev/` | Le code : `cli.py` (commandes), `pipeline/` (une commande par étape), `crf/`, `ner/`, `export/`, `alignment/` (code de chaque domaine), `viewers/`, `devtools/` (état, gold, entraînement, audits) |
+| `src/soduco/` | Le code : `cli.py` (commandes), `pipeline/` (une commande par étape), `crf/`, `ner/`, `export/`, `alignment/` (code de chaque domaine), `viewers/`, `devtools/` (état, gold, entraînement, audits) |
 | `tests/` | Tests (`uv run python -m unittest discover -s tests`) |
 | `docs/` | Documentation |
 | `data/` | Décisions humaines versionnées : patchs de curation, patchs d'alignement, gold et jeu d'entraînement NER |

@@ -2,8 +2,8 @@ import unittest
 
 import duckdb
 
-from numrev.alignment.fellegi_sunter import STREET_LEVELS, coincidence_risk, fields, name_core, rescue_unlinked, rubric_affinity, street_key
-from numrev.alignment.records import SOURCE_SPLINK, SOURCE_SPLINK_RESCUE, Link, Record
+from soduco.alignment.fellegi_sunter import STREET_LEVELS, coincidence_risk, fields, name_core, rescue_unlinked, rubric_affinity, street_key
+from soduco.alignment.records import SOURCE_SPLINK, SOURCE_SPLINK_RESCUE, Link, Record
 
 
 def record(tagged_text: str, subj: str, section: str = "papiers peints fab et mds de") -> Record:

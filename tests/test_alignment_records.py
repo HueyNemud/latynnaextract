@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from numrev.alignment.records import clean_title, dedupe_records, load_volume, ner_csv, subject_text
-from numrev.paths import NER, range_dirs
+from soduco.alignment.records import clean_title, dedupe_records, load_volume, ner_csv, subject_text
+from soduco.paths import NER, range_dirs
 
 FIELDS = ["uuid", "parent_uuid", "entity", "markdown", "tagged_text", "page_index"]
 ROOT = "00000000-0000-0000-0000-000000000000"

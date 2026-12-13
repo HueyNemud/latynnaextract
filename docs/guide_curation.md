@@ -2,8 +2,8 @@
 
 Ce guide s'adresse à toute personne qui corrige à la main les résultats de
 la chaîne de traitement. Aucune connaissance du code n'est nécessaire. Le
-détail technique est dans [`pipeline.md`](pipeline.md#corrections-humaines-rejouables--numrevcurationpy)
-et dans `numrev/curation.py`.
+détail technique est dans [`pipeline.md`](pipeline.md#corrections-humaines-rejouables--soducocurationpy)
+et dans `soduco/curation.py`.
 
 ## Pourquoi des corrections « rejouables »
 
@@ -62,7 +62,7 @@ s'arrête et explique pourquoi (voir
 ## Corriger les lignes (étape 3)
 
 **Fichier :** `annuaires/<volume>/<plage>/<…>.lines.csv`
-**Commande à relancer :** `uv run numrev tabulate annuaires/<volume>/<plage> --apply` (sans `--apply` : simulation, qui montre les conflits sans rien écrire)
+**Commande à relancer :** `uv run soduco tabulate annuaires/<volume>/<plage> --apply` (sans `--apply` : simulation, qui montre les conflits sans rien écrire)
 **Patch :** `data/curation/<volume>.<plage>.lines.patch.csv`
 
 On y corrige deux colonnes : `classe` (le type de ligne : `B-ENTRY`,
@@ -170,7 +170,7 @@ originales en `SUPPRIMÉE`, toutes les copies sans clé.
 ## Corriger le NER et les rubriques (étape 5)
 
 **Fichier :** `annuaires/<volume>/<plage>/<…>.ner.csv`
-**Commande à relancer :** `uv run numrev tag annuaires/<volume>/<plage> --apply`
+**Commande à relancer :** `uv run soduco tag annuaires/<volume>/<plage> --apply`
 **Patch :** `data/curation/<volume>.<plage>.ner.patch.csv`
 
 Chaque ligne du fichier est une **entrée** (ou un titre). On y corrige
@@ -189,8 +189,8 @@ deux colonnes :
 
 Seules les balises changent : le texte entre les balises doit rester
 exactement celui de la colonne `markdown`. Une faute dans le texte se corrige
-dans la table des lignes (étape 3), puis on relance `numrev assemble` et
-`numrev tag`. C'est pourquoi on termine la curation des lignes d'une plage
+dans la table des lignes (étape 3), puis on relance `soduco assemble` et
+`soduco tag`. C'est pourquoi on termine la curation des lignes d'une plage
 avant d'en relire le NER : corriger ensuite le texte d'une entrée oblige à
 refaire sa correction NER.
 
@@ -212,7 +212,7 @@ sur les lignes corrigées.
 Ici on ne corrige pas un gros fichier : on écrit directement les décisions
 dans les patchs `data/alignment/<A>__<B>.patch.csv` (entrées) et
 `.sections.csv` (rubriques), en s'aidant des boutons « copier » du viewer
-(`numrev view alignment`). Les conventions sont dans le
+(`soduco view alignment`). Les conventions sont dans le
 [guide de relecture de l'alignement](guide_relecture_alignement.md).
 
 Les règles sont les mêmes qu'ailleurs : le patch gagne sur la machine, et
@@ -245,14 +245,14 @@ plage (nouveau modèle, PDF remplacé) change le texte de nombreuses lignes,
 donc leurs clés : les corrections de ces lignes ne s'appliquent plus, et les
 entrées concernées changent d'`uuid`.
 
-1. Relancer `numrev tabulate` **sans** `--apply` : la commande s'arrête et
+1. Relancer `soduco tabulate` **sans** `--apply` : la commande s'arrête et
    liste les corrections `introuvable dans la nouvelle sortie` et les lignes
    nouvelles (`absente du fichier édité`).
 2. Relancer avec `--force --apply` : les corrections dont la ligne a gardé
    son texte sont réappliquées, les autres sont abandonnées et listées
    (l'ancien patch reste dans l'historique git, pour s'en inspirer).
 3. Refaire les corrections perdues, puis faire de même aux étapes
-   suivantes (`numrev tag`, puis les patchs d'alignement, dont les lignes
+   suivantes (`soduco tag`, puis les patchs d'alignement, dont les lignes
    sont rattachées de nouveau à leur entrée, retrouvée par son texte, quand
    c'est possible).
 

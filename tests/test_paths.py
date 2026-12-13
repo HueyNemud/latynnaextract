@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from numrev.paths import (
+from soduco.paths import (
     ENTITIES,
     LINES_CSV,
     NER,

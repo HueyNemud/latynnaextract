@@ -2,8 +2,8 @@ import unittest
 
 import numpy as np
 
-from numrev.command import CommandError
-from numrev.devtools.entries_audit import entry_weights, estimate, outcome, parse_gold, stratified_bootstrap
+from soduco.command import CommandError
+from soduco.devtools.entries_audit import entry_weights, estimate, outcome, parse_gold, stratified_bootstrap
 
 
 def row(n, role, uuid, choix="", certitude="", strate="ancre", poids="10.0", origine="strates", texte="t"):

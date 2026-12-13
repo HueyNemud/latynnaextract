@@ -7,8 +7,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from numrev.command import CommandError
-from numrev.pipeline import ocr
+from soduco.command import CommandError
+from soduco.pipeline import ocr
 
 
 class FakeLatynna:

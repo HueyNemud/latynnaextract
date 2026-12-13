@@ -1,6 +1,6 @@
 # Guide d'annotation des lignes (classes et niveaux de titres)
 
-Ce guide fixe les conventions de l'annotation des lignes (`numrev label`,
+Ce guide fixe les conventions de l'annotation des lignes (`soduco label`,
 étape 2) et de leur correction dans la table des lignes (`….lines.csv`,
 étape 3, voir le [guide de la curation](guide_curation.md)). Chaque ligne
 de l'OCR reçoit une **classe** ; la chaîne s'en sert ensuite pour
@@ -10,7 +10,7 @@ ou inspirés des corrections faites sur 1807 et 1808.
 
 ## Les classes
 
-| Classe | Touche (`numrev label`) | Quand l'utiliser | Ce qu'en fait la chaîne |
+| Classe | Touche (`soduco label`) | Quand l'utiliser | Ce qu'en fait la chaîne |
 |---|---|---|---|
 | `B-ENTRY` | `1` | Première ligne d'une **entrée** : une personne, une maison de commerce, un établissement. | Ouvre une nouvelle entrée. |
 | `I-ENTRY` | `2` | **Suite** de l'entrée précédente : son texte continue à la ligne (retour à la ligne de l'impression, adresse coupée). | Collée à l'entrée ouverte, avec une espace. |
@@ -24,7 +24,7 @@ ou inspirés des corrections faites sur 1807 et 1808.
 Dans la table des lignes, la classe s'écrit **exactement** comme dans ce
 tableau (majuscules, tirets, accent de `SUPPRIMÉE`). Une classe vide ou mal
 écrite (`b-entry`, `B-ENTRY.`) sur une ligne corrigée arrête
-`numrev tabulate` sans rien écrire : sinon la ligne serait traitée comme
+`soduco tabulate` sans rien écrire : sinon la ligne serait traitée comme
 hors champ, et son entrée perdue sans avertissement.
 
 ### Exemples
@@ -93,7 +93,7 @@ Le titre se corrige dans la colonne `markdown` : `#### PAPETIERS.` →
 
 ## Vérifier avec le rapport de l'étape 4
 
-`numrev assemble` écrit `<document>.entities.report.txt`, qui montre l'arbre
+`soduco assemble` écrit `<document>.entities.report.txt`, qui montre l'arbre
 des titres (avec le nombre d'entrées sous chacun) et les cas à vérifier :
 
 - **titres sans `#`** : leur donner un niveau ;
@@ -105,8 +105,8 @@ des titres (avec le nombre d'entrées sous chacun) et les cas à vérifier :
   mal lu, ou un vrai désordre de l'annuaire ;
 - **classes incertaines ou inconnues** : des `¯\_(ツ)_/¯` à trancher.
 
-On corrige la table des lignes, on relance `numrev tabulate` puis
-`numrev assemble`, et on relit le nouveau rapport.
+On corrige la table des lignes, on relance `soduco tabulate` puis
+`soduco assemble`, et on relit le nouveau rapport.
 
 ## Une plage qui commence au milieu d'une rubrique
 

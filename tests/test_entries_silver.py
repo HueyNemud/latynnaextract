@@ -1,6 +1,6 @@
 import unittest
 
-from numrev.devtools.entries_silver import MIN_PER_STRATUM, agreement_stratum, allocate, proposal
+from soduco.devtools.entries_silver import MIN_PER_STRATUM, agreement_stratum, allocate, proposal
 
 
 class AgreementStratumTest(unittest.TestCase):

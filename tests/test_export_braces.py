@@ -1,6 +1,6 @@
 import unittest
 
-from numrev.export.braces import Zone, group_members
+from soduco.export.braces import Zone, group_members
 
 
 def grouping(*lines: str):

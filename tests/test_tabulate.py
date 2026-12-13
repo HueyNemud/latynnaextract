@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from numrev.curation import read_csv, write_csv
-from numrev.pipeline.extract import assign_line_keys
-from numrev.pipeline.tabulate import CSV_FIELDS, tabulate_document
+from soduco.curation import read_csv, write_csv
+from soduco.pipeline.extract import assign_line_keys
+from soduco.pipeline.tabulate import CSV_FIELDS, tabulate_document
 
 
 class JsonToCsvTests(unittest.TestCase):

@@ -3,14 +3,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from numrev.pipeline.assemble import (
+from soduco.pipeline.assemble import (
     alpha_sort_key,
     assemble_document,
     assign_entity_ids,
     format_report,
     format_title_tree,
 )
-from numrev.titles import ROOT_UUID
+from soduco.titles import ROOT_UUID
 
 FIELDS = ["cle", "uid", "markdown", "classe", "corrige", "empreinte"]
 ROWS = [

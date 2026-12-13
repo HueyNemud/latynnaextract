@@ -6,8 +6,8 @@ from unittest import mock
 
 from rich.console import Console
 
-from numrev.alignment.pair import LoadedPair, load_entry_patch
-from numrev.alignment.patch import (
+from soduco.alignment.pair import LoadedPair, load_entry_patch
+from soduco.alignment.patch import (
     PatchEntry,
     anchor_key,
     apply_patch,
@@ -17,11 +17,11 @@ from numrev.alignment.patch import (
     validate,
     write_patch,
 )
-from numrev.alignment.records import SOURCE_DEDUPE, SOURCE_MANUAL, SOURCE_MANUAL_UNCERTAIN, Link, Record, clean_text, clean_title
-from numrev.command import Writes
-from numrev.curation import CurationConflict
-from numrev.paths import Pair
-from numrev.titles import title_text
+from soduco.alignment.records import SOURCE_DEDUPE, SOURCE_MANUAL, SOURCE_MANUAL_UNCERTAIN, Link, Record, clean_text, clean_title
+from soduco.command import Writes
+from soduco.curation import CurationConflict
+from soduco.paths import Pair
+from soduco.titles import title_text
 
 
 def record(uuid: str, markdown: str, title: str = "## AGENS DE CHANGE.", document: str = "Vol.1-9.csv", order: int = 0) -> Record:
@@ -132,11 +132,11 @@ class ResolveTests(unittest.TestCase):
 
 class EntryPatchOfPairTests(unittest.TestCase):
     def test_reanchored_lines_are_rewritten_and_orphans_panic(self):
-        """Partagé par `numrev align nw`, `align dedupe` (qui réécrivent le
-        patch) et `numrev join` (qui ne le réécrit jamais)."""
+        """Partagé par `soduco align nw`, `align dedupe` (qui réécrivent le
+        patch) et `soduco join` (qui ne le réécrit jamais)."""
         left, right = [record("a", "Dupont, rue A."), record("b", "Durand, rue B.", order=1)], [record("x", "Dupont, rue C.")]
         stale = PatchEntry(left_uuid="ancien", right_uuid="x", left_section="AGENS DE CHANGE", left_tagged_text="Durand, rue B.")
-        with tempfile.TemporaryDirectory() as tmp, mock.patch("numrev.paths.ALIGNMENT_DATA_DIR", Path(tmp)):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("soduco.paths.ALIGNMENT_DATA_DIR", Path(tmp)):
             loaded = LoadedPair(Pair("G", "D"), left, right, sections=None)
             write_patch(loaded.pair.entry_patch, [stale])
             load_entry_patch(loaded)  # sans writes : patch inchangé

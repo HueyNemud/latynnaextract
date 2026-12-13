@@ -74,7 +74,7 @@ annuaires/*
 *.BAK
 
 *.pdf
-# Cache des prédictions de `numrev audit crf`
+# Cache des prédictions de `soduco audit crf`
 reports/**/cache/
 
 # Graphiques écrits par explorations/splink_tutoriel_1807_1808.ipynb (régénérables)

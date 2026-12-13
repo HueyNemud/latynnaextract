@@ -1,13 +1,13 @@
-# Format du livrable d'un volume (`numrev export`)
+# Format du livrable d'un volume (`soduco export`)
 
 Ce document décrit les deux fichiers JSON que produit l'étape 6,
-`numrev export`. Ils forment la version structurée d'un annuaire, et chaque
+`soduco export`. Ils forment la version structurée d'un annuaire, et chaque
 information y garde son lien avec l'endroit du document imprimé d'où elle
 vient. Il s'adresse aux personnes qui utilisent ces fichiers (visualisation,
 analyse, géocodage) et à celles qui les font évoluer.
 
 Les schémas JSON qui valident ces fichiers sont dans
-`src/numrev/export/schemas/` (`document.schema.json`,
+`src/soduco/export/schemas/` (`document.schema.json`,
 `structure.schema.json`, format JSON Schema 2020-12).
 
 ## Sommaire
@@ -59,8 +59,8 @@ couche structurée. Seules les lignes supprimées à la curation (classe
 ## Produire le livrable
 
 ```bash
-uv run numrev export annuaires/<volume>           # simulation : calcule, vérifie, liste les fichiers
-uv run numrev export annuaires/<volume> --apply   # écrit les deux JSON et le rapport
+uv run soduco export annuaires/<volume>           # simulation : calcule, vérifie, liste les fichiers
+uv run soduco export annuaires/<volume> --apply   # écrit les deux JSON et le rapport
 ```
 
 L'export est une étape **purement dérivée** : rien ne s'y corrige à la main.
@@ -69,18 +69,18 @@ Il se calcule à partir des sorties des étapes 1 à 5 de chaque plage
 corrections comprises, et se recalcule à l'identique (seule la date d'export
 change). Pour corriger le livrable, on corrige la table des lignes ou le CSV
 NER de la plage (voir `guide_curation.md`), on relance les étapes en aval
-(`numrev status` dit lesquelles), puis l'export.
+(`soduco status` dit lesquelles), puis l'export.
 
 La commande refuse un volume dont une plage a une étape absente ou périmée
 (sortie plus ancienne que son entrée). Elle écrit aussi
 `<volume>.export.report.txt`, qui donne les comptes, les groupes à accolade
 que la règle ne résout pas (voir [Groupes à accolade](#groupes-à-accolade))
-et les lignes OCR sans boîte. `numrev status annuaires/<volume>` indique si
+et les lignes OCR sans boîte. `soduco status annuaires/<volume>` indique si
 le livrable est absent, à jour ou périmé.
 
-Pour le consulter, `uv run numrev view directory annuaires/<volume>` ouvre
+Pour le consulter, `uv run soduco view directory annuaires/<volume>` ouvre
 dans le navigateur une page qui pose les deux fichiers sur le PDF du volume
-(`src/numrev/viewers/directory.html`, voir `pipeline.md`). Cette page ne
+(`src/soduco/viewers/directory.html`, voir `pipeline.md`). Cette page ne
 lit que les deux fichiers du livrable : tout ce qu'elle affiche, un
 utilisateur des fichiers peut l'obtenir aussi.
 
@@ -140,7 +140,7 @@ ainsi gardée qu'une fois, et la couche structurée n'a pas de doublon.
 | `text` | texte **retenu**, après correction (niveaux de titre `#`, signes d'accolade, lignes fusionnées) ; c'est à ce texte que renvoient toutes les positions de la couche structurée |
 | `ocr_text` | texte lu par l'OCR, avant correction ; `null` pour une ligne ajoutée |
 | `bbox_estimate` | boîte de la ligne, **estimée** par latynna après la lecture (elle peut être décalée d'une ligne dans une colonne serrée) ; `null` si latynna n'a pas pu placer la ligne ou si elle est ajoutée |
-| `ocr` | `confidence` (plus faible score de mot), `doubtful` (vrai sous le seuil 0,9 de `numrev tabulate`), `words` (`[[mot, score], …]`) ; `null` sans scores |
+| `ocr` | `confidence` (plus faible score de mot), `doubtful` (vrai sous le seuil 0,9 de `soduco tabulate`), `words` (`[[mot, score], …]`) ; `null` sans scores |
 | `labeling` | classe proposée par le modèle d'annotation : `probability`, `provenance` ; `null` si la ligne n'a pas été annotée par lui |
 | `corrected` | `true` si la ligne a été corrigée ou validée à la main (`corrige = oui`) |
 
@@ -155,7 +155,7 @@ leur plage.
 
 | Champ d'un titre | Contenu |
 |---|---|
-| `id` | uuid du titre (celui de `numrev assemble`) |
+| `id` | uuid du titre (celui de `soduco assemble`) |
 | `parent` | uuid du titre parent, ou `root` |
 | `range`, `pages` | plage et pages (PDF) de ses lignes |
 | `level` | niveau (nombre de `#` en tête) ; `null` pour un titre sans `#` |
@@ -167,7 +167,7 @@ leur plage.
 
 | Champ d'une entrée | Contenu |
 |---|---|
-| `id` | uuid de l'entrée (celui de `numrev assemble` et du `.ner.csv` : les alignements entre éditions y renvoient) |
+| `id` | uuid de l'entrée (celui de `soduco assemble` et du `.ner.csv` : les alignements entre éditions y renvoient) |
 | `parent` | uuid de sa rubrique (titre), ou `root` si elle précède tout titre de sa plage |
 | `range`, `pages` | plage et pages (PDF) de ses lignes |
 | `kind` | `single` (entrée simple) ou `group` (groupe à accolade, voir plus bas) |
@@ -199,7 +199,7 @@ résultats sans modifier ces fichiers.
 | `ocr_confidence` | plus faible confiance OCR des lignes de l'entrée ; `null` sans scores |
 | `ocr_doubtful` | vrai si l'une de ses lignes est douteuse |
 | `ner_confidence` | plus faible score du modèle NER parmi ses empans ; `null` si l'entrée n'a pas été traitée |
-| `ner_suspect` | motifs de relecture prioritaire de `numrev tag` (`score bas`, `SUBJ absent en tête`…) ; liste vide si rien à signaler |
+| `ner_suspect` | motifs de relecture prioritaire de `soduco tag` (`score bas`, `SUBJ absent en tête`…) ; liste vide si rien à signaler |
 | `corrected_lines` | vrai si l'une de ses lignes a été corrigée ou validée à la main |
 | `corrected_ner` | vrai si ses empans ou sa rubrique ont été corrigés ou validés à la main |
 
@@ -212,7 +212,7 @@ donne autant d'éléments que de lignes. Une ligne restée incertaine
 
 | Champ d'un élément hors champ | Contenu |
 |---|---|
-| `id` | uuid de l'élément (celui de `numrev assemble`) |
+| `id` | uuid de l'élément (celui de `soduco assemble`) |
 | `parent` | uuid du titre ouvert à cet endroit, ou `root` s'il précède tout titre de sa plage ; un titre courant ou un numéro de page est ainsi rangé sous la rubrique en cours, sans en faire partie |
 | `range`, `pages` | plage et page (PDF) de sa ligne |
 | `text` | texte de la ligne, sans blancs de bord |
@@ -302,7 +302,7 @@ rapport
 | `empan … à cheval sur une accolade` | redécouper l'empan dans le CSV NER pour qu'il ne franchisse pas le signe |
 | `membre sans SUBJ, ni propre ni hérité` | vérifier le balisage NER du groupe |
 
-Après la correction, on relance les étapes en aval (`numrev status`), puis
+Après la correction, on relance les étapes en aval (`soduco status`), puis
 l'export. Les membres d'un groupe signalé sont tout de même exportés,
 avec ce que la règle a pu établir.
 
@@ -312,7 +312,7 @@ avec ce que la règle a pu établir.
 |---|---|---|
 | ligne | `<plage>:<clé>` | plage et texte OCR de la ligne (rang d'occurrence pour un texte répété) |
 | page, bloc | `<plage>:<page>`, `<plage>:<page>.<bloc>` | plage et position dans la sortie OCR |
-| titre, entrée, élément hors champ | uuid de `numrev assemble` | nom de la plage et clé de sa première ligne : ni le texte corrigé, ni les lignes de continuation |
+| titre, entrée, élément hors champ | uuid de `soduco assemble` | nom de la plage et clé de sa première ligne : ni le texte corrigé, ni les lignes de continuation |
 | empan | uuid | uuid de l'entrée, classe, texte normalisé, rang parmi les empans de même classe et de même texte dans l'entrée |
 | membre | uuid | uuid de l'entrée et identifiant de sa première ligne |
 
@@ -380,9 +380,9 @@ for item in structure["out_of_scope"]:
   confiance.
 - **Modèles non tracés (à ajouter).** La sortie OCR ne note pas le modèle
   latynna qui l'a produite, et le CSV NER ne note pas le modèle NER : la
-  provenance donne le commit de numrev et l'empreinte des fichiers lus, pas
-  le nom des modèles. Pour les ajouter, il faudra d'abord que `numrev ocr`
-  et `numrev tag` enregistrent le modèle qu'ils utilisent (ce qui change le
+  provenance donne le commit de soduco et l'empreinte des fichiers lus, pas
+  le nom des modèles. Pour les ajouter, il faudra d'abord que `soduco ocr`
+  et `soduco tag` enregistrent le modèle qu'ils utilisent (ce qui change le
   format de leurs sorties), puis reporter ces noms dans `provenance`.
 - **Accolades** : voir les cas non résolus ci-dessus. L'export ne forme un
   groupe que si la curation des lignes a suivi la convention (lignes du
@@ -392,8 +392,8 @@ for item in structure["out_of_scope"]:
 
 ## Faire évoluer le format
 
-Le code de l'export est dans `src/numrev/pipeline/export.py` (commande) et
-`src/numrev/export/` (`layers.py` : construction des deux couches ;
+Le code de l'export est dans `src/soduco/pipeline/export.py` (commande) et
+`src/soduco/export/` (`layers.py` : construction des deux couches ;
 `braces.py` : règle des accolades ; `schemas/`). Toute modification de la
 forme des fichiers passe par :
 
@@ -402,11 +402,11 @@ forme des fichiers passe par :
    modification n'est pas un simple ajout de champ facultatif ;
 3. les tests (`tests/test_export.py`, `tests/test_export_braces.py`), qui
    valident la sortie contre les schémas ;
-4. le viewer `src/numrev/viewers/directory.html`, qui lit ce format et
+4. le viewer `src/soduco/viewers/directory.html`, qui lit ce format et
    refuse une autre version de `schema`.
 
 Ce format ne couvre pas, et laisse à des étapes futures : un
-outil web publié (le viewer local `numrev view directory` en est une
+outil web publié (le viewer local `soduco view directory` en est une
 première forme), l'analyse des adresses (voie, numéro, complément) et leur
 géocodage, des identifiants qui survivent à un nouvel OCR, une conversion
 vers IIIF / Web Annotation pour les visionneuses patrimoniales, et

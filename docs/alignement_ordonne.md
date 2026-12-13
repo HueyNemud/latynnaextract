@@ -1,6 +1,6 @@
 # Aligner deux éditions d'un annuaire ancien en exploitant l'ordre des entrées
 
-*Document de travail — chaîne de traitement des annuaires parisiens du début du XIXᵉ siècle (`numrev align nw`). Version d'octobre 2026.*
+*Document de travail — chaîne de traitement des annuaires parisiens du début du XIXᵉ siècle (`soduco align nw`). Version d'octobre 2026.*
 
 ---
 
@@ -288,10 +288,10 @@ On itère jusqu'à ce que le gain de log-vraisemblance soit inférieur à 1 nat.
   - Le pair-HMM ne porte que sur les fenêtres entre ancres, soit environ 8 000 cases au total.
   - La commande complète tourne en 12 s, dont 4 s pour l'alignement lui-même.
 - **Code.**
-  - `numrev align nw` : la commande ; `--no-context` désactive le pair-HMM.
-  - `numrev/alignment/sections.py` : l'alignement des rubriques et son patch.
-  - `numrev/alignment/sequence.py` : Needleman-Wunsch.
-  - `numrev/alignment/pair_hmm.py` : le pair-HMM.
+  - `soduco align nw` : la commande ; `--no-context` désactive le pair-HMM.
+  - `soduco/alignment/sections.py` : l'alignement des rubriques et son patch.
+  - `soduco/alignment/sequence.py` : Needleman-Wunsch.
+  - `soduco/alignment/pair_hmm.py` : le pair-HMM.
 - **Sortie.** Le résultat est `annuaires/alignments/<A>__<B>.nw.csv`, au format de la sortie Dedupe. La colonne `source` vaut `nw` pour une ancre, `nw-contexte` pour une paire décidée par le pair-HMM (score = probabilité a posteriori) et `nw-residuel` pour une paire de la passe résiduelle.
 
 ---
@@ -323,7 +323,7 @@ son seuil élevé ($\theta_r = 0{,}85$) manque les entrées déplacées qui ont
 aussi changé d'adresse. Une alternative serait de pénaliser le déplacement,
 dans Needleman-Wunsch et dans le pair-HMM, plutôt que de traiter les
 inversions à part. Pour en juger, nous avons étiqueté un **gold
-d'inversions** (`numrev gold alignment`). Il regroupe 216 paires
+d'inversions** (`soduco gold alignment`). Il regroupe 216 paires
 candidates hors de l'ordre, tirées par strate (déplacement × similarité),
 chacune avec son poids : 105 `OUI`, 90 `NON` et 21 `INCERTAIN`.
 
@@ -365,7 +365,7 @@ chacune avec son poids : 105 `OUI`, 90 `NON` et 21 `INCERTAIN`.
 
 **Conclusion.** La passe résiduelle reste à seuil fixe. Les cas douteux
 sont signalés pour une **relecture humaine ciblée**
-(`numrev/alignment/review.py`, voir `docs/pipeline.md`).
+(`soduco/alignment/review.py`, voir `docs/pipeline.md`).
 - Trois motifs : `déduite des voisines (p < 0,9)`, `homonyme proche` et `candidate non appariée`.
 - Une incertitude ordinale : faible, moyenne ou forte.
 - Les décisions sont reportées dans le patch des entrées, avec un statut
@@ -374,7 +374,7 @@ sont signalés pour une **relecture humaine ciblée**
 Sur ce gold, la part de `OUI` (pondérée) baisse bien de l'incertitude
 faible à forte : 94 %, 75 %, 31 %. Il reste à vérifier 445 lignes sur 14 491 paires. Ces chiffres
 sont des **observations sur 1807/1808**. Pour une autre paire d'annuaires,
-on tire un petit gold et on lance `numrev audit alignment` avant de
+on tire un petit gold et on lance `soduco audit alignment` avant de
 se fier aux seuils.
 
 **Limite : le gold ne voit que les rubriques appariées.** On n'apparie

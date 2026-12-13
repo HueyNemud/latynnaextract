@@ -2,9 +2,9 @@ import unittest
 
 import numpy as np
 
-from numrev.alignment.nw import Params, align, needleman_wunsch, residual_pairs, windows
-from numrev.alignment.records import SOURCE_NW, SOURCE_NW_RESIDUAL, Record
-from numrev.alignment.sections import SectionPatchEntry, align_sections
+from soduco.alignment.nw import Params, align, needleman_wunsch, residual_pairs, windows
+from soduco.alignment.records import SOURCE_NW, SOURCE_NW_RESIDUAL, Record
+from soduco.alignment.sections import SectionPatchEntry, align_sections
 
 
 def records(side: str, entries: list[tuple[str, str]]) -> list[Record]:

@@ -7,16 +7,16 @@ from pathlib import Path
 
 import jsonschema
 
-from numrev.command import CommandError
-from numrev.curation import CORRECTED, CORRECTED_COLUMN, line_keys, read_csv, write_csv
-from numrev.devtools.status import DONE, MISSING, STALE, export_state
-from numrev.export.layers import ORIGIN_ADDED, ExportReport, build_range, volume_layers
-from numrev.ner.spans import Span, render_tagged_text
-from numrev.paths import DOCUMENT_JSON, STRUCTURE_JSON, volume_file
-from numrev.pipeline import export
-from numrev.pipeline.assemble import assemble_document
-from numrev.pipeline.tabulate import CSV_FIELDS, iter_csv_rows
-from numrev.titles import ROOT_UUID
+from soduco.command import CommandError
+from soduco.curation import CORRECTED, CORRECTED_COLUMN, line_keys, read_csv, write_csv
+from soduco.devtools.status import DONE, MISSING, STALE, export_state
+from soduco.export.layers import ORIGIN_ADDED, ExportReport, build_range, volume_layers
+from soduco.ner.spans import Span, render_tagged_text
+from soduco.paths import DOCUMENT_JSON, STRUCTURE_JSON, volume_file
+from soduco.pipeline import export
+from soduco.pipeline.assemble import assemble_document
+from soduco.pipeline.tabulate import CSV_FIELDS, iter_csv_rows
+from soduco.titles import ROOT_UUID
 
 SCHEMAS = Path(export.__file__).resolve().parents[1] / "export" / "schemas"
 
@@ -42,7 +42,7 @@ SPANS = {
 
 
 def lines_json() -> list[dict]:
-    """JSON des lignes (`numrev extract`, annoté) : une page par numéro, un bloc par page."""
+    """JSON des lignes (`soduco extract`, annoté) : une page par numéro, un bloc par page."""
     keys = line_keys(text for _, text, _ in OCR_LINES)
     pages: dict[int, dict] = {}
     for number, ((page, text, label), key) in enumerate(zip(OCR_LINES, keys), start=1):
@@ -246,7 +246,7 @@ class BuildRangeTests(ExportTestCase):
 class ExportCommandTests(ExportTestCase):
     def setUp(self) -> None:
         super().setUp()
-        # Sorties des étapes 0 à 5, chacune plus récente que son entrée (numrev status).
+        # Sorties des étapes 0 à 5, chacune plus récente que son entrée (soduco status).
         document = self.range_dir / "V.7-8"
         (self.range_dir / "V.7-8.ocr.json").write_text("[]", encoding="utf-8")
         (self.range_dir / "V.7-8.labeled.json").write_text("[]", encoding="utf-8")

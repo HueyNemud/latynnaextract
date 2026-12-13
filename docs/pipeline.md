@@ -4,21 +4,21 @@ Référence pour faire évoluer la chaîne : fichiers, étapes, règles de
 conception et code. L'installation et la vue d'ensemble sont dans le
 [README](../README.md) ; le pas-à-pas d'un annuaire, côté humain, dans
 [`guide_traitement.md`](guide_traitement.md). Chaque commande détaille ses
-options : `uv run numrev <commande> --help`.
+options : `uv run soduco <commande> --help`.
 
 ## Sommaire
 
 - [Fichiers et conventions](#fichiers-et-conventions)
-- [Corrections humaines rejouables](#corrections-humaines-rejouables--numrevcurationpy)
-- [Étape 0 — OCR](#étape-0--ocr--numrev-ocr)
-- [Étape 1 — Lignes](#étape-1--lignes--numrev-extract)
-- [Étape 2 — Annotation des lignes](#étape-2--annotation-des-lignes--numrev-label)
-- [Étape 3 — Table des lignes](#étape-3--table-des-lignes--numrev-tabulate)
-- [Étape 4 — Entités et arbre des titres](#étape-4--entités-et-arbre-des-titres--numrev-assemble)
+- [Corrections humaines rejouables](#corrections-humaines-rejouables--soducocurationpy)
+- [Étape 0 — OCR](#étape-0--ocr--soduco-ocr)
+- [Étape 1 — Lignes](#étape-1--lignes--soduco-extract)
+- [Étape 2 — Annotation des lignes](#étape-2--annotation-des-lignes--soduco-label)
+- [Étape 3 — Table des lignes](#étape-3--table-des-lignes--soduco-tabulate)
+- [Étape 4 — Entités et arbre des titres](#étape-4--entités-et-arbre-des-titres--soduco-assemble)
 - [Étape 5 — Empans SUBJ / DESC / ADDR](#étape-5--empans-subj--desc--addr)
-- [Étape 6 — Livrable du volume](#étape-6--livrable-du-volume--numrev-export)
+- [Étape 6 — Livrable du volume](#étape-6--livrable-du-volume--soduco-export)
 - [Étapes 7 et 8 — Alignement de deux éditions](#étapes-7-et-8--alignement-de-deux-éditions)
-- [Audit du CRF](#audit-du-crf--numrev-audit-crf)
+- [Audit du CRF](#audit-du-crf--soduco-audit-crf)
 - [Organisation du code](#organisation-du-code)
 
 ## Fichiers et conventions
@@ -28,7 +28,7 @@ avec son PDF complet. Le PDF est traité par **plages de pages**, chacune
 dans un sous-dossier `<première page>-<dernière page>` (pages du PDF,
 comptées à partir de 1). Une plage est un **document**, `<volume>.<plage>` ;
 chaque étape écrit à côté de son entrée `<document><suffixe>`. Ces noms sont
-définis en un seul endroit, `src/numrev/paths.py`.
+définis en un seul endroit, `src/soduco/paths.py`.
 
 ```text
 annuaires/
@@ -55,12 +55,12 @@ reports/crf/, reports/ner/, reports/alignment/   rapports d'audit
 models/ner.gliner-model/                      modèle NER de production (hors git)
 ```
 
-**Commandes et arguments.** Tout passe par `numrev` (`uv run numrev`
+**Commandes et arguments.** Tout passe par `soduco` (`uv run soduco`
 liste les commandes). Les étapes 1 à 5 prennent une plage ou un volume
 entier (toutes ses plages) ; `ocr` et `label`, une plage ; `export`, un
 volume ; `align`, deux volumes ; `join`, une sortie d'alignement. Chaque
 étape trouve son entrée et nomme sa sortie d'après `paths.py` : pas d'option
-de chemin. `uv run numrev status [dossier]` montre, par plage, les étapes
+de chemin. `uv run soduco status [dossier]` montre, par plage, les étapes
 faites, absentes ou **périmées** (sortie plus ancienne que son entrée), les
 lignes corrigées, les lignes douteuses à relire et les entrées NER
 corrigées, la commande à lancer ensuite, puis l'état du livrable du volume.
@@ -79,7 +79,7 @@ s'arrête. Audits et viewers n'ont pas `--apply`.
 cause supposée ; les numéros montrés (pages, blocs, lignes, `uid`)
 commencent à 1.
 
-## Corrections humaines rejouables : `numrev/curation.py`
+## Corrections humaines rejouables : `soduco/curation.py`
 
 Mode d'emploi, avec exemples et messages d'arrêt :
 [`guide_curation.md`](guide_curation.md). Le but : pouvoir relancer la
@@ -139,12 +139,12 @@ ligne orpheline, dont l'uuid n'existe plus, arrête la commande, sauf
 écrit à la main, à l'aide du viewer. Les commits de données sont séparés de ceux du code
 (préfixe `données:`) ; les commandes ne commitent jamais.
 
-## Étape 0 — OCR : `numrev ocr`
+## Étape 0 — OCR : `soduco ocr`
 
 ```bash
 uv sync --group ocr
 uv run latynna serve --detach && uv run latynna serve --wait   # serveur vLLM (machine GPU)
-uv run numrev ocr annuaires/<volume>/<plage> --apply
+uv run soduco ocr annuaires/<volume>/<plage> --apply
 ```
 
 L'OCR est fait par **latynna** (Chandra 2 affiné sur ces annuaires, modèle
@@ -156,12 +156,12 @@ par mot) et `data-line-bbox-estimate` (boîte estimée, repère 0–1000).
 `page_index` est le numéro de la page dans le PDF, compté à partir de 1. Un
 OCR existant n'est remplacé qu'avec `--force`.
 
-`uv run numrev view ocr annuaires/<volume>/<plage>` pose l'OCR sur le scan
-(`src/numrev/viewers/ocr.html`, page autonome que la commande sert en local
+`uv run soduco view ocr annuaires/<volume>/<plage>` pose l'OCR sur le scan
+(`src/soduco/viewers/ocr.html`, page autonome que la commande sert en local
 avec le JSON et le PDF ; on peut aussi l'ouvrir seule et y déposer les
 fichiers).
 
-## Étape 1 — Lignes : `numrev extract`
+## Étape 1 — Lignes : `soduco extract`
 
 Copie du JSON OCR où chaque page reçoit `data_blocks` (un par `div` de
 premier niveau du `raw`), chacun avec ses `lines`. **Un `<span>` = une
@@ -178,14 +178,14 @@ ligne** :
   l'export (étape 6) les interprète.
 
 Ce schéma pages → `data_blocks` → `lines` est lu et validé en un seul
-endroit, `numrev/document.py` : c'est là qu'on le change.
+endroit, `soduco/document.py` : c'est là qu'on le change.
 
-## Étape 2 — Annotation des lignes : `numrev label`
+## Étape 2 — Annotation des lignes : `soduco label`
 
 Annotateur interactif (une plage) : un CRF (`python-crfsuite`) réentraîné à
 chaque réponse propose d'abord une graine diversifiée (`--seed-size`, 12),
 puis les lignes dont il est le moins sûr, et prédit les autres. Classes
-(`numrev/crf/labels.py`) : `B-ENTRY`, `I-ENTRY`, `SUB-ENTRY`, `B-TITLE`,
+(`soduco/crf/labels.py`) : `B-ENTRY`, `I-ENTRY`, `SUB-ENTRY`, `B-TITLE`,
 `I-TITLE`, `OUT OF SCOPE`, `¯\_(ツ)_/¯` (incertain) ; conventions :
 [`guide_annotation_lignes.md`](guide_annotation_lignes.md).
 
@@ -197,13 +197,13 @@ puis les lignes dont il est le moins sûr, et prédit les autres. Classes
   `--reset-session` recommence).
 - La probabilité est l'argmax des **marginales**, pas un Viterbi : elle est
   toujours celle de la classe exportée.
-- Les features (`numrev/crf/features.py`, `PRODUCTION_GROUPS`) sont
+- Les features (`soduco/crf/features.py`, `PRODUCTION_GROUPS`) sont
   calculées sur le texte sans emphase, `#` de tête ni espaces finaux ;
   l'italique reste une feature. Les modifier change l'annotateur : pour
   essayer une feature, l'ajouter aux groupes candidats et lancer
-  [l'audit du CRF](#audit-du-crf--numrev-audit-crf).
+  [l'audit du CRF](#audit-du-crf--soduco-audit-crf).
 
-## Étape 3 — Table des lignes : `numrev tabulate`
+## Étape 3 — Table des lignes : `soduco tabulate`
 
 Une ligne CSV par ligne du `<document>.labeled.json`. Si ce fichier
 n'existe pas encore, la commande part du `.lines.json` : les classes sont
@@ -221,7 +221,7 @@ vides et aucun patch n'est lu ni écrit (utile pour inspecter l'extraction). Col
   classe connue ni `SUPPRIMÉE` arrête la commande : sinon l'étape 4
   traiterait la ligne comme hors champ, sans avertissement.
 
-## Étape 4 — Entités et arbre des titres : `numrev assemble`
+## Étape 4 — Entités et arbre des titres : `soduco assemble`
 
 Regroupe les lignes en entités (`<document>.entities.csv`) et écrit
 `<document>.entities.report.txt` (comptes, arbre des titres avec ses
@@ -263,20 +263,20 @@ et `ADDR` (où ?) ; conventions :
 
 | | `data/ner/gold.ls.json` | `data/ner/train.ls.json` |
 |---|---|---|
-| Rôle | évaluer (`numrev audit ner`) | entraîner (`numrev train`) |
-| Origine | tiré une fois (`numrev gold ner`), relu dans Label Studio | construit par `numrev train-set` depuis les CSV NER |
+| Rôle | évaluer (`soduco audit ner`) | entraîner (`soduco train`) |
+| Origine | tiré une fois (`soduco gold ner`), relu dans Label Studio | construit par `soduco train-set` depuis les CSV NER |
 | Qualité | vérité terrain, découpage `dev` / `test` figé | sortie du modèle, corrigée là où `corrige = oui` |
 
 Les textes du gold sont toujours exclus de l'entraînement (comparaison sur
 le texte normalisé, pas sur l'`uid`).
 
-### Inférence : `numrev tag`
+### Inférence : `soduco tag`
 
 `<document>.ner.csv` = le CSV d'entités, avec après `entity` : `tagged_text`
 (texte d'origine balisé, `<SUBJ>Dupont</SUBJ>, <ADDR>rue A, 1.</ADDR>`),
 `subject_count`, `description_count`, `address_count`, `ner_confidence`
 (score du moins sûr des empans) et `ner_suspect`, motifs de relecture
-prioritaire (`numrev/ner/suspicion.py`, structurels, sans lexique propre à
+prioritaire (`soduco/ner/suspicion.py`, structurels, sans lexique propre à
 un volume) : `aucun empan`, `score bas` (sous `--min-score`, 0,9), `texte non
 couvert`, `SUBJ absent en tête`, `signature inhabituelle`. Le modèle
 (`--model`, défaut `models/ner.gliner-model`, libellés dans
@@ -288,8 +288,8 @@ reportés sur le texte d'origine. Curation (étape `ner`) : `tagged_text` et
 ### Entraînement
 
 ```bash
-uv run numrev train-set --apply                    # en local : data/ner/train.ls.json, tiré par forme typographique
-uv run numrev train data/ner/train.ls.json -o models/<nom>.gliner-model --apply   # machine GPU
+uv run soduco train-set --apply                    # en local : data/ner/train.ls.json, tiré par forme typographique
+uv run soduco train data/ner/train.ls.json -o models/<nom>.gliner-model --apply   # machine GPU
 ```
 
 `train` convertit les empans en caractères en empans de mots, calcule
@@ -301,10 +301,10 @@ d'erreurs sur `dev`. Le jeu
 d'entraînement reprend le balisage des CSV NER tel quel : là où il s'écarte
 du guide d'annotation, le modèle apprend ces écarts.
 
-### Audit : `numrev audit ner`
+### Audit : `soduco audit ner`
 
 ```bash
-uv run numrev audit ner --split dev --model models/ner.gliner-model [--model …] [--predictions nom=fichier]
+uv run soduco audit ner --split dev --model models/ner.gliner-model [--model …] [--predictions nom=fichier]
 ```
 
 Métrique principale : exactitude par entrée (part des entrées sans
@@ -317,10 +317,10 @@ de sondage élevé : une seule erreur sur l'une d'elles déplace l'exactitude
 d'environ 1,5 point. Comparer donc aussi les nombres d'erreurs bruts. Ne
 jamais régler un paramètre sur `test`.
 
-## Étape 6 — Livrable du volume : `numrev export`
+## Étape 6 — Livrable du volume : `soduco export`
 
 ```bash
-uv run numrev export annuaires/<volume> --apply
+uv run soduco export annuaires/<volume> --apply
 ```
 
 Format champ par champ (référence, à tenir à jour avec le code, les schémas
@@ -342,17 +342,17 @@ et `viewers/directory.html`) : [`format_export.md`](format_export.md).
   `.lines.csv` et `.ner.csv` et se recalcule à l'identique (date mise à
   part). Elle refuse une plage dont une étape manque ou est périmée, accepte
   un volume partiellement traité (l'en-tête liste les plages).
-- **Groupes à accolade** (`numrev/export/braces.py`) : règle déterministe sur
+- **Groupes à accolade** (`soduco/export/braces.py`) : règle déterministe sur
   les signes `{` / `}` ; les cas qu'elle ne résout pas vont dans
   `<volume>.export.report.txt`, à corriger dans la table des lignes ou le CSV
   NER.
-- **Provenance** : commit de numrev (et modifications non commitées), date,
+- **Provenance** : commit de soduco (et modifications non commitées), date,
   sha256 du PDF et des fichiers lus. Le nom des modèles OCR et NER n'y
   figure pas : les étapes 0 et 5 ne l'enregistrent pas encore dans leurs
   sorties.
 
-`uv run numrev view directory annuaires/<volume>` ouvre le livrable posé sur
-son PDF (`src/numrev/viewers/directory.html`, page autonome servie en local,
+`uv run soduco view directory annuaires/<volume>` ouvre le livrable posé sur
+son PDF (`src/soduco/viewers/directory.html`, page autonome servie en local,
 lecture partielle du PDF par requêtes `Range`) : boîtes des lignes par
 classe, entrées et empans de la page, fiche d'une entrée, filtres de
 relecture, arbre des rubriques, tableau des entrées (export CSV),
@@ -365,7 +365,7 @@ périmé ; l'export prend quelques secondes, à relancer après une correction.
 Retrouver, entre deux éditions, les ENTRY qui désignent la même personne ou
 le même commerce. Deux méthodes, même format de sortie, liens un-à-un :
 
-| | `numrev align nw` | `numrev align dedupe` |
+| | `soduco align nw` | `soduco align dedupe` |
 |---|---|---|
 | Principe | ordre des entrées : Needleman-Wunsch par rubrique, pair-HMM entre ancres | Dedupe `RecordLink`, poids appris sur des paires étiquetées |
 | Étiquetage | aucun | en console, la première fois |
@@ -377,7 +377,7 @@ Les deux méthodes restent à comparer sur des alignements vérifiés.
 
 ### Chargement des volumes et rubriques
 
-`numrev/alignment/records.py` lit chaque volume en entier, plage par plage
+`soduco/alignment/records.py` lit chaque volume en entier, plage par plage
 dans l'ordre des pages (un `.ner.csv` manquant est une erreur). Une ENTRY
 est comparée sur sa **rubrique** (titre ancêtre de niveau 2, à défaut 1,
 en clé sans accents ni ponctuation), son **SUBJ** et son **texte** (sans
@@ -386,7 +386,7 @@ pas d'héritage de rubrique d'une plage à l'autre, sauf titre restitué à la
 main (clé `debut+n`) de même clé que la rubrique qui précède : les deux
 morceaux forment alors une seule rubrique (`continue_sections`).
 
-**Correspondance des rubriques** (`numrev/alignment/sections.py`, partagée
+**Correspondance des rubriques** (`soduco/alignment/sections.py`, partagée
 par les deux méthodes, `join` et le viewer) : une rubrique = une suite
 contiguë d'ENTRY de même rubrique, identifiée par l'uuid de son titre. Les
 rubriques sont alignées par Needleman-Wunsch sur la similarité Jaro-Winkler
@@ -400,10 +400,10 @@ viole cette règle (Dedupe en produit, le patch des entrées aussi) est écarté
 (`restrict_to_corresponding`). Les suites sans rubrique (`(sans rubrique :
 <document>, à partir de la p. N)`) ne sont jamais appariées.
 
-### Méthode ordonnée : `numrev align nw`
+### Méthode ordonnée : `soduco align nw`
 
 ```bash
-uv run numrev align nw annuaires/<A> annuaires/<B> --apply [--no-context]
+uv run soduco align nw annuaires/<A> annuaires/<B> --apply [--no-context]
 ```
 
 Par segment (groupe de rubriques appariées) : Needleman-Wunsch sans
@@ -420,11 +420,11 @@ une paire de la passe résiduelle. La console
 affiche les transitions estimées et l'accord avec le `.dedupe.csv` s'il
 existe.
 
-### Méthode Dedupe : `numrev align dedupe`
+### Méthode Dedupe : `soduco align dedupe`
 
 ```bash
-uv run numrev align dedupe annuaires/<A> annuaires/<B> [--label] --apply
-uv run numrev align dedupe annuaires/<A> annuaires/<B> --patch-only --apply   # réapplique le patch, sans Dedupe
+uv run soduco align dedupe annuaires/<A> annuaires/<B> [--label] --apply
+uv run soduco align dedupe annuaires/<A> annuaires/<B> --patch-only --apply   # réapplique le patch, sans Dedupe
 ```
 
 Champs comparés en minuscules : rubrique (par la **clé commune de son
@@ -434,10 +434,10 @@ aussitôt dans `data/alignment/<A>__<B>.training.json` et réutilisé ensuite.
 `--threshold` : score minimal (0,5). `prepare_training` prend quelques
 minutes sur ~17 000 × 16 000 entrées ; Dedupe 3.0.3 exige `btrees<6`.
 
-### Méthode probabiliste (prototype) : `numrev align splink`
+### Méthode probabiliste (prototype) : `soduco align splink`
 
 ```bash
-uv run numrev align splink annuaires/<A> annuaires/<B> --apply
+uv run soduco align splink annuaires/<A> annuaires/<B> --apply
 ```
 
 Modèle de Fellegi-Sunter estimé sans étiquettes par Splink, sur les deux
@@ -462,7 +462,7 @@ modèle laisse sous le seuil faute d'accord sur l'adresse. Ce sont les
 (`docs/guide_relecture_alignement.md`).
 Blocage, comparaisons, estimation et seuils : en-tête de
 `alignment/fellegi_sunter.py` ; étapes et graphiques du tutoriel Splink :
-`explorations/splink_tutoriel_1807_1808.ipynb`. Évaluation : `numrev audit
+`explorations/splink_tutoriel_1807_1808.ipynb`. Évaluation : `soduco audit
 entries` (ci-dessous). Sortie `annuaires/alignments/<A>__<B>.splink.csv`.
 
 ### Format des correspondances
@@ -477,7 +477,7 @@ correspondance.
 
 ### Patch des entrées
 
-`data/alignment/<A>__<B>.patch.csv` (`numrev/alignment/patch.py`) :
+`data/alignment/<A>__<B>.patch.csv` (`soduco/alignment/patch.py`) :
 `left_file, left_uuid, right_uuid, right_file, left_section, right_section,
 left_tagged_text, right_tagged_text, note, certitude`. Deux uuid : ces
 entrées se correspondent ; un seul : cette entrée est sans correspondance.
@@ -490,7 +490,7 @@ et le viewer) ; sinon la ligne est **orpheline** : conservée, non appliquée,
 et les commandes s'arrêtent, sauf `--force`. Un uuid sur deux lignes, ou une
 ligne sans uuid, est une erreur.
 
-### Relecture : `numrev view alignment`
+### Relecture : `soduco view alignment`
 
 Viewer Streamlit en lecture seule
 ([`guide_relecture_alignement.md`](guide_relecture_alignement.md)) : on
@@ -502,10 +502,10 @@ l'édition de droite), statut de chaque
 ligne, incertitude et motifs, boutons qui copient un uuid ou une ligne de
 patch, encart des rubriques, export CSV des lignes affichées au format de
 `join`. Pour le tester : `streamlit.testing.v1.AppTest`, ou un script qui
-redéfinit `numrev.paths.ALIGNMENTS_DIR`, `ALIGNMENT_DATA_DIR` et
+redéfinit `soduco.paths.ALIGNMENTS_DIR`, `ALIGNMENT_DATA_DIR` et
 `ANNUAIRES_DIR` (jamais les dossiers réels).
 
-**Motifs de relecture** (`numrev/alignment/review.py`, partagé par le
+**Motifs de relecture** (`soduco/alignment/review.py`, partagé par le
 viewer, `join` et l'audit) : ils sont calculés une fois l'alignement
 fait et ne le modifient pas ; ils désignent les lignes qu'un humain devrait
 vérifier.
@@ -521,10 +521,10 @@ motif, `moyenne` avec un motif, `forte` pour une candidate, plusieurs motifs
 ou une paire déduite des voisines de probabilité < 0,7. Sur 1807/1808 :
 445 lignes à vérifier pour 14 491 paires.
 
-### Étape 8 — Jointure : `numrev join`
+### Étape 8 — Jointure : `soduco join`
 
 ```bash
-uv run numrev join annuaires/alignments/<A>__<B>.nw.csv [--excel] [--candidates] --apply
+uv run soduco join annuaires/alignments/<A>__<B>.nw.csv [--excel] [--candidates] --apply
 ```
 
 Produit le fichier destiné aux utilisateurs des données. La commande
@@ -537,8 +537,8 @@ l'ordre naturel ; les colonnes, en français, sont décrites dans
 ### Gold des inversions et audit
 
 ```bash
-uv run numrev gold alignment annuaires/<A> annuaires/<B> --apply   # une fois par paire
-uv run numrev audit alignment data/alignment/<A>__<B>.gold-inversions.csv
+uv run soduco gold alignment annuaires/<A> annuaires/<B> --apply   # une fois par paire
+uv run soduco audit alignment data/alignment/<A>__<B>.gold-inversions.csv
 ```
 
 Le gold est un échantillon de paires candidates **hors de l'ordre** : deux
@@ -558,8 +558,8 @@ seuils.
 ### Gold des entrées et comparaison nw / splink
 
 ```bash
-uv run numrev gold entries annuaires/<A> annuaires/<B> --apply     # une fois par paire ; sorties nw et splink requises
-uv run numrev audit entries data/alignment/<A>__<B>.gold-entrees.csv
+uv run soduco gold entries annuaires/<A> annuaires/<B> --apply     # une fois par paire ; sorties nw et splink requises
+uv run soduco audit entries data/alignment/<A>__<B>.gold-entrees.csv
 ```
 
 Le gold part des entrées **de gauche** (ce qui mesure aussi le rappel) :
@@ -581,7 +581,7 @@ liste des entrées mal traitées. Un lien vers une entrée qui n'était pas
 parmi les candidates (sortie modifiée depuis le tirage) est compté faux et
 signalé.
 
-**Ensemble à valider (silver).** `numrev gold silver annuaires/<A>
+**Ensemble à valider (silver).** `soduco gold silver annuaires/<A>
 annuaires/<B> --apply` tire ~150 autres entrées de gauche (hors gold),
 stratifiées cette fois par **l'accord des méthodes** (`accord`,
 `accord-aucun`, `sans-<méthode>`, `majorite`, `<méthode>-seul`,
@@ -592,17 +592,17 @@ La réponse majoritaire y est **proposée** (candidate en premier, `role` =
 `propose`, ou `proposé : aucun` sur la ligne `gauche`) mais jamais
 pré-remplie : on étiquette comme le gold. Sortie
 `data/alignment/<A>__<B>.silver-entrees.csv`, même format ;
-`numrev audit entries` en tire des estimations indépendantes de celles du
+`soduco audit entries` en tire des estimations indépendantes de celles du
 gold (rapport `….silver-entrees.md`).
 
-## Audit du CRF : `numrev audit crf`
+## Audit du CRF : `soduco audit crf`
 
 ```bash
-uv run numrev audit crf [a.lines.csv …] [-o reports/mon_audit]
+uv run soduco audit crf [a.lines.csv …] [-o reports/mon_audit]
 ```
 
 Mesure le CRF de l'étape 2 et l'apport de chaque groupe de features contre
-les tables de lignes corrigées (`numrev/crf/silver.py`). Les features sont
+les tables de lignes corrigées (`soduco/crf/silver.py`). Les features sont
 calculées sur le texte du `.lines.json`, celui qu'a vu l'annotateur, et non
 sur le texte corrigé : les `#` ajoutés à la main y révéleraient la classe
 des titres. Les classes corrigées sont rattachées à ces lignes par `cle`.
@@ -618,7 +618,7 @@ une grille c1 × c2. `LEGACY_GROUPS` reproduit l'ancien jeu de features
 
 ## Organisation du code
 
-Paquet `src/numrev/`, installé par `uv sync` avec la commande `numrev`, lancé
+Paquet `src/soduco/`, installé par `uv sync` avec la commande `soduco`, lancé
 depuis la racine du dépôt (chemins relatifs).
 
 | Module | Rôle |
@@ -634,7 +634,7 @@ depuis la racine du dépôt (chemins relatifs).
 | `ner/` | `spans` (empans, `tagged_text`, Label Studio, texte sans Markdown), `gliner`, `suspicion`, `corpus`, `shapes`, `metrics`, `html` |
 | `export/` | `layers` (les deux couches, fonctions pures), `braces` (groupes à accolade), `schemas/` (JSON Schema) |
 | `alignment/` | `records` (volumes, similarité, CSV des liens), `pair` (chargement d'une paire, bilans), `sections` (rubriques et leur patch), `patch` (patch des entrées, réancrage commun aux deux patchs), `nw`, `sequence`, `pair_hmm`, `review`, `export` (ordre naturel, CSV lisible) |
-| `viewers/` | `numrev view` : `alignment.py` (Streamlit), `directory.html` et `ocr.html` (pages autonomes servies en local) |
+| `viewers/` | `soduco view` : `alignment.py` (Streamlit), `directory.html` et `ocr.html` (pages autonomes servies en local) |
 | `devtools/` | `status`, gold (`ner_gold`, `alignment_gold`), NER (`ner_dataset` = `train-set`, `ner_train` = `train`), audits |
 | `stats.py`, `reporting.py` | Bootstrap, intervalles, calibration ; mise en forme des rapports |
 

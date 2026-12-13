@@ -1,6 +1,6 @@
 import unittest
 
-from numrev.document import iter_line_locations
+from soduco.document import iter_line_locations
 
 
 class IterLineLocationsTests(unittest.TestCase):

@@ -3,7 +3,7 @@
 ## Recalibrer le seuil `douteuse` pour latynna-v4
 
 Une ligne est marquée `douteuse` quand la confiance OCR de son mot le moins
-sûr est sous `OCR_DOUBTFUL_THRESHOLD` (`src/numrev/pipeline/tabulate.py`).
+sûr est sous `OCR_DOUBTFUL_THRESHOLD` (`src/soduco/pipeline/tabulate.py`).
 Ce seuil vaut 0,9 : il a été mesuré sur latynna-v1, pas sur latynna-v4 (en
 production depuis le 2026-10-24).
 
@@ -81,7 +81,7 @@ traiter :
   `{` et `}`, et les lignes d'un groupe se classent à la main (`B-ENTRY`
   puis `SUB-ENTRY`).
 
-La forme des accolades écrites par l'OCR est décrite dans `docs/numrev.md`
+La forme des accolades écrites par l'OCR est décrite dans `docs/soduco.md`
 du projet `../finetuning_chandra_for_directories`.
 
 ## Enregistrer le nom des modèles

@@ -8,40 +8,40 @@ Pipeline turning scanned historical Paris directories (annuaires, early 1800s) i
 
 ## Commands
 
-Managed with `uv` (Python ≥ 3.12); the package is `src/numrev/` (hatchling), installed by `uv sync` with the single entry point `numrev`; optional group `ocr` = latynna (`uv sync --group ocr`, editable path source `../finetuning_chandra_for_directories/packages/latynna`, imported only in `numrev ocr`'s `run`). Run everything from the repo root (data paths are relative). Tests use **unittest**, not pytest. Format with **black** then lint with **ruff** (line length 140; flake8's default rules `E`/`W`/`F` + import sorting `I`; flake8 itself is deliberately not used) before committing code.
+Managed with `uv` (Python ≥ 3.12); the package is `src/soduco/` (hatchling), installed by `uv sync` with the single entry point `soduco`; optional group `ocr` = latynna (`uv sync --group ocr`, editable path source `../finetuning_chandra_for_directories/packages/latynna`, imported only in `soduco ocr`'s `run`). Run everything from the repo root (data paths are relative). Tests use **unittest**, not pytest. Format with **black** then lint with **ruff** (line length 140; flake8's default rules `E`/`W`/`F` + import sorting `I`; flake8 itself is deliberately not used) before committing code.
 
 ```bash
-uv sync                                                    # deps + the `numrev` command
-uv run numrev                                              # list of commands (pipeline steps 0–8, then tools)
-uv run numrev status [annuaires/<volume>]                  # per range: steps done / missing / stale + next command; volume export state
-uv run numrev <command> --help
+uv sync                                                    # deps + the `soduco` command
+uv run soduco                                              # list of commands (pipeline steps 0–8, then tools)
+uv run soduco status [annuaires/<volume>]                  # per range: steps done / missing / stale + next command; volume export state
+uv run soduco <command> --help
 uv run python -m unittest discover -s tests                # all tests (one module: tests.test_tabulate; one test: tests.test_tabulate.<Class>.<test>)
 uv run black src tests && uv run ruff check src tests [--fix]
 
 # Steps 0–5 take a range annuaires/<volume>/<first>-<last> or a whole volume annuaires/<volume> (ocr and label: one range)
 uv run latynna serve --detach && uv run latynna serve --wait   # OCR server (GPU machine)
-uv run numrev ocr      annuaires/<volume>/<range> --apply  # 0 <volume>.pdf → <doc>.ocr.json
-uv run numrev extract  annuaires/<volume> --apply          # 1 → <doc>.lines.json
-uv run numrev label    annuaires/<volume>/<range>          # 2 → <doc>.labeled.json (+ .label-session.json); interactive, no --apply
-uv run numrev tabulate annuaires/<volume> --apply          # 3 → <doc>.lines.csv (hand-curated)
-uv run numrev assemble annuaires/<volume> --apply          # 4 → <doc>.entities.csv (+ .entities.report.txt)
-uv run numrev tag      annuaires/<volume> --apply          # 5 → <doc>.ner.csv (hand-curated); model paths.NER_MODEL unless --model
-uv run numrev export   annuaires/<volume> --apply          # 6 → <volume>.document.json + .structure.json (+ .export.report.txt)
-uv run numrev align nw annuaires/<A> annuaires/<B> --apply                 # 7 order-based (Needleman-Wunsch + pair-HMM)
-uv run numrev align dedupe annuaires/<A> annuaires/<B> [--label|--patch-only] --apply   # 7 Dedupe + entry patch
-uv run numrev join annuaires/alignments/<A>__<B>.nw.csv [--excel] --apply  # 8 readable joined CSV
-uv run numrev view directory|ocr|alignment [folder]        # viewers (read-only)
-uv run numrev gold ner|alignment …  /  train-set  /  train data/ner/train.ls.json  /  audit crf|ner|alignment …
+uv run soduco ocr      annuaires/<volume>/<range> --apply  # 0 <volume>.pdf → <doc>.ocr.json
+uv run soduco extract  annuaires/<volume> --apply          # 1 → <doc>.lines.json
+uv run soduco label    annuaires/<volume>/<range>          # 2 → <doc>.labeled.json (+ .label-session.json); interactive, no --apply
+uv run soduco tabulate annuaires/<volume> --apply          # 3 → <doc>.lines.csv (hand-curated)
+uv run soduco assemble annuaires/<volume> --apply          # 4 → <doc>.entities.csv (+ .entities.report.txt)
+uv run soduco tag      annuaires/<volume> --apply          # 5 → <doc>.ner.csv (hand-curated); model paths.NER_MODEL unless --model
+uv run soduco export   annuaires/<volume> --apply          # 6 → <volume>.document.json + .structure.json (+ .export.report.txt)
+uv run soduco align nw annuaires/<A> annuaires/<B> --apply                 # 7 order-based (Needleman-Wunsch + pair-HMM)
+uv run soduco align dedupe annuaires/<A> annuaires/<B> [--label|--patch-only] --apply   # 7 Dedupe + entry patch
+uv run soduco join annuaires/alignments/<A>__<B>.nw.csv [--excel] --apply  # 8 readable joined CSV
+uv run soduco view directory|ocr|alignment [folder]        # viewers (read-only)
+uv run soduco gold ner|alignment …  /  train-set  /  train data/ner/train.ls.json  /  audit crf|ner|alignment …
 uv run --group explorations jupyter nbconvert --to notebook --execute --inplace explorations/<nb>.ipynb
 ```
 
 ## Documentation
 
-Developer reference (French): `docs/pipeline.md` — every step, its files and design rules, and the code layout; read it before changing a step. `README.md` is a short overview. User docs (French, no code knowledge assumed, no code identifiers; keep them in sync with behaviour): `docs/guide_traitement.md` (a volume from PDF to deliverables), `docs/guide_annotation_lignes.md`, `docs/guide_curation.md`, `docs/guide_annotation_ner.md`, `docs/guide_relecture_alignement.md`, `docs/donnees.md` (deliverable columns for data users). `docs/format_export.md` is the spec of record of step 6: keep it, the JSON Schemas (`src/numrev/export/schemas/`, `$defs` header duplicated and kept identical — a test checks it; bump `schema` = `numrev-document/N` / `numrev-structure/N` on a non-additive change), the code and `viewers/directory.html` in sync. `docs/alignement_ordonne.md`: method and evaluation of `align nw`.
+Developer reference (French): `docs/pipeline.md` — every step, its files and design rules, and the code layout; read it before changing a step. `README.md` is a short overview. User docs (French, no code knowledge assumed, no code identifiers; keep them in sync with behaviour): `docs/guide_traitement.md` (a volume from PDF to deliverables), `docs/guide_annotation_lignes.md`, `docs/guide_curation.md`, `docs/guide_annotation_ner.md`, `docs/guide_relecture_alignement.md`, `docs/donnees.md` (deliverable columns for data users). `docs/format_export.md` is the spec of record of step 6: keep it, the JSON Schemas (`src/soduco/export/schemas/`, `$defs` header duplicated and kept identical — a test checks it; bump `schema` = `numrev-document/N` / `numrev-structure/N` on a non-additive change), the code and `viewers/directory.html` in sync. `docs/alignement_ordonne.md`: method and evaluation of `align nw`.
 
 ## Architecture
 
-**Layout (`src/numrev/`).** `cli.py` (tables `PIPELINE` / `TOOLS` of `Command(module, summary, files)`, French help built by `build_parser`; a module is imported only when its command runs, so `numrev --help` never loads torch/Dedupe/Streamlit); `pipeline/` (one module per step 0–8); `viewers/` (`numrev view`: Streamlit `alignment.py` launched by `streamlit run`; standalone pages `directory.html` and `ocr.html` served with their files on a local `http.server` that answers `Range` requests); `devtools/` (`status`, golds, NER training set and training, audits); domain libraries `crf/`, `ner/`, `export/`, `alignment/`; shared `command.py`, `paths.py`, `curation.py`, `document.py`, `titles.py`, `stats.py`, `reporting.py`. A **step** transforms volume data on the way to the deliverables; viewers, golds, training and audits are **tools**. Tests import the package (`from numrev.pipeline.tabulate import …`); `tests/test_cli.py` builds every command's parser.
+**Layout (`src/soduco/`).** `cli.py` (tables `PIPELINE` / `TOOLS` of `Command(module, summary, files)`, French help built by `build_parser`; a module is imported only when its command runs, so `soduco --help` never loads torch/Dedupe/Streamlit); `pipeline/` (one module per step 0–8); `viewers/` (`soduco view`: Streamlit `alignment.py` launched by `streamlit run`; standalone pages `directory.html` and `ocr.html` served with their files on a local `http.server` that answers `Range` requests); `devtools/` (`status`, golds, NER training set and training, audits); domain libraries `crf/`, `ner/`, `export/`, `alignment/`; shared `command.py`, `paths.py`, `curation.py`, `document.py`, `titles.py`, `stats.py`, `reporting.py`. A **step** transforms volume data on the way to the deliverables; viewers, golds, training and audits are **tools**. Tests import the package (`from soduco.pipeline.tabulate import …`); `tests/test_cli.py` builds every command's parser.
 
 **Command convention (`command.py`).** Each command module exposes `add_arguments(parser)`, `run(args)` and `DESCRIPTION` (plain-French help). An expected failure raises `CommandError` (also from `require_file`, `require_dir`, `require_ranges`, `require_volume`, `require_input` — which names the previous command); `cli.main` prints `Erreur : …` and exits 1, and does the same for `CurationConflict`: commands don't catch these. **Keep the CLI simple**: common use needs few arguments; expert options go in the single `fine_tuning(parser)` group. Steps find input and output through `paths.py` — no `-o`, no path-override options (`-o/--output` only for audit report folders and the `train` model folder). Option names mean the same everywhere: `--model` = a trained model folder (`train` takes `--base-model`), `--force` = override a refusal (conflict, orphan, existing gold or OCR), `--seed`, `--bootstrap`, `--threshold`, `--min-score`, `--batch-size`, `--margin`.
 
@@ -59,11 +59,11 @@ Developer reference (French): `docs/pipeline.md` — every step, its files and d
 3. `tabulate`: `confiance` / `douteuse` (`OCR_DOUBTFUL_THRESHOLD` 0.9, to recalibrate for v4) are not editable and outside the fingerprint; `class_check` refuses a correction whose class is empty or not in `crf.labels.CLASSES` + `SUPPRIMÉE`.
 4. `assemble`: two open tracks (ENTRY, TITLE) that survive `OUT OF SCOPE` lines until a new `B-` root; `parent_uuid` from `#` levels, `ROOT_UUID` (nil uuid) for top titles and rows before any title. The tree is per range: entries before a range's first title get no rubric and are never attached to the previous range (often not contiguous); the remedy is a title added by hand at the top of the lines CSV.
 5. `tag`: GLiNER on normalized text, spans mapped back to the raw `markdown`; `ner_suspect` reasons are structural (`ner/suspicion.py`), no corpus lexicon; corrections captured before the model loads, re-applied by `uuid`.
-6. `export`: pure derived step (`pipeline/export.py` I/O, `export/layers.py` pure building, `export/braces.py` brace groups); `structure.json` has `titles`, `entries` and `out_of_scope` (one item per `OUT OF SCOPE` line, assemble's uuid and parent); on a page shared by two ranges each copy marks the other range's part `SUPPRIMÉE` (never `OUT OF SCOPE`: it would be exported twice); refuses a range with a missing or stale step; compact JSON, all boxes in latynna's 0–1000 frame; provenance = numrev commit, date, sha256 of inputs and PDF.
+6. `export`: pure derived step (`pipeline/export.py` I/O, `export/layers.py` pure building, `export/braces.py` brace groups); `structure.json` has `titles`, `entries` and `out_of_scope` (one item per `OUT OF SCOPE` line, assemble's uuid and parent); on a page shared by two ranges each copy marks the other range's part `SUPPRIMÉE` (never `OUT OF SCOPE`: it would be exported twice); refuses a range with a missing or stale step; compact JSON, all boxes in latynna's 0–1000 frame; provenance = soduco commit, date, sha256 of inputs and PDF.
 7. `align nw` / `align dedupe`: entries are only ever matched between paired sections (`alignment/sections.py`, section patch, `restrict_to_corresponding`); runs without rubric are never aligned. `align nw` never applies the entry patch to its output but loads, checks and re-anchors it like `align dedupe` (`alignment/pair.load_entry_patch`). Review reasons and the ordinal uncertainty `faible` / `moyenne` / `forte` (`alignment/review.py`) are computed after the fact and never change the alignment; keep the three labels on that single axis. Dedupe 3.0.3 needs `btrees<6`. For a new pair, label a small inversion gold and run `audit alignment` before trusting thresholds.
 8. `join`: natural-order join (`alignment/export.py`, shared with the viewer), entry patch applied in memory, never rewritten.
 
-Test the alignment viewer with `streamlit.testing.v1.AppTest` or a wrapper that overrides `numrev.paths.ALIGNMENTS_DIR` / `ALIGNMENT_DATA_DIR` / `ANNUAIRES_DIR`, never in the real folders. The line classes (steps 2–4, `crf/labels.py`, read by `assemble`) and the span classes `SUBJ/DESC/ADDR` (step 5) are separate label spaces. Audits: `audit ner` evaluates on the reviewed gold `data/ner/gold.ls.json` (`dev`/`test` split fixed — never tune on `test`; hand-corrected NER rows are silver, not ground truth; exclude training data by normalized text, not uid); `audit crf` uses the hand-corrected `.lines.csv` as silver truth with observations from the sibling `.lines.json`. The git tag `avant-menage` keeps deleted scripts (`git show avant-menage:<file>`).
+Test the alignment viewer with `streamlit.testing.v1.AppTest` or a wrapper that overrides `soduco.paths.ALIGNMENTS_DIR` / `ALIGNMENT_DATA_DIR` / `ANNUAIRES_DIR`, never in the real folders. The line classes (steps 2–4, `crf/labels.py`, read by `assemble`) and the span classes `SUBJ/DESC/ADDR` (step 5) are separate label spaces. Audits: `audit ner` evaluates on the reviewed gold `data/ner/gold.ls.json` (`dev`/`test` split fixed — never tune on `test`; hand-corrected NER rows are silver, not ground truth; exclude training data by normalized text, not uid); `audit crf` uses the hand-corrected `.lines.csv` as silver truth with observations from the sibling `.lines.json`. The git tag `avant-menage` keeps deleted scripts (`git show avant-menage:<file>`).
 
 ## Code style
 

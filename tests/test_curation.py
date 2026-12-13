@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from numrev.curation import (
+from soduco.curation import (
     CORRECTED,
     Curation,
     CurationConflict,
@@ -13,10 +13,10 @@ from numrev.curation import (
     read_csv,
     write_csv,
 )
-from numrev.pipeline.extract import assign_line_keys
-from numrev.pipeline.tabulate import tabulate_document
-from numrev.pipeline.tag import NER_STEP, apply_corrections
-from numrev.titles import ROOT_UUID as ROOT
+from soduco.pipeline.extract import assign_line_keys
+from soduco.pipeline.tabulate import tabulate_document
+from soduco.pipeline.tag import NER_STEP, apply_corrections
+from soduco.titles import ROOT_UUID as ROOT
 
 
 def page(index: int, blocks: list[list[tuple[str, str]]]) -> dict:
@@ -290,7 +290,7 @@ class CheckTests(unittest.TestCase):
 
 
 class NerCurationTests(unittest.TestCase):
-    """Réapplication des corrections NER (numrev tag), sans modèle."""
+    """Réapplication des corrections NER (soduco tag), sans modèle."""
 
     def machine(self) -> list[dict[str, str]]:
         return [

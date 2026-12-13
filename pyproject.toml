@@ -29,7 +29,7 @@ dev = [
     "ruff>=0.16.9",
 ]
 ocr = [
-    # OCR latynna (Chandra affiné, servi par vLLM) : numrev ocr
+    # OCR latynna (Chandra affiné, servi par vLLM) : soduco ocr
     "latynna",
 ]
 explorations = [
@@ -43,14 +43,14 @@ explorations = [
 latynna = { path = "../finetuning_chandra_for_directories/packages/latynna", editable = true }
 
 [project.scripts]
-numrev = "numrev.cli:main"
+soduco = "soduco.cli:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/numrev"]
+packages = ["src/soduco"]
 
 [tool.black]
 line-length = 140

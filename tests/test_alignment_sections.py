@@ -5,8 +5,8 @@ from pathlib import Path
 
 from rich.console import Console
 
-from numrev.alignment.records import SOURCE_MANUAL, Link, Record, dedupe_records
-from numrev.alignment.sections import (
+from soduco.alignment.records import SOURCE_MANUAL, Link, Record, dedupe_records
+from soduco.alignment.sections import (
     SOURCE_AUTO,
     SectionPatchEntry,
     align_sections,
@@ -21,7 +21,7 @@ from numrev.alignment.sections import (
     validate_section_patch,
     write_section_patch,
 )
-from numrev.command import Writes
+from soduco.command import Writes
 
 
 def records(side: str, keys: list[str], uuids: dict[str, str] | None = None) -> list[Record]:

@@ -67,7 +67,7 @@ svg.chart rect:hover { opacity: 0.8; }
 
 <section class="title">
   <h1>Apparier deux éditions d'un annuaire</h1>
-  <h3>La méthode probabiliste de <code>numrev align splink</code>, pas à pas</h3>
+  <h3>La méthode probabiliste de <code>soduco align splink</code>, pas à pas</h3>
   <p class="muted">Exemple suivi : annuaires de Paris 1807 → 1808 · décembre 2026</p>
 </section>
 <section>
@@ -96,7 +96,7 @@ svg.chart rect:hover { opacity: 0.8; }
   <h2>Les étapes</h2>
   <div class='steps'><div class='step projet'><div class='num'>1</div><div class='act'>Préparer les champs de chaque entrée</div><div class='det'>nom, rubrique, activité, voie, numéro, renvoi</div></div><div class='step splink'><div class='num'>2</div><div class='act'>Choisir les paires à comparer</div><div class='det'>trois règles de blocage, écrites pour le projet</div></div><div class='step splink'><div class='num'>3</div><div class='act'>Mesurer l'accord champ par champ</div><div class='det'>niveaux : identique, proche… (définis pour le projet)</div></div><div class='step splink'><div class='num'>4</div><div class='act'>Apprendre le poids de chaque niveau</div><div class='det'>sans exemples étiquetés (algorithme EM)</div></div><div class='step splink'><div class='num'>5</div><div class='act'>Calculer la probabilité de chaque paire</div><div class='det'>somme des poids</div></div><div class='step splink'><div class='num'>6</div><div class='act'>Retenir au plus un lien par entrée</div><div class='det'>meilleures candidates l'une de l'autre</div></div><div class='step projet'><div class='num'>7</div><div class='act'>Repérer les rubriques qui se correspondent, puis refaire 2 à 6</div><div class='det'>d'après les liens de la 1ʳᵉ passe</div></div><div class='step projet'><div class='num'>8</div><div class='act'>Rattraper les entrées restées seules</div><div class='det'>même nom, aucune ambiguïté (déménagés)</div></div></div>
   <p class="small"><span class="tag splink">Splink</span> calcul fait par la bibliothèque <a href="https://moj-analytical-services.github.io/splink/">Splink</a>
-  (moteur DuckDB), réglé par le projet ; <span class="tag projet">projet</span> code écrit pour numrev.</p>
+  (moteur DuckDB), réglé par le projet ; <span class="tag projet">projet</span> code écrit pour soduco.</p>
   <p class="small muted">Ni l'ordre des entrées ni la correspondance des rubriques faite à la main ne sont utilisés.</p>
 </section>
 <section>

@@ -1,6 +1,6 @@
 import unittest
 
-from numrev.crf.features import (
+from soduco.crf.features import (
     CANDIDATE_GROUPS,
     LEGACY_GROUPS,
     PLACEBO_GROUPS,

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from numrev.crf.evaluation import (
+from soduco.crf.evaluation import (
     N_CLASSES,
     Experiment,
     cross_volume_splits,
@@ -19,11 +19,11 @@ from numrev.crf.evaluation import (
     score_lines,
     within_document_splits,
 )
-from numrev.crf.features import PRODUCTION_GROUPS
-from numrev.crf.labels import CLASSES
-from numrev.crf.silver import document_names, load_silver_document
-from numrev.pipeline.extract import assign_line_keys
-from numrev.stats import roc_auc
+from soduco.crf.features import PRODUCTION_GROUPS
+from soduco.crf.labels import CLASSES
+from soduco.crf.silver import document_names, load_silver_document
+from soduco.pipeline.extract import assign_line_keys
+from soduco.stats import roc_auc
 
 FIELDS = [
     "cle",

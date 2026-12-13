@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from numrev.command import CommandError
-from numrev.pipeline import extract
-from numrev.pipeline.extract import extract_document
+from soduco.command import CommandError
+from soduco.pipeline import extract
+from soduco.pipeline.extract import extract_document
 
 
 def span(text: str, confidence: str | None = None, bbox: str | None = None) -> str:

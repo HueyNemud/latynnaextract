@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from numrev.command import CommandError
-from numrev.viewers import byte_range, directory_files, ocr_files, port_number, serve
+from soduco.command import CommandError
+from soduco.viewers import byte_range, directory_files, ocr_files, port_number, serve
 
 
 class DirectoryFilesTests(unittest.TestCase):
@@ -28,7 +28,7 @@ class DirectoryFilesTests(unittest.TestCase):
             volume = Path(tmp) / "Vol"
             (volume / "7-12").mkdir(parents=True)
             (volume / "Vol.document.json").write_text("{}")
-            with self.assertRaisesRegex(CommandError, "livrable absent : .*Vol.structure.json .*numrev export"):
+            with self.assertRaisesRegex(CommandError, "livrable absent : .*Vol.structure.json .*soduco export"):
                 directory_files(volume)
             with self.assertRaisesRegex(CommandError, "est une plage"):
                 directory_files(volume / "7-12")

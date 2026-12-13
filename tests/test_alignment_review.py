@@ -1,9 +1,9 @@
 import unittest
 
-from numrev.alignment.nw import Params
-from numrev.alignment.records import SOURCE_CANDIDATE, SOURCE_NW, SOURCE_NW_CONTEXT, Link, Record
-from numrev.alignment.review import REASON_CANDIDATE, REASON_CONTEXT, REASON_HOMONYM, review
-from numrev.alignment.sections import align_sections
+from soduco.alignment.nw import Params
+from soduco.alignment.records import SOURCE_CANDIDATE, SOURCE_NW, SOURCE_NW_CONTEXT, Link, Record
+from soduco.alignment.review import REASON_CANDIDATE, REASON_CONTEXT, REASON_HOMONYM, review
+from soduco.alignment.sections import align_sections
 
 
 def records(side: str, texts: list[str]) -> list[Record]:

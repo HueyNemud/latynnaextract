@@ -3,10 +3,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from numrev.crf.active_learning import ActiveCRF, SourceLine, load_json_lines
-from numrev.crf.features import extract_features, get_heuristic_label, normalize_ocr_label
-from numrev.crf.labels import CLASSES, AnnotationLabel
-from numrev.pipeline.label import load_session_state, save_session
+from soduco.crf.active_learning import ActiveCRF, SourceLine, load_json_lines
+from soduco.crf.features import extract_features, get_heuristic_label, normalize_ocr_label
+from soduco.crf.labels import CLASSES, AnnotationLabel
+from soduco.pipeline.label import load_session_state, save_session
 
 
 def make_line(uid: str, line_index: int, markdown: str) -> dict:

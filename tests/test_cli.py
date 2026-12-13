@@ -4,7 +4,7 @@ import importlib
 import io
 import unittest
 
-from numrev.cli import COMMANDS, Command, build_parser, resolve
+from soduco.cli import COMMANDS, Command, build_parser, resolve
 
 
 def every_command() -> list[tuple[str, Command]]:
@@ -27,7 +27,7 @@ class CliTests(unittest.TestCase):
                 self.assertTrue(callable(module.run))
 
     def test_removed_options_are_gone(self):
-        """Chemins fixés par numrev/paths.py : plus d'option pour les changer."""
+        """Chemins fixés par soduco/paths.py : plus d'option pour les changer."""
         removed = {
             "extract": ["-o", "--output"],
             "tag": ["-o", "--output"],
@@ -42,7 +42,7 @@ class CliTests(unittest.TestCase):
         }
         commands = dict(every_command())
         for name, options in removed.items():
-            parser = argparse.ArgumentParser(prog=f"numrev {name}")
+            parser = argparse.ArgumentParser(prog=f"soduco {name}")
             importlib.import_module(commands[name].module).add_arguments(parser)
             for option in options:
                 with self.subTest(command=name, option=option):
@@ -50,7 +50,7 @@ class CliTests(unittest.TestCase):
 
     def test_resolve(self):
         name, command, rest = resolve(["align", "nw", "a", "b", "--apply"])
-        self.assertEqual((name, command.module, rest), ("align nw", "numrev.pipeline.align_nw", ["a", "b", "--apply"]))
+        self.assertEqual((name, command.module, rest), ("align nw", "soduco.pipeline.align_nw", ["a", "b", "--apply"]))
         self.assertEqual(resolve(["tag", "annuaires/V"])[0], "tag")
         self.assertEqual(resolve(["view", "alignment"])[2], ["alignment"])
         with contextlib.redirect_stderr(io.StringIO()):

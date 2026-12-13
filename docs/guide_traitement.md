@@ -4,7 +4,7 @@ Ce guide suit le traitement d'un annuaire de bout en bout, dans l'ordre, en
 disant à chaque étape ce que fait la machine et ce que fait l'humain. Les
 commandes se lancent depuis la racine du dépôt (installation : voir le
 [README](../README.md)). Le détail de chaque commande est dans
-[`pipeline.md`](pipeline.md) et dans `uv run numrev <commande> --help`.
+[`pipeline.md`](pipeline.md) et dans `uv run soduco <commande> --help`.
 
 ## Vocabulaire
 
@@ -21,7 +21,7 @@ commandes se lancent depuis la racine du dépôt (installation : voir le
 | **patch** | Le fichier (dans `data/`, suivi par git, qui en garde toutes les versions) où sont recopiées les corrections humaines d'une étape, pour être réappliquées à chaque relance. |
 | **simulation** | Le mode par défaut des commandes qui écrivent : elles calculent et vérifient tout, montrent ce qu'elles écriraient, et n'écrivent qu'avec `--apply`. |
 
-À tout moment, `uv run numrev status` montre, pour chaque plage, les étapes
+À tout moment, `uv run soduco status` montre, pour chaque plage, les étapes
 faites, absentes ou périmées, le nombre de lignes corrigées et de lignes
 douteuses qui restent à relire, et la commande à lancer ensuite.
 
@@ -61,20 +61,20 @@ chaque plage :
 ```bash
 uv sync --group ocr
 uv run latynna serve --detach && uv run latynna serve --wait
-uv run numrev ocr annuaires/<volume>/<première>-<dernière> --apply
+uv run soduco ocr annuaires/<volume>/<première>-<dernière> --apply
 ```
 
 Sans `--apply`, la commande vérifie seulement la plage et le PDF. Un OCR
 existant n'est remplacé qu'avec `--force`.
 
-**Contrôle :** `uv run numrev view ocr annuaires/<volume>/<première>-<dernière>`
+**Contrôle :** `uv run soduco view ocr annuaires/<volume>/<première>-<dernière>`
 ouvre la plage dans le navigateur : le texte lu est posé sur le scan, avec
 les mots de faible confiance surlignés (Ctrl+C dans le terminal pour fermer).
 
 ## Étape 1 · Extraction des lignes
 
 ```bash
-uv run numrev extract annuaires/<volume> --apply
+uv run soduco extract annuaires/<volume> --apply
 ```
 
 Rien à faire à la main. La commande s'arrête si l'OCR contient du texte
@@ -83,7 +83,7 @@ hors de toute ligne, en indiquant la page et le bloc.
 ## Étape 2 · Annotation des lignes
 
 ```bash
-uv run numrev label annuaires/<volume>/<plage>
+uv run soduco label annuaires/<volume>/<plage>
 ```
 
 L'annotateur montre les lignes à classer par deux (une ligne et sa
@@ -110,7 +110,7 @@ toutes les autres.
 ## Étape 3 · Table des lignes et curation
 
 ```bash
-uv run numrev tabulate annuaires/<volume> --apply
+uv run soduco tabulate annuaires/<volume> --apply
 ```
 
 On ouvre `….lines.csv` dans un tableur (LibreOffice Calc, OpenRefine) et on
@@ -120,12 +120,12 @@ ordre de priorité :
 
 1. les **niveaux de titres** (`#`, `##`, `###`) : ils décident de l'arbre des
    titres et des rubriques comparées à l'étape 7 ;
-2. les **cas signalés par l'étape 4** (lancer `numrev assemble`, lire le
+2. les **cas signalés par l'étape 4** (lancer `soduco assemble`, lire le
    rapport `….entities.report.txt`, voir ci-dessous) ;
 3. les **lignes douteuses** : filtrer `douteuse = oui` (un mot lu avec une
    faible confiance), trier sur `confiance` pour voir les pires d'abord.
 
-On relance `numrev tabulate` après chaque séance : la commande capture les
+On relance `soduco tabulate` après chaque séance : la commande capture les
 corrections dans `data/curation/<document>.lines.patch.csv` et les
 réapplique.
 
@@ -137,7 +137,7 @@ refaire.
 ## Étape 4 · Entrées et arbre des titres
 
 ```bash
-uv run numrev assemble annuaires/<volume> --apply
+uv run soduco assemble annuaires/<volume> --apply
 ```
 
 La commande recolle les lignes en entrées et en titres, rattache chaque
@@ -153,7 +153,7 @@ ce que l'arbre soit juste.
 ## Étape 5 · Empans SUBJ / DESC / ADDR
 
 ```bash
-uv run numrev tag annuaires/<volume> --apply
+uv run soduco tag annuaires/<volume> --apply
 ```
 
 Le modèle NER découpe chaque entrée en empans. Il tourne sur le processeur,
@@ -162,7 +162,7 @@ sans GPU (quelques minutes par volume). Pour relire :
 - le viewer du volume (voir l'[étape 6](#étape-6--livrable-du-volume)) montre
   chaque entrée avec ses empans colorés, sur la page du PDF ; le filtre
   « suspectes seulement » donne la file de relecture. Il affiche le livrable :
-  lancer `numrev export` avant de l'ouvrir, et le relancer après des
+  lancer `soduco export` avant de l'ouvrir, et le relancer après des
   corrections pour les voir ;
 - dans `….ner.csv`, filtrer la colonne `ner_suspect` (non vide) ou trier sur
   `ner_confidence`.
@@ -170,14 +170,14 @@ sans GPU (quelques minutes par volume). Pour relire :
 On corrige `tagged_text` (et `parent_uuid` pour rattacher une entrée à une
 autre rubrique) avec `corrige = oui`, selon le
 [guide d'annotation NER](guide_annotation_ner.md), sans toucher au texte
-entre les balises, puis on relance `numrev tag`.
+entre les balises, puis on relance `soduco tag`.
 
 ## Étape 6 · Livrable du volume
 
 Une fois toutes les plages d'un volume traitées jusqu'à l'étape 5 :
 
 ```bash
-uv run numrev export annuaires/<volume> --apply
+uv run soduco export annuaires/<volume> --apply
 ```
 
 La commande rassemble les plages du volume en deux fichiers, le livrable de
@@ -192,7 +192,7 @@ relié aux lignes dont il vient. Leur format est décrit dans
 tables des lignes et des CSV NER : pour corriger le livrable, on corrige ces
 fichiers comme aux étapes 3 et 5, on relance les étapes suivantes, puis
 l'export. La commande refuse de s'exécuter tant qu'une plage n'est pas à
-jour (`numrev status` dit quoi relancer). Elle accepte en revanche un volume
+jour (`soduco status` dit quoi relancer). Elle accepte en revanche un volume
 dont seule une partie des pages est traitée.
 
 Le rapport `<volume>.export.report.txt` liste les **groupes à accolade** à
@@ -208,7 +208,7 @@ lignes.
 Pour consulter le livrable :
 
 ```bash
-uv run numrev view directory annuaires/<volume>
+uv run soduco view directory annuaires/<volume>
 ```
 
 Le navigateur s'ouvre sur le volume : à gauche la page du PDF avec ses
@@ -227,8 +227,8 @@ commande.
 Une fois deux volumes traités jusqu'à l'étape 5 :
 
 ```bash
-uv run numrev align nw annuaires/<A> annuaires/<B> --apply
-uv run numrev view alignment
+uv run soduco align nw annuaires/<A> annuaires/<B> --apply
+uv run soduco view alignment
 ```
 
 La commande compare les entrées des deux éditions rubrique par rubrique, en
@@ -245,13 +245,13 @@ détaille ces deux temps :
    `data/alignment/<A>__<B>.patch.csv` grâce aux boutons « copier » du
    viewer ; recharger la page en montre l'effet.
 
-`numrev align dedupe` est une autre méthode, qui apprend à partir de paires
-qu'on étiquette en console ; voir [`pipeline.md`](pipeline.md#méthode-dedupe--numrev-align-dedupe).
+`soduco align dedupe` est une autre méthode, qui apprend à partir de paires
+qu'on étiquette en console ; voir [`pipeline.md`](pipeline.md#méthode-dedupe--soduco-align-dedupe).
 
 ## Étape 8 · Jointure pour les utilisateurs des données
 
 ```bash
-uv run numrev join annuaires/alignments/<A>__<B>.nw.csv --excel --apply
+uv run soduco join annuaires/alignments/<A>__<B>.nw.csv --excel --apply
 ```
 
 Le fichier `….nw.join.csv` (une ligne par paire ou entrée seule, patch
