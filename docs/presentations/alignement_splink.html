@@ -83,7 +83,8 @@ svg.chart rect:hover { opacity: 0.8; }
         <li>la rubrique, renommée ou regroupée : <i>Instituteurs particuliers</i> → <i>Instituteurs et institutrices tenant maison d'éducation</i> ;</li>
         <li>des ajouts au nom : « fils », « (V.e) », « et comp. ».</li>
       </ul></li>
-    <li>Pas d'exemples étiquetés en quantité : le modèle s'estime <b>sans étiquettes</b>.</li>
+    <li>Pas d'exemples étiquetés en quantité : le modèle s'estime <b>sans étiquettes</b>
+      (sauf, depuis la révision de décembre 2026, le poids du nom, appris une fois sur les paires déjà étiquetées).</li>
   </ul>
 </section>
 <section>
@@ -314,7 +315,111 @@ svg.chart rect:hover { opacity: 0.8; }
     <li>Rues renommées inconnues du modèle : la voie compte alors contre ; les autres champs compensent souvent.</li>
     <li>Hypothèse d'indépendance des champs : voie et numéro vont ensemble ; les probabilités sont un peu trop tranchées.</li>
     <li>Échantillons petits : des écarts de quelques points ne sont pas significatifs.</li>
-    <li>Suite : valider sur une 3ᵉ paire d'éditions (an XII → an XIII) avant d'en faire la seule méthode.</li>
+    <li>Suite : valider sur une 3ᵉ paire d'éditions (an XII → an XIII) avant d'en faire la seule méthode.
+      C'est ce qu'a fait la partie suivante.</li>
+  </ul>
+</section>
+<section class="title">
+  <h1>Révision du modèle</h1>
+  <h3>Ce qu'a révélé la 3ᵉ paire d'éditions (an XII → an XIII)</h3>
+  <p class="muted">Décembre 2026 · révision implémentée dans <code>soduco align splink</code> · détails : <code>docs/alignement_probabiliste.md</code></p>
+</section>
+<section>
+  <h2>Un lien qui n'a aucun sens</h2>
+  <div class="pair">
+  <div class='entry'><div class='ed'>an XII</div><div class='rub'>ADRESSES PARTICULIÈRES DE CITOYENS NON-COMMERÇANS</div><div class='txt'><span class="subj">Girardin</span>, <span class="addr">R. de Vaugirard, 1021.</span></div></div>
+  <div class="arrow">≠</div>
+  <div class='entry'><div class='ed'>an XIII</div><div class='rub'>ADRESSES PARTICULIÈRES DE NON-COMMERÇANS</div><div class='txt'><span class="subj">Bernard</span>, <span class="addr">R. de Vaugirard, 1021. — Lux.</span></div></div>
+  </div>
+  <table class="small">
+    <tr><th>a priori</th><th>nom différent</th><th>rubriques liées</th><th>voie : tous les mots</th><th>numéro identique</th><th>total</th><th>probabilité</th></tr>
+    <tr><td>−15,1</td><td><b>−2,95</b></td><td>+4,8</td><td>+7,9</td><td>+7,3</td><td><b>+1,9</b></td><td><b>0,787</b> : lié</td></tr>
+  </table>
+  <ul class="small">
+    <li>Même score exact pour Desjardins ↔ Girardin : un motif, pas un accident. <b>423</b> liens entre noms sans rapport sur an XII → an XIII.</li>
+    <li>Un nom entièrement différent ne coûte que −2,95 : l'EM estime que <b>12,7 %</b> des vraies paires ont des noms sans rapport.
+      Les golds et silvers : <b>0</b> sur 393.</li>
+  </ul>
+</section>
+<section>
+  <h2>Cause 1 · des champs qui vont ensemble</h2>
+  <p class="small">Fréquence d'un double accord divisée par ce qu'elle serait si les champs étaient indépendants (1 = indépendants)</p>
+  <table>
+    <tr><th>champs</th><th>vraies paires</th><th>fausses paires</th><th>pourquoi</th></tr>
+    <tr><td>voie et numéro</td><td>0,9 – 1,1</td><td><b>3,6</b> (an XII → XIII)</td><td>des voisins partagent les deux</td></tr>
+    <tr><td>rubrique et activité</td><td>1,1</td><td><b>18 à 27</b></td><td>deux marchands de bois partagent la rubrique et « planches »</td></tr>
+    <tr><td>voie et rubrique</td><td>1,0</td><td>2 – 3</td><td>des métiers groupés par rue</td></tr>
+  </table>
+  <p class="small">Le modèle additionne ces poids comme s'ils étaient indépendants : la même adresse compte deux fois.
+  Remède : <b>une seule comparaison « adresse »</b> (voie × numéro) et <b>une seule « rubrique + activité »</b>.
+  « Voie complète, même numéro » vaut alors +12,7 au lieu de 7,9 + 7,3 = +15,2.</p>
+</section>
+<section>
+  <h2>Cause 2 · l'EM ne sait pas estimer le poids du nom</h2>
+  <p class="small">L'EM n'estime le nom que sur des paires qui partagent <i>d'autres</i> champs. Ce choix décide de ce qu'il prend pour de vraies paires :</p>
+  <table class="small">
+    <tr><th>paires qui partagent…</th><th>ce qu'on y trouve</th><th>part estimée des noms sans rapport</th></tr>
+    <tr><td>rubrique, voie, activité (actuel)</td><td>des voisins</td><td>0,13 : Girardin ↔ Bernard</td></tr>
+    <tr><td>la même, champs réunis</td><td>il ne reste que le nom : l'EM dégénère</td><td>0 : Gaudin / Godin perdus</td></tr>
+    <tr><td>rubrique et activité, ou adresse</td><td>des gens du même métier, des voisins</td><td>0,7 à 0,96</td></tr>
+    <tr><td>rubrique et initiale du nom</td><td>des noms ressemblants</td><td>0,04, mais Benard ↔ Renard</td></tr>
+  </table>
+  <p class="small">Avec trois champs à peu près indépendants (nom, adresse, rubrique + activité), un modèle à classes latentes
+  n'est pas identifiable quand on en retire un. L'alignement par l'ordre (nw) a buté sur le même piège.</p>
+</section>
+<section>
+  <h2>Remède · un poids du nom appris sur les étiquettes</h2>
+  <p class="small">Répartition des niveaux du nom parmi les vraies paires des golds et silvers :</p>
+  <table>
+    <tr><th>étiquettes de…</th><th>identique</th><th>JW ≥ 0,92</th><th>≥ 0,88</th><th>≥ 0,7</th><th>sans rapport</th></tr>
+    <tr><td>1807 → 1808</td><td>0,73</td><td>0,16</td><td>0,05</td><td>0,05</td><td>0,004</td></tr>
+    <tr><td>an XIII → 1807</td><td>0,69</td><td>0,22</td><td>0,05</td><td>0,04</td><td>0,006</td></tr>
+  </table>
+  <ul class="small">
+    <li><b>Stable d'une paire à l'autre</b> : fixé une fois, il sert pour un nouvel annuaire sans rien étiqueter.</li>
+    <li>Un nom sans rapport vaut −8,6 : il pénalise sans interdire. Girardin ↔ Bernard : −6,0 bits → <b>0,015</b>.</li>
+    <li>L'adresse et la rubrique restent estimées par l'EM <b>sur chaque paire</b> : leurs poids changent avec la paire
+      (« voie complète, même numéro » : 55 % des vraies paires en 1807 → 1808, 2 % de l'an XIII à 1807).</li>
+  </ul>
+</section>
+<section>
+  <h2>Remède · une probabilité a priori estimée</h2>
+  <p class="small">La constante « 60 % des entrées ont une correspondante » dépend en fait de la paire d'éditions.
+  Les poids étant fixés, on l'estime <b>sans étiquettes</b>, à chaque exécution (EM réduit à ce seul paramètre) :</p>
+  <p>$$s \leftarrow \frac{1}{\min(n_1, n_2)} \sum_{\text{meilleures paires mutuelles}} P_i(s)$$</p>
+  <table class="small">
+    <tr><th>paire</th><th>part estimée</th><th>mesurée sur gold / silver</th></tr>
+    <tr><td>an XII → an XIII</td><td>0,66</td><td>—</td></tr>
+    <tr><td>an XIII → 1807</td><td>0,54</td><td>0,59 / 0,65</td></tr>
+    <tr><td>1807 → 1808</td><td>0,83</td><td>0,86 / 0,90</td></tr>
+  </table>
+  <p class="small">Chaque entrée compte une fois, par sa meilleure correspondante mutuelle, <b>sans seuil</b> :
+  sommer toutes les paires comparées surestimait (0,996), sommer les seuls liens retenus sous-estimait.
+  Un peu basse, mais la constante 0,6 se trompait de 0,25 sur 1807 → 1808.</p>
+</section>
+<section>
+  <h2>Résultats de la révision</h2>
+  <p class="small">Sorties de la commande ; poids du nom appris sur les étiquettes de l'<b>autre</b> paire</p>
+  <table>
+    <tr><th></th><th>an XII → XIII<br>noms sans rapport</th><th>an XIII → 1807<br>gold P / R</th><th>1807 → 1808<br>gold P / R</th><th>silvers<br>R (an XIII / 1807)</th></tr>
+    <tr><td>avant</td><td>423</td><td>1,000 / 0,921</td><td>1,000 / 0,954</td><td>0,835 / 0,932</td></tr>
+    <tr><td><b>après</b></td><td><b>5</b></td><td>1,000 / 0,921</td><td><b>1,000 / 0,963</b></td><td>0,842 / <b>0,950</b></td></tr>
+  </table>
+  <ul class="small">
+    <li>Gagné : ~400 liens entre voisins disparus (28 → 8 sur 1807 → 1808) ; des déménagés de même nom retrouvés (Alcan, Lerasle, Marcilly, Buissan…).</li>
+    <li>Perdu : des homonymes de la même rue désormais liés (Chanez, grains → Chanez, général) ; précision du silver 1807 → 1808 : 0,998 → 0,994 (Chanez réglé en corrigeant le balisage NER).</li>
+  </ul>
+</section>
+<section>
+  <h2>Ce qu'on n'a pas fait, et la suite</h2>
+  <ul class="small">
+    <li><b>Pas de prétraitement propre à nos volumes</b> : couper la division, développer « S. », gérer les abréviations…
+      Un autre annuaire n'aura pas de division et d'autres abréviations.</li>
+    <li>Comparaisons départagées par leur <b>valeur d'information</b>, pas par les scores des golds : nom sans qualificatifs,
+      mots de voie ressemblants, comparaison souple pondérée (soft TF-IDF) n'apportent rien de net. Le blocage garde toutes les vraies paires étiquetées.</li>
+    <li><b>Plus tard</b> : harmoniser les abréviations par un répertoire des voies, en lisant la séquence entière
+      (« R. N. St. Merry » : rue Neuve-Saint-Merry ; « R. N. D. St. Merry » : rue Notre-Dame-Saint-Merry), et dater les rues renommées.</li>
+    <li>À faire : un gold an XII → an XIII pour vérifier la révision sur la paire la plus touchée.</li>
   </ul>
 </section>
 <section>

@@ -1,8 +1,23 @@
+import math
 import unittest
 
 import duckdb
+import pandas as pd
 
-from soduco.alignment.fellegi_sunter import STREET_LEVELS, coincidence_risk, fields, name_core, rescue_unlinked, rubric_affinity, street_key
+from soduco.alignment.fellegi_sunter import (
+    ADDRESS_LEVELS,
+    NAME_LEVELS,
+    coincidence_risk,
+    fields,
+    name_core,
+    name_level,
+    name_m,
+    prior,
+    rescue_unlinked,
+    rubric_affinity,
+    street_key,
+    with_prior,
+)
 from soduco.alignment.records import SOURCE_SPLINK, SOURCE_SPLINK_RESCUE, Link, Record
 
 
@@ -74,23 +89,62 @@ RARE = {"soubeiran": 0.0001, "julien": 0.002}
 LINKED = {"g:instituteurs particuliers": {"d:instituteurs tenant maison"}}
 
 
-class StreetLevelTest(unittest.TestCase):
-    def level(self, left, right):
-        """Rang du premier niveau de la voie satisfait (len(STREET_LEVELS) : aucun)."""
-        for rank, (sql, _) in enumerate(STREET_LEVELS):
-            query = f"SELECT {sql} FROM (SELECT ?::VARCHAR[] AS street_l, ?::VARCHAR[] AS street_r)"
-            if duckdb.execute(query, [left, right]).fetchone()[0]:
-                return rank
-        return len(STREET_LEVELS)
+class AddressLevelTest(unittest.TestCase):
+    def level(self, left, right, number_l="12", number_r="12"):
+        """Libellé du premier niveau d'adresse satisfait (« aucun » sinon)."""
+        for sql, label in ADDRESS_LEVELS:
+            query = (
+                f"SELECT {sql} FROM (SELECT ?::VARCHAR[] AS street_l, ?::VARCHAR[] AS street_r, "
+                "?::VARCHAR AS number_l, ?::VARCHAR AS number_r)"
+            )
+            if duckdb.execute(query, [left, right, number_l, number_r]).fetchone()[0]:
+                return label
+        return "aucun"
 
     def test_short_address_found_whole_in_a_longer_one(self):
-        self.assertEqual(self.level(["vivienne"], ["bacq", "vivienne"]), 0)
-        self.assertEqual(self.level(["faub", "honore"], ["faub", "honore"]), 0)
+        self.assertEqual(self.level(["vivienne"], ["bacq", "vivienne"]), "voie complète, même numéro")
+        self.assertEqual(self.level(["vivienne"], ["bacq", "vivienne"], "12", "4"), "voie complète, numéro autre ou absent")
+
+    def test_same_number_ranks_before_street_alone(self):
+        self.assertEqual(self.level(["lille", "ste"], ["lille", "bacq"]), "voie partielle, même numéro")
+        self.assertEqual(self.level(["lille"], ["bacq"]), "même numéro, voie autre")
 
     def test_noisy_addresses_fall_back_to_common_words(self):
-        self.assertEqual(self.level(["celle", "elys", "faub", "honore", "marigny"], ["departement", "faub", "haute", "honore"]), 1)
-        self.assertEqual(self.level(["lille", "ste"], ["lille", "bacq"]), 2)
-        self.assertEqual(self.level(["lille"], ["bacq"]), 3)
+        noisy = (["celle", "elys", "faub", "honore", "marigny"], ["departement", "faub", "haute", "honore"])
+        self.assertEqual(self.level(*noisy, "3", None), "2 mots communs ou plus")
+        self.assertEqual(self.level(["lille", "ste"], ["lille", "bacq"], "3", "4"), "1 mot commun")
+        self.assertEqual(self.level(["lille"], ["bacq"], "3", "4"), "aucun")
+
+
+class NameWeightTest(unittest.TestCase):
+    def test_levels(self):
+        self.assertEqual(name_level("dupont", "dupont"), "identique")
+        self.assertEqual(name_level("dupont", "dupond"), "≥ 0,92")
+        self.assertEqual(name_level("girardin", "bernard"), "autre")
+
+    def test_m_is_smoothed_share_of_true_matches(self):
+        pairs = [(entry("g1", "Dupont", "vins"), entry("d1", "Dupont", "vins"))] * 3
+        pairs += [(entry("g2", "Dupont", "vins"), entry("d2", "Dupond", "vins")), (entry("g3", "Tripier", "vins"), entry("d3", "", "vins"))]
+        m, counts = name_m(pairs)
+        self.assertEqual(counts, {"identique": 3, "≥ 0,92": 1})  # paire sans nom ignorée
+        self.assertAlmostEqual(m["identique"], 4 / 9)
+        self.assertAlmostEqual(m["autre"], 1 / 9)
+        self.assertAlmostEqual(sum(m.values()), 1)
+        self.assertEqual(list(m), list(NAME_LEVELS))
+
+    def test_no_named_pair_is_an_error(self):
+        with self.assertRaises(ValueError):
+            name_m([])
+
+
+class PriorTest(unittest.TestCase):
+    def test_rescaling_changes_only_the_prior_term(self):
+        base, new = prior(0.6, 100, 200), prior(0.9, 100, 200)
+        table = pd.DataFrame({"match_weight": [0.0, 3.0]})
+        rescaled = with_prior(table, base, new)
+        shift = math.log2(new / (1 - new)) - math.log2(base / (1 - base))
+        self.assertAlmostEqual(rescaled["match_weight"][1] - 3.0, shift)
+        self.assertAlmostEqual(rescaled["match_probability"][0], 1 / (1 + 2.0**-shift))
 
 
 class RescueUnlinkedTest(unittest.TestCase):

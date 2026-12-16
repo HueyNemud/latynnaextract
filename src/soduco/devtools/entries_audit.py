@@ -45,13 +45,13 @@ Rapport `reports/alignment/<gauche>__<droite>.entrees.md` ; pour l'ensemble
 """
 
 import argparse
-import unicodedata
 from collections import Counter, defaultdict
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 
+from soduco.alignment.labels import GoldEntry, parse_gold
 from soduco.alignment.pair import pair_of_file
 from soduco.alignment.records import read_links
 from soduco.command import CommandError, console, fine_tuning, require_file
@@ -64,80 +64,7 @@ DESCRIPTION = "Précision et rappel des alignements nw, splink (et dedupe s'il e
 REPORT_DIR = REPORTS_DIR / "alignment"
 METHODS = {"nw": NW_SUFFIX, "splink": SPLINK_SUFFIX}  # sorties requises (le gold en est tiré)
 OPTIONAL_METHODS = {"dedupe": DEDUPE_SUFFIX}  # comparée si sa sortie existe
-DISAGREEMENT_ORIGIN = "desaccord splink-nw"
-CHOICE_MATCH, CHOICE_NONE, CHOICE_EXCLUDED = "x", "aucun", "exclue"
-CERTAIN = {"", "sur", "presque sur", "assez sur"}
-UNCERTAIN = {"incertain", "tres incertain", "probable", "plausible"}
 METRICS = ("précision", "rappel", "exactitude")
-
-
-@dataclass(frozen=True)
-class GoldEntry:
-    n: str
-    stratum: str
-    disagreement: bool  # tirée parmi les désaccords nw / splink
-    population: float  # effectif de sa strate dans l'annuaire de gauche
-    uuid: str
-    text: str
-    answers: frozenset[str]  # uuid des bonnes réponses à droite (vide : pas de correspondante)
-    certain: bool
-    texts: dict[str, str]  # texte de chaque candidate à droite, par uuid
-
-
-def plain(value: str) -> str:
-    """Minuscules sans accents ni espaces superflues."""
-    decomposed = unicodedata.normalize("NFD", value.strip().lower())
-    return " ".join("".join(c for c in decomposed if not unicodedata.combining(c)).split())
-
-
-def parse_gold(rows: list[dict]) -> tuple[list[GoldEntry], list[dict]]:
-    """Entrées étiquetées du gold et lignes `gauche` des entrées exclues.
-    Effectif d'une strate = poids × entrées tirées dans la strate (exclues comprises)."""
-    groups: dict[str, list[dict]] = defaultdict(list)
-    for row in rows:
-        groups[row["n"]].append(row)
-    parsed, excluded = [], []
-    for n, group in groups.items():
-        lefts = [row for row in group if row["role"] == "gauche"]
-        if len(lefts) != 1:
-            raise CommandError(f"entrée n {n} : {len(lefts)} lignes « gauche » (une attendue).")
-        left = lefts[0]
-        choices = {row["role"] + " " + row["uuid"]: plain(row["choix"]) for row in group if row["choix"].strip()}
-        unknown = sorted({c for c in choices.values() if c not in (CHOICE_MATCH, CHOICE_NONE, CHOICE_EXCLUDED)})
-        if unknown:
-            raise CommandError(f"entrée n {n} : valeur de choix inconnue : {', '.join(unknown)}.")
-        left_choice = plain(left["choix"])
-        answers = frozenset(row["uuid"] for row in group if row["role"] != "gauche" and plain(row["choix"]) == CHOICE_MATCH)
-        if left_choice == CHOICE_MATCH:
-            raise CommandError(f"entrée n {n} : « x » sur la ligne gauche (à mettre sur la bonne candidate).")
-        if any(plain(row["choix"]) in (CHOICE_NONE, CHOICE_EXCLUDED) for row in group if row["role"] != "gauche"):
-            raise CommandError(f"entrée n {n} : « aucun » ou « exclue » hors de la ligne gauche.")
-        if left_choice == CHOICE_NONE and answers:
-            raise CommandError(f"entrée n {n} : « aucun » et « x » à la fois.")
-        if not left_choice and not answers:
-            raise CommandError(f"entrée n {n} : non étiquetée (ni « x », ni « aucun », ni « exclue »).")
-        certainty = {plain(row["certitude"]) for row in group if row["certitude"].strip()}
-        unknown = sorted(certainty - CERTAIN - UNCERTAIN)
-        if unknown:
-            raise CommandError(f"entrée n {n} : certitude inconnue : {', '.join(unknown)}.")
-        if left_choice == CHOICE_EXCLUDED:
-            excluded.append(left)
-            continue
-        parsed.append(
-            GoldEntry(
-                n=n,
-                stratum=left["strate"],
-                disagreement=left["origine"] == DISAGREEMENT_ORIGIN,
-                population=float(left["poids"]),  # multiplié par les tirées ci-dessous
-                uuid=left["uuid"],
-                text=left["texte"],
-                answers=answers,
-                certain=not (certainty & UNCERTAIN),
-                texts={row["uuid"]: row["texte"] for row in group if row["role"] != "gauche"},
-            )
-        )
-    drawn = Counter(row["strate"] for row in excluded) + Counter(entry.stratum for entry in parsed)
-    return [replace(e, population=e.population * drawn[e.stratum]) for e in parsed], excluded
 
 
 def entry_weights(entries: list[GoldEntry]) -> np.ndarray:

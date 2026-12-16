@@ -1,29 +1,48 @@
 """Appariement probabiliste de deux éditions (`soduco align splink`) :
-modèle de Fellegi-Sunter, estimé sans étiquettes par Splink. Prototype, à
-comparer à l'alignement ordonné (`nw.py`) sur un échantillon de référence.
+modèle de Fellegi-Sunter, estimé par Splink. Diagnostic et choix du modèle :
+`docs/alignement_probabiliste.md`.
 
 Deux entrées sont comparées champ par champ ; chaque niveau d'accord d'un
-champ apporte un poids, log₂ P(niveau | même entrée) / P(niveau | entrées
-différentes), et les poids s'additionnent. Les champs ne se valent donc pas :
-le modèle apprend lesquels départagent.
+champ apporte un poids, log₂ m/u, avec m = P(niveau | même entrée) et
+u = P(niveau | entrées différentes), et les poids s'additionnent. Le modèle
+suppose les champs indépendants : des champs qui vont ensemble parmi les
+entrées différentes (voie et numéro chez des voisins ; rubrique et activité
+chez des gens du même métier) sont donc réunis en une seule comparaison.
 
-| champ    | niveaux                                                                  |
-|----------|--------------------------------------------------------------------------|
-| nom      | identique (pondéré par la fréquence du nom), Jaro-Winkler ≥ 0,92, ≥ 0,88, ≥ 0,7, autre |
-| rubrique | titres Jaro-Winkler ≥ 0,9 ou non (rubrique `##`, à défaut `#`) ; 2e passe : voir plus bas |
-| activité | 2 mots communs ou plus de la description (DESC), 1, aucun ; absente d'un côté → sans effet |
-| voie     | mots de l'adresse hors chiffres : tous ceux de l'adresse la plus courte retrouvés dans l'autre, 2 communs ou plus, 1, aucun |
-| numéro   | premier numéro de l'adresse identique ou non                             |
+- **nom** : identique (pondéré par la fréquence du nom), Jaro-Winkler ≥ 0,92,
+  ≥ 0,88, ≥ 0,7, autre ;
+- **rubrique + activité** : rubrique (2ᵉ passe : liées ; titres Jaro-Winkler
+  ≥ 0,9 ; autre) × activité (mots communs de DESC : 2 ou plus, 1, aucun ;
+  absente d'un côté) ;
+- **adresse** : voie complète et même numéro, voie partielle et même numéro,
+  même numéro seul, voie complète, 2 mots communs ou plus, 1, aucun.
 
-Voie : la part retrouvée tolère une adresse qui s'allonge d'une année à
-l'autre (deux adresses au lieu d'une) et donne tout son poids à une adresse
-courte (« rue Vivienne » : un seul mot, retrouvé en entier) ; le compte des
-mots communs prend le relais quand l'adresse est bruitée (fonction ou
-département mêlés à l'adresse, accolades).
+Voie : mots de l'adresse hors chiffres ; « complète » quand tous ceux de
+l'adresse la plus courte sont retrouvés dans l'autre (une adresse qui
+s'allonge d'une année à l'autre, « rue Vivienne » réduite à un mot). Numéro :
+premier nombre de l'adresse.
 
-Aucun réglage ne dépend de la paire d'éditions : quand la numérotation
-change (an XIII → 1807), l'estimation apprend seule que le numéro ne départage
-plus (poids voisin de 0).
+**Estimation.** u : paires tirées au hasard. m :
+
+- **nom** : fixé d'après les vraies correspondances étiquetées des *autres*
+  paires d'éditions (`labels.labelled_names`, `name_m`, lissage de Laplace).
+  L'EM ne sait pas l'estimer sans étiquettes : chaque session d'EM ne voit
+  que des paires qui partagent d'autres champs, et y prend pour vraies des
+  voisins, des gens du même métier ou des noms ressemblants. Cette
+  répartition est stable d'une paire à l'autre (≈ 72 % identiques, 0,3 à
+  0,6 % sans rapport) ;
+- **adresse, rubrique + activité** : EM sur chaque paire (`TRAINING`, paires
+  de même nom), car ils dépendent de la paire (renumérotation de 1805,
+  rubriques renommées) ;
+- **probabilité a priori** (part des entrées de la plus petite édition qui
+  ont une correspondante) : estimée sur chaque paire, sans étiquettes
+  (`estimate_match_share`) : point fixe de « somme des probabilités des
+  meilleures correspondantes mutuelles, sans seuil / entrées de la plus
+  petite édition », à partir de `MATCH_SHARE`. Les m étant fixés ou estimés
+  à part, elle est identifiable.
+
+Liens : un-à-un, chaque entrée gardant sa meilleure correspondante mutuelle
+de probabilité ≥ seuil (`cluster_using_single_best_links`).
 
 Un **renvoi** (« Decaix ; *voyez* Hennecart, Neveu et Decaix », « Verdiez.
 V. Husson et Verdiez ») n'est jamais comparé qu'à un renvoi : il nomme une
@@ -62,18 +81,11 @@ comparer 400 millions de paires ; chacune vise un type de bruit :
 
 Les clés de nom prennent le nom sans les titres et qualificatifs usuels à
 ses bouts (`name_core`) ; une fonction collée devant le nom (« Concierge
-Lemoine ») n'est pas retirée. Choix mesurés sur trois paires d'éditions (golds et liens
-décidés par le contexte dans `align nw`, indépendants de la ressemblance des
-noms) : la clé phonétique Double Metaphone, conçue pour l'anglais,
-n'ajoutait rien aux 3-grammes. Deux entrées de rubriques
+Lemoine ») n'est pas retirée. Choix mesurés sur les golds et silvers :
+la clé phonétique Double Metaphone, conçue pour l'anglais, n'ajoutait rien
+aux 3-grammes ; aucune des vraies correspondances étiquetées n'échappe au
+blocage. Deux entrées de rubriques
 différentes peuvent donc être appariées.
-
-Estimation : probabilité a priori d'une paire fixée (`MATCH_SHARE` des
-entrées de la plus petite édition ont un correspondant), u par tirage
-aléatoire de paires, m par EM sur deux blocages successifs (`TRAINING` ; le
-champ qui bloque n'est pas estimé dans sa propre session). Liens : un-à-un, chaque
-entrée gardant sa meilleure correspondante mutuelle de probabilité ≥ seuil
-(`cluster_using_single_best_links`).
 
 **Rattrapage des entrées restées sans lien** (`Params.rescue`, `rescue_unlinked`). Le modèle juge chaque paire
 isolément : un déménagé (même nom, même rubrique, autre adresse) reste sous
@@ -102,11 +114,13 @@ Ces liens ont la source `splink-rattrapage` et pour score 1 − risque.
 """
 
 import logging
+import math
 import re
 import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 
+import duckdb
 import pandas as pd
 import splink.comparison_level_library as cll
 import splink.comparison_library as cl
@@ -115,7 +129,7 @@ from splink import DuckDBAPI, Linker, SettingsCreator, block_on
 from soduco.alignment.records import SOURCE_SPLINK, SOURCE_SPLINK_RESCUE, Link, Record
 from soduco.ner.spans import label_texts
 
-MATCH_SHARE = 0.6  # part attendue des entrées de la plus petite édition qui ont un correspondant
+MATCH_SHARE = 0.6  # départ de l'estimation de la part des entrées de la plus petite édition qui ont une correspondante
 STOPWORDS = {"de", "du", "des", "la", "le", "les", "l", "d", "au", "aux", "en", "et", "a", "rue", "r", "pres", "pl"}
 NON_WORD = re.compile(r"[^a-z0-9]+")
 DIGITS = re.compile(r"\d+")
@@ -139,11 +153,15 @@ BLOCKING = [
     block_on("street_key", "reference"),
     block_on("section_head", "subj_initial", "reference"),
 ]
-# Sessions d'EM : le nom bloque (on estime les autres champs), puis la voie et
-# le début de rubrique bloquent (on estime le nom). Un blocage par rubrique et
-# initiale seules laisse l'EM prendre « même rubrique, même profession » pour
-# « même entrée » (m du nom identique ≈ 0,1).
-TRAINING = [block_on("subj"), block_on("section", "street", "activity")]
+# Session d'EM : paires de même nom, pour estimer l'adresse et rubrique +
+# activité. Le nom n'est pas estimé par l'EM (m fixé d'après les étiquettes) :
+# toute session qui l'estime rassemble des voisins, des gens du même métier ou
+# des noms ressemblants, qu'elle prend pour de vraies paires.
+TRAINING = [block_on("subj")]
+# Estimation de la part des entrées qui ont une correspondante : arrêt quand
+# elle varie de moins de SHARE_TOLERANCE, au plus SHARE_ITERATIONS tours.
+# Les paires de probabilité < PREDICT_FLOOR (avec la part de départ) sont ignorées.
+SHARE_TOLERANCE, SHARE_ITERATIONS, PREDICT_FLOOR = 0.001, 50, 0.001
 
 
 # Seconde passe : seuils fixés a priori (ne pas les régler sur les golds).
@@ -158,7 +176,6 @@ RESCUE_MIN_NAME = 3  # nom sans qualificatifs d'au moins 3 lettres (« M. » seu
 @dataclass(frozen=True)
 class Params:
     threshold: float = 0.5  # probabilité minimale d'un lien
-    match_share: float = MATCH_SHARE
     affinity: bool = True  # 2e passe : proximité des rubriques apprise sur les liens de la 1re passe
     rescue: bool = True  # passe finale : rattrapage des entrées restées sans lien
 
@@ -247,45 +264,102 @@ def rubric_affinity(links: list[tuple[str, str]]) -> dict[str, set[str]]:
     return linked
 
 
-def section_comparison(second_pass: bool) -> cl.CustomComparison:
-    """Rubrique : titres proches, et en 2e passe rubriques liées (voir l'en-tête du module)."""
-    levels = [cll.JaroWinklerLevel("section", 0.9), cll.ElseLevel()]
-    if second_pass:
-        sql = "(list_contains(section_linked_l, section_key_r) OR list_contains(section_linked_r, section_key_l))"
-        levels.insert(0, cll.CustomLevel(sql, label_for_charts="rubriques liées"))
-    return cl.CustomComparison(output_column_name="section", comparison_levels=[cll.NullLevel("section"), *levels])
+NAME_THRESHOLDS = (0.92, 0.88, 0.7)  # Jaro-Winkler du nom, du plus fort au plus faible
+NAME_LEVELS = ("identique", "≥ 0,92", "≥ 0,88", "≥ 0,7", "autre")
+
+
+def name_level(subj_l: str, subj_r: str) -> str:
+    """Niveau d'accord de deux noms (champ `subj`), calculé comme dans Splink (Jaro-Winkler de DuckDB)."""
+    if subj_l == subj_r:
+        return NAME_LEVELS[0]
+    similarity = duckdb.execute("SELECT jaro_winkler_similarity(?, ?)", [subj_l, subj_r]).fetchone()[0]
+    for threshold, level in zip(NAME_THRESHOLDS, NAME_LEVELS[1:]):
+        if similarity >= threshold:
+            return level
+    return NAME_LEVELS[-1]
+
+
+def name_m(pairs: list[tuple[Record, Record]]) -> tuple[dict[str, float], Counter]:
+    """m du nom : part de chaque niveau parmi des vraies correspondances
+    (lissage de Laplace : un niveau jamais observé garde une petite part), et
+    effectifs par niveau. ValueError sans aucune paire nommée des deux côtés."""
+    counts = Counter()
+    for left, right in pairs:
+        subj_l, subj_r = fields(left)["subj"], fields(right)["subj"]
+        if subj_l and subj_r:
+            counts[name_level(subj_l, subj_r)] += 1
+    total = sum(counts.values())
+    if not total:
+        raise ValueError("aucune vraie correspondance étiquetée dont les deux entrées ont un nom")
+    return {level: (counts[level] + 1) / (total + len(NAME_LEVELS)) for level in NAME_LEVELS}, counts
+
+
+def name_comparison(m: dict[str, float]) -> cl.CustomComparison:
+    """Nom : m fixé (`name_m`), u estimé ; un nom identique compte aussi selon sa rareté."""
+    levels = [
+        cll.ExactMatchLevel("subj", term_frequency_adjustments=True),
+        *(cll.JaroWinklerLevel("subj", threshold) for threshold in NAME_THRESHOLDS),
+        cll.ElseLevel(),
+    ]
+    fixed = [level.configure(m_probability=m[name], fix_m_probability=True) for level, name in zip(levels, NAME_LEVELS)]
+    return cl.CustomComparison(output_column_name="subj", comparison_levels=[cll.NullLevel("subj"), *fixed])
+
+
+SECTION_LINKED = "(list_contains(section_linked_l, section_key_r) OR list_contains(section_linked_r, section_key_l))"
+SECTION_TITLE = "jaro_winkler_similarity(section_l, section_r) >= 0.9"
+ACTIVITY_COMMON = "len(list_intersect(activity_l, activity_r))"
+ACTIVITY_LEVELS = [  # (condition SQL, libellé), du plus fort au plus faible
+    (f"{ACTIVITY_COMMON} >= 2", "activité : 2 mots communs ou plus"),
+    (f"{ACTIVITY_COMMON} >= 1", "activité : 1 mot commun"),
+    ("activity_l IS NOT NULL AND activity_r IS NOT NULL", "activité : aucun mot commun"),
+    ("TRUE", "activité absente"),
+]
+
+
+def rubric_activity_comparison(second_pass: bool) -> cl.CustomComparison:
+    """Rubrique × activité, en une seule comparaison (voir l'en-tête du module)."""
+    sections = [(SECTION_LINKED, "rubriques liées")] if second_pass else []
+    sections += [(SECTION_TITLE, "titres proches"), ("TRUE", "rubriques autres")]
+    levels = [
+        cll.CustomLevel(f"({section}) AND ({activity})", label_for_charts=f"{section_label}, {activity_label}")
+        for section, section_label in sections
+        for activity, activity_label in ACTIVITY_LEVELS
+    ]
+    return cl.CustomComparison(
+        output_column_name="rubric_activity", comparison_levels=[cll.NullLevel("section"), *levels[:-1], cll.ElseLevel()]
+    )
 
 
 STREET_COMMON = "len(list_intersect(street_l, street_r))"
-STREET_LEVELS = [  # (condition SQL, libellé), du plus fort au plus faible
-    (f"{STREET_COMMON} = least(len(street_l), len(street_r))", "tous les mots de l'adresse la plus courte"),
+STREET_ALL = f"{STREET_COMMON} = least(len(street_l), len(street_r))"
+SAME_NUMBER = "number_l = number_r"
+ADDRESS_LEVELS = [  # (condition SQL, libellé), du plus fort au plus faible
+    (f"{STREET_ALL} AND {SAME_NUMBER}", "voie complète, même numéro"),
+    (f"{STREET_COMMON} >= 1 AND {SAME_NUMBER}", "voie partielle, même numéro"),
+    (SAME_NUMBER, "même numéro, voie autre"),
+    (STREET_ALL, "voie complète, numéro autre ou absent"),
     (f"{STREET_COMMON} >= 2", "2 mots communs ou plus"),
     (f"{STREET_COMMON} >= 1", "1 mot commun"),
 ]
 
 
-def street_comparison() -> cl.CustomComparison:
-    """Voie : voir le tableau de l'en-tête du module."""
-    levels = [cll.CustomLevel(sql, label_for_charts=label) for sql, label in STREET_LEVELS]
-    return cl.CustomComparison(output_column_name="street", comparison_levels=[cll.NullLevel("street"), *levels, cll.ElseLevel()])
+def address_comparison() -> cl.CustomComparison:
+    """Voie × numéro, en une seule comparaison (voir l'en-tête du module)."""
+    levels = [cll.CustomLevel(sql, label_for_charts=label) for sql, label in ADDRESS_LEVELS]
+    return cl.CustomComparison(output_column_name="address", comparison_levels=[cll.NullLevel("street"), *levels, cll.ElseLevel()])
 
 
-def settings(params: Params, n_left: int, n_right: int, second_pass: bool = False) -> SettingsCreator:
-    comparisons = [
-        cl.NameComparison("subj", jaro_winkler_thresholds=[0.92, 0.88, 0.7]),
-        section_comparison(second_pass),
-        cl.ArrayIntersectAtSizes("activity", [2, 1]),
-        street_comparison(),
-        cl.CustomComparison(
-            output_column_name="number", comparison_levels=[cll.NullLevel("number"), cll.ExactMatchLevel("number"), cll.ElseLevel()]
-        ),
-    ]
-    prior = params.match_share * min(n_left, n_right) / (n_left * n_right)
+def prior(match_share: float, n_left: int, n_right: int) -> float:
+    """Probabilité qu'une paire tirée au hasard soit une vraie correspondance."""
+    return match_share * min(n_left, n_right) / (n_left * n_right)
+
+
+def settings(n_left: int, n_right: int, m_name: dict[str, float], second_pass: bool = False) -> SettingsCreator:
     return SettingsCreator(
         link_type="link_only",
-        comparisons=comparisons,
+        comparisons=[name_comparison(m_name), rubric_activity_comparison(second_pass), address_comparison()],
         blocking_rules_to_generate_predictions=BLOCKING,
-        probability_two_random_records_match=prior,
+        probability_two_random_records_match=prior(MATCH_SHARE, n_left, n_right),
         retain_intermediate_calculation_columns=True,
     )
 
@@ -294,38 +368,86 @@ def settings(params: Params, n_left: int, n_right: int, second_pass: bool = Fals
 class Result:
     links: list[Link]
     linker: Linker
-    predictions: pd.DataFrame  # paires comparées (probabilité ≥ 1 %), avec les poids par champ
+    predictions: pd.DataFrame  # paires comparées, avec les poids par champ et la probabilité finale
+    match_share: float  # part estimée des entrées de la plus petite édition qui ont une correspondante
     first_links: int = 0  # liens de la 1re passe (0 : une seule passe)
     rescued: int = 0  # liens du rattrapage (compris dans `links`)
 
 
-def fit(left_rows: list[dict], right_rows: list[dict], params: Params, second_pass: bool) -> Result:
-    """Estime le modèle sur les deux tables et en tire les liens un-à-un."""
-    db_api = DuckDBAPI()
-    left = db_api.register(pd.DataFrame(left_rows), table_name="gauche")
-    right = db_api.register(pd.DataFrame(right_rows), table_name="droite")
-    linker = Linker([left, right], settings(params, len(left_rows), len(right_rows), second_pass))
-    linker.table_management.compute_tf_table("subj")
-    linker.training.estimate_u_using_random_sampling(max_pairs=1e7, seed=1805)
-    for rule in TRAINING:
-        linker.training.estimate_parameters_using_expectation_maximisation(rule, record_sample_proportion=1.0)
+def prior_shift(base: float, new: float) -> float:
+    """Variation du poids de chaque paire quand la probabilité a priori passe de `base` à `new` (seul ce terme change)."""
+    return math.log2(new / (1 - new)) - math.log2(base / (1 - base))
 
-    predictions = linker.inference.predict(threshold_match_probability=0.01)
+
+def with_prior(table: pd.DataFrame, base: float, new: float) -> pd.DataFrame:
+    """Poids et probabilités recalculés pour une autre probabilité a priori."""
+    shift = prior_shift(base, new)
+    rescaled = table.copy()
+    rescaled["match_weight"] = table["match_weight"] + shift
+    rescaled["match_probability"] = 1 / (1 + 2.0 ** -rescaled["match_weight"])
+    return rescaled
+
+
+def single_best_links(
+    db_api: DuckDBAPI, linker: Linker, table: pd.DataFrame, left_ids: set[str], threshold: float
+) -> list[tuple[str, str, float]]:
+    """Liens un-à-un (gauche, droite, probabilité) : meilleures correspondantes mutuelles de probabilité ≥ seuil."""
+    table = table[table["match_probability"] >= threshold]
+    predictions = linker.table_management.register_table_predict(db_api.register(table))
     clusters = linker.clustering.cluster_using_single_best_links(
-        predictions, duplicate_free_datasets=["gauche", "droite"], threshold_match_probability=params.threshold
+        predictions, duplicate_free_datasets=["gauche", "droite"], threshold_match_probability=threshold
     ).as_pandas_dataframe()
-    table = predictions.as_pandas_dataframe()
-    left_ids = {row["unique_id"] for row in left_rows}
     probability = {(row.unique_id_l, row.unique_id_r): row.match_probability for row in table.itertuples()}
     links = []
     for _, group in clusters.groupby("cluster_id"):
         ids = list(group["unique_id"])
-        if len(ids) != 2:
-            continue
-        a, b = ids if ids[0] in left_ids else ids[::-1]
-        score = probability.get((a, b), probability.get((b, a)))
-        links.append(Link(a, b, float(score) if score is not None else None, SOURCE_SPLINK))
-    return Result(links, linker, table)
+        if len(ids) == 2:
+            a, b = ids if ids[0] in left_ids else ids[::-1]
+            links.append((a, b, float(probability.get((a, b), probability.get((b, a))))))
+    return links
+
+
+def estimate_match_share(
+    db_api: DuckDBAPI, linker: Linker, table: pd.DataFrame, left_ids: set[str], n_left: int, n_right: int, threshold: float
+) -> tuple[float, pd.DataFrame, list[tuple[str, str, float]]]:
+    """Part des entrées de la plus petite édition qui ont une correspondante,
+    sans étiquettes, et les paires et liens recalculés avec elle.
+
+    Chaque entrée ne compte qu'une fois, par sa meilleure correspondante
+    mutuelle **sans seuil** (un seuil écarterait les vraies correspondances
+    incertaines, et la part baisserait d'itération en itération). La part a
+    priori ne change pas l'ordre des probabilités, donc pas ces paires : on
+    itère seulement « part ← somme de leurs probabilités / entrées de la plus
+    petite édition », à partir de `MATCH_SHARE`, jusqu'à stabilité."""
+    base, share = prior(MATCH_SHARE, n_left, n_right), MATCH_SHARE
+    best = {(a, b) for a, b, _ in single_best_links(db_api, linker, table, left_ids, 0.0)}
+    weights = table.loc[[(a, b) in best or (b, a) in best for a, b in zip(table["unique_id_l"], table["unique_id_r"])], "match_weight"]
+    for _ in range(SHARE_ITERATIONS):
+        shift = prior_shift(base, prior(share, n_left, n_right))
+        estimate = min(1.0 - 1e-6, float((1 / (1 + 2.0 ** -(weights + shift))).sum()) / min(n_left, n_right))
+        if abs(estimate - share) < SHARE_TOLERANCE:
+            share = estimate
+            break
+        share = estimate
+    rescaled = with_prior(table, base, prior(share, n_left, n_right))
+    return share, rescaled, single_best_links(db_api, linker, rescaled, left_ids, threshold)
+
+
+def fit(left_rows: list[dict], right_rows: list[dict], m_name: dict[str, float], params: Params, second_pass: bool) -> Result:
+    """Estime le modèle sur les deux tables, puis la part des entrées qui ont une correspondante, et en tire les liens un-à-un."""
+    db_api = DuckDBAPI()
+    left = db_api.register(pd.DataFrame(left_rows), table_name="gauche")
+    right = db_api.register(pd.DataFrame(right_rows), table_name="droite")
+    linker = Linker([left, right], settings(len(left_rows), len(right_rows), m_name, second_pass), log_level=logging.WARNING)
+    linker.table_management.compute_tf_table("subj")
+    linker.training.estimate_u_using_random_sampling(max_pairs=1e7, seed=1805)
+    for rule in TRAINING:
+        linker.training.estimate_parameters_using_expectation_maximisation(rule, record_sample_proportion=1.0)
+    table = linker.inference.predict(threshold_match_probability=PREDICT_FLOOR).as_pandas_dataframe()
+    left_ids = {row["unique_id"] for row in left_rows}
+    share, table, pairs = estimate_match_share(db_api, linker, table, left_ids, len(left_rows), len(right_rows), params.threshold)
+    links = [Link(a, b, score, SOURCE_SPLINK) for a, b, score in pairs]
+    return Result(links, linker, table, share)
 
 
 def section_links(left_records: list[Record], right_records: list[Record], links: list[Link]) -> dict[str, set[str]]:
@@ -409,12 +531,13 @@ def name_frequencies(linker: Linker) -> dict[str, float]:
     return dict(zip(table["subj"], table["tf_subj"]))
 
 
-def link(left_records: list[Record], right_records: list[Record], params: Params = Params()) -> Result:
-    logging.getLogger("splink").setLevel(logging.WARNING)
-    result = first = fit([fields(r) for r in left_records], [fields(r) for r in right_records], params, second_pass=False)
+def link(left_records: list[Record], right_records: list[Record], m_name: dict[str, float], params: Params = Params()) -> Result:
+    """Liens des deux éditions ; `m_name` : m du nom (`name_m`), appris sur les autres paires étiquetées."""
+    left_rows, right_rows = [fields(r) for r in left_records], [fields(r) for r in right_records]
+    result = first = fit(left_rows, right_rows, m_name, params, second_pass=False)
     linked = section_links(left_records, right_records, first.links)
     if params.affinity:
-        result = fit(*second_pass_fields(left_records, right_records, linked), params, second_pass=True)
+        result = fit(*second_pass_fields(left_records, right_records, linked), m_name, params, second_pass=True)
         result.first_links = len(first.links)
     if params.rescue:
         extra = rescue_unlinked(left_records, right_records, result.links, linked, name_frequencies(result.linker))

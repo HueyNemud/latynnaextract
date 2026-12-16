@@ -1,6 +1,6 @@
 """Étape 7 (prototype) · appariement probabiliste de deux annuaires complets,
-modèle de Fellegi-Sunter estimé sans étiquettes par Splink (méthode :
-`soduco/alignment/fellegi_sunter.py`).
+modèle de Fellegi-Sunter estimé par Splink (méthode :
+`soduco/alignment/fellegi_sunter.py`, `docs/alignement_probabiliste.md`).
 
     uv run soduco align splink annuaires/1807_AD75-PER292 annuaires/1808_AD75-PER292 --apply
 
@@ -8,7 +8,11 @@ Sortie : `annuaires/alignments/<gauche>__<droite>.splink.csv`, au format de
 `soduco align nw`. Ni l'ordre des entrées ni la correspondance des rubriques
 établie pour nw (ni son patch) ne sont utilisés : la proximité des rubriques
 est apprise sur les liens d'une première passe. Aucun réglage propre à une
-paire d'éditions (le poids du numéro, par exemple, est appris). Une passe finale rattrape
+paire d'éditions : le poids de l'adresse et de la rubrique et la part des entrées
+qui ont une correspondante sont estimés sur la paire, sans étiquettes ; le
+poids du nom est appris sur les golds et silvers d'entrées des **autres**
+paires (`data/alignment/*-entrees.csv`), dont les volumes doivent être
+présents ; ceux de la paire alignée ne servent jamais. Une passe finale rattrape
 les entrées restées sans lien de même nom, seules de ce nom dans des rubriques
 qui se correspondent (déménagés ; source `splink-rattrapage`, `--no-rescue-unlinked`
 pour s'en passer). Si la sortie de `soduco align nw` existe, la console affiche
@@ -21,15 +25,17 @@ from pathlib import Path
 
 from rich.table import Table
 
-from soduco.alignment.fellegi_sunter import RESCUE_RISK, Params, Result, link
+from soduco.alignment.fellegi_sunter import NAME_LEVELS, RESCUE_RISK, Params, Result, link, name_m
+from soduco.alignment.labels import labelled_names
 from soduco.alignment.pair import pair_of_dirs, print_matched, print_scores
 from soduco.alignment.records import Link, load_volume, read_links, write_links
-from soduco.command import Writes, add_apply_argument, console, fine_tuning
-from soduco.paths import NW_SUFFIX, SPLINK_SUFFIX
+from soduco.command import CommandError, Writes, add_apply_argument, console, fine_tuning
+from soduco.paths import NW_SUFFIX, SPLINK_SUFFIX, Pair
 
 DESCRIPTION = (
     "Met en correspondance (un-à-un) les ENTRY de deux annuaires complets par un modèle de Fellegi-Sunter "
-    "(nom, rubrique, description, adresse), estimé sans étiquettes (Splink) ; sans l'ordre des entrées."
+    "(nom, rubrique et activité, adresse ; Splink), le poids du nom étant appris sur les golds et silvers des autres paires ; "
+    "sans l'ordre des entrées."
 )
 SCORE_BOUNDS = (0.5, 0.75, 0.9, 0.95, 0.99)
 
@@ -41,12 +47,6 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     fine = fine_tuning(parser)
     fine.add_argument(
         "--threshold", type=float, default=defaults.threshold, help=f"Probabilité minimale d'un lien (défaut : {defaults.threshold})."
-    )
-    fine.add_argument(
-        "--match-share",
-        type=float,
-        default=defaults.match_share,
-        help=f"Part attendue des entrées de la plus petite édition qui ont un correspondant (a priori ; défaut : {defaults.match_share}).",
     )
     fine.add_argument(
         "--no-affinity",
@@ -63,6 +63,28 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         ),
     )
     add_apply_argument(parser)
+
+
+def learn_name_m(pair: Pair) -> dict[str, float]:
+    """m du nom, appris sur les vraies correspondances des autres paires étiquetées ; affiché."""
+    labelled = labelled_names(pair)
+    for skipped in labelled.skipped:
+        console.print(f"[yellow]Étiquettes non lues[/yellow] : {skipped}")
+    try:
+        m, counts = name_m(labelled.pairs)
+    except ValueError as error:
+        raise CommandError(
+            f"poids du nom : {error} (golds et silvers d'entrées d'autres paires que {pair.name} lus : "
+            f"{', '.join(labelled.used) or 'aucun'})"
+        ) from error
+    unknown = f" ; {labelled.unknown} absentes des volumes, ignorées" if labelled.unknown else ""
+    console.print(f"Poids du nom appris sur {sum(counts.values())} vraies correspondances de {', '.join(labelled.used)}{unknown}.")
+    table = Table(title="m du nom (part des vraies correspondances par niveau)", show_header=True)
+    for level in NAME_LEVELS:
+        table.add_column(level, justify="right")
+    table.add_row(*(f"{m[level]:.3f} ({counts[level]})" for level in NAME_LEVELS))
+    console.print(table)
+    return m
 
 
 def print_model(result: Result) -> None:
@@ -97,14 +119,14 @@ def run(args: argparse.Namespace) -> None:
     output_path = pair.output(SPLINK_SUFFIX)
     writes = Writes(args.apply)
     left_records, right_records = load_volume(args.left), load_volume(args.right)
+    m_name = learn_name_m(pair)
     console.print("Estimation du modèle et appariement…")
-    params = Params(
-        threshold=args.threshold, match_share=args.match_share, affinity=not args.no_affinity, rescue=not args.no_rescue_unlinked
-    )
-    result = link(left_records, right_records, params)
+    params = Params(threshold=args.threshold, affinity=not args.no_affinity, rescue=not args.no_rescue_unlinked)
+    result = link(left_records, right_records, m_name, params)
     left, right = {r.uuid: r for r in left_records}, {r.uuid: r for r in right_records}
     writes.add(output_path, lambda: write_links(output_path, result.links, left, right))
 
+    console.print(f"Part estimée des entrées de la plus petite édition qui ont une correspondante : {result.match_share:.3f}")
     if result.first_links:
         console.print(f"1re passe : {result.first_links} liens, d'où la proximité des rubriques de la 2e passe.")
     if params.rescue:

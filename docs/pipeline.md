@@ -440,11 +440,17 @@ minutes sur ~17 000 × 16 000 entrées ; Dedupe 3.0.3 exige `btrees<6`.
 uv run soduco align splink annuaires/<A> annuaires/<B> --apply
 ```
 
-Modèle de Fellegi-Sunter estimé sans étiquettes par Splink, sur les deux
-annuaires entiers (ni l'ordre des entrées, ni la correspondance des
-rubriques de `align nw`) : nom, rubrique, description, voie, numéro. Aucun
-réglage propre à une paire : quand la numérotation change, l'estimation
-donne seule au numéro un poids voisin de 0. Deux passes : les liens de la
+Modèle de Fellegi-Sunter estimé par Splink, sur les deux annuaires entiers
+(ni l'ordre des entrées, ni la correspondance des rubriques de `align nw`).
+Trois comparaisons, à peu près indépendantes : nom ; rubrique et activité
+(DESC) réunies ; adresse (voie et numéro réunis). Le poids du nom est appris
+sur les vraies correspondances des golds et silvers d'entrées des **autres**
+paires (`data/alignment/*-entrees.csv`, leurs volumes doivent être présents ;
+ceux de la paire alignée ne servent jamais) : l'EM ne sait pas l'estimer, et
+cette répartition est stable d'une paire à l'autre. L'adresse, la rubrique et
+la part des entrées qui ont une correspondante sont estimées sur la paire,
+sans étiquettes : quand la numérotation change, l'adresse perd seule son
+poids. Deux passes : les liens de la
 première apprennent quelles rubriques se correspondent (au moins 3 liens,
 faisant au moins 20 % de ceux de la plus petite rubrique ; `--no-affinity` :
 une seule passe). Liens un-à-un de probabilité ≥ 0,5 (`--threshold`). Un **renvoi**
@@ -461,7 +467,8 @@ modèle laisse sous le seuil faute d'accord sur l'adresse. Ce sont les
 **règles de liage** suivies aussi pour étiqueter golds et silvers
 (`docs/guide_relecture_alignement.md`).
 Blocage, comparaisons, estimation et seuils : en-tête de
-`alignment/fellegi_sunter.py` ; étapes et graphiques du tutoriel Splink :
+`alignment/fellegi_sunter.py` ; pourquoi ce modèle (champs dépendants, poids
+du nom, probabilité a priori) : `docs/alignement_probabiliste.md` ; étapes et graphiques du tutoriel Splink :
 `explorations/splink_tutoriel_1807_1808.ipynb`. Évaluation : `soduco audit
 entries` (ci-dessous). Sortie `annuaires/alignments/<A>__<B>.splink.csv`.
 
