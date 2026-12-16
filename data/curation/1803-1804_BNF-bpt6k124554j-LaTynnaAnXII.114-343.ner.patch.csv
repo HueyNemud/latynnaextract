@@ -48,6 +48,7 @@ e989cfee-358a-543d-944b-e13554571612,126.3.7,<SUBJ>Martin</SUBJ>. <DESC>*V.* Joh
 61d5c670-c9b8-5385-adc5-5d909a3c7147,126.3.8,<SUBJ>Masbou</SUBJ>. <DESC>*V.* Johannot.</DESC>,4146e1f4-d157-579e-9d97-80c61fb57810
 acc65eae-03c7-5639-8360-17893fef644a,126.3.10,<SUBJ>Maury</SUBJ>. <DESC>*V.* Sarraïlle.</DESC>,4146e1f4-d157-579e-9d97-80c61fb57810
 d4281a99-6e36-5ec4-8a40-d54081f0e28b,126.3.13,<SUBJ>Metzger</SUBJ>. <DESC>*Voyez* Weis.</DESC>,4146e1f4-d157-579e-9d97-80c61fb57810
+6f5ee243-e15e-55da-bdeb-2d3a6510e5ab,126.3.14,"<SUBJ>Michel, aîné</SUBJ>, <ADDR>R. et Div. du Mont Blanc, 22.</ADDR>",4146e1f4-d157-579e-9d97-80c61fb57810
 1710931c-25b4-56b5-9272-fd42adf22295,126.3.22,"<SUBJ>Patto</SUBJ>, <DESC>*V.* Rodrigues.</DESC>",4146e1f4-d157-579e-9d97-80c61fb57810
 cabee95c-ad9e-564b-8b2d-17ae241a09c0,126.3.28,<SUBJ>Power</SUBJ>. <DESC>*V.* Thornton.</DESC>,4146e1f4-d157-579e-9d97-80c61fb57810
 b036f34e-6224-590e-96b7-bdc844c64131,126.3.29,<SUBJ>Ravel</SUBJ>. <DESC>*V.* Tourton.</DESC>,4146e1f4-d157-579e-9d97-80c61fb57810
@@ -58,32 +59,51 @@ af55262b-93eb-5801-a1f0-6ff22a127a9e,127.5.22,"<SUBJ>Berthé (aîné)</SUBJ>, <A
 682f6243-eea8-5e2b-97b9-ff9a76342f08,127.5.23,"<SUBJ>Berthé (jeune)</SUBJ>, <ADDR>R. S. Honoré, 44. — Halle au Bled.</ADDR>",9e3f6caf-05ab-5cc0-8545-56329c79fda7
 3a14b85b-f221-5238-86a3-3e1b46cf7327,127.5.42,"<SUBJ>Cabasson (jeune)</SUBJ>, <ADDR>Palais du Tribunat, 86. — Butte des Moul.</ADDR>",9e3f6caf-05ab-5cc0-8545-56329c79fda7
 026edddc-408e-5068-8d26-7d4702b01df5,128.3.16,"<SUBJ>Chauvin</SUBJ>, <ADDR>Q. Pelletier.</ADDR>",9e3f6caf-05ab-5cc0-8545-56329c79fda7
+fbf8dd8c-d898-5d8f-a4b9-86d7554c963e,129.3.7,"<SUBJ>Durier, aîné</SUBJ>, <ADDR>R. S. Honoré, 148—150. — Tuil.</ADDR>",9e3f6caf-05ab-5cc0-8545-56329c79fda7
 2bc4c51e-d2b9-519d-b777-1f55d4d9b967,130.4.17,"<SUBJ>Merlin (veuve)</SUBJ>, <ADDR>Boulev. Poissonnière, 1047. — Faub. Montmartre.</ADDR>",9e3f6caf-05ab-5cc0-8545-56329c79fda7
 4e14f7e5-fad3-5e39-9c53-c125f6f58749,130.4.20,"<SUBJ>Minier, père</SUBJ>, <ADDR>R. N. des Petits Champs, 1296. — Butte des Moul.</ADDR>",9e3f6caf-05ab-5cc0-8545-56329c79fda7
+37a8bff0-bc40-5165-b033-523816849b95,131.3.12,"<SUBJ>Pinard (madame)</SUBJ>, <ADDR>Place Thionville, 30. — Pont Neuf.</ADDR>",9e3f6caf-05ab-5cc0-8545-56329c79fda7
 b0250d5f-a2b1-5b46-b669-7beffd6e2dc5,131.5.17,"<SUBJ>Spol (veuve)</SUBJ>, <ADDR>R. S. Martin, 87. — Lombards.</ADDR>",9e3f6caf-05ab-5cc0-8545-56329c79fda7
 b3e4a8a9-b20a-500d-a880-0c8169444626,133.3.2,"<SUBJ>Barry, jeune</SUBJ>, <ADDR>chantier de l'Arcade, Faub. S. Honoré. — Pl. Vendôme.</ADDR>",a2068be6-4e46-510c-80b4-2c90c7d79cec
 541bbf79-232d-563d-8e36-cada56a2918d,133.3.23,"<SUBJ>Carrier (veuve)</SUBJ>, <DESC>(planches)</DESC>, <ADDR>R. des Moineaux, 433. — Butte des Morts.</ADDR>",a2068be6-4e46-510c-80b4-2c90c7d79cec
+ae202c59-a5c5-5af6-a97e-e185d367c363,134.3.46,"<SUBJ>Joublin, aîné</SUBJ>, <ADDR>Boulev. et Div. du Temple, 6.</ADDR>",a2068be6-4e46-510c-80b4-2c90c7d79cec
 16c92a90-f3e4-51f1-b0c7-7258dcb4fb30,134.3.49,"<SUBJ>Lafaulotte, père</SUBJ>, <ADDR>R. Basse du Rempart, 325. — Pl. Vendôme.</ADDR>",a2068be6-4e46-510c-80b4-2c90c7d79cec
 96cb05fc-caa6-532a-b7ab-4fb19ceacc40,135.3.23,"<SUBJ>Montagne, neveu</SUBJ>, <ADDR>Q. des Ormes. — Arsenal.</ADDR>",a2068be6-4e46-510c-80b4-2c90c7d79cec
+8b81692c-10d3-5608-8b19-743fdc5025a1,135.3.31,"<SUBJ>Mussot, aîné</SUBJ>, <ADDR>R. d'Aval, 2. — Popincourt.</ADDR>",a2068be6-4e46-510c-80b4-2c90c7d79cec
 4a47111f-cda0-57e9-8066-7e6d924a72cf,135.3.44,"<SUBJ>Pattu</SUBJ>, <ADDR>Ile Louviers, R. de l'Étoile, 31. — Arsenal.</ADDR>",a2068be6-4e46-510c-80b4-2c90c7d79cec
 a7179c7e-9c9b-5bdb-a09e-f9c3bcd51a42,136.3.27,"<SUBJ>Second, père</SUBJ>, <ADDR>Q. de la Tournelle, 1317. — Plantes.</ADDR>",a2068be6-4e46-510c-80b4-2c90c7d79cec
+1a1320a7-5765-5ae7-877b-eab66c6f4ed9,136.3.40,"<SUBJ>Thierry, aîné</SUBJ>, <ADDR>Chemin de la rivière, 15. — Quinze Vingts.</ADDR>",a2068be6-4e46-510c-80b4-2c90c7d79cec
+4cf29d59-1440-5333-a0b5-fc0c547eeaac,137.4.22,"<SUBJ>Broyelle, aîné</SUBJ>, <ADDR>R. S. Honoré, 215—216. — Marchés.</ADDR>",b5e43e20-1c21-5f8b-bad4-dada37d23b9f
 036280ae-dcf1-5520-a26d-53385a1264d9,137.4.25,"<SUBJ>Budin (veuve)</SUBJ>, <ADDR>R. de Cléry, 277. — Bonne Nouv.</ADDR>",b5e43e20-1c21-5f8b-bad4-dada37d23b9f
 ea350c9a-fca7-539d-9d5d-2bc144da7f25,137.4.45,"<SUBJ>Delanoy (veuve Monfagon)</SUBJ>, <ADDR>R. du Faub. S. Honoré, 2. — Pl. Vend.</ADDR>",b5e43e20-1c21-5f8b-bad4-dada37d23b9f
 ba0d5ec6-d9c6-5d54-9bb3-ea59e8d766f9,138.3.6,"<SUBJ>Descombes (veuve)</SUBJ>, <ADDR>R. S. Honoré, 239. — G. Françaises.</ADDR>",b5e43e20-1c21-5f8b-bad4-dada37d23b9f
 498fa6a9-b3f7-5142-ae34-8735daafbe20,138.3.20,"<SUBJ>Dumont (veuve)</SUBJ>, <ADDR>R. S. Martin, 259. — Amis de la Patrie.</ADDR>",b5e43e20-1c21-5f8b-bad4-dada37d23b9f
 fe9a941d-82d7-5351-bd8e-6cc63818792c,139.3.38,"<SUBJ>Martin (veuve.)</SUBJ>, <ADDR>R. Montdétour, 5. — Bon Conseil.</ADDR>",b5e43e20-1c21-5f8b-bad4-dada37d23b9f
+59618e2d-9821-573c-b247-033c5eae456c,140.3.19,"<SUBJ>Prost, aîné</SUBJ>, <ADDR>au bas du Pont Notre Dame.</ADDR>",b5e43e20-1c21-5f8b-bad4-dada37d23b9f
+0651739d-65a4-5787-93be-e7eeecd7cb1b,140.3.26,"<SUBJ>Rignault, aîné</SUBJ>, <ADDR>R. Thévenot, 1. — Bon Conseil.</ADDR>",b5e43e20-1c21-5f8b-bad4-dada37d23b9f
+65fd88ca-1790-5698-abec-b6255af79013,140.3.32,"<SUBJ>Rose (madame)</SUBJ>, <ADDR>R. du Faub. Montmartre, 9. — Mont Blanc.</ADDR>",b5e43e20-1c21-5f8b-bad4-dada37d23b9f
+fc5cdc9d-15b8-5dde-afd2-cdab05a6c92c,141.3.23,"<SUBJ>Jamard (madame)</SUBJ> <DESC>(fab.)</DESC>, <ADDR>R. Beaubourg, en face celle des Ménéstriers.</ADDR>",4dde71ba-0bca-5081-af17-c70b9b83536d
+6c2560fb-e34c-5b64-89d7-7ca88f261d58,141.3.26,"<SUBJ>Joubert (madame)</SUBJ> <DESC>(fab.)</DESC>, <ADDR>Passage de la Marmitte, R. S. Martin.</ADDR>",4dde71ba-0bca-5081-af17-c70b9b83536d
 702a7311-7d45-5681-9c82-158c38432151,141.3.27,"<SUBJ>Lacrampe (veuve)</SUBJ>, <ADDR>R. S. Honoré, 578. — Contrat Social.</ADDR>",4dde71ba-0bca-5081-af17-c70b9b83536d
+0e4e604d-efab-5a2f-84b9-5b357bb2ffae,141.3.32,"<SUBJ>Maillard, aîné</SUBJ> <DESC>(fab.)</DESC>, <ADDR>R. S. Martin, 39. — Gravilliers</ADDR>.",4dde71ba-0bca-5081-af17-c70b9b83536d
+9cc0aadb-7c4e-5e56-b00d-c914802ae2cb,141.3.44,"<SUBJ>Renaud (madame)</SUBJ>, <ADDR>R. de la Monnaie, 9. — Muséum.</ADDR>",4dde71ba-0bca-5081-af17-c70b9b83536d
 32104766-18a3-5a83-b5fe-3811e7535cf0,142.4.1,"<SUBJ>BEAUGRAND</SUBJ>, <ADDR>G. R. de Neuilly, 81. — Quinze-Vingts.</ADDR>",74f9c258-e752-537e-923e-e3f3cd58b7f1
 4d03cadd-4fc0-5ef8-95c7-3f51a7fcc3c2,143.7.4,"<SUBJ>Dubois, oncle</SUBJ>, <ADDR>R. N. S. Medard, 579. — Plantes.</ADDR>",48aad6eb-c2da-56e8-a41d-b5f0f00d101d
 2b100b2a-9a73-576b-b9cf-9b2c3f9d4717,144.3.42,"<SUBJ>Honin, père</SUBJ>, <ADDR>R. Montorgueil, 45, et R. de la G. Truanderie, 14.</ADDR>",86a03bba-d21c-5fbb-9e06-b199fcf07c78
 a7fa782b-657c-5e48-8a95-0d719f45c895,146.4.1,"<SUBJ>ADAM (veuve)</SUBJ>, <ADDR>R. S. Florentin, 673. — Tuileries.</ADDR>",cc1dda7d-0eb9-5f7b-9c82-c14e9fe3fae2
 2d968c4c-26ae-50c5-bb11-ab48b684d9d3,146.4.21,"<SUBJ>Boulogne (veuve)</SUBJ>, <ADDR>R. S. Honoré, 67. — G. Françaises.</ADDR>",cc1dda7d-0eb9-5f7b-9c82-c14e9fe3fae2
+29172f96-eef1-5f02-a072-f373c8602c85,146.4.33,"<SUBJ>Carta, aîné</SUBJ>, <ADDR>R. Helvétius, 605. — Butte des Moulins.</ADDR>",cc1dda7d-0eb9-5f7b-9c82-c14e9fe3fae2
 46cb02e8-9f22-5cb5-9495-a58e7c31ad57,146.4.36,"<SUBJ>Chanies (veuve)</SUBJ> <DESC>(fab.)</DESC>, <ADDR>R. du Colombier, 1350. — Unité.</ADDR>",cc1dda7d-0eb9-5f7b-9c82-c14e9fe3fae2
 7539fb66-6902-5227-a0ba-dcd9c4e46bf5,147.3.36,"<SUBJ>Giverne</SUBJ>, <ADDR>R. des Fossés S. Germain des Prés, 1—2. → Th. Français.</ADDR>",cc1dda7d-0eb9-5f7b-9c82-c14e9fe3fae2
 ffa73321-3cf8-52e0-bcf0-3e36fae415c8,148.3.3,"<SUBJ>Lemoine (veuve)</SUBJ>, <ADDR>R. de l'Échelle. — Tuileries.</ADDR>",cc1dda7d-0eb9-5f7b-9c82-c14e9fe3fae2
 ee9012f3-5b8b-59b8-8e5f-93c4f8b5180e,148.3.13,"<SUBJ>Margue (veuve)</SUBJ>, <ADDR>R. Montorgueil. — Bon Conseil.</ADDR>",cc1dda7d-0eb9-5f7b-9c82-c14e9fe3fae2
+4f8f780c-7922-599a-91bb-b1e2093f60ee,149.5.18,"<SUBJ>Gervais, aîné</SUBJ>, <ADDR>R. et Div. de Bondy, 21.</ADDR>",0d1ed8dd-a190-5e7a-b2b3-d1a0b3f63451
+cf9d5708-e958-5110-b95b-8a2b5faca391,150.6.11,"<SUBJ>Meunier, veuve</SUBJ>, <ADDR>R. des Vieilles Eruves, 6. — Halle au Bled.</ADDR>",a5f454ef-0680-5929-b3b5-b54e4ea0c7ba
+f92f475a-caae-5f87-9507-d9f08d9f8692,150.8.5,"<SUBJ>Bourgeot, veuve</SUBJ>, <ADDR>R. de l'Ecole de Médecine, 24. — Théâtre Français.</ADDR>",bcd0147b-b139-555e-8708-1389060e3019
+f9fa615c-178e-5582-84c5-97a6745160c2,151.4.13,"<SUBJ>Morel, veuve</SUBJ>, <ADDR>n. Helvétius, 689. — Lepelletier.</ADDR>",974a0a2a-6ebb-51dd-b579-bb88e3189f7e
 7cdc8f45-41d1-5e77-8ad5-a8641c8b4e9a,151.8.6,<SUBJ>Ballière</SUBJ> <DESC>*Voyez* Leboeuf.</DESC>,4ea58b1b-a70f-534c-90a9-b6015a7742bd
 e126cee0-44db-557a-9ed0-3778bf38d53c,151.8.10,<SUBJ>Baticle</SUBJ>. <DESC>*Voyez* Patinot.</DESC>,4ea58b1b-a70f-534c-90a9-b6015a7742bd
+58540051-52f0-52f6-a6b4-9065886d865a,152.3.16,"<SUBJ>Chevallier, aîné.</SUBJ> <DESC>( en épicerie )</DESC>, <ADDR>R. S. Martin, 50. — Lomb.</ADDR>",4ea58b1b-a70f-534c-90a9-b6015a7742bd
 764f75cf-7020-59a7-94a6-f6e128bdbe61,152.3.22,<SUBJ>Contremoulin</SUBJ>. <DESC>*Vo.* ex. Moliere.</DESC>,4ea58b1b-a70f-534c-90a9-b6015a7742bd
 1ece31b0-21b4-50bd-bc5d-750f2e6750f1,152.3.29,"<SUBJ>Delaunois ( veuve ) et Lemoir</SUBJ> <DESC>( en draps )</DESC>, <ADDR>R. des Bourdonnais, 354.</ADDR>",4ea58b1b-a70f-534c-90a9-b6015a7742bd
 11017d75-4bb6-52fb-990c-b208baf7687f,152.3.31,<SUBJ>Delorme</SUBJ>. <DESC>*Foyez* Docagne.</DESC>,4ea58b1b-a70f-534c-90a9-b6015a7742bd
@@ -97,16 +117,20 @@ e126cee0-44db-557a-9ed0-3778bf38d53c,151.8.10,<SUBJ>Baticle</SUBJ>. <DESC>*Voyez
 e244aa0f-7736-5423-9b2f-1135ad21d432,153.3.48,<SUBJ>Latteux</SUBJ>. <DESC>*Voyez* Despagne.</DESC>,4ea58b1b-a70f-534c-90a9-b6015a7742bd
 55f82663-f280-53d3-8325-982db49db046,154.3.3,<SUBJ>Lemoir</SUBJ>. <DESC>*Voyez* Delaunois.</DESC>,4ea58b1b-a70f-534c-90a9-b6015a7742bd
 a1cb91c5-d2bc-5c1b-99e0-de926185115e,154.3.51,<SUBJ>Puget</SUBJ>. <DESC>*Voyez* Canaple.</DESC>,4ea58b1b-a70f-534c-90a9-b6015a7742bd
+d27ad5f0-381a-5ccf-954f-a54db5f00a1d,155.3.7,"<SUBJ>Roux, aîné</SUBJ>, <ADDR>R. Méslée, 25. — Grav.</ADDR>",4ea58b1b-a70f-534c-90a9-b6015a7742bd
 e5c9f063-7e13-59a8-a9ac-f423d8a89d98,155.4.12,"<SUBJ>Talibosq</SUBJ> <ADDR>(Fouley du Dépôt, 15. — Mont Blanc.</ADDR>",4ea58b1b-a70f-534c-90a9-b6015a7742bd
 e1a4de3b-be6e-57e8-8409-488a9b4dc96b,155.5.1,<SUBJ>Texier</SUBJ>. <DESC>*Voyez* Molière</DESC>,4ea58b1b-a70f-534c-90a9-b6015a7742bd
 21227065-b83f-5641-bfeb-7191614cba9f,155.5.5,<SUBJ>Thibon</SUBJ> <DESC>*Voyez* Espagne.</DESC>,4ea58b1b-a70f-534c-90a9-b6015a7742bd
 ed71e01d-a979-590d-8449-247f05448c08,155.6.1,"<SUBJ>Vandenbulcke (A. D.)</SUBJ>, <ADDR>R. de la Poterie, 29. — Arcis.</ADDR>",4ea58b1b-a70f-534c-90a9-b6015a7742bd
+b7e44222-a2a6-5224-9905-0cbfde4c9791,156.3.1,"<SUBJ>Cerveaux, aîné</SUBJ>, <ADDR>R. S. Martin, 363. — *Amis de la Patrie*.</ADDR>",404feec0-919c-56f8-ad6a-bf81c9d397e5
 5eca1546-bd91-5419-bfa5-502399a78ef6,156.3.28,"<SUBJ>Rousseau (veuve)</SUBJ>, <ADDR>R. et Div. des Lombards, 33.</ADDR>",404feec0-919c-56f8-ad6a-bf81c9d397e5
 d8d4dc0c-5a97-53c9-b8a1-c4e97cdd0b5e,157.3.25,"<SUBJ>Gerderet (veuve)</SUBJ>, <ADDR>R. des Foureurs, 463. — Gardes Françaises.</ADDR>",fad61353-8399-5c15-ba26-9e158e265b9e
 ad0fc0cd-ffb7-5e0e-a2d1-007b71c09203,157.3.42,"<SUBJ>Houette (veuve)</SUBJ>, <ADDR>R. des Foureurs, 467. — Gardes Françaises.</ADDR>",fad61353-8399-5c15-ba26-9e158e265b9e
+72b9727e-15cc-5002-a199-9693157ce101,158.5.19,"<SUBJ>Julien (Denis) (madame)</SUBJ>, <ADDR>à Saint Brice. — Seine et Oise.</ADDR>",79948e3e-06c4-5230-9d74-0a7cd1119399
 04fbde9a-1026-516b-b24d-9c858a626f8c,159.4.20,"<SUBJ>Gauthier (veuve)</SUBJ>, <ADDR>R. S. Denis, 3. — Amis de la Patrie.</ADDR>",485b89ca-9912-5a42-bbe0-eacbda5b76c2
 0b9e6b6f-f094-5693-9640-719bf87166e9,160.2.8,"<SUBJ>Watin</SUBJ>, <ADDR>R. Ste. Apoline, 33—34. Amis de la Patrie.</ADDR>",485b89ca-9912-5a42-bbe0-eacbda5b76c2
 a13d05df-aae1-5cb6-a34c-4f27ae7e8207,160.5.10,"<SUBJ>Chavet</SUBJ> <DESC>et d'assurances)</DESC>. <ADDR>R. Vivienne, 58—11. — Lepelletier.</ADDR>",a481d5a4-e799-56d6-93fc-9531a2b7513f
+c9c07b85-cd62-5c52-985c-1af24005f28f,160.5.15,"<SUBJ>Lamy, aîné</SUBJ>, <ADDR>R. Michel Lepelletier, 233. — Réunion.</ADDR>",a481d5a4-e799-56d6-93fc-9531a2b7513f
 9eb0ba97-698b-58db-98b3-aa51ba165735,160.7.1,"<SUBJ>Vallantin</SUBJ>, <DESC>*Syndic*.</DESC>",a9def72b-7b66-5761-84da-2c8495ee2352
 638038e7-a135-5434-81dc-4fa07755f55c,"160.8.1,160.8.2,160.8.3,160.8.4,160.8.5,160.8.6","<SUBJ>Bapst</SUBJ>..... } <DESC>*Adjoint au syndic*</DESC>
 <SUBJ>Boyeldieu</SUBJ>..... }
@@ -117,8 +141,10 @@ a13d05df-aae1-5cb6-a34c-4f27ae7e8207,160.5.10,"<SUBJ>Chavet</SUBJ> <DESC>et d'as
 62d6b7d2-9d15-529d-b95a-3a87a2c28c0f,161.4.48,"<SUBJ>Marnest</SUBJ>, <ADDR>R. de Beaune, Marchés de Boulainvilliers.</ADDR>",1ee6af4e-c8f7-5cfd-b901-42d6e058655d
 ad7a61de-e1b0-549b-91d4-40acf5b42182,"162.5.14,162.5.15","<SUBJ>Roguinot</SUBJ>, <ADDR>R. S. Victor, 6. — Panthéon, et R. Montmartre, 272. Contrat Social.</ADDR>",6392a75f-8208-548f-a34e-4ece9b3a52b2
 63800b3b-4b77-57d9-bf29-f2f1691b5ac9,163.6.7,"<SUBJ>Chavard ( veuve )</SUBJ>, <ADDR>R. S. Denis, 43. — Bon Conseil</ADDR>.",93f1a2ce-c32e-573e-9bd4-01ad4fb1e83a
+31c51380-05e1-5701-935e-982a3bf0eb02,164.2.8,"<SUBJ>Manchon (madame)</SUBJ> <DESC>(fab.) (noires et blondes)</DESC>, <ADDR>R. et Div. du Mail, 43.</ADDR>",93f1a2ce-c32e-573e-9bd4-01ad4fb1e83a
 68570097-ef7d-5c71-b393-80cc2dfaad5a,164.2.16,"<SUBJ>Paris (veuve)</SUBJ>, <ADDR>R. S. Denis, 32. — Bon Conseil</ADDR>.",93f1a2ce-c32e-573e-9bd4-01ad4fb1e83a
 3ddd0814-ff1a-55b3-af83-127825831c18,164.2.23,"<SUBJ>Simon (veuve)</SUBJ> <DESC>(noires et blondes)</DESC>, <ADDR>R. Bourg l'Abbé, 3. — Amis de la P.</ADDR>",93f1a2ce-c32e-573e-9bd4-01ad4fb1e83a
+d3ee8264-ede0-5a57-a6b8-8bfcce65b33d,164.2.25,"<SUBJ>Tardif (madame)</SUBJ> <DESC>(de fil en gros)</DESC>, <ADDR>R. Thévenot, 37. — Bonne Nouv.</ADDR>",93f1a2ce-c32e-573e-9bd4-01ad4fb1e83a
 66e91335-2eed-5f7a-8101-08d491e26455,165.5.18,"<SUBJ>Faucon (veuve)</SUBJ>, <ADDR>Passage des Petits Pères, 11. — Mail.</ADDR>",3c790c72-8660-5054-a572-0a08b9fd9ede
 3522688d-afb7-59fb-b7f1-17c08b24ad03,166.5.7,"<SUBJ>Beauvais (veuve)</SUBJ>, <ADDR>Place du Palais du Tribunat, 1. — G. Françaises.</ADDR>",0976296b-6de1-53fb-8ad5-0f3ec2dc30b0
 44c1eb8a-31a9-5639-9969-f56b29d1200f,167.4.7,"<SUBJ>Delaunois (veuve) et Lemor</SUBJ>, <ADDR>R. des Bourdonnais, 354. — G. Françaises.</ADDR>",0976296b-6de1-53fb-8ad5-0f3ec2dc30b0
@@ -135,15 +161,19 @@ abe22ca7-e862-5687-9360-7cb27bc2dcdf,172.3.51,"<SUBJ>Petit ( veuve )</SUBJ>, <AD
 21d7e4c1-8711-57f5-bfa0-df9007d3d844,184.3.5,"<SUBJ>Hibert (veuve)</SUBJ>, <ADDR>R. Montmartre, 110. — Lepelletier.</ADDR>",e782431f-9d06-5750-bd3b-f2b5eabc7002
 2551100e-5cdb-5ab7-9cde-1840525e9af4,184.3.13,"<SUBJ>Huard (veuve)</SUBJ> <DESC>(droguiste en gros)</DESC>, <ADDR>R. et Div. des Lombards, 46.</ADDR>",e782431f-9d06-5750-bd3b-f2b5eabc7002
 f523c6c1-0805-58a1-bcfd-3c900d79706d,184.3.31,"<SUBJ>Julin (veuve)</SUBJ>, <ADDR>Place Thionville, 31. — Pont Neuf.</ADDR>",e782431f-9d06-5750-bd3b-f2b5eabc7002
+58440679-fac9-5ae1-8280-c2fd2d359c2e,185.3.17,"<SUBJ>Lefevre (madame)</SUBJ>, <ADDR>R. des Bourdonnais, 363. — Gardes Françaises.</ADDR>",e782431f-9d06-5750-bd3b-f2b5eabc7002
 7eccb2ed-d278-5e70-970a-da125906d54e,186.3.37,"<SUBJ>Molliere (veuve)</SUBJ> <DESC>(en gros)</DESC>, <ADDR>R. de la Vieille Monnoie, 22. — Lombards.</ADDR>",e782431f-9d06-5750-bd3b-f2b5eabc7002
 56fc2a3d-2189-5b99-a49a-6fbf4eb4135c,187.3.8,"<SUBJ>Pasquin (veuve)</SUBJ>, <ADDR>R. S. Honoré, 380. — G. Françaises.</ADDR>",e782431f-9d06-5750-bd3b-f2b5eabc7002
 58cd5522-822e-57e5-b325-49738255a90b,187.3.40,"<SUBJ>Porcher (veuve)</SUBJ>, <ADDR>R. de Sèves, 992. — Ouest.</ADDR>",e782431f-9d06-5750-bd3b-f2b5eabc7002
 126e6b19-04ba-54f9-a8a7-e65adc28c636,188.4.4,"<SUBJ>Raveneau (veuve)</SUBJ>, <ADDR>R. S. Honoré, 135. — Tuileries.</ADDR>",e782431f-9d06-5750-bd3b-f2b5eabc7002
 bc15fe37-b287-51e5-9499-c1ece5ff1f01,188.5.14,"<SUBJ>Souillare (veuve)</SUBJ>, <ADDR>R. S. Honoré, 50. — Tuileries.</ADDR>",e782431f-9d06-5750-bd3b-f2b5eabc7002
 d4ae5a85-b0ed-5c13-867d-69ad50d6e849,188.6.4,"<SUBJ>Taveau (veuve)</SUBJ> <DESC>(en gros)</DESC>, <ADDR>R. S. Denis, 162. — Amis de la Patrie.</ADDR>",e782431f-9d06-5750-bd3b-f2b5eabc7002
+04ffb3b6-7a77-50bf-b3e5-81826eb8297f,189.5.3,"<SUBJ>Bance, aîné</SUBJ>, <ADDR>R. S. Denis, près celle aux Ours.</ADDR>",3570e9cf-50e1-5873-99d4-c7f563156fd4
+a7a24087-042b-5493-8ad5-7ebeade73654,189.5.5,"<SUBJ>Basan, aîné</SUBJ>, <ADDR>R. Serpente, 14. — Théâtre Français.</ADDR>",3570e9cf-50e1-5873-99d4-c7f563156fd4
 258013b0-b0a3-53f3-927c-3335c8898669,189.5.8,"<SUBJ>Blatzot (veuve)</SUBJ>, <ADDR>l'Palais du Tribunat, sous le vestibule. — Butte des Moul.</ADDR>",3570e9cf-50e1-5873-99d4-c7f563156fd4
 8690e0d0-9c9f-56fc-9d29-d12e9dd1afe1,190.3.15,"<SUBJ>Louvet (veuve)</SUBJ>, <ADDR>R. de la Barillerie, 29. — Pont Neuf.</ADDR>",3570e9cf-50e1-5873-99d4-c7f563156fd4
 58dd8601-370e-5dde-9c3b-4093cedf8508,190.3.18,"<SUBJ>Pillot (veuve)</SUBJ>, <ADDR>R. du Petit Pont, 102. — Thermes.</ADDR>",3570e9cf-50e1-5873-99d4-c7f563156fd4
+3ce7b099-20b0-5eb2-a00e-876edab944d4,190.5.5,"<SUBJ>Barbier, aîné</SUBJ>, <ADDR>Passage du Saumon. — Brutus.</ADDR>",a4238b4d-e4ff-5514-af94-8bf8bcb41350
 bfa4f3a6-9a4e-5c51-b3b8-9a79d4d5d4f1,191.2.5,"<SUBJ>Dubourg (veuve)</SUBJ>, <ADDR>R. Ste. Apoline, 6. — Amis de la Patrie.</ADDR>",a4238b4d-e4ff-5514-af94-8bf8bcb41350
 02a5f881-c55b-5c6c-8e4d-d8f228998494,191.2.7,"<SUBJ>Duret (veuve)</SUBJ>, <ADDR>R. S. Denis, 2. — Marchés.</ADDR>",a4238b4d-e4ff-5514-af94-8bf8bcb41350
 8ea59785-e681-5eaa-b511-05de36d1a28c,191.2.9,"<SUBJ>Fernot (veuve)</SUBJ>, <ADDR>R. de la Réunion, 204.</ADDR>",a4238b4d-e4ff-5514-af94-8bf8bcb41350
@@ -162,10 +192,12 @@ e2e0fbab-50ed-5b00-b3d4-cf9fdd17b526,199.5.36,"<SUBJ>Riviere</SUBJ> <ADDR>R. des
 56041adc-5d7e-5714-b539-035df83b622f,199.5.42,"<SUBJ>Vidron ( veuve )</SUBJ>, <ADDR>Passage du Saumon. — Brutus.</ADDR>",a82ffb70-e98d-52d1-a127-a66687631c23
 fa38a717-3190-5731-8de4-b7684cf3642d,200.4.2,"<SUBJ>Alerier (veuve)</SUBJ>, <ADDR>Carrefour de l'Ecole, 45 bis. — Muséum.</ADDR>",35f8dfb5-1767-58df-affd-43b28543d51d
 8ab95182-158c-53c5-b696-1f5b8a920a70,200.4.3,"<SUBJ>Auffray (veuve)</SUBJ>, <ADDR>R. de la Tonnellerie, 622. — Contrat Social.</ADDR>",35f8dfb5-1767-58df-affd-43b28543d51d
+ac12da56-8dd3-5e36-a088-c690a08b7668,200.4.9,"<SUBJ>Bellet (madame)</SUBJ>, <ADDR>R. de la Grande Friperie, 442. — Marchés.</ADDR>",35f8dfb5-1767-58df-affd-43b28543d51d
 db94bf37-abc9-53ef-bd9f-7c89bf6eadd5,200.4.14,"<SUBJ>Bureau (veuve)</SUBJ>, <ADDR>Qe de l'Ecole, 7. — Muséum.</ADDR>",35f8dfb5-1767-58df-affd-43b28543d51d
 0cd9b217-eeec-59c1-aefc-431d7caf5ad7,203.6.6,"<SUBJ>Burion (veuve)</SUBJ>, <ADDR>R. du Faub. S. Denis, 9. — Nord.</ADDR>",be4075d4-87e7-5de8-beaf-22d2b661f728
 7ba54500-8db9-589e-8365-6f3e277d7c33,204.2.10,"<SUBJ>Mielte (veuve)</SUBJ>, <ADDR>R. du Faub. S. Denis, 6. — Nord.</ADDR>",be4075d4-87e7-5de8-beaf-22d2b661f728
 230565c7-b892-591d-abc6-a6c3f1544668,204.2.12,"<SUBJ>Nétré (veuve)</SUBJ>, <ADDR>R. S. Denis, 29. — Bon Conseil</ADDR>.",be4075d4-87e7-5de8-beaf-22d2b661f728
+97e3b65d-2227-56c8-a136-8ad508ac851f,205.3.35,"<SUBJ>Capelle (madame)</SUBJ> <DESC>(en musique)</DESC>, <ADDR>R. J. J. Rousseau, 346. — Contrat Soc.</ADDR>",a198f5a8-8f7b-5573-8ebb-7f42eea659ec
 bc08c765-9eb3-5ac7-a9aa-05e6fdda30cb,211.6.11,"<SUBJ>Poudra (veuve)</SUBJ>, <ADDR>R. du Roule, 258. — G. Fr</ADDR>.",7eb45e43-9b82-5b7b-ad81-b3bccd1ee777
 bcc766c3-b4dd-5ce8-9358-2b72091b3df8,213.3.10,"<SUBJ>Billois (veuve)</SUBJ> <DESC>(de France)</DESC>, <ADDR>R. des Deux Ecus, 2. — Halle au Bled.</ADDR>",d3b6e2f2-326f-5c7f-8ec2-b978f1c67f12
 f4ecc553-6bf8-56cb-833d-4d2ccaed6236,213.3.33,"<SUBJ>Charigny (veuve)</SUBJ> <DESC>(des Etrangers)</DESC>, <ADDR>R. du Fb. Montmartre, 42. — M. Bl.</ADDR>",d3b6e2f2-326f-5c7f-8ec2-b978f1c67f12
@@ -230,7 +262,7 @@ e0a99b8f-817a-5734-a2e1-9020c144cff0,233.3.12,"<SUBJ>Corner (veuve)</SUBJ>, <ADD
 a1becc19-91a3-5af1-9848-52156b7fccc4,233.3.38,"<SUBJ>Devaux (veuve)</SUBJ>, <ADDR>R. de Malte, 382. — Tuileries.</ADDR>",43b16645-a727-50ef-b676-b1b9ff52baee
 6e567695-6907-52c1-9821-28aac1ee292b,233.3.49,"<SUBJ>Dufresne (veuve)</SUBJ>, <ADDR>au Palais de Justice, 6. — Pont Neuf.</ADDR>",43b16645-a727-50ef-b676-b1b9ff52baee
 46a05dbd-4e31-5a6b-8cec-fef8dc2a95f0,234.3.53,"<SUBJ>Langlois (Hyacinthe)</SUBJ>, <ADDR>Q. des Augustins, 67. Th. Franç.</ADDR>",43b16645-a727-50ef-b676-b1b9ff52baee
-c5e33553-8268-5457-a11e-ee2b3575edb7,235.3.19,"<SUBJ>Lenoir (Philib.)</SUBJ>, <DESC>fils et successeur de la Ve. Lejay)</DESC>, <ADDR>R. N. des Petits Champs, 1280. — Butte des Moul.</ADDR>",43b16645-a727-50ef-b676-b1b9ff52baee
+c5e33553-8268-5457-a11e-ee2b3575edb7,235.3.19,"<SUBJ>Lenoir (Philib.), fils</SUBJ> <DESC>et successeur de la Ve. Lejay)</DESC>, <ADDR>R. N. des Petits Champs, 1280. — Butte des Moul.</ADDR>",43b16645-a727-50ef-b676-b1b9ff52baee
 f61233ca-ca01-5d6b-ac26-c36077f5aed3,235.3.44,"<SUBJ>Mequignon *junior*</SUBJ>, <ADDR>R. de Richelieu-Sorbonne, 429. — Thermes.</ADDR>",43b16645-a727-50ef-b676-b1b9ff52baee
 553858cb-7ba2-5e13-9d02-48d1f41486fc,236.3.1,"<SUBJ>Mongie jeune</SUBJ>, <ADDR>Pass. et sous la voûte latérale de la Gr. Cour du Tribunat, 10.</ADDR>",43b16645-a727-50ef-b676-b1b9ff52baee
 a47914cf-187d-597b-9e51-39dc2a6d3ade,236.4.21,"<SUBJ>Poinnée</SUBJ>, <ADDR>Boulev. S. Martin, en face l'ancien opéra</ADDR>",43b16645-a727-50ef-b676-b1b9ff52baee
@@ -348,6 +380,7 @@ f6408243-aded-5c1c-ab6d-e57ea4934e52,272.3.34,<SUBJ>Robin</SUBJ>. <DESC>*Voyez* 
 e639617a-8447-5b6f-b4d0-2c22ab6f6d2f,274.3.4,<SUBJ>Vincent (veuve)</SUBJ>. <DESC>*Voyez* Duval.</DESC>,31b39b52-7ca4-5188-a184-dbbbdf8b3d37
 a33da95d-186d-5094-96fc-f0d919193d03,274.3.10,<SUBJ>Wey</SUBJ>. <DESC>*Voyez* Terson.</DESC>,31b39b52-7ca4-5188-a184-dbbbdf8b3d37
 3ee6841b-3c6f-522a-9726-f8d0b0a4edf0,276.3.4,"<SUBJ>Batord (veuve)</SUBJ>, <ADDR>R. S. Nicaise, 506. — Tuileries</ADDR>.",555772f8-6bd9-5f38-b286-9375f51ee7c1
+bb4c6a44-86e4-5291-8e70-ca414e2766cf,279.3.7,"<SUBJ>Panier, aîné</SUBJ>, <ADDR>R. du Roule, 397. — G. Françaises.</ADDR>",555772f8-6bd9-5f38-b286-9375f51ee7c1
 18f06130-7f7a-5cc2-8b80-76b9b9ccb7d5,280.7.12,"<SUBJ>Blanchet (veuve)</SUBJ>, <ADDR>R. des Deux Ponts, 37. — Fraternité.</ADDR>",65813282-e431-543c-9833-9fbfcc30603f
 2aa82591-0d9e-5167-a74e-56815f2ae856,280.7.19,"<SUBJ>Boulanger (veuve)</SUBJ>, <ADDR>R. Vivienne, 47. — Mail.</ADDR>",65813282-e431-543c-9833-9fbfcc30603f
 890aaedc-eb5d-5a14-8c0a-66d822eff9f1,280.7.24,"<SUBJ>Cabany (veuve)</SUBJ>, <ADDR>R. S. Denis. — Marchés.</ADDR>",65813282-e431-543c-9833-9fbfcc30603f
@@ -368,6 +401,7 @@ b2047656-99d5-5f22-a7b9-de1489b862cb,287.3.19,"<SUBJ>Veron (veuve)</SUBJ>, <ADDR
 a1603a4e-eb35-51b3-8bdc-49fdc31712d1,300.3.42,"<SUBJ>Després (veuve)</SUBJ>, <ADDR>R. S. Honoré, 131. — G. Françaises.</ADDR>",dcd34895-1219-5d09-89d6-7708cc2f7284
 94952061-874d-5153-b017-b41d144ed3f4,301.3.14,"<SUBJ>Gibon (veuve)</SUBJ>, <ADDR>R. J. J. Rousseau, 363. — Cont. Social.</ADDR>",dcd34895-1219-5d09-89d6-7708cc2f7284
 4e3fe289-1ead-5059-ada0-844d8bdf77e3,301.3.18,"<SUBJ>Gobet (veuve)</SUBJ>, <ADDR>Q. de la Mégisserie, 12. — Muséum.</ADDR>",dcd34895-1219-5d09-89d6-7708cc2f7284
+ec7db9d4-0c8d-5501-864e-45adf7110531,303.3.4,"<SUBJ>Bevière (Armand Pierre Marie) aîné</SUBJ>, <ADDR>Place Vendôme, 112. — Pl. Vend.</ADDR>",80f04351-f517-5e7f-b5c8-7b30df337e6b
 7485b0e4-146a-5d15-bf62-8ce65e493e81,303.3.54,"<SUBJ>Goyer (veuve)</SUBJ>, <ADDR>R. du Mouton. — Fidélité.</ADDR>",80f04351-f517-5e7f-b5c8-7b30df337e6b
 831623fe-3476-5c24-b15f-b4d621bc4478,304.3.4,"<SUBJ>Guin (veuve)</SUBJ>, <ADDR>R. N. des Petits Champs, 31. — Lepelletier.</ADDR>",80f04351-f517-5e7f-b5c8-7b30df337e6b
 dff6a673-cfdf-5435-99b2-3b79786b1c78,"306.7.3,306.7.4","<SUBJ>Becquemis et Louver</SUBJ>, <ADDR>R. S. Denis et du Ponceau, passage du Gr. Cerf, 391. Amis de la Patrie.</ADDR>",02c766a4-1af7-53e3-9116-7ae14676bb05

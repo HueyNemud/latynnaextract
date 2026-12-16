@@ -194,6 +194,7 @@ ce89de5b-3290-52c2-8a4b-3e13af7dac5b,15.2.3,"<SUBJ>Munster</SUBJ>, <DESC>*joaill
 5b46ebab-9043-5e5a-bfd1-77ad3de13c12,15.2.5,"<SUBJ>Nitot (Etienne) et fils</SUBJ>, <DESC>*joaillier de LL. MM.*</DESC>, <ADDR>place du Carrousel.</ADDR>",9575f450-c383-5351-90e9-56dcd518d737
 8122d45b-ec25-5dc9-bcc3-ba28b22f89a7,15.2.10,"<SUBJ>Pabiot</SUBJ>, <DESC>*fabr.*</DESC>, <ADDR>rue des Ecrivains, 24.</ADDR>",9575f450-c383-5351-90e9-56dcd518d737
 70869e3e-fe47-57f2-8a3a-164c586c9673,15.2.11,"<SUBJ>Paris</SUBJ>, <DESC>*joaill.*</DESC>, <ADDR>rue Git-le-Cœur, 4.</ADDR>",9575f450-c383-5351-90e9-56dcd518d737
+c16652dc-b5c9-5c6d-b2d6-9d9d78b8e873,15.2.12,"<SUBJ>Peltier, veuve</SUBJ> <DESC>Castel</DESC>, <ADDR>palais du Tribunat, 39.</ADDR>",9575f450-c383-5351-90e9-56dcd518d737
 bcc25f77-ef98-55b6-87b1-f9ff8e3d86ed,15.2.15,"<SUBJ>Petitjean</SUBJ>, <DESC>*joaill.*</DESC>, <ADDR>quai des Orfèvres, 20.</ADDR>",9575f450-c383-5351-90e9-56dcd518d737
 7b86f54b-dc1c-535c-b65f-19740f1292ee,15.2.19,"<SUBJ>Picot</SUBJ>, <DESC>*joaill.*</DESC>, <ADDR>quai des Orfèvres, 20.</ADDR>",9575f450-c383-5351-90e9-56dcd518d737
 a2f43a47-86f5-5076-94f6-1a0d1b8f4dc8,15.2.25,"<SUBJ>Polak (Manus), Gins et comp.</SUBJ>, <DESC>*joaill.*</DESC>, <ADDR>rue d'Anjou, au Marais, 6.</ADDR>",9575f450-c383-5351-90e9-56dcd518d737
@@ -433,6 +434,7 @@ a7bb9046-aeae-5726-9e52-0ea283f0911c,27.9.36,"<SUBJ>Feuqueur</SUBJ>, <DESC>*voye
 0205c323-b5d5-5303-b6f2-6cdc2e2095fb,27.10.5,"<SUBJ>Gautier</SUBJ>, <DESC>*voyez* Anfray et Gantier.</DESC>",54e84116-fd52-5208-9f46-8a6bf5cb9e93
 3e22331c-598a-5aae-91e9-85c0550ca8af,27.10.35,"<SUBJ>Robine</SUBJ>, <DESC>*fabr.*</DESC>, <ADDR>boulevard de l'Hôpital, 3.</ADDR>",54e84116-fd52-5208-9f46-8a6bf5cb9e93
 a40c91f7-bc2d-5b14-aa48-211f0cf34f89,28.2.4,"<SUBJ>Soulas</SUBJ>, <DESC>*fabr.*</DESC>, <ADDR>rue Faub.-S.-Martin, 35.</ADDR>",54e84116-fd52-5208-9f46-8a6bf5cb9e93
+ffea4837-d754-5e04-9362-e604bf4cba5b,28.6.8,"<SUBJ>Pannier, l'aîné</SUBJ>, <ADDR>rue du Roule, 4.</ADDR>",128c0f5d-ba31-5309-b5fc-833862950280
 e26a7309-09c6-559e-956b-f87cc47d01ec,28.8.8,"<SUBJ>Colladon (J. P.)</SUBJ>, <DESC>*en tout genre*</DESC>, <ADDR>rue Neuve-Egalité, 34.</ADDR>",32f802f0-f635-58ff-b7de-6f7e5ebfb240
 1621a7f0-5425-5ddc-aa72-8fc5a9f1a865,28.9.3,<SUBJ>Lefrançois</SUBJ>; <DESC>*voyez* Lecarpentier et Lefrançois.</DESC>,32f802f0-f635-58ff-b7de-6f7e5ebfb240
 b08b24ac-d6fb-5c6c-bdcc-cf15ae5f3dd4,28.11.7,"<SUBJ>Baclard</SUBJ>, <DESC>*fabr.*</DESC>, <ADDR>rue Popincourt, 61-59.</ADDR>",4a39c5e2-c263-532a-b8b2-10b90d57d055
@@ -1559,14 +1561,14 @@ c06a9a3d-e9fe-5ece-a43e-163bc95223a1,66.7.19,"<SUBJ>Carcelle</SUBJ>, <DESC>*inve
 68229191-48f8-5105-acfa-54d227f8eaad,67.3.59,"<SUBJ>Janvier</SUBJ>, <DESC>*tient école d'horlogerie*</DESC>, <ADDR>quai de l'Unité, palais des Arts.</ADDR>",be46fbc0-1264-5f18-8b4d-1bcad9345c88
 2ce0d9c3-423d-535d-bb40-6d65e8b85ba6,67.4.25,"<SUBJ>Lépaute (Pierre)</SUBJ>, <DESC>*mécanicien*</DESC>, <ADDR>rue Saint-Thomas-du-Louvre, 42.</ADDR>",be46fbc0-1264-5f18-8b4d-1bcad9345c88
 a6068e83-2aeb-58dc-8fc8-23f3a890745d,67.4.54,"<SUBJ>Planchet et comp.</SUBJ>, <DESC>*fabr. et marchands de pendules en gros*</DESC>, <ADDR>rue des Fossés-du-Temple, 77.</ADDR>",be46fbc0-1264-5f18-8b4d-1bcad9345c88
-fc5db698-93c7-50e9-9a1c-d3bea43c0e6e,69.3.1,"<SUBJ>Chappon</SUBJ> <DESC>(*Madame*)</DESC> <DESC>(*de la Paix*)</DESC>, <ADDR>rue Coq-Héron, 11.</ADDR>",58989790-dfca-5533-af82-93fe160d9e95
+fc5db698-93c7-50e9-9a1c-d3bea43c0e6e,69.3.1,"<SUBJ>Chappon (*Madame*)</SUBJ> <DESC>(*de la Paix*)</DESC>, <ADDR>rue Coq-Héron, 11.</ADDR>",58989790-dfca-5533-af82-93fe160d9e95
 b087e625-56b5-597a-9ac5-ce4e38aa5bf6,69.3.10,"<SUBJ>Coudère</SUBJ> <DESC>(*Saint-Laurent*)</DESC>, <ADDR>rue du Four-Saint-Honoré, 34.</ADDR>",58989790-dfca-5533-af82-93fe160d9e95
-dcb14566-7179-5726-b184-95f8047a4ebb,69.3.23,"<SUBJ>Demont-Ferrand</SUBJ> <DESC>(*Madame*)</DESC> <DESC>(*des Trois-Milords*)</DESC>, <ADDR>rue Traversière-Saint-Honoré, 18.</ADDR>",58989790-dfca-5533-af82-93fe160d9e95
+dcb14566-7179-5726-b184-95f8047a4ebb,69.3.23,"<SUBJ>Demont-Ferrand (*Madame*)</SUBJ> <DESC>(*des Trois-Milords*)</DESC>, <ADDR>rue Traversière-Saint-Honoré, 18.</ADDR>",58989790-dfca-5533-af82-93fe160d9e95
 bcd6fa42-fcfb-5505-a800-1333197d885c,69.3.28,"<SUBJ>Desnoyers</SUBJ> <DESC>(*Coquillière*)</DESC>, <ADDR>rue Coquillière, 23.</ADDR>",58989790-dfca-5533-af82-93fe160d9e95
 c7433ec7-3f1c-5049-9766-3b5254b5a01d,69.3.34,"<SUBJ>Dubois (V.e)</SUBJ> <DESC>(*Notre-Dame*)</DESC>, <ADDR>rue du Paon, 1.</ADDR>",58989790-dfca-5533-af82-93fe160d9e95
 b7abd849-62ef-5812-a0e0-1a819734b286,69.4.7,"<SUBJ>Follet</SUBJ> <DESC>(*Taranne*)</DESC>, <ADDR>rue Taranne, 9.</ADDR>",58989790-dfca-5533-af82-93fe160d9e95
-cc75d9f1-e0ce-59c9-971f-541832c8322f,69.4.10,"<SUBJ>Foucher</SUBJ> <DESC>(*Madame*)</DESC> <DESC>(*de Bruxelles*)</DESC>, <ADDR>rue Neuve-des-Bons-Enfans, 13.</ADDR>",58989790-dfca-5533-af82-93fe160d9e95
-6f9010ed-b5bf-5bc3-b9d6-e9fda99476fa,69.4.13,"<SUBJ>Fromentin</SUBJ> <DESC>(*Madame*)</DESC> <DESC>(*de la Paix*)</DESC>, <ADDR>rue du Mont-Blanc, 17.</ADDR>",58989790-dfca-5533-af82-93fe160d9e95
+cc75d9f1-e0ce-59c9-971f-541832c8322f,69.4.10,"<SUBJ>Foucher (*Madame*)</SUBJ> <DESC>(*de Bruxelles*)</DESC>, <ADDR>rue Neuve-des-Bons-Enfans, 13.</ADDR>",58989790-dfca-5533-af82-93fe160d9e95
+6f9010ed-b5bf-5bc3-b9d6-e9fda99476fa,69.4.13,"<SUBJ>Fromentin (*Madame*)</SUBJ> <DESC>(*de la Paix*)</DESC>, <ADDR>rue du Mont-Blanc, 17.</ADDR>",58989790-dfca-5533-af82-93fe160d9e95
 b51d61fe-96ea-5c4c-b447-5c08a489161d,69.4.27,"<SUBJ>Gittaux</SUBJ> <DESC>(*Saint-Pierre*)</DESC>, <ADDR>rue St.-Pierre, 8.</ADDR>",58989790-dfca-5533-af82-93fe160d9e95
 885a9fef-f780-57a3-aab9-a29153146eaa,69.4.34,"<SUBJ>Gourlier (*Madame*)</SUBJ> <DESC>(*de Montauban*)</DESC>, <ADDR>rue Git-le-Cœur, 11.</ADDR>",58989790-dfca-5533-af82-93fe160d9e95
 c4ddd0be-5088-5cd6-bc87-f82a640df2e6,69.4.37,"<SUBJ>Guillaudeau</SUBJ> <DESC>(*Coq-Héron*)</DESC>, <ADDR>rue Coq-Héron, 12.</ADDR>",58989790-dfca-5533-af82-93fe160d9e95
@@ -2336,6 +2338,7 @@ a3104ea0-00ff-5fb9-b701-c0edd47af7ab,109.6.2,"<SUBJ>Freiss</SUBJ>, <DESC>*maroqu
 1bbe78d2-7163-5630-b5ac-c92a070970b8,109.9.2,"<SUBJ>Augustin</SUBJ>, <DESC>*miniature*</DESC>, <ADDR>rue Croix-des-Petits-Champs, 35.</ADDR>",8de2089b-e31d-58bf-a0df-6dc3c1080c6b
 3fe49e67-c95a-5ff1-b739-e748711f80e9,110.3.1,"<SUBJ>Auzou (Mlle.)</SUBJ>, <DESC>*portrait*</DESC>, <ADDR>rue d'Anjou, 19.</ADDR>",8de2089b-e31d-58bf-a0df-6dc3c1080c6b
 75109f88-cde1-576c-a147-856a9b019cc0,110.3.2,"<SUBJ>Balzac</SUBJ>, <DESC>*paysage*</DESC>, <ADDR>rue d'Enfer, 54.</ADDR>",8de2089b-e31d-58bf-a0df-6dc3c1080c6b
+0fa6e411-dbe5-58ba-892c-b761565e2e9f,110.3.3,"<SUBJ>Barbier, aîné</SUBJ>, <ADDR>quai des Augustins, 55.</ADDR>",8de2089b-e31d-58bf-a0df-6dc3c1080c6b
 39afa014-b67a-5bd5-8e10-433dae3fc643,110.3.6,"<SUBJ>Barraband</SUBJ>, <DESC>*fleurs, oiseaux*</DESC>, <ADDR>place Thionville, 19.</ADDR>",8de2089b-e31d-58bf-a0df-6dc3c1080c6b
 b0586c77-89b1-5eb2-963d-ff2165b6c3ce,110.3.12,"<SUBJ>Belony</SUBJ>, <DESC>*mosaïque*</DESC>, <ADDR>rue des Mathurins, 14.</ADDR>",8de2089b-e31d-58bf-a0df-6dc3c1080c6b
 369dbb98-cbd7-5317-9d39-b9b35e568815,110.3.15,"<SUBJ>Bergeron</SUBJ>, <DESC>*dessinateur*</DESC>, <ADDR>rue Thibautodé, 16.</ADDR>",8de2089b-e31d-58bf-a0df-6dc3c1080c6b
@@ -3298,6 +3301,7 @@ d2f6c361-2f39-5f07-b1ed-283e9bcaeffa,168.4.32,"<SUBJ>Luxembourg (de)</SUBJ>, <AD
 6dca8aeb-07bf-57b3-87bb-ebd84a13c12c,168.4.38,"<SUBJ>Macdonald</SUBJ>, <DESC>*général*</DESC>, <ADDR>rue de l'Université, 33.</ADDR>",072af369-06d2-59d6-9df9-36b16f925c82
 7b8fcb12-628c-5a91-af83-5f0ebb9df27c,168.4.42,"<SUBJ>Magin</SUBJ> <ADDR>rue Neuve-des-Petits-Champs, 43.</ADDR>",072af369-06d2-59d6-9df9-36b16f925c82
 e8cbfbde-0fdb-5393-8144-a068f4aa34e8,169.3.29,"<SUBJ>Marès</SUBJ>, <DESC>*général*</DESC>, <ADDR>rue de Lille, 37.</ADDR>",072af369-06d2-59d6-9df9-36b16f925c82
+777f6f9d-f39b-5a67-923c-b31fc30bf94e,171.3.13,"<SUBJ>Musset, aîné</SUBJ>, <ADDR>rue du Mont-Blanc, 52.</ADDR>",072af369-06d2-59d6-9df9-36b16f925c82
 41cd0825-d9a8-552e-903e-c09a8ea19ff9,171.3.17,"<SUBJ>Nausouty</SUBJ>, <DESC>*général*</DESC>, <ADDR>rue de Verneuil, 43.</ADDR>",072af369-06d2-59d6-9df9-36b16f925c82
 61b5895e-ed20-5add-b293-70b7409aeb9c,171.3.52,"<SUBJ>Nogues</SUBJ>, <DESC>*général*</DESC>, <ADDR>rue du Faubourg-Poissonnière, 2.</ADDR>",072af369-06d2-59d6-9df9-36b16f925c82
 782e0804-1cc9-519f-8348-019008a77466,172.3.8,"<SUBJ>Perez</SUBJ>, <ADDR>allée des Veuves, Ch.-Elysées, 14.</ADDR>",072af369-06d2-59d6-9df9-36b16f925c82

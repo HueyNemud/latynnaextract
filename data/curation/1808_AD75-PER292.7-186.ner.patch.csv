@@ -9,6 +9,9 @@ beb7b2dd-cdac-5778-b2c4-7becdcddda1f,"8.6.2,8.6.3,8.6.4,8.6.5,8.6.6,8.6.7","<SUB
 1bc9a95b-83ff-5efd-aee8-d06067f3a782,9.4.13,"<SUBJ>Percier</SUBJ>, <ADDR>au Louvre, bureau des bâtimens.</ADDR>",1f6ccddd-5d74-5880-b2c1-a75f84a88ab2
 5c233d86-d32f-52d5-a8e1-600ea3b87ae1,9.4.20,"<SUBJ>Picard</SUBJ>, <DESC>*inspect. des bâtim. du palais de Justice*</DESC>, <ADDR>rue des Fossés-Saint-Germain-l'Auxerrois, 15.</ADDR>",1f6ccddd-5d74-5880-b2c1-a75f84a88ab2
 62e11993-0a27-5d99-bff5-b58d1a4d732c,9.4.32,"<SUBJ>Rondelet</SUBJ>, <DESC>(*du Panthéon et du palais des Tuileries*)</DESC> <ADDR>carré du Panthéon.</ADDR>",1f6ccddd-5d74-5880-b2c1-a75f84a88ab2
+cb43d1a6-e897-5894-ac86-9b07e3d54b88,10.7.22,"<SUBJ>Devaux, (Veuve)</SUBJ> <DESC>*fourb.</DESC>*, <ADDR>place des Trois-Maris, 3.</ADDR>",9d912443-7c73-5c62-903c-f4be075ee5b8
+40578792-d972-5bce-835e-766ffa9ec3aa,10.7.31,"<SUBJ>Grizier, (Veuve)</SUBJ> <DESC>*fourb.</DESC>*, <ADDR>rue St.-Honoré, 215.</ADDR>",9d912443-7c73-5c62-903c-f4be075ee5b8
+b758dded-6dcd-5916-b827-0daea2fa6eae,10.8.24,"<SUBJ>Prevoteau, (Veuve)</SUBJ> <DESC>*fourb.</DESC>*, <ADDR>rue Saint-Honoré, 270.</ADDR>",9d912443-7c73-5c62-903c-f4be075ee5b8
 d253c327-c649-5821-9662-69c657e8e1fe,11.3.3,"<SUBJ>Hébray</SUBJ>, <DESC>*bains Chinois*</DESC>, <ADDR>boulevard du Dépôt, 25.</ADDR>",2f8d9a2b-c62c-565c-82a8-c8f542cba992
 74580ad3-fdc1-5425-9bc0-3373420a1c91,11.6.6,<SUBJ>Godefroid</SUBJ>. <DESC>V. Malice (Ve.) et Godefroid.</DESC>,c3ec480b-1b19-5b79-af17-68906791e858
 ec4234eb-0ba1-5346-a503-49379da9e915,11.9.8,"<SUBJ>Béhic</SUBJ>. <DESC>*Voyez* Junca, Béhic et comp.</DESC>",98449936-6469-58de-98c3-0dc4b847ddbf
@@ -23,6 +26,7 @@ b3376889-f99d-5d35-956c-56c9aed00af8,14.3.4,<SUBJ>Devoix</SUBJ>. <DESC>*Voyez* B
 14b50f60-2505-5805-a513-b7059c968947,14.3.40,"<SUBJ>Gins</SUBJ>, <DESC>*joaill. Voyez* Polak, (Manus) Gins et comp.</DESC>",bce8893c-18b7-519a-b665-a1850958ccc1
 8396a1e7-69aa-539b-800a-a57e844760db,15.3.38,"<SUBJ>Mellerio, Meller</SUBJ>, <DESC>*joail. fabr.*</DESC>, <ADDR>rue Vivienne, 24.</ADDR>",bce8893c-18b7-519a-b665-a1850958ccc1
 c9082ec1-7e15-5609-a297-6803cc3631dc,15.4.7,"<SUBJ>Munster</SUBJ>, <DESC>*joail.*, V. Schwartz et Munster.</DESC>",bce8893c-18b7-519a-b665-a1850958ccc1
+2bc9ee40-3958-5f2e-ac66-d9a2ee111f01,15.4.15,"<SUBJ>Peltier, veuve</SUBJ> <DESC>Castel</DESC>, <ADDR>palais du Tribunat, 39.</ADDR>",bce8893c-18b7-519a-b665-a1850958ccc1
 2e8c1218-eb1f-540f-9c08-c2ec2abe35f6,17.3.37,"<SUBJ>Grégoire</SUBJ>, <DESC>*planches*. Voyez Talbot et Grégoire.</DESC>",e570b90b-39ef-5099-8ae8-3dfc201dbcc7
 6fec19fd-2150-5652-8d05-e9ec7797b2b2,17.4.20,"<SUBJ>Lamy</SUBJ>, <ADDR>chemin de la rivière, quai de la Rapée.</ADDR>",e570b90b-39ef-5099-8ae8-3dfc201dbcc7
 c75163f7-18f6-5095-a22a-d85d18e2d251,19.4.14,"<SUBJ>Bazin</SUBJ>, <DESC>*tient le seul dépôt de bas de la manuf. de Bazin et comp.*</DESC>, <ADDR>rue Baillette, 3. (Muséum.)</ADDR>",a66d59fa-faa9-5e42-8d89-98861a68a507
@@ -36,6 +40,7 @@ e2835983-b44e-590b-a5a8-37e6f92a5cec,"24.6.1,24.6.2,24.6.3,24.6.4,24.6.5,24.6.6"
 d53bafdf-68d9-5663-be68-7d37247ce570,27.6.7,"<SUBJ>Dutermé</SUBJ>, <DESC>V. Thomire, Dutermé et comp.</DESC>",5a362018-f83d-54de-8b9f-3c0b97128138
 d872192a-9ea1-532d-ba04-c70cc7a5b758,28.13.1,"<DESC>*Nota.*</DESC> <SUBJ>L'atlas et les ouvrages géographiques de M. MENTELLE</SUBJ>, <DESC>membre de l'Institut, chez l'auteur</DESC>, <ADDR>rue Mazarine, 52.</ADDR>",9a1fa09a-3b88-5f73-8313-420790f67e84
 926c5ac4-e483-58fe-bd98-d5a93cf8a075,29.2.15,"<SUBJ>Debitte</SUBJ>, <DESC>*manuf. de bougies bâtardes*</DESC> <ADDR>rue du Petit-Carreau, 21; et dépôt rue Neuve-des-Petits-Champs, 29.</ADDR>",bcb597a7-1b83-5898-8067-d295a4dbfb8a
+0118bdbc-ecf9-55d5-b62a-0961498bd028,31.3.42,"<SUBJ>Magnant, veuve</SUBJ> <DESC>Boulogne</DESC>, <ADDR>rue Saint-Honoré, 211.</ADDR>",f8a0fc14-f2fb-5248-be17-45ea03d27d9c
 ea1fee4c-e905-56c7-827b-21facd901f12,31.6.4,"<SUBJ>Brajoux</SUBJ>, <ADDR>rue du Foin, 5. (Indivisibilité.)</ADDR>",9af3b8fc-d546-5039-9f2c-e90ad7421300
 10133c6c-d44c-5fbc-86fd-1f33e0920c39,32.6.12,"...<DESC>*fabricant de chocolat*</DESC>, <ADDR>rue Montm. 30.</ADDR>",118341f8-f589-5d80-9694-2382a4495893
 1ffba143-3117-5f03-9810-252cf78eeb32,33.6.5,<SUBJ>Baillemont</SUBJ>. <DESC>*V.* Gilles et Baillemont.</DESC>,a77a5de8-42bd-5f53-baee-ce001d62bfd4
@@ -72,6 +77,7 @@ b5f7f066-240a-54b8-92e7-1228f2abaf86,64.3.1,"<SUBJ>Wendel</SUBJ>, <DESC>proprié
 e64960aa-c1d0-5895-978c-5bb00a31d280,69.4.16,"<SUBJ>Maradan</SUBJ>, <ADDR>place Maubert, en face du corps-de-garde.</ADDR>",15923b11-ddef-5b1f-8f65-b7d98d84b59a
 2f8952b7-08dc-565c-a12a-64b0889958d8,73.3.32,"<SUBJ>Breton</SUBJ>, <DESC>(*Breton*)</DESC> <ADDR>rue de Richelieu, 38.</ADDR>",cbd8f286-a6aa-53b3-90f1-231d795e2769
 22a7689f-2bfa-545a-882e-9d17febf54cb,74.3.3,"<SUBJ>Dubois, (Ve.)</SUBJ> <DESC>(*Notre-Dame*)</DESC> <ADDR>rue du Paon, 1.</ADDR>",cbd8f286-a6aa-53b3-90f1-231d795e2769
+c8fe7e13-931e-5a85-a93a-8dc3e750729f,74.3.15,"<SUBJ>Duverne, (Veuve)</SUBJ> <DESC>(*du Commerce*)</DESC> <ADDR>rue Bourg-l'Abbé, 23.</ADDR>",cbd8f286-a6aa-53b3-90f1-231d795e2769
 0289adc6-1028-52cd-b822-f0963e6cdc94,74.4.8,"<SUBJ>Gourlier, (Mad.)</SUBJ> <DESC>(*de Montauban*)</DESC> <ADDR>rue Git-le-Cœur, 11.</ADDR>",cbd8f286-a6aa-53b3-90f1-231d795e2769
 d50f834c-815b-53a1-ac16-626c13efa83f,76.5.5,"<SUBJ>Capet-Loquet</SUBJ>, <DESC>à Arras; *entrepôt à Paris, tenu par Pannard*</DESC>, <ADDR>rue de la Poterie, 9.</ADDR>",4e2b51f1-18fc-5203-8b69-5f09613f9de6
 ab9948e8-3a08-570b-a093-e757572dc041,76.9.1,"<SUBJ>Besson</SUBJ>. <DESC>V. Bossange, Masson et Besson.</DESC>",4879d623-b23b-5934-b570-791daee218d1
@@ -93,6 +99,7 @@ d8bb647d-e0e4-5f47-b902-4eb512cd6859,102.7.14,<SUBJ>Bertin</SUBJ>. <DESC>*V.* Ro
 d16dacc4-1167-579f-8c4f-b1d3cd2b3b24,103.3.19,"<SUBJ>Caffary</SUBJ>. <DESC>*V.* Decroix, Caffary et comp.</DESC>",cbd49328-e3d8-5a55-9ec7-0d5740b00995
 5d9b865f-e646-5025-b1de-779f975bce9c,103.3.23,"<SUBJ>Captier</SUBJ>. <DESC>*V.* Vallat, (Ch. et Augustin) Soudau (Jh.) et Captier.</DESC>",cbd49328-e3d8-5a55-9ec7-0d5740b00995
 20dde8cd-3707-5b66-8bac-5cc10124f517,103.3.25,"<SUBJ>Carié</SUBJ>. <DESC>*V.* Johannot, Carié, Jaquet et compagnie.</DESC>",cbd49328-e3d8-5a55-9ec7-0d5740b00995
+99255b1c-1085-5cf5-9e4e-7c62c64a7f41,103.4.6,"<SUBJ>Chauvet (T.) aîné</SUBJ>, <ADDR>rue du Mail, 13.</ADDR>",cbd49328-e3d8-5a55-9ec7-0d5740b00995
 dcca08be-a902-5890-a5aa-073c8c57091f,103.4.17,<SUBJ>Codron</SUBJ>. <DESC>*V.* Tabar et Codron.</DESC>,cbd49328-e3d8-5a55-9ec7-0d5740b00995
 ad42b50f-2e31-5b4a-a229-8a5de58f6641,103.4.24,"<SUBJ>Cordel</SUBJ>. <DESC>*Voyez* Coutan fils, Cordel et compagnie.</DESC>",cbd49328-e3d8-5a55-9ec7-0d5740b00995
 6bb5fe49-f3be-51cc-9308-5cb249c345f4,103.4.25,<SUBJ>Cordier</SUBJ>. <DESC>*V.* Bérard (J.-J.) et Cordier.</DESC>,cbd49328-e3d8-5a55-9ec7-0d5740b00995
@@ -141,5 +148,6 @@ fa7710fd-48cc-5dff-85f2-dbd961eb04c3,137.6.6,<SUBJ>Fleury</SUBJ>. <DESC>V. Carpe
 7ab048d5-31bc-5196-a047-7ab161b55f9e,163.3.33,"<SUBJ>Brancas, (L.-M.-B.)</SUBJ> <ADDR>r. d'Angoulême, 11.</ADDR>",f514e251-d6cd-521e-a363-3f7b9403c7d6
 8f6eb9e5-1ede-5bbe-b04e-2267414040f7,165.3.24,"<SUBJ>Cheradame et compagnie</SUBJ>, <ADDR>rue du Faub.-St. Martin, 130</ADDR>, <DESC>*établissement pour le ramonage des cheminées*.</DESC>",f514e251-d6cd-521e-a363-3f7b9403c7d6
 200716f7-2805-59c0-96a9-5f721dfaecaa,175.3.24,"<SUBJ>Guilhem, dit Ste.-Croix</SUBJ>, <ADDR>r. Cassette, 33.</ADDR>",f514e251-d6cd-521e-a363-3f7b9403c7d6
+e63c8740-5713-5954-9e63-c20811166049,180.3.35,"<SUBJ>Montansier, veuve</SUBJ> <DESC>Neuville</DESC>, <ADDR>palais du Tribunat, 81-83.</ADDR>",f514e251-d6cd-521e-a363-3f7b9403c7d6
 515706a9-a07d-52b2-8c5a-da1132dfd0ac,182.4.12,"<SUBJ>Prud'homme</SUBJ>, <ADDR>rue des Marais, 18.</ADDR>",f514e251-d6cd-521e-a363-3f7b9403c7d6
 44cbecfc-b839-52c0-abef-14b8dbe067de,186.4.35,"<SUBJ>Waterschoost</SUBJ>, <ADDR>chemin de la rivière, port de la Rapée, 17.</ADDR>",f514e251-d6cd-521e-a363-3f7b9403c7d6
