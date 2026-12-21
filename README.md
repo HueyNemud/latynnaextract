@@ -18,6 +18,9 @@ début du XIXᵉ siècle en données structurées :
 
 Pour traiter un annuaire : [`docs/guide_traitement.md`](docs/guide_traitement.md).
 Pour utiliser les données : [`docs/donnees.md`](docs/donnees.md).
+Pour comprendre la chaîne (motivations, méthodes, mesures, limites) : la
+présentation [`docs/presentations/chaine.html`](docs/presentations/chaine.html),
+à ouvrir dans un navigateur.
 
 ## Installation
 
