@@ -338,7 +338,7 @@ const $ = (id) => document.getElementById(id);
 const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 const LABELS = ['SUBJ', 'DESC', 'ADDR'];
 const NAMES = { SUBJ: 'qui', DESC: 'quoi', ADDR: 'où' };
-const WORD_LOW = 0.9;  // = OCR_DOUBTFUL_THRESHOLD de soduco tabulate : mot douteux
+const WORD_LOW = 0.7;  // = OCR_DOUBTFUL_THRESHOLD de soduco tabulate : mot douteux
 const NER_LOW = 0.9;   // = DEFAULT_MIN_SCORE de soduco/ner/suspicion.py : « score bas »
 const ROWS_STEP = 200;
 const FAMILY = { 'B-ENTRY': 'ent', 'I-ENTRY': 'ent', 'SUB-ENTRY': 'ent', 'B-TITLE': 'tit', 'I-TITLE': 'tit', 'SUPPRIMÉE': 'del' };

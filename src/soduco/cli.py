@@ -78,6 +78,11 @@ TOOLS: dict[str, Command | dict[str, Command]] = {
             "précision et rappel des alignements nw, splink (et dedupe) sur les entrées étiquetées",
             "→ reports/alignment/",
         ),
+        "chain": Command(
+            "soduco.devtools.chain_audit",
+            "cohérence des alignements de trois éditions (sans étiquettes)",
+            "→ reports/alignment/",
+        ),
     },
 }
 COMMANDS = PIPELINE | TOOLS

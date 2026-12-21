@@ -29,6 +29,7 @@ from soduco.alignment.fellegi_sunter import NAME_LEVELS, RESCUE_RISK, Params, Re
 from soduco.alignment.labels import labelled_names
 from soduco.alignment.pair import pair_of_dirs, print_matched, print_scores
 from soduco.alignment.records import Link, load_volume, read_links, write_links
+from soduco.alignment.review import COMPETITION_REVIEW, REASON_COMPETITION
 from soduco.command import CommandError, Writes, add_apply_argument, console, fine_tuning
 from soduco.paths import NW_SUFFIX, SPLINK_SUFFIX, Pair
 
@@ -131,6 +132,11 @@ def run(args: argparse.Namespace) -> None:
         console.print(f"1re passe : {result.first_links} liens, d'où la proximité des rubriques de la 2e passe.")
     if params.rescue:
         console.print(f"Rattrapage : {result.rescued} liens entre entrées restées sans lien (risque de coïncidence ≤ {RESCUE_RISK}).")
+    competing = sum(link.competition is not None and link.competition < COMPETITION_REVIEW for link in result.links)
+    console.print(
+        f"À vérifier : {competing} lien(s) dont une autre candidate est presque aussi probable, dont ceux des "
+        f"{result.ties} entrée(s) de gauche à candidates ex æquo (motif « {REASON_COMPETITION} » de la relecture)."
+    )
     print_matched(pair.left, pair.right, len(left_records), len(right_records), len(result.links))
     print_scores(result.links, SCORE_BOUNDS)
     print_model(result)

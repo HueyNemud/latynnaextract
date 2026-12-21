@@ -1,9 +1,12 @@
 import unittest
+from dataclasses import replace
+from pathlib import Path
 
+from soduco.alignment.affinity import linked_segments
 from soduco.alignment.nw import Params
-from soduco.alignment.records import SOURCE_CANDIDATE, SOURCE_NW, SOURCE_NW_CONTEXT, Link, Record
-from soduco.alignment.review import REASON_CANDIDATE, REASON_CONTEXT, REASON_HOMONYM, review
-from soduco.alignment.sections import align_sections
+from soduco.alignment.records import SOURCE_CANDIDATE, SOURCE_NW, SOURCE_NW_CONTEXT, SOURCE_SPLINK, SOURCE_SPLINK_RESCUE, Link, Record
+from soduco.alignment.review import REASON_CANDIDATE, REASON_COMPETITION, REASON_CONTEXT, REASON_HOMONYM, review, review_output
+from soduco.alignment.sections import align_sections, segment_entries
 
 
 def records(side: str, texts: list[str]) -> list[Record]:
@@ -27,9 +30,9 @@ def records(side: str, texts: list[str]) -> list[Record]:
 
 
 def run(left, right, links, **options):
-    sections = align_sections(left, right)
+    segments = options.pop("segments") if "segments" in options else segment_entries(align_sections(left, right))
     params = Params(threshold=options.pop("low", 0.6), residual_threshold=0.85, subj_weight=0.5)
-    return review(links, left, right, sections, params, **options)
+    return review(links, segments, params, **options)
 
 
 class ReviewTests(unittest.TestCase):
@@ -54,6 +57,12 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(run(left, right, [Link("g0", "d0", 0.6, SOURCE_NW_CONTEXT)]).reviews["g0", "d0"].level, 2)
         self.assertEqual(run(left, right, [Link("g0", "d0", 0.95, SOURCE_NW_CONTEXT)]).reviews, {})
 
+    def test_splink_link_with_close_rivals(self):
+        left, right = records("g", ["Tardieu, rue du Plâtre, 17."]), records("d", ["Tardieu, rue du Plâtre, 17."])
+        found = run(left, right, [Link("g0", "d0", 0.99, SOURCE_SPLINK, competition=0.45)]).reviews
+        self.assertEqual((found["g0", "d0"].reasons, found["g0", "d0"].level), ((REASON_COMPETITION,), 1))
+        self.assertEqual(run(left, right, [Link("g0", "d0", 0.99, SOURCE_SPLINK, competition=0.95)]).reviews, {})
+
     def test_proposal_needs_mutual_best_free_partners_in_the_grey_zone(self):
         left = records("g", ["Pagès, rue de l'Echiquier, 33.", "Bernard, quai Voltaire, 30."])
         right = records("d", ["Pagès, boulevard Montmartre, 14.", "Bernard, quai Voltaire, 30."])
@@ -65,6 +74,35 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(run(left, right, [Link("g1", "d1", 1.0, SOURCE_NW)], low=0.84).candidates, [])
         self.assertEqual(run(left, right, [Link("g1", "d1", 1.0, SOURCE_NW)], declared={"g0"}).candidates, [])
         self.assertEqual(run(left, right, [Link("g1", "d1", 1.0, SOURCE_NW), Link("g0", "d0", None, "manuel")]).candidates, [])
+
+    def test_splink_proposals_follow_the_sections_linked_by_entries(self):
+        names = ["Bernard", "Chaillou", "Dumont"]
+        left = [
+            replace(r, section="adresses")
+            for r in records("g", [f"{n}, rue A, 1." for n in names] + ["Pagès, rue Papillon, 33.", "Zoé, quai C, 9."])
+        ]
+        right = [
+            replace(r, section="liste")
+            for r in records("d", [f"{n}, rue A, 1." for n in names] + ["Pagès, rue Papillon, 4.", "Zoé, quai C, 9."])
+        ]
+        by_uuid = [{r.uuid: r for r in side} for side in (left, right)]
+        links = [Link(f"g{i}", f"d{i}", 0.99, SOURCE_SPLINK, competition=0.99) for i in range(3)]
+        sections = align_sections(left, right)
+        self.assertEqual(sections.groups, [])  # titres trop différents
+        found = {
+            suffix: review_output(Path(f"A__B{suffix}"), links, *by_uuid, sections).candidates for suffix in (".splink.csv", ".nw.csv")
+        }
+        self.assertEqual([(c.left_uuid, c.right_uuid) for c in found[".splink.csv"]], [("g3", "d3"), ("g4", "d4")])
+        self.assertEqual(found[".nw.csv"], [])
+        # Deux liens ne suffisent pas ; un lien du rattrapage ne compte pas.
+        rescued = links[:2] + [Link("g2", "d2", 0.99, SOURCE_SPLINK_RESCUE)]
+        self.assertEqual(linked_segments(rescued, *by_uuid), [])
+
+    def test_mutual_best_is_judged_across_segments(self):
+        left = records("g", ["Pagès, rue de l'Echiquier, 33."])
+        far, near = records("d", ["Pagès, boulevard Montmartre, 14.", "Pagès, rue de l'Echiquier, 5."])
+        found = run(left, [far, near], [], segments=[(left, [far]), (left, [near])], low=0.5).candidates
+        self.assertNotIn("d0", [c.right_uuid for c in found])
 
     def test_no_proposal_above_the_residual_threshold(self):
         left = records("g", ["Bernard, quai Voltaire, 30."])

@@ -3,8 +3,8 @@ utilisateurs des données (historiens).
 
     uv run soduco join annuaires/alignments/<gauche>__<droite>.nw.csv [--excel] --apply
 
-L'entrée est une sortie d'alignement (`.dedupe.csv`, `.nw.csv` ou le CSV
-final) ; la paire de volumes se déduit de son nom, les deux annuaires sont
+L'entrée est une sortie d'alignement (`.splink.csv`, `.nw.csv`,
+`.dedupe.csv` ou le CSV final) ; la paire de volumes se déduit de son nom, les deux annuaires sont
 relus et le patch des entrées est appliqué en mémoire, jamais réécrit
 (`--no-patch` l'ignore). Une ligne par paire ou entrée seule, dans l'ordre
 naturel des listes, colonnes décrites dans `docs/donnees.md`
@@ -20,8 +20,8 @@ from soduco.alignment.nw import Params
 from soduco.alignment.pair import load_entry_patch, load_pair, pair_of_file
 from soduco.alignment.patch import apply_patch, declared_unmatched
 from soduco.alignment.records import read_links
-from soduco.alignment.review import DEFAULT_MARGIN, review
-from soduco.alignment.sections import restrict_to_corresponding
+from soduco.alignment.review import DEFAULT_MARGIN, review_output
+from soduco.alignment.sections import restrict_output
 from soduco.command import Writes, add_apply_argument, add_force_argument, console, fine_tuning
 from soduco.paths import join_output
 
@@ -58,10 +58,10 @@ def run(args: argparse.Namespace) -> None:
         declared = declared_unmatched(resolution)
         console.print(f"Patch [yellow]{pair.entry_patch}[/yellow] : {len(entries)} ligne(s), {stats.manual_pairs} paire(s) manuelle(s).")
 
-    links, dropped = restrict_to_corresponding(links, left, right, loaded.sections)
+    links, dropped = restrict_output(args.alignment, links, left, right, loaded.sections)
     if dropped:
         console.print(f"[yellow]{len(dropped)} lien(s) entre rubriques non appariées écarté(s).[/yellow]")
-    found = review(links, loaded.left_records, loaded.right_records, loaded.sections, Params(), args.margin, declared)
+    found = review_output(args.alignment, links, left, right, loaded.sections, Params(), args.margin, declared)
     rows, n_missing = natural_rows(links + (found.candidates if args.candidates else []), left, right)
     if n_missing:
         console.print(f"[bold red]⚠ {n_missing} lien(s) vers des entrées disparues, ignoré(s) : relancer l'alignement.[/bold red]")

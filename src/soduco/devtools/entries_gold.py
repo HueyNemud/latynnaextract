@@ -11,18 +11,20 @@ sorties d'alignement de la paire doivent exister (`<A>__<B>.nw.csv` et
 
 Strates, d'après la sortie de `nw` (disjointes, les homonymes d'abord) :
 
-| strate        | tirées | quoi                                                       |
-|---------------|--------|------------------------------------------------------------|
-| homonyme      | 10     | lien dont le nom figure plus de deux fois dans le segment  |
-| ancre         | 15     | lien Needleman-Wunsch (similarité ≥ 0,9)                   |
-| contexte      | 20     | lien du pair-HMM, probabilité ≥ 0,8                        |
-| contexte-bas  | 10     | lien du pair-HMM, probabilité < 0,8                        |
-| residuel      | 10     | lien de la passe résiduelle (inversion)                    |
-| seule         | 25     | sans lien, dans une rubrique appariée                      |
-| hors-rubrique | 10     | sans lien, dans une rubrique sans correspondante           |
-| desaccord     | 35     | entrée où `nw` et `splink` ne donnent pas la même réponse  |
+| strate        | tirées (au moins) | quoi                                                      |
+| ------------- | ----------------- | --------------------------------------------------------- |
+| homonyme      | 10                | lien dont le nom figure plus de deux fois dans le segment |
+| ancre         | 15                | lien Needleman-Wunsch (similarité ≥ 0,9)                  |
+| contexte      | 20                | lien du pair-HMM, probabilité ≥ 0,8                       |
+| contexte-bas  | 10                | lien du pair-HMM, probabilité < 0,8                       |
+| residuel      | 10                | lien de la passe résiduelle (inversion)                   |
+| seule         | 25                | sans lien, dans une rubrique appariée                     |
+| hors-rubrique | 10                | sans lien, dans une rubrique sans correspondante          |
+| desaccord     | 35                | entrée où `nw` et `splink` ne donnent pas la même réponse |
 
-`--scale` multiplie ces tailles (0,6 : 60 entrées).
+`--scale` multiplie ces tailles (0,6 : 60 entrées). Une strate nombreuse est
+tirée davantage, pour qu'aucune entrée n'en représente plus de `--max-weight`
+(250) : sinon une seule erreur, ou son absence, décide de l'estimation.
 `poids` = entrées de la strate / entrées tirées. `origine` : `strates` ou
 `desaccord splink-nw` (la dernière strate, tirée parmi les entrées restantes,
 sert à comparer les deux méthodes).
@@ -45,6 +47,7 @@ Simulation par défaut, `--apply` écrit ; un fichier existant n'est jamais
 """
 
 import argparse
+import math
 import random
 from collections import Counter
 from pathlib import Path
@@ -105,8 +108,16 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     fine.add_argument(
         "--scale", type=float, default=1.0, help="Facteur appliqué aux tailles des strates (0,6 : 60 entrées au lieu de 100 ; défaut : 1)."
     )
+    fine.add_argument(
+        "--max-weight", type=float, default=250, help="Nombre maximal d'entrées représentées par une entrée tirée (défaut : 250)."
+    )
     fine.add_argument("--seed", type=int, default=1805, help="Graine du tirage (défaut : 1805).")
     add_apply_argument(parser)
+
+
+def stratum_size(size: int, population: int, scale: float, max_weight: float) -> int:
+    """Entrées à tirer dans une strate : `size` × `scale`, davantage si chacune en représentait plus de `max_weight`."""
+    return min(max(1, round(size * scale), math.ceil(population / max_weight)), population)
 
 
 def views(volume_dir: Path) -> dict[str, str]:
@@ -225,7 +236,7 @@ def run(args: argparse.Namespace) -> None:
 
     rng = random.Random(args.seed)
     population = {name: sorted(uuid for uuid, s in stratum_of.items() if s == name) for name in STRATA}
-    sizes = {name: min(max(1, round(size * args.scale)), len(population[name])) for name, size in STRATA.items()}
+    sizes = {name: stratum_size(size, len(population[name]), args.scale, args.max_weight) for name, size in STRATA.items()}
     sample = [(name, uuid) for name, size in sizes.items() for uuid in rng.sample(population[name], size)]
     rng.shuffle(sample)  # l'annotateur ne voit pas les strates à la suite
     drawn = {uuid for _, uuid in sample}

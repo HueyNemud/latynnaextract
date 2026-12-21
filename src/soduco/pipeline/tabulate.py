@@ -48,9 +48,10 @@ CLASS_COLUMN = "classe"
 CONFIDENCE_COLUMN = "confiance"
 DOUBTFUL_COLUMN = "douteuse"
 
-# Une ligne est douteuse si l'un de ses mots a un score OCR sous ce seuil (repère du README de
-# latynna : sur latynna-v1, les mots sous 0,9 font 7,5 % des mots et 74 % des erreurs ; à recalibrer).
-OCR_DOUBTFUL_THRESHOLD = 0.9
+# Une ligne est douteuse si l'un de ses mots a un score OCR sous ce seuil. Fixé pour latynna-v4 sur
+# 240 lignes relues sur le scan (data/lines/, docs/pipeline.md, étape 3) : 31 lignes fausses sur 80
+# sous 0,7 ; 3 sur 80 entre 0,7 et 0,9, comme au-dessus de 0,9.
+OCR_DOUBTFUL_THRESHOLD = 0.7
 
 CSV_FIELDS = [
     KEY_COLUMN,

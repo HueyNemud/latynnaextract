@@ -8,7 +8,7 @@ Il s'agit de la même ligne de l'annuaire, avec sa personne ou sa maison de comm
 
 ## Dans le viewer
 
-`uv run soduco view alignment` ouvre le viewer dans le navigateur ; on y choisit un alignement (`….nw.csv` ou `….dedupe.csv`, dans `annuaires/alignments/`). Le viewer ne modifie aucun fichier : les décisions s'écrivent à la main dans deux fichiers CSV suivis par git, ouverts dans un tableur ou un éditeur de texte (`<A>` et `<B>` : les noms des dossiers des deux volumes).
+`uv run soduco view alignment` ouvre le viewer dans le navigateur ; on y choisit un alignement (`….nw.csv`, `….splink.csv` ou `….dedupe.csv`, dans `annuaires/alignments/`). Le viewer ne modifie aucun fichier : les décisions s'écrivent à la main dans deux fichiers CSV suivis par git, ouverts dans un tableur ou un éditeur de texte (`<A>` et `<B>` : les noms des dossiers des deux volumes).
 
 | Fichier | Ce qu'on y décide |
 |---|---|
@@ -18,6 +18,8 @@ Il s'agit de la même ligne de l'annuaire, avec sa personne ou sa maison de comm
 S'ils n'existent pas encore, les boutons `en-tête` et `en-tête du patch`, en haut de page, copient leur première ligne (les noms des colonnes) : créer le fichier et y coller cette ligne.
 
 ### 1. Les rubriques d'abord
+
+**Avec la méthode `splink`, passer cette étape** : elle compare toutes les entrées et découvre elle-même les rubriques liées ; l'encart **Rubriques** montre alors, pour chaque couple de rubriques, le nombre de paires. Ce qui suit concerne `nw` et Dedupe.
 
 Les entrées ne sont comparées qu'entre rubriques qui se correspondent. L'encart **Rubriques** liste les groupes de rubriques appariées, puis les rubriques restées seules, avec la part d'entrées appariées de chaque côté. Une rubrique seule qui a un équivalent dans l'autre édition (renommée, fusionnée, déplacée) se lie dans `….sections.csv`, une ligne par lien, avec les uuid copiés par les boutons de l'encart :
 
@@ -45,7 +47,8 @@ Recharger la page du viewer montre l'effet des décisions : le viewer et `soduco
 |---|---|
 | `déduite des voisines (p < 0,9)` | Paire retenue parce que les entrées voisines sont appariées des deux côtés, mais avec une probabilité modeste : vérifier qu'il ne s'agit pas d'un remplacement (une entrée disparue, une autre apparue au même rang). |
 | `homonyme proche` | Une autre entrée est presque aussi proche : vérifier qu'on n'a pas apparié le mauvais homonyme. |
-| `candidate non appariée` | Deux entrées restées seules, chacune la plus proche de l'autre, mais pas assez semblables pour être appariées automatiquement : décider si elles se correspondent. |
+| `candidates concurrentes` | Méthode `splink` : une autre entrée, d'un côté ou de l'autre, est presque aussi probable que celle qui a été retenue (deux homonymes sans rien pour les départager, une personne inscrite dans deux rubriques). Vérifier que la paire retenue est la meilleure ; sinon répondre `INCERTAIN`. |
+| `candidate non appariée` | Deux entrées restées seules, chacune la plus proche de l'autre, mais que la méthode n'a pas appariées : décider si elles se correspondent. Avec `splink`, elles sont cherchées entre les rubriques que les entrées appariées relient, quels que soient les titres. |
 
 L'incertitude (faible, moyenne, forte) ne sert qu'à ordonner la relecture : elle n'est pas une probabilité.
 

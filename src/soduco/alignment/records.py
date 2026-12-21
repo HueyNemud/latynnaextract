@@ -24,6 +24,7 @@ import numpy as np
 from rapidfuzz.distance import Indel, JaroWinkler
 from rapidfuzz.process import cdist
 
+from soduco.command import CommandError
 from soduco.curation import is_inserted, read_csv
 from soduco.ner.spans import label_texts, normalize_markdown
 from soduco.paths import NER, range_dirs, range_document
@@ -212,12 +213,26 @@ LINK_SOURCES = (
     *(SOURCE_DEDUPE, SOURCE_MANUAL, SOURCE_MANUAL_UNCERTAIN),
     *(SOURCE_NW, SOURCE_NW_CONTEXT, SOURCE_NW_RESIDUAL, SOURCE_SPLINK, SOURCE_SPLINK_RESCUE),
 )
+# Sens du score d'un lien, selon la méthode qui l'a produit : deux scores ne se comparent qu'à type égal.
+SCORE_SIMILARITY, SCORE_POSTERIOR = "similarité", "probabilité a posteriori"
+SCORE_PROBABILITY, SCORE_COINCIDENCE = "probabilité", "1 − risque de coïncidence"
+SCORE_TYPES = {
+    SOURCE_DEDUPE: SCORE_PROBABILITY,
+    SOURCE_CANDIDATE: SCORE_SIMILARITY,
+    SOURCE_NW: SCORE_SIMILARITY,
+    SOURCE_NW_CONTEXT: SCORE_POSTERIOR,
+    SOURCE_NW_RESIDUAL: SCORE_SIMILARITY,
+    SOURCE_SPLINK: SCORE_PROBABILITY,
+    SOURCE_SPLINK_RESCUE: SCORE_COINCIDENCE,
+}
 LINK_FIELDS = [
     "left_file",
     "left_uuid",
     "right_uuid",
     "right_file",
     "score",
+    "score_type",
+    "score_concurrence",
     "source",
     "left_section",
     "right_section",
@@ -232,6 +247,16 @@ class Link:
     right_uuid: str
     score: float | None  # None : paire saisie à la main
     source: str = SOURCE_DEDUPE
+    score_type: str = ""  # sens du score (`SCORE_TYPES`) : celui de la source, sauf paire relue, qui garde celui de la machine
+    competition: float | None = None  # probabilité compte tenu des candidates concurrentes (`splink` seulement)
+
+    def __post_init__(self) -> None:
+        if self.score is not None and not self.score_type:
+            object.__setattr__(self, "score_type", SCORE_TYPES.get(self.source, ""))
+
+
+def format_score(value: float | None) -> str:
+    return "" if value is None else f"{value:.4f}"
 
 
 def display_text(record: Record) -> str:
@@ -255,7 +280,9 @@ def write_links(path: Path, links: list[Link], left: dict[str, Record], right: d
                     left_record.uuid,
                     right_record.uuid,
                     right_record.document,
-                    "" if link.score is None else f"{link.score:.4f}",
+                    format_score(link.score),
+                    link.score_type,
+                    format_score(link.competition),
                     link.source,
                     left_record.section_title,
                     right_record.section_title,
@@ -266,7 +293,16 @@ def write_links(path: Path, links: list[Link], left: dict[str, Record], right: d
 
 
 def read_links(path: Path) -> list[Link]:
+    """Liens d'une sortie d'alignement ; CommandError s'il manque une colonne de `LINK_FIELDS`."""
+    fieldnames, rows = read_csv(path)
+    missing = [name for name in LINK_FIELDS if name not in fieldnames]
+    if missing:
+        raise CommandError(f"{path} : colonne(s) absente(s) : {', '.join(missing)} (relancer l'alignement).")
+
+    def number(value: str) -> float | None:
+        return float(value) if value else None
+
     return [
-        Link(row["left_uuid"], row["right_uuid"], float(row["score"]) if row.get("score") else None, row.get("source") or SOURCE_DEDUPE)
-        for row in read_csv(path)[1]
+        Link(row["left_uuid"], row["right_uuid"], number(row["score"]), row["source"], row["score_type"], number(row["score_concurrence"]))
+        for row in rows
     ]

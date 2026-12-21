@@ -148,7 +148,7 @@ ainsi gardée qu'une fois, et la couche structurée n'a pas de doublon.
 | `text` | texte **retenu**, après correction (niveaux de titre `#`, signes d'accolade, lignes fusionnées) ; c'est à ce texte que renvoient toutes les positions de la couche structurée |
 | `ocr_text` | texte lu par l'OCR, avant correction ; `null` pour une ligne ajoutée |
 | `bbox_estimate` | boîte de la ligne, **estimée** par latynna après la lecture (elle peut être décalée d'une ligne dans une colonne serrée) ; `null` si latynna n'a pas pu placer la ligne ou si elle est ajoutée |
-| `ocr` | `confidence` (plus faible score de mot), `doubtful` (vrai sous le seuil 0,9 de `soduco tabulate`), `words` (`[[mot, score], …]`) ; `null` sans scores |
+| `ocr` | `confidence` (plus faible score de mot), `doubtful` (vrai sous le seuil 0,7 de `soduco tabulate`), `words` (`[[mot, score], …]`) ; `null` sans scores |
 | `labeling` | classe proposée par le modèle d'annotation : `probability`, `provenance` ; `null` si la ligne n'a pas été annotée par lui |
 | `corrected` | `true` si la ligne a été corrigée ou validée à la main (`corrige = oui`) |
 

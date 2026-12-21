@@ -27,17 +27,17 @@ from soduco.alignment.export import CANDIDATE, LEFT_ONLY, PAIR, RIGHT_ONLY, Join
 from soduco.alignment.nw import Params
 from soduco.alignment.patch import PATCH_FIELDS, UNCERTAIN, PatchEntry, apply_patch, declared_unmatched, entry_from_records, load_patch
 from soduco.alignment.records import SOURCE_MANUAL, SOURCE_MANUAL_UNCERTAIN, Link, Record, load_volume, read_links
-from soduco.alignment.review import DEFAULT_MARGIN, LEVEL_LABELS, REASON_CANDIDATE, SEPARATOR, Review, review
+from soduco.alignment.review import DEFAULT_MARGIN, LEVEL_LABELS, REASON_CANDIDATE, SEPARATOR, Review, review_output
 from soduco.alignment.sections import (
     SECTION_PATCH_FIELDS,
     SOURCE_AUTO,
     SectionAlignment,
     load_section_alignment,
     read_section_patch,
-    restrict_to_corresponding,
+    restrict_output,
 )
 from soduco.ner.html import LABEL_COLORS, SPAN_CSS, badge, render_tagged_html
-from soduco.paths import JOIN_SUFFIX, Pair
+from soduco.paths import JOIN_SUFFIX, SPLINK_SUFFIX, Pair
 
 PAGE_SIZE_OPTIONS = [25, 50, 100, 200]
 NATURAL_ORDER = "ordre naturel"
@@ -171,9 +171,11 @@ def load_alignment(
     entries, resolution = load_patch(Path(patch_path), records["left"], records["right"])
     links, _ = apply_patch(read_links(Path(dedupe_path)), resolution.entries)
     sections = load_section_alignment(left, right, Path(section_patch_path))
-    links, dropped = restrict_to_corresponding(links, records["left"], records["right"], sections)
+    links, dropped = restrict_output(Path(dedupe_path), links, records["left"], records["right"], sections)
     declared = declared_unmatched(resolution)
-    found = review(links, left, right, sections, Params(threshold=candidate_low), margin, declared)
+    found = review_output(
+        Path(dedupe_path), links, records["left"], records["right"], sections, Params(threshold=candidate_low), margin, declared
+    )
     joined, n_missing = natural_rows(links + found.candidates, records["left"], records["right"])
     rows = build_rows(joined, found.reviews)
     return Alignment(
@@ -212,6 +214,7 @@ def build_rows(joined: list[JoinedRow], reviews: dict[tuple[str, str], Review]) 
                 **side("left", row.left),
                 **side("right", row.right),
                 "score": row.link.score if row.link else None,
+                "score_type": row.link.score_type if row.link else "",
                 "source": row.link.source if row.link else "",
                 "kind": row.kind,
                 "level": found(row).level if found(row) else 0,
@@ -280,7 +283,7 @@ def status_html(row, threshold: float) -> str:
     parts = [status_badge(row.kind, row.source)]
     if row.kind in (PAIR, CANDIDATE) and not pd.isna(row.score):
         css = " class='low'" if row.score < threshold else ""
-        parts.append(f"<span class='meta'>score</span> <span{css}>{row.score:.3f}</span>")
+        parts.append(f"<span class='meta'>{row.score_type or 'score'}</span> <span{css}>{row.score:.3f}</span>")
     if row.level:
         # Le motif « candidate non appariée » répète le statut : on ne l'affiche pas.
         reasons = SEPARATOR.join(reason for reason in row.reasons.split(SEPARATOR) if reason != REASON_CANDIDATE)
@@ -369,6 +372,29 @@ def paginated_table(view: pd.DataFrame, headers: list[str], render, page_size: i
     )
 
 
+def section_expander(alignment: Alignment, rows: pd.DataFrame) -> None:
+    """Encart des rubriques appariées par leur titre et leur patch (`nw`, `dedupe`)."""
+    with st.expander("Rubriques : correspondance et appariement"):
+        groups = alignment.sections.groups
+        manual = sum(group.source != SOURCE_AUTO for group in groups)
+        alone = len(alignment.sections.unmatched_left) + len(alignment.sections.unmatched_right)
+        st.caption(
+            f"{len(groups)} groupe(s) de rubriques appariées, dont {manual} du patch des rubriques ; {alone} rubrique(s) seule(s), "
+            "dont les entrées ne sont jamais appariées. Pour corriger : une ligne `left_uuid,right_uuid` par paire dans le patch "
+            "des rubriques (un même uuid sur plusieurs lignes forme un groupe 1-N), ou un seul uuid pour une rubrique sans "
+            "correspondance."
+        )
+        st.dataframe(section_table(alignment.sections, rows), width="stretch", hide_index=True)
+
+
+def linked_sections_table(rows: pd.DataFrame) -> pd.DataFrame:
+    """Couples de rubriques reliés par au moins une paire, les plus liés d'abord."""
+    pairs = rows[rows["kind"] == PAIR]
+    titles = pairs[["left_section_title", "right_section_title"]].replace("", NO_SECTION)
+    counts = titles.value_counts().reset_index(name="paires")
+    return counts.rename(columns={"left_section_title": "rubrique gauche", "right_section_title": "rubrique droite"})
+
+
 def section_table(alignment: SectionAlignment, rows: pd.DataFrame) -> pd.DataFrame:
     """Rubriques : un groupe de rubriques appariées par ligne (titres et uuid
     joints par « + » s'il en compte plusieurs), puis les rubriques seules,
@@ -454,8 +480,8 @@ def kpis(left_name: str, right_name: str, rows: pd.DataFrame, n_patch: int, n_dr
     columns[3].metric(
         "Liens écartés",
         str(n_dropped),
-        help="Liens entre deux rubriques non appariées, écartés : on n'apparie qu'entre rubriques appariées "
-        "(correspondance des rubriques et son patch).",
+        help="Liens entre deux rubriques non appariées, écartés (`nw` et `dedupe` n'apparient qu'entre rubriques appariées ; "
+        "aucun lien `splink` n'est écarté).",
     )
     columns[4].metric("Lignes du patch", str(n_patch))
     levels = rows.loc[rows["kind"].isin([PAIR, CANDIDATE]), "level"].value_counts()
@@ -574,17 +600,12 @@ def main() -> None:
     legend = "".join(badge(label, colors) for label, colors in LABEL_COLORS.items())
     st.markdown(f"<div class='legend'>{legend}</div>", unsafe_allow_html=True)
     kpis(left_name, right_name, rows, alignment.n_patch, len(alignment.dropped))
-    with st.expander("Rubriques : correspondance et appariement"):
-        groups = alignment.sections.groups
-        manual = sum(group.source != SOURCE_AUTO for group in groups)
-        alone = len(alignment.sections.unmatched_left) + len(alignment.sections.unmatched_right)
-        st.caption(
-            f"{len(groups)} groupe(s) de rubriques appariées, dont {manual} du patch des rubriques ; {alone} rubrique(s) seule(s), "
-            "dont les entrées ne sont jamais appariées. Pour corriger : une ligne `left_uuid,right_uuid` par paire dans le patch "
-            "des rubriques (un même uuid sur plusieurs lignes forme un groupe 1-N), ou un seul uuid pour une rubrique sans "
-            "correspondance."
-        )
-        st.dataframe(section_table(alignment.sections, rows), width="stretch", hide_index=True)
+    if alignment_path.name.endswith(SPLINK_SUFFIX):
+        with st.expander("Rubriques : liées par les entrées appariées"):
+            st.caption("Nombre de paires entre chaque couple de rubriques. Le patch des rubriques n'a pas d'effet sur `splink`.")
+            st.dataframe(linked_sections_table(rows), width="stretch", hide_index=True)
+    else:
+        section_expander(alignment, rows)
 
     # Filtres
     with filters_box:

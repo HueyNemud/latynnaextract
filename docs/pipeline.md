@@ -20,6 +20,7 @@ options : `uv run soduco <commande> --help`.
 - [Étapes 7 et 8 — Alignement de deux éditions](#étapes-7-et-8--alignement-de-deux-éditions)
 - [Étape 9 — Géocodage des adresses](#étape-9--géocodage-des-adresses--soduco-locate)
 - [Audit du CRF](#audit-du-crf--soduco-audit-crf)
+- [Contrôle par relecture à l'aveugle](#contrôle-par-relecture-à-laveugle)
 - [Organisation du code](#organisation-du-code)
 
 ## Fichiers et conventions
@@ -52,6 +53,8 @@ data/                                         décisions humaines, versionnées
 ├── alignment/<A>__<B>.patch.csv              7 · patch des entrées
 ├── alignment/<A>__<B>.training.json          7 · paires étiquetées pour Dedupe
 ├── alignment/<A>__<B>.gold-inversions.csv    gold de l'alignement
+├── alignment/<A>__<B>.gold-entrees.csv       gold des entrées (+ .silver-entrees.csv, .machine-entrees.csv)
+├── lines/ocr.machine.csv, classes.machine.csv  lignes relues à l'aveugle
 └── ner/gold.ls.json, ner/train.ls.json       gold et jeu d'entraînement NER
 reports/crf/, reports/ner/, reports/alignment/   rapports d'audit
 models/ner.gliner-model/                      modèle NER de production (hors git)
@@ -217,8 +220,9 @@ vides et aucun patch n'est lu ni écrit (utile pour inspecter l'extraction). Col
 
 - `confiance` = plus faible score des mots de la ligne, écrit avec une
   virgule (`0,44`) ;
-  `douteuse = oui` sous `OCR_DOUBTFUL_THRESHOLD` (0,9, repère de latynna-v1,
-  à recalibrer). Non éditables.
+  `douteuse = oui` sous `OCR_DOUBTFUL_THRESHOLD` (0,7, voir
+  [Contrôle par relecture à l'aveugle](#contrôle-par-relecture-à-laveugle)).
+  Non éditables.
 - Curation (étape `lines`) : classe et texte (dont les `#`), lignes
   supprimées, ajoutées, déplacées. Une correction dont la classe n'est ni une
   classe connue ni `SUPPRIMÉE` arrête la commande : sinon l'étape 4
@@ -400,7 +404,10 @@ deux uuid lie deux rubriques (les composantes connexes forment des groupes
 ne sont appariées qu'entre rubriques appariées** : une rubrique seule perd
 toutes ses entrées tant qu'elle n'est pas liée au patch, et tout lien qui
 viole cette règle (Dedupe en produit, le patch des entrées aussi) est écarté
-(`restrict_to_corresponding`). Les suites sans rubrique (`(sans rubrique :
+(`restrict_to_corresponding`). **Cette règle ne vaut pas pour `splink`** : il
+découvre les rubriques liées d'après les entrées qu'il apparie, pas d'après
+leurs titres, et `join` et le viewer gardent tous ses liens, paires relues
+comprises (`restrict_output`). Les suites sans rubrique (`(sans rubrique :
 <document>, à partir de la p. N)`) ne sont jamais appariées.
 
 ### Méthode ordonnée : `soduco align nw`
@@ -450,10 +457,11 @@ Trois comparaisons, à peu près indépendantes : nom ; rubrique et activité
 sur les vraies correspondances des golds et silvers d'entrées des **autres**
 paires (`data/alignment/*-entrees.csv`, leurs volumes doivent être présents ;
 ceux de la paire alignée ne servent jamais) : l'EM ne sait pas l'estimer, et
-cette répartition est stable d'une paire à l'autre. L'adresse, la rubrique et
+cette répartition varie peu d'une paire à l'autre. L'adresse, la rubrique et
 la part des entrées qui ont une correspondante sont estimées sur la paire,
 sans étiquettes : quand la numérotation change, l'adresse perd seule son
-poids. Deux passes : les liens de la
+poids. La part des vraies paires à noms sans rapport est posée, pas apprise
+(`UNRELATED_NAME_M`, 2⁻⁸ : aucune des 393 paires étiquetées n'en a). Deux passes : les liens de la
 première apprennent quelles rubriques se correspondent (au moins 3 liens,
 faisant au moins 20 % de ceux de la plus petite rubrique ; `--no-affinity` :
 une seule passe). Liens un-à-un de probabilité ≥ 0,5 (`--threshold`). Un **renvoi**
@@ -477,13 +485,29 @@ entries` (ci-dessous). Sortie `annuaires/alignments/<A>__<B>.splink.csv`.
 
 ### Format des correspondances
 
-`left_file, left_uuid, right_uuid, right_file, score, source`, puis un
-instantané pour la relecture : `left_section, right_section,
+`left_file, left_uuid, right_uuid, right_file, score, score_type,
+score_concurrence, source`, puis un instantané pour la relecture : `left_section, right_section,
 left_tagged_text, right_tagged_text`. `source` : `dedupe`, `manuel`,
-`manuel-incertain`, `nw`, `nw-contexte`, `nw-residuel`, `splink` (score =
-probabilité), `splink-rattrapage` (score = 1 − risque de coïncidence) ; `score` vide pour
-une paire saisie à la main. Une entrée absente du fichier n'a pas de
-correspondance.
+`manuel-incertain`, `nw`, `nw-contexte`, `nw-residuel`, `splink`,
+`splink-rattrapage`. `score_type` dit ce que mesure `score`
+(`SCORE_TYPES`, `alignment/records.py`) ; deux scores de types différents ne
+se comparent pas :
+
+| `score_type` | `source` | `score` |
+|---|---|---|
+| `similarité` | `nw`, `nw-residuel` | ressemblance des deux entrées, pas une probabilité |
+| `probabilité a posteriori` | `nw-contexte` | probabilité de la paire d'après le pair-HMM, sachant ses voisines |
+| `probabilité` | `dedupe`, `splink` | probabilité de la paire selon le modèle, **chaque paire jugée seule** |
+| `1 − risque de coïncidence` | `splink-rattrapage` | un moins le risque qu'un homonyme figure par hasard dans la rubrique |
+
+`score_concurrence` (`splink` seulement) : la même probabilité quand on tient
+compte des autres candidates des deux entrées (rapport de chances de la paire
+divisé par un plus la somme des rapports de chances de toutes les paires qui
+touchent l'une ou l'autre). Deux candidates aussi probables donnent moins de
+0,5 chacune. Elle ne change pas les liens : elle les signale à la relecture.
+`score` et `score_type` sont vides pour une paire saisie à la main ; une
+paire validée garde les siens. Une entrée absente du fichier n'a pas de
+correspondance. Un fichier sans ces colonnes est refusé.
 
 ### Patch des entrées
 
@@ -504,7 +528,7 @@ ligne sans uuid, est une erreur.
 
 Viewer Streamlit en lecture seule
 ([`guide_relecture_alignement.md`](guide_relecture_alignement.md)) : on
-choisit un `.nw.csv` ou un `.dedupe.csv`, les deux patchs sont appliqués en
+choisit une sortie (`.nw.csv`, `.splink.csv`, `.dedupe.csv`), les deux patchs sont appliqués en
 mémoire. Une table dans l'**ordre naturel** (les paires et les entrées de
 gauche seules suivent l'ordre de l'édition de gauche ; une entrée de droite
 seule vient juste après la paire dont l'entrée de droite la précède dans
@@ -524,7 +548,8 @@ vérifier.
 |---|---|
 | `déduite des voisines (p < 0,9)` | paire `nw-contexte` de probabilité a posteriori < 0,9 |
 | `homonyme proche` | paire `nw`, `nw-residuel` ou `dedupe` dont une concurrente du segment est à moins de 0,05 (`--margin`) |
-| `candidate non appariée` | deux entrées seules, chacune la plus proche de l'autre, similarité dans [τ ; 0,85[ ; jamais un uuid déclaré seul au patch ; ce n'est pas un lien |
+| `candidates concurrentes` | paire `splink` dont `score_concurrence` est < 0,5 : une autre candidate, à gauche ou à droite, est presque aussi probable |
+| `candidate non appariée` | deux entrées seules, chacune la plus proche de l'autre, similarité dans [τ ; 0,85[ ; jamais un uuid déclaré seul au patch ; ce n'est pas un lien. Pour `splink` : cherchée entre rubriques **liées par leurs entrées** (même règle que sa seconde passe, appliquée aux liens de la sortie, hors rattrapage ; `alignment/affinity.py`), sans similarité maximale |
 
 Incertitude **ordinale** (pour trier, pas une probabilité) : `faible` sans
 motif, `moyenne` avec un motif, `forte` pour une candidate, plusieurs motifs
@@ -575,7 +600,9 @@ uv run soduco audit entries data/alignment/<A>__<B>.gold-entrees.csv
 Le gold part des entrées **de gauche** (ce qui mesure aussi le rappel) :
 sept strates d'après la sortie de `nw` (homonyme, ancre, contexte,
 contexte-bas, résiduel, seule, hors-rubrique), plus un échantillon tiré parmi
-les entrées où `nw` et `splink` diffèrent. Chaque entrée vient avec ses
+les entrées où `nw` et `splink` diffèrent. Une strate nombreuse est tirée
+davantage, pour qu'aucune entrée n'en représente plus de 250
+(`--max-weight`) : sinon une seule erreur décide de l'estimation. Chaque entrée vient avec ses
 candidates à droite ; on met `x` sur la bonne (plusieurs `x` si la personne
 figure dans plusieurs rubriques : un lien vers l'une d'elles est juste),
 `aucun` ou `exclue` (pas une entrée, par exemple une ligne mal classée) sur
@@ -586,7 +613,13 @@ de chaque méthode (sortie brute, sans patch ; `dedupe` aussi si sa sortie
 existe), avec l'écart apparié
 splink − nw et un IC 95 % par bootstrap stratifié ; une seconde fois sans les
 entrées incertaines (certitude `incertain`, `très incertain`, `probable`,
-`plausible`). Il détaille les strates, l'échantillon des désaccords et la
+`plausible`). À côté des mesures figurent les effectifs et, entre
+parenthèses, l'**effectif efficace** (Kish : (Σ poids)² / Σ poids²), plus
+petit quand quelques entrées pèsent beaucoup. Quand l'échantillon ne contient
+aucune erreur, le bootstrap donnerait un intervalle de largeur nulle : il est
+remplacé par l'intervalle exact de Clopper-Pearson sur l'effectif efficace.
+« 0 erreur sur 38 liens » veut ainsi dire « précision d'au moins 0,80 ».
+Il détaille les strates, l'échantillon des désaccords et la
 liste des entrées mal traitées. Un lien vers une entrée qui n'était pas
 parmi les candidates (sortie modifiée depuis le tirage) est compté faux et
 signalé.
@@ -604,6 +637,32 @@ pré-remplie : on étiquette comme le gold. Sortie
 `data/alignment/<A>__<B>.silver-entrees.csv`, même format ;
 `soduco audit entries` en tire des estimations indépendantes de celles du
 gold (rapport `….silver-entrees.md`).
+
+**Étiquettes posées par une machine.** Un fichier
+`data/alignment/<A>__<B>.machine-entrees.csv` a le même format et s'évalue
+par la même commande, mais ses étiquettes viennent d'un modèle de langue :
+le rapport le rappelle, et `align splink` ne s'en sert jamais pour apprendre
+le poids du nom. Une fois relu par un humain, on le renomme
+`….gold-entrees.csv`. Le seul à ce jour est celui de an XII → an XIII
+(148 entrées, étiquetées sans voir ni la méthode ni le score des candidates).
+
+### Cohérence de trois éditions : `soduco audit chain`
+
+```bash
+uv run soduco audit chain annuaires/<A> annuaires/<B> annuaires/<C> [--method splink|nw|dedupe]
+```
+
+Compare deux chemins de A vers C : par B, et directement. Il faut les trois
+sorties de la méthode (A–B, B–C, A–C). Aucune étiquette n'est nécessaire.
+Une entrée de A est `confirmée` (même entrée de C), `contredite` (deux
+entrées de C différentes), liée `par B seulement` ou `directe seulement`.
+Une contradiction prouve que l'un des trois liens ne suit pas la même
+**entrée** ; ce n'est pas toujours une erreur sur la **personne**, souvent
+inscrite dans plusieurs rubriques. Une confirmation ne prouve pas que le lien
+est juste : une même erreur peut suivre les deux chemins. Avec `splink`, la
+part contredite est de 1,1 % pour an XII → an XIII → 1807 (73 sur 6 550) et
+de 0,7 % pour an XIII → 1807 → 1808 (67 sur 8 939). Rapport :
+`reports/alignment/<A>__<B>__<C>.<méthode>.chaine.md`.
 
 ## Étape 9 — Géocodage des adresses : `soduco locate`
 
@@ -664,6 +723,54 @@ d'erreurs (`reports/crf/rapport.md`). `--no-learning-curve`,
 `--no-candidates`, `--no-single-groups` accélèrent ; `--hyperparams` ajoute
 une grille c1 × c2. `LEGACY_GROUPS` reproduit l'ancien jeu de features
 (`production_v1`).
+
+## Contrôle par relecture à l'aveugle
+
+`data/lines/` (versionné) garde deux échantillons de lignes, tirés au hasard
+dans des tranches de confiance, puis relus **sans voir la réponse de la
+machine**. Les lignes déjà corrigées ne suffisent pas à mesurer la qualité :
+on corrige surtout ce qu'on a remarqué. La colonne `poids` donne le nombre de
+lignes que chaque ligne tirée représente. Ces deux relectures ont été faites
+par un modèle de langue (Claude, décembre 2026), pas par un humain : elles
+fixent un ordre de grandeur et restent à contrôler.
+
+**Texte de l'OCR** (`ocr.machine.csv`, 240 lignes, 40 par tranche, lues sur
+le scan). `verdict` : `erreur` (une lettre, un chiffre ou un mot faux),
+`graphie` (accent, orthographe modernisée), `illisible` (le scan ne permet
+pas de trancher), `juste`.
+
+| plus faible score de la ligne | lignes | erreurs sur 40 | IC 95 % |
+|---|--:|--:|---|
+| < 0,5 | 4 834 | 24 | 43 – 75 % |
+| 0,5 – 0,7 | 14 488 | 7 | 7 – 33 % |
+| 0,7 – 0,8 | 8 335 | 2 | 1 – 17 % |
+| 0,8 – 0,9 | 12 606 | 1 | 0 – 13 % |
+| 0,9 – 0,97 | 19 342 | 3 | 2 – 20 % |
+| ≥ 0,97 | 45 970 | 0 | 0 – 9 % |
+
+Environ 7 % des lignes ont une erreur de lecture. Entre 0,7 et 0,9, une ligne
+n'est pas plus souvent fausse (3 sur 80) qu'au-dessus de 0,9 (3 sur 80) : d'où
+le seuil de 0,7. Il signale 18 % des lignes, dont environ 28 % sont fausses,
+et environ 70 % des erreurs ; un seuil de 0,9 en signalait 38 % pour 81 % des
+erreurs. Restent environ 2,5 % de lignes fausses parmi celles qui ne sont pas
+signalées. À refaire si le modèle d'OCR change.
+
+**Classes des lignes** (`classes.machine.csv`, 128 lignes classées par le
+modèle, 32 par tranche, relues dans leur contexte).
+
+| probabilité du modèle | lignes | désaccords avec le modèle | avec la table corrigée |
+|---|--:|--:|--:|
+| ≥ 0,99 | 78 423 | 0 | 0 |
+| 0,95 – 0,99 | 4 113 | 3 | 1 |
+| 0,8 – 0,95 | 1 332 | 4 | 1 |
+| < 0,8 | 801 | 13 | 2 |
+
+Ramené à toutes les lignes, le modèle se trompe sur environ 1 % d'entre
+elles, surtout sous 0,95, et la curation a corrigé la plupart de ces erreurs.
+Les quatre désaccords restants avec la table sont des cas de convention (le
+nom d'un commissaire sous la ligne « Commissaire de police », une accolade).
+Aucun désaccord sur 32 au-dessus de 0,99 ne garantit qu'un taux d'erreur
+inférieur à 11 %.
 
 ## Organisation du code
 

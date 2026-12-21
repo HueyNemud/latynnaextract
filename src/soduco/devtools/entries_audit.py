@@ -26,7 +26,9 @@ correspondante ; exactitude = part des entrées bien traitées (lien juste, ou
 pas de lien quand il n'y a pas de correspondante). Ces mesures sont
 estimées sur tout l'annuaire de gauche à partir des sept strates (poids =
 effectif de la strate / entrées retenues de la strate), avec un intervalle à
-95 % par bootstrap stratifié ; les entrées sans rubrique ne sont dans aucune
+95 % par bootstrap stratifié. Une mesure égale à 0 ou à 1 dans l'échantillon a
+un intervalle de Clopper-Pearson sur l'effectif efficace (le bootstrap
+donnerait [1 ; 1]) ; le rapport donne ces effectifs. Les entrées sans rubrique ne sont dans aucune
 strate, donc hors du champ. Les entrées tirées parmi les désaccords nw /
 splink (origine `desaccord splink-nw`) forment un échantillon à part, qui ne
 sert qu'à comparer les deux méthodes là où elles diffèrent.
@@ -41,7 +43,9 @@ sortie a changé depuis le tirage) est compté faux mais signalé : il faut le
 vérifier à la main.
 
 Rapport `reports/alignment/<gauche>__<droite>.entrees.md` ; pour l'ensemble
-à valider de `soduco gold silver` (même format), `….silver-entrees.md`.
+à valider de `soduco gold silver` (même format), `….silver-entrees.md` ; pour
+un échantillon étiqueté par une machine (`….machine-entrees.csv`, provisoire,
+à valider), `….machine-entrees.md`, avec un avertissement.
 """
 
 import argparse
@@ -58,7 +62,7 @@ from soduco.command import CommandError, console, fine_tuning, require_file
 from soduco.curation import read_csv
 from soduco.paths import DEDUPE_SUFFIX, NW_SUFFIX, REPORTS_DIR, SPLINK_SUFFIX
 from soduco.reporting import fmt_ci, fmt_delta, md_code, md_table
-from soduco.stats import interval
+from soduco.stats import boundary_interval, effective_size, interval
 
 DESCRIPTION = "Précision et rappel des alignements nw, splink (et dedupe s'il existe), estimés sur un gold d'entrées étiquetées."
 REPORT_DIR = REPORTS_DIR / "alignment"
@@ -132,12 +136,20 @@ class Estimate:
     links: float  # liens estimés dans l'annuaire
     wrong: float  # liens faux estimés
     missed: float  # entrées manquées estimées
+    counts: tuple[int, int, int]  # effectif de chaque mesure : liens, entrées avec correspondante, entrées
+    effective: tuple[float, float, float]  # idem, effectifs efficaces (poids inégaux)
+
+    def interval(self, k: int) -> tuple[float, float]:
+        """Intervalle à 95 % de la mesure `k` (ordre de `METRICS`)."""
+        share = float(self.point[k])
+        return boundary_interval(share, self.effective[k]) if share in (0.0, 1.0) else interval(self.samples[:, k])
 
 
 def estimate(entries: list[GoldEntry], outcomes: list[Outcome], bootstrap: np.ndarray) -> Estimate:
     matrix = indicators(entries, outcomes)
     weights = entry_weights(entries)
     totals = weights @ matrix
+    bases = [matrix[:, 0] > 0, matrix[:, 2] > 0, np.ones(len(entries), dtype=bool)]  # dénominateur de chaque mesure
     samples = ratios(bootstrap @ matrix, bootstrap.sum(axis=1))
     return Estimate(
         point=ratios(totals, weights.sum()),
@@ -145,6 +157,8 @@ def estimate(entries: list[GoldEntry], outcomes: list[Outcome], bootstrap: np.nd
         links=float(totals[0]),
         wrong=float(weights @ np.array([o.wrong_link for o in outcomes], dtype=np.float64)),
         missed=float(weights @ np.array([o.missed for o in outcomes], dtype=np.float64)),
+        counts=tuple(int(base.sum()) for base in bases),
+        effective=tuple(effective_size(weights[base]) for base in bases),
     )
 
 
@@ -171,7 +185,8 @@ def metrics_section(title: str, entries: list[GoldEntry], outcomes: dict[str, li
     rows = [
         [
             name,
-            *(fmt_ci(e.point[k], interval(e.samples[:, k])) for k in range(3)),
+            *(fmt_ci(e.point[k], e.interval(k)) for k in range(3)),
+            " / ".join(f"{n} ({size:.0f})" for n, size in zip(e.counts, e.effective)),
             f"{e.links:.0f}",
             f"{e.wrong:.0f}",
             f"{e.missed:.0f}",
@@ -184,13 +199,21 @@ def metrics_section(title: str, entries: list[GoldEntry], outcomes: dict[str, li
         f"{len(entries)} entrées, représentant {entry_weights(entries).sum():.0f} entrées de gauche ; "
         f"dont {sum(1 for e in entries if e.answers)} avec une correspondante.",
         "",
-        md_table(["méthode", *METRICS, "liens (est.)", "liens faux (est.)", "manquées (est.)"], rows),
+        md_table(["méthode", *METRICS, "effectifs (efficaces)", "liens (est.)", "liens faux (est.)", "manquées (est.)"], rows),
+        "",
+        "Effectifs : liens / entrées avec correspondante / entrées de l'échantillon, sur lesquels reposent les trois mesures ; "
+        "entre parenthèses, l'effectif efficace, plus petit quand quelques entrées pèsent beaucoup.",
     ]
     if {"nw", "splink"} <= estimates.keys():
         nw, splink = estimates["nw"], estimates["splink"]
         delta = splink.samples - nw.samples
         cells = [fmt_delta(splink.point[k] - nw.point[k], interval(delta[:, k])) for k in range(3)]
-        lines += ["", "Écart splink − nw (▲ / ▼ : intervalle qui exclut zéro) :", "", md_table(["", *METRICS], [["splink − nw", *cells]])]
+        lines += [
+            "",
+            "Écart splink − nw (bootstrap ; ▲ / ▼ : intervalle qui exclut zéro ; trop étroit si une méthode est à 1.000) :",
+            "",
+            md_table(["", *METRICS], [["splink − nw", *cells]]),
+        ]
     return lines + [""]
 
 
@@ -287,6 +310,7 @@ def run(args: argparse.Namespace) -> None:
     certain_outcomes = {name: [got[i] for i in certain] for name, got in sampled_outcomes.items()}
     unseen = sorted({(e.n, name) for name, got in outcomes.items() for e, o in zip(entries, got) if o.unseen}, key=lambda t: int(t[0]))
 
+    kind = next((kind for kind in ("silver-entrees", "machine-entrees") if args.gold.name.endswith(f".{kind}.csv")), "entrees")
     report = [
         f"# Audit des alignements sur le gold des entrées — {pair.left} ⟷ {pair.right}",
         "",
@@ -299,6 +323,12 @@ def run(args: argparse.Namespace) -> None:
         "Mesures estimées sur l'annuaire de gauche à partir des strates (les entrées sans rubrique sont hors champ).",
         "",
     ]
+    if kind == "machine-entrees":
+        report += [
+            "**Étiquettes posées par une machine, pas encore validées par un humain** : estimations provisoires, à ne pas citer "
+            "comme une mesure de la qualité.",
+            "",
+        ]
     if excluded:
         report += ["Exclues : " + " ; ".join(f"n {row['n']} {md_code(row['texte'], 40)}" for row in excluded) + ".", ""]
     if unseen:
@@ -313,7 +343,6 @@ def run(args: argparse.Namespace) -> None:
     report += disagreement_lines(entries, outcomes)
     report += error_lines(entries, outcomes)
 
-    kind = "silver-entrees" if args.gold.name.endswith(".silver-entrees.csv") else "entrees"
     output = args.output or REPORT_DIR / f"{pair.name}.{kind}.md"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text("\n".join(report), encoding="utf-8")

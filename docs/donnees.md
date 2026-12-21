@@ -38,7 +38,7 @@ numéro de page…).
 | `ner_confidence`, `ner_suspect` | Confiance du modèle (score de son empan le moins sûr) et motifs pour lesquels l'entrée mérite une relecture (`aucun empan`, `score bas`, `texte non couvert`, `SUBJ absent en tête`, `signature inhabituelle`). Ce sont les valeurs du modèle, gardées telles quelles sur une entrée relue. |
 | `page_index` | Page(s) du PDF du volume, comptées à partir de 1 ; plusieurs valeurs séparées par des virgules quand l'élément court sur plusieurs lignes. |
 | `uid` | Position de chacune de ses lignes : `page.bloc.ligne`. |
-| `confiance`, `douteuse` | Lecture de l'OCR : la plus faible confiance d'un mot de l'élément (`0,44`), et `oui` si elle est sous le seuil de doute (0,9). Vides si l'OCR n'a pas donné de scores, et pour une ligne ajoutée à la main. |
+| `confiance`, `douteuse` | Lecture de l'OCR : la plus faible confiance d'un mot de l'élément (`0,44`), et `oui` si elle est sous le seuil de doute (0,7). Vides si l'OCR n'a pas donné de scores, et pour une ligne ajoutée à la main. |
 | `classe`, `provenance`, `probability`, `timestamp` | Classe de chaque ligne et son origine : `human` (annotée à la main), `model` (prédite par le modèle, avec sa probabilité), `unclassified` (ni l'un ni l'autre) ; vides pour une ligne ajoutée à la main. La classe a pu être corrigée ensuite dans la table des lignes. |
 | `cle` | Clés des lignes de l'élément. Une clé qui contient `+` est celle d'une ligne ajoutée à la main, absente de l'OCR : ligne oubliée par l'OCR, ou titre restitué en tête de plage (`debut+1`, voir [Limites connues](#limites-connues)). |
 | `chunk_index`, `data_block_index`, `line_index`, `data_block_bbox`, `data_block_label`, `empreinte` | Colonnes techniques (blocs de l'OCR, contrôle des corrections). |
@@ -73,7 +73,9 @@ seule, dans l'ordre des listes de l'édition de gauche.
 | `statut` | `apparié` ; `gauche seulement` ou `droite seulement` (aucun équivalent trouvé) ; `candidate` (deux entrées non appariées mais proches, seulement si l'export a été demandé avec les candidates). |
 | `certitude` | Pour une paire : `relue` (décidée par un humain), `incertaine` (un humain l'a jugée plausible sans pouvoir trancher) ou `automatique`. |
 | `niveau_incertitude` | Pour une paire automatique ou une candidate : `faible`, `moyenne` ou `forte`. C'est un ordre de relecture, pas une probabilité. |
-| `motifs_relecture` | Pourquoi l'incertitude n'est pas faible : `déduite des voisines (p < 0,9)`, `homonyme proche`, `candidate non appariée` (séparés par « \| »). |
+| `motifs_relecture` | Pourquoi l'incertitude n'est pas faible : `déduite des voisines (p < 0,9)`, `homonyme proche`, `candidates concurrentes` (une autre entrée est presque aussi probable), `candidate non appariée` (séparés par « \| »). |
+| `type_score` | Ce que mesure `score` : `similarité` (ressemblance des deux entrées), `probabilité` ou `probabilité a posteriori` (chance que la paire soit juste, selon le modèle), `1 − risque de coïncidence`. **Deux scores de types différents ne se comparent pas.** |
+| `score_concurrence` | Méthode `splink` : la probabilité de la paire quand on tient compte des autres entrées qui pourraient convenir. Sous 0,5, une autre candidate est presque aussi probable. Vide pour les autres méthodes. |
 | `score`, `methode` | Score et méthode de la mise en correspondance. Alignement par l'ordre des listes : `nw` (paire très semblable, à sa place dans les deux listes), `nw-contexte` (paire moins semblable, retenue parce que ses voisines sont appariées ; le score est alors une probabilité), `nw-residuel` (paire très semblable mais déplacée dans la liste). Autres : `dedupe` (méthode Dedupe), `manuel` et `manuel-incertain` (décidée par un relecteur). Le score n'est comparable qu'au sein d'une même méthode. |
 | `gauche_…`, `droite_…` | Pour chaque édition : `volume`, `page`, `rubrique` (titre lisible), `texte` (sans mise en forme), `sujet`, `description`, `adresse` (texte des empans ; plusieurs empans d'une sorte séparés par « \| »), `texte_balise`, `uuid`. |
 
@@ -83,10 +85,20 @@ personne a disparu de l'autre édition. Une entrée reste seule quand :
 - son texte a trop changé pour que l'équivalent soit retrouvé (nom réécrit,
   déménagement et changement de désignation à la fois…) ;
 - sa rubrique n'a pas d'équivalent reconnu dans l'autre édition : les
-  entrées ne sont comparées qu'entre rubriques qui se correspondent ;
+  méthodes `nw` et `dedupe` ne comparent les entrées qu'entre rubriques qui se
+  correspondent (`splink` les compare toutes) ;
 - elle n'a pas de rubrique : c'est le cas des entrées placées en début de
   plage, avant le premier titre de la plage, quand leur titre n'a pas été
   restitué (voir [Limites connues](#limites-connues)).
+
+**Une entrée n'est pas une personne.** Une paire relie deux *entrées*, chacune
+liée au plus une fois. Or une même personne figure souvent dans plusieurs
+rubriques d'une édition (sa profession, la liste des particuliers, une
+fonction) : ces entrées ne sont pas reliées entre elles. Pour compter ou
+suivre des personnes, il faut d'abord regrouper les entrées d'une même
+édition ; compter les entrées ou les paires compte certaines personnes
+plusieurs fois. De même, suivre une entrée d'édition en édition peut passer
+d'une rubrique à l'autre pour la même personne.
 
 **Choisir les paires à utiliser.** Pour une analyse prudente, garder les
 paires `relue` et les paires `automatique` d'incertitude `faible`. Les
@@ -144,8 +156,9 @@ plages du volume sont redécoupées.
 
 - **OCR** : les erreurs de lecture que la relecture n'a pas corrigées
   restent dans le texte. `douteuse = oui` signale les lignes où un mot a été
-  lu avec une faible confiance ; une erreur lue avec assurance n'est pas
-  signalée.
+  lu avec une faible confiance : sur un échantillon relu, environ une sur
+  quatre est réellement fausse. Une erreur lue avec assurance n'est pas
+  signalée : environ 2 à 3 % des autres lignes en ont une.
 - **Empans** : hors des entrées marquées `corrige = oui`, le découpage est
   celui du modèle ; `ner_suspect` signale les entrées les plus douteuses.
 - **Accolades** : quand l'annuaire relie plusieurs personnes par une

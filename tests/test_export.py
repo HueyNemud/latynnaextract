@@ -56,7 +56,7 @@ def lines_json() -> list[dict]:
         )["data_blocks"][0]
         line = {"uid": f"{page}.1.{len(block['lines']) + 1}", "markdown": text, "cle": key, "prediction": label, "probability": 0.99}
         if number != 4:  # « Durand » : sans confiance de mots
-            line["word_confidence"] = [[word, 0.8 if word == "Dupont," else 0.99] for word in text.split()]
+            line["word_confidence"] = [[word, 0.6 if word == "Dupont," else 0.99] for word in text.split()]
         if number != 2:  # « Dupont » : sans boîte estimée
             line["line_bbox_estimate"] = [60, 60 + 20 * number, 900, 78 + 20 * number]
         block["lines"].append(line)
@@ -183,7 +183,7 @@ class BuildRangeTests(ExportTestCase):
             [lines[piece["line"]]["text"][piece["start"] : piece["end"]] for piece in address["pieces"]], ["rue de la", "Paix, 12."]
         )
         self.assertEqual(dupont["pages"], [7])
-        self.assertEqual(dupont["quality"]["ocr_confidence"], 0.8)
+        self.assertEqual(dupont["quality"]["ocr_confidence"], 0.6)
         self.assertTrue(dupont["quality"]["ocr_doubtful"])
         self.assertEqual(dupont["quality"]["ner_confidence"], 0.95)
 

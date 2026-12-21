@@ -17,7 +17,16 @@ from soduco.alignment.patch import (
     validate,
     write_patch,
 )
-from soduco.alignment.records import SOURCE_DEDUPE, SOURCE_MANUAL, SOURCE_MANUAL_UNCERTAIN, Link, Record, clean_text, clean_title
+from soduco.alignment.records import (
+    SCORE_PROBABILITY,
+    SOURCE_DEDUPE,
+    SOURCE_MANUAL,
+    SOURCE_MANUAL_UNCERTAIN,
+    Link,
+    Record,
+    clean_text,
+    clean_title,
+)
 from soduco.command import Writes
 from soduco.curation import CurationConflict
 from soduco.paths import Pair
@@ -77,12 +86,12 @@ class ApplyPatchTests(unittest.TestCase):
 
     def test_uncertain_pair_has_its_own_source(self):
         links, stats = apply_patch(self.LINKS, [PatchEntry(left_uuid="b", right_uuid="y", certitude="incertaine")])
-        self.assertIn(Link("b", "y", 0.8, SOURCE_MANUAL_UNCERTAIN), links)
+        self.assertIn(Link("b", "y", 0.8, SOURCE_MANUAL_UNCERTAIN, SCORE_PROBABILITY), links)
         self.assertEqual(stats.manual_pairs, 1)
 
     def test_validated_pair_keeps_its_score(self):
         links, stats = apply_patch(self.LINKS, [PatchEntry(left_uuid="b", right_uuid="y")])
-        self.assertIn(Link("b", "y", 0.8, SOURCE_MANUAL), links)
+        self.assertIn(Link("b", "y", 0.8, SOURCE_MANUAL, SCORE_PROBABILITY), links)
         self.assertEqual(len(links), 3)
         self.assertEqual(stats.overridden, 0)
         self.assertTrue(all(link.source == SOURCE_DEDUPE for link in links if link.left_uuid != "b"))

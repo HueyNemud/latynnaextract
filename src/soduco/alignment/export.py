@@ -25,7 +25,7 @@ import io
 from collections import defaultdict
 from dataclasses import dataclass
 
-from soduco.alignment.records import SOURCE_CANDIDATE, SOURCE_MANUAL, SOURCE_MANUAL_UNCERTAIN, Link, Record
+from soduco.alignment.records import SOURCE_CANDIDATE, SOURCE_MANUAL, SOURCE_MANUAL_UNCERTAIN, Link, Record, format_score
 from soduco.alignment.review import LEVEL_LABELS, SEPARATOR, Review
 from soduco.ner.spans import label_texts
 
@@ -40,6 +40,8 @@ SIDES = {"left": "gauche", "right": "droite"}
 EXPORT_FIELDS = [
     "statut",
     "score",
+    "type_score",
+    "score_concurrence",
     "methode",
     "certitude",
     "niveau_incertitude",
@@ -139,7 +141,9 @@ def export_row(row: JoinedRow, reviews: dict[tuple[str, str], Review] | None = N
     (`soduco.alignment.review.review`) ; None pour ne pas remplir le niveau."""
     values = {
         "statut": STATUS_LABELS[row.kind],
-        "score": "" if row.link is None or row.link.score is None else f"{row.link.score:.4f}",
+        "score": format_score(row.link.score) if row.link else "",
+        "type_score": row.link.score_type if row.link else "",
+        "score_concurrence": format_score(row.link.competition) if row.link else "",
         "methode": row.link.source if row.link else "",
         **review_values(row, reviews),
     }

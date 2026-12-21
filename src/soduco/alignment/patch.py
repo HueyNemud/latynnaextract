@@ -230,19 +230,17 @@ def apply_patch(links: list[Link], entries: list[PatchEntry]) -> tuple[list[Link
     validée telle que la machine l'avait trouvée garde son score."""
     patched_left = {entry.left_uuid for entry in entries if entry.left_uuid}
     patched_right = {entry.right_uuid for entry in entries if entry.right_uuid}
-    scores = {(link.left_uuid, link.right_uuid): link.score for link in links}
+    machine = {(link.left_uuid, link.right_uuid): link for link in links}
     manual = [
-        Link(
-            entry.left_uuid,
-            entry.right_uuid,
-            scores.get((entry.left_uuid, entry.right_uuid)),
-            SOURCE_MANUAL_UNCERTAIN if entry.is_uncertain else SOURCE_MANUAL,
+        replace(
+            machine.get((entry.left_uuid, entry.right_uuid), Link(entry.left_uuid, entry.right_uuid, None)),
+            source=SOURCE_MANUAL_UNCERTAIN if entry.is_uncertain else SOURCE_MANUAL,
         )
         for entry in entries
         if entry.is_pair
     ]
     kept = [link for link in links if link.left_uuid not in patched_left and link.right_uuid not in patched_right]
-    validated = sum(1 for link in manual if (link.left_uuid, link.right_uuid) in scores)
+    validated = sum(1 for link in manual if (link.left_uuid, link.right_uuid) in machine)
     stats = PatchStats(
         overridden=len(links) - len(kept) - validated,  # une paire validée n'est pas écartée
         manual_pairs=len(manual),

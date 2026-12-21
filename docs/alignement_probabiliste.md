@@ -11,7 +11,7 @@
 1. des **champs dépendants** comptés séparément (voie et numéro ; rubrique et activité) ;
 2. un **poids du nom que l'algorithme EM ne sait pas estimer** sans étiquettes : chaque façon de l'estimer rassemble un type de fausses paires (voisins, gens du même métier, noms ressemblants) qu'il prend pour de vraies.
 
-La révision réunit les champs dépendants, fixe le poids du nom d'après les paires étiquetées à la main (ce poids est stable d'une paire d'éditions à l'autre) et estime sur chaque paire, sans étiquettes, la part des entrées qui ont une correspondante. Les liens entre noms sans rapport disparaissent presque (423 → 5 sur an XII → an XIII, 28 → 8 sur 1807 → 1808). Sur les golds, la précision reste à 1,000 ; le rappel monte sur 1807 → 1808 et ne bouge pas sur an XIII → 1807.
+La révision réunit les champs dépendants, fixe le poids du nom d'après les paires étiquetées à la main (ce poids varie peu d'une paire d'éditions à l'autre) et estime sur chaque paire, sans étiquettes, la part des entrées qui ont une correspondante. Les liens entre noms sans rapport disparaissent presque (423 → 5 sur an XII → an XIII, 28 → 8 sur 1807 → 1808). Sur les golds, la précision reste à 1,000 ; le rappel monte sur 1807 → 1808 et ne bouge pas sur an XIII → 1807.
 
 ---
 
@@ -82,15 +82,15 @@ Les variantes de comparaison ont été départagées par leur **valeur d'informa
 ## 5. Le modèle révisé
 
 1. **Structure** : nom ; adresse (voie et numéro réunis : voie complète et même numéro, voie partielle et même numéro, même numéro seul, voie complète, 2 mots communs, 1 mot, autre) ; rubrique et activité réunies (rubriques liées, titres proches ou autres, croisées avec l'accord de l'activité).
-2. **Poids du nom fixé d'après les étiquettes** : la répartition des niveaux du nom parmi les vraies paires des golds et silvers (`data/alignment/*-entrees.csv`) des **autres** paires que celle qu'on aligne, avec un lissage de Laplace ; les volumes de ces paires doivent être présents. Elle est stable d'une paire à l'autre, et se réutilise donc telle quelle pour un nouvel annuaire :
+2. **Poids du nom fixé d'après les étiquettes** : la répartition des niveaux du nom parmi les vraies paires des golds et silvers (`data/alignment/*-entrees.csv`) des **autres** paires que celle qu'on aligne, avec un lissage de Laplace ; les volumes de ces paires doivent être présents. Elle varie peu d'une paire à l'autre, et se réutilise donc telle quelle pour un nouvel annuaire :
 
-   | étiquettes de… | identique | JW ≥ 0,92 | ≥ 0,88 | ≥ 0,7 | sans rapport |
+   | étiquettes de… | identique | JW ≥ 0,92 | ≥ 0,88 | ≥ 0,7 | sans rapport (posé) |
    |---|---|---|---|---|---|
    | 1807 → 1808 | 0,73 | 0,16 | 0,05 | 0,05 | 0,004 |
-   | an XIII → 1807 | 0,69 | 0,22 | 0,05 | 0,04 | 0,006 |
-   | les deux | 0,72 | 0,18 | 0,05 | 0,045 | 0,003 |
+   | an XIII → 1807 | 0,69 | 0,22 | 0,05 | 0,04 | 0,004 |
+   | les deux | 0,72 | 0,18 | 0,05 | 0,045 | 0,004 |
 
-   Un nom sans rapport vaut alors −7,4 à −8,6 : il pénalise sans interdire.
+   La part « sans rapport » ne vient pas des étiquettes : aucune des 393 vraies paires n'est dans ce cas, et le lissage seul donnait 1/(n + 5), un nombre qui mesure la taille de l'échantillon et non les noms. Elle est donc **posée** à 2⁻⁸ (poids d'environ −8) : elle pénalise sans interdire (§ 9).
 3. **Adresse et rubrique estimées par l'EM sur chaque paire**, en une seule session (bloquée sur le nom identique). Leurs poids ne se transportent pas d'une paire à l'autre : « voie complète et même numéro » concerne 55 % des vraies paires de 1807 → 1808, 2 % de celles de an XIII → 1807 (renumérotation de 1805).
 4. **Probabilité a priori estimée sur chaque paire, sans étiquettes** (§ 6), au lieu de la constante 0,6.
 5. **Blocage, deux passes et rattrapage inchangés.** L'option `--match-share` disparaît.
@@ -141,6 +141,60 @@ Dans le prototype, la part a priori estimée sur toutes les paires (0,74 sur an 
 
 - **Étiquettes biaisées** : les candidates des golds et silvers viennent en partie des méthodes et de la ressemblance des noms. Elles pouvaient toutefois proposer un voisin à noms sans rapport, et n'en ont jamais retenu.
 - **Petits échantillons** : à une ou deux entrées près sur chaque gold, les écarts ne sont pas significatifs ; seule la disparition des liens entre voisins est nette.
-- **Validation** : un gold an XII → an XIII, la paire la plus touchée, serait la vraie vérification ; il permettrait aussi d'apprendre le poids du nom sur trois paires.
+- **Validation** : an XII → an XIII, la paire la plus touchée, n'a qu'un échantillon étiqueté par une machine (§ 9), à faire valider par un humain ; il permettrait alors d'apprendre le poids du nom sur trois paires.
 - **Part a priori un peu basse** (§ 6) : les correspondances dont la probabilité de départ est sous 0,1 % ne sont pas comptées, et une entrée dont la meilleure correspondante mutuelle est prise par une autre ne compte pas.
 - **Harmonisation des abréviations (plus tard, étape à part)** : le sens d'une abréviation se lit sur la séquence entière (« R. N. St. Merry » : rue Neuve-Saint-Merry ; « R. N. D. St. Merry » : rue Notre-Dame-Saint-Merry). Une méthode générique : un répertoire des voies tiré des formes développées des annuaires eux-mêmes (ou d'un référentiel historique), et une forme abrégée lue comme une suite ordonnée de préfixes compatibles avec une voie du répertoire ; s'il reste plusieurs voies possibles, ne rien décider. Daté, ce répertoire traiterait aussi les rues renommées (rue de la Loi → rue de Richelieu). Ce serait une normalisation des adresses utile au géocodage et aux données livrées, pas seulement à l'alignement.
+
+## 9. Ce que les étiquettes ne disent pas : hypothèses testées
+
+**Pénalité des noms sans rapport.** Zéro cas sur 393 vraies paires n'exclut pas une part allant jusqu'à 0,76 % (borne supérieure à 95 %), soit une pénalité de −7 ; rien n'empêche qu'elle soit plus forte. La valeur est donc un choix, et on vérifie qu'il compte peu :
+
+| pénalité | an XII → an XIII | an XIII → 1807 | 1807 → 1808 |
+|---|---|---|---|
+| −7 | 11 933 liens, 7 à noms sans rapport | 11 556, 1 | 16 810, 8 |
+| **−8 (retenue)** | 11 931, 5 | 11 556, 1 | 16 810, 8 |
+| −10 | 11 926, 0 | 11 556, 1 | 16 803, 1 |
+
+De −7 à −10, au plus 7 liens changent sur une paire, et aucune mesure des golds ni des silvers ne bouge. Les golds ne peuvent donc pas départager ces valeurs, et n'ont pas servi à choisir. L'ancienne valeur (−7,4 à −8,6 selon la paire) était dans cet intervalle.
+
+**Candidates concurrentes.** Le modèle juge chaque paire seule : deux homonymes aussi ressemblants l'un que l'autre reçoivent tous deux 0,99, alors qu'une entrée n'a qu'une correspondante. `score_concurrence` corrige cela après coup : si $c_i = P_i / (1 - P_i)$ est le rapport de chances de la paire $i$, elle vaut $c_i / (1 + \sum_j c_j)$, où $j$ parcourt toutes les paires qui touchent l'une des deux entrées, $i$ comprise. C'est une approximation : elle ignore les contraintes plus lointaines (la rivale a peut-être elle-même une meilleure correspondante), et sous-estime donc plutôt la paire.
+
+| | an XII → an XIII | an XIII → 1807 | 1807 → 1808 |
+|---|---|---|---|
+| liens sous 0,5 | 303 | 320 | 202 |
+| entrées dont deux candidates sont exactement ex æquo | 70 | 99 | 67 |
+
+Sur les 309 liens étiquetés, 18 sont sous 0,5 et contiennent 4 des 7 erreurs. Ces liens restent dans la sortie avec le motif de relecture `candidates concurrentes` : les retirer ferait perdre surtout des liens justes. Un ex æquo est tranché arbitrairement ; la console en donne le nombre.
+
+**Rubriques liées : au moins 3 liens et 20 % de la plus petite rubrique.** Ces deux seuils ont été posés a priori. On a refait la seconde passe avec d'autres valeurs ; nombre de liens obtenus :
+
+| règle | an XII → an XIII | an XIII → 1807 | 1807 → 1808 |
+|---|---|---|---|
+| aucune rubrique liée | 11 594 | 10 001 | 16 743 |
+| 1 lien suffit, sans part minimale | 11 764 | 11 340 | 16 660 |
+| 1 lien, 20 % | 11 949 | 11 618 | 16 830 |
+| 2 liens, 20 % | 11 934 | 11 599 | 16 824 |
+| **3 liens, 20 % (retenue)** | 11 931 | 11 556 | 16 810 |
+| 5 liens, 20 % | 11 903 | 11 525 | 16 804 |
+| 10 liens, 20 % | 11 899 | 11 402 | 16 791 |
+| 3 liens, 5 % | 11 899 | 11 558 | 16 810 |
+| 3 liens, 10 % | 11 938 | 11 571 | 16 810 |
+| 3 liens, 30 % | 11 924 | 11 550 | 16 810 |
+| 3 liens, 50 % | 11 918 | 11 531 | 16 806 |
+
+Les deux conditions servent : sans elles, un homonyme isolé suffit à lier deux rubriques, et l'on perd 514 liens de la sortie retenue sur an XIII → 1807. La part compte peu entre 10 et 50 %. De 2 à 5 liens, au plus 67 liens changent sur une paire, et les golds ne départagent pas ces valeurs (une ou deux entrées d'écart). La règle est donc gardée. Sa limite : une rubrique de moins de 3 entrées appariées n'est jamais liée, même quand le lien est évident (Tribunal de commerce ↔ Officiers gardes du commerce, 2 liens) ; la ressemblance des titres peut encore jouer dans le modèle. « Liées » ne veut pas dire « équivalentes » : Agens de change ↔ Architectes (11 liens, 22 %) sont des personnes inscrites dans les deux listes, ou des homonymes.
+
+**Nom et adresse ne sont pas tout à fait indépendants** parmi les fausses paires. Au sein d'une même édition, deux entrées de même nom ont la même adresse 140 à 198 fois plus souvent que le hasard ; dans plus de 90 % des cas, elles sont dans deux rubriques différentes : c'est la même personne inscrite deux fois. Entre deux éditions, le modèle voit donc deux bonnes candidates pour une personne et n'en garde qu'une, selon la rubrique. Il faudrait d'abord regrouper les entrées d'une édition par personne ; ce n'est pas fait. Voir `docs/donnees.md`, « Une entrée n'est pas une personne ».
+
+**An XII → an XIII, étiquettes provisoires.** 148 entrées tirées par `soduco gold entries`, étiquetées par un modèle de langue (Claude) sans voir ni la méthode ni le score des candidates, en cherchant aussi hors des candidates proposées avant de répondre « aucun ». Elles n'ont servi à régler aucun paramètre et **attendent une validation humaine**. 113 entrées tirées par strates, IC 95 % :
+
+| | précision | rappel | exactitude |
+|---|---|---|---|
+| `nw` | 0,975 [0,949 ; 0,992] | 0,885 [0,826 ; 0,944] | 0,896 [0,840 ; 0,945] |
+| `splink` | 0,992 [0,980 ; 1,000] | 0,897 [0,840 ; 0,952] | 0,917 [0,868 ; 0,960] |
+
+Quand la numérotation des rues ne change pas, l'ordre des listes suffit presque : l'avantage de `splink`, net sur les deux autres paires, n'est ici établi que pour la précision, et de peu (+0,017 [+0,000 ; +0,039]).
+
+**Trois éditions.** Par an XIII ou directement, `splink` mène de l'an XII à la même entrée de 1807 dans 98,9 % des cas où les deux chemins aboutissent (99,3 % de l'an XIII à 1808 par 1807) ; détails dans `docs/pipeline.md`, `soduco audit chain`.
+
+**Sans aucune erreur observée, la précision n'est pas 1.** Les golds des §§ 6 et 7 affichent 1,000 pour `splink` sur 35 et 38 liens, de poids très inégaux (effectif efficace 16 et 17) : l'intervalle exact descend à 0,80.

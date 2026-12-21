@@ -15,6 +15,7 @@ from soduco.alignment.sections import (
     corresponding,
     load_section_alignment,
     read_section_patch,
+    restrict_output,
     restrict_to_corresponding,
     segment_entries,
     split_sections,
@@ -151,6 +152,14 @@ class OnlyPairedSectionsTests(unittest.TestCase):
         left_by_uuid, right_by_uuid = ({record.uuid: record for record in items} for items in (left, right))
         kept, dropped = restrict_to_corresponding([good, bad, unknown], left_by_uuid, right_by_uuid, alignment)
         self.assertEqual((kept, dropped), ([good, unknown], [bad]))
+
+    def test_splink_output_keeps_links_between_unpaired_sections(self):
+        left, right = records("g", LEFT), records("d", RIGHT)
+        alignment = align_sections(left, right)
+        left_by_uuid, right_by_uuid = ({record.uuid: record for record in items} for items in (left, right))
+        links = [Link("g0", "d0", 0.9), Link("g2", "d2", None, SOURCE_MANUAL)]  # la 2e : paire relue
+        for suffix, kept in ((".splink.csv", links), (".nw.csv", links[:1]), (".dedupe.csv", links[:1])):
+            self.assertEqual(restrict_output(Path(f"A__B{suffix}"), links, left_by_uuid, right_by_uuid, alignment)[0], kept)
 
 
 class ValidateTests(unittest.TestCase):

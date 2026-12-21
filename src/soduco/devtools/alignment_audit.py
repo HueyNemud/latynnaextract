@@ -38,7 +38,7 @@ from pathlib import Path
 from soduco.alignment.nw import Params
 from soduco.alignment.pair import load_pair, pair_of_file
 from soduco.alignment.records import read_links
-from soduco.alignment.review import DEFAULT_MARGIN, LEVEL_LABELS, review
+from soduco.alignment.review import DEFAULT_MARGIN, LEVEL_LABELS, review_output
 from soduco.command import CommandError, console, fine_tuning, require_file
 from soduco.curation import read_csv
 from soduco.paths import NW_SUFFIX, REPORTS_DIR
@@ -101,11 +101,11 @@ def run(args: argparse.Namespace) -> None:
         raise CommandError(f"aucune ligne étiquetée ({' / '.join(LABELS)}) dans {args.gold}")
 
     loaded = load_pair(pair, refuse=False)
-    left, right, sections = loaded.left_records, loaded.right_records, loaded.sections
+    sections = loaded.sections
     alignment_path = require_file(args.alignment or pair.output(NW_SUFFIX))
     links = read_links(alignment_path)
     params = Params()
-    found = review(links, left, right, sections, params, args.margin)
+    found = review_output(alignment_path, links, loaded.left, loaded.right, sections, params, args.margin)
     retained = {(link.left_uuid, link.right_uuid) for link in links}
     candidate_pairs = {(link.left_uuid, link.right_uuid) for link in found.candidates}
 

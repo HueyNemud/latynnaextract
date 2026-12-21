@@ -25,12 +25,12 @@ premier nombre de l'adresse.
 **Estimation.** u : paires tirées au hasard. m :
 
 - **nom** : fixé d'après les vraies correspondances étiquetées des *autres*
-  paires d'éditions (`labels.labelled_names`, `name_m`, lissage de Laplace).
+  paires d'éditions (`labels.labelled_names`, `name_m`), sauf la part des noms
+  sans rapport, jamais observée, qui est un choix (`UNRELATED_NAME_M`).
   L'EM ne sait pas l'estimer sans étiquettes : chaque session d'EM ne voit
   que des paires qui partagent d'autres champs, et y prend pour vraies des
   voisins, des gens du même métier ou des noms ressemblants. Cette
-  répartition est stable d'une paire à l'autre (≈ 72 % identiques, 0,3 à
-  0,6 % sans rapport) ;
+  répartition est stable d'une paire à l'autre (≈ 72 % identiques) ;
 - **adresse, rubrique + activité** : EM sur chaque paire (`TRAINING`, paires
   de même nom), car ils dépendent de la paire (renumérotation de 1805,
   rubriques renommées) ;
@@ -42,7 +42,16 @@ premier nombre de l'adresse.
   à part, elle est identifiable.
 
 Liens : un-à-un, chaque entrée gardant sa meilleure correspondante mutuelle
-de probabilité ≥ seuil (`cluster_using_single_best_links`).
+de probabilité ≥ seuil (`cluster_using_single_best_links`). Entre deux
+candidates ex æquo, Splink garde le plus petit identifiant : un choix
+arbitraire, compté dans `Result.ties` et signalé à la relecture.
+
+**Concurrence.** Splink juge chaque paire isolément : deux homonymes peuvent
+avoir chacun 0,99 pour la même entrée, alors qu'une seule est la bonne.
+`with_competition` ajoute à chaque lien sa probabilité compte tenu des autres
+candidates de ses deux entrées. Elle ne change ni les liens ni leur score ;
+sous 0,5, la relecture affiche `candidates concurrentes`
+(`soduco/alignment/review.py`).
 
 Un **renvoi** (« Decaix ; *voyez* Hennecart, Neveu et Decaix », « Verdiez.
 V. Husson et Verdiez ») n'est jamais comparé qu'à un renvoi : il nomme une
@@ -126,6 +135,7 @@ import splink.comparison_level_library as cll
 import splink.comparison_library as cl
 from splink import DuckDBAPI, Linker, SettingsCreator, block_on
 
+from soduco.alignment.affinity import LEFT_KEY, RIGHT_KEY, rubric_affinity
 from soduco.alignment.records import SOURCE_SPLINK, SOURCE_SPLINK_RESCUE, Link, Record
 from soduco.ner.spans import label_texts
 
@@ -161,12 +171,9 @@ TRAINING = [block_on("subj")]
 # Estimation de la part des entrées qui ont une correspondante : arrêt quand
 # elle varie de moins de SHARE_TOLERANCE, au plus SHARE_ITERATIONS tours.
 # Les paires de probabilité < PREDICT_FLOOR (avec la part de départ) sont ignorées.
+MAX_WEIGHT, TIE_TOLERANCE = 100.0, 1e-9  # poids au-delà duquel deux paires sont aussi certaines l'une que l'autre ; écart nul
 SHARE_TOLERANCE, SHARE_ITERATIONS, PREDICT_FLOOR = 0.001, 50, 0.001
 
-
-# Seconde passe : seuils fixés a priori (ne pas les régler sur les golds).
-AFFINITY_MIN_LINKS, AFFINITY_MIN_SHARE = 3, 0.2  # liens de 1re passe entre deux rubriques, et part des liens de la plus petite
-LEFT_KEY, RIGHT_KEY = "g:", "d:"  # préfixes des clés de rubrique (un même titre existe des deux côtés)
 
 # Rattrapage : seuils fixés a priori (ne pas les régler sur les golds).
 RESCUE_RISK = 0.05  # risque de coïncidence maximal
@@ -250,22 +257,12 @@ def fields(record: Record) -> dict:
     }
 
 
-def rubric_affinity(links: list[tuple[str, str]]) -> dict[str, set[str]]:
-    """Rubriques liées, d'après les rubriques (gauche, droite) des liens de 1re
-    passe ; clés préfixées (`LEFT_KEY`, `RIGHT_KEY`), dans les deux sens."""
-    pairs = Counter((a, b) for a, b in links if a and b)
-    per_left = Counter(a for (a, _), k in pairs.items() for _ in range(k))
-    per_right = Counter(b for (_, b), k in pairs.items() for _ in range(k))
-    linked: dict[str, set[str]] = defaultdict(set)
-    for (a, b), k in pairs.items():
-        if k >= AFFINITY_MIN_LINKS and k / min(per_left[a], per_right[b]) >= AFFINITY_MIN_SHARE:
-            linked[LEFT_KEY + a].add(RIGHT_KEY + b)
-            linked[RIGHT_KEY + b].add(LEFT_KEY + a)
-    return linked
-
-
 NAME_THRESHOLDS = (0.92, 0.88, 0.7)  # Jaro-Winkler du nom, du plus fort au plus faible
 NAME_LEVELS = ("identique", "≥ 0,92", "≥ 0,88", "≥ 0,7", "autre")
+# Part des vraies correspondances dont les noms sont sans rapport (niveau « autre »). Choix, pas mesure : aucune
+# des 393 vraies correspondances étiquetées n'est à ce niveau, ce qui dit seulement que sa part est < 0,8 % (à 95 %).
+# 2⁻⁸ : poids d'environ −8, qui ne dépend pas du nombre d'étiquettes (sensibilité : docs/alignement_probabiliste.md, § 9).
+UNRELATED_NAME_M = 2.0**-8
 
 
 def name_level(subj_l: str, subj_r: str) -> str:
@@ -279,10 +276,11 @@ def name_level(subj_l: str, subj_r: str) -> str:
     return NAME_LEVELS[-1]
 
 
-def name_m(pairs: list[tuple[Record, Record]]) -> tuple[dict[str, float], Counter]:
-    """m du nom : part de chaque niveau parmi des vraies correspondances
-    (lissage de Laplace : un niveau jamais observé garde une petite part), et
-    effectifs par niveau. ValueError sans aucune paire nommée des deux côtés."""
+def name_m(pairs: list[tuple[Record, Record]], unrelated: float = UNRELATED_NAME_M) -> tuple[dict[str, float], Counter]:
+    """m du nom, et effectifs par niveau. `autre` (noms sans rapport) : `unrelated`,
+    fixé et non estimé. Niveaux ressemblants : leur part parmi les vraies
+    correspondances (lissage de Laplace), ramenée à 1 − `unrelated`.
+    ValueError sans aucune paire nommée des deux côtés."""
     counts = Counter()
     for left, right in pairs:
         subj_l, subj_r = fields(left)["subj"], fields(right)["subj"]
@@ -291,7 +289,9 @@ def name_m(pairs: list[tuple[Record, Record]]) -> tuple[dict[str, float], Counte
     total = sum(counts.values())
     if not total:
         raise ValueError("aucune vraie correspondance étiquetée dont les deux entrées ont un nom")
-    return {level: (counts[level] + 1) / (total + len(NAME_LEVELS)) for level in NAME_LEVELS}, counts
+    alike = NAME_LEVELS[:-1]
+    smoothed = sum(counts[level] for level in alike) + len(alike)
+    return {level: (1 - unrelated) * (counts[level] + 1) / smoothed for level in alike} | {NAME_LEVELS[-1]: unrelated}, counts
 
 
 def name_comparison(m: dict[str, float]) -> cl.CustomComparison:
@@ -371,6 +371,7 @@ class Result:
     predictions: pd.DataFrame  # paires comparées, avec les poids par champ et la probabilité finale
     match_share: float  # part estimée des entrées de la plus petite édition qui ont une correspondante
     first_links: int = 0  # liens de la 1re passe (0 : une seule passe)
+    ties: int = 0  # entrées de gauche dont deux candidates sont ex æquo
     rescued: int = 0  # liens du rattrapage (compris dans `links`)
 
 
@@ -386,6 +387,25 @@ def with_prior(table: pd.DataFrame, base: float, new: float) -> pd.DataFrame:
     rescaled["match_weight"] = table["match_weight"] + shift
     rescaled["match_probability"] = 1 / (1 + 2.0 ** -rescaled["match_weight"])
     return rescaled
+
+
+def with_competition(table: pd.DataFrame) -> pd.DataFrame:
+    """Ajoute `competition` : probabilité de la paire si chacune de ses deux entrées a au plus une correspondante.
+    Avec la cote c = p / (1 − p) de chaque paire : c / (1 + cotes de toutes les paires qui touchent l'une des deux
+    entrées). Approximation du un-à-un, qui ignore les concurrentes des concurrentes ; une seule candidate de chaque
+    côté : p inchangée ; deux ex æquo : < 0,5."""
+    odds = 2.0 ** table["match_weight"].clip(upper=MAX_WEIGHT)
+    around = sum(odds.groupby(table[side]).transform("sum") for side in ("unique_id_l", "unique_id_r")) - odds
+    return table.assign(competition=odds / (1 + around))
+
+
+def tied_entries(table: pd.DataFrame, left_ids: set[str], threshold: float) -> int:
+    """Entrées de gauche dont la meilleure correspondante de probabilité ≥ seuil est à égalité avec une autre."""
+    kept = table[table["match_probability"] >= threshold]
+    left = kept["unique_id_l"].where(kept["unique_id_l"].isin(left_ids), kept["unique_id_r"])
+    weight = kept["match_weight"].clip(upper=MAX_WEIGHT)
+    at_best = weight >= weight.groupby(left).transform("max") - TIE_TOLERANCE
+    return int((at_best.groupby(left).sum() > 1).sum())
 
 
 def single_best_links(
@@ -446,8 +466,10 @@ def fit(left_rows: list[dict], right_rows: list[dict], m_name: dict[str, float],
     table = linker.inference.predict(threshold_match_probability=PREDICT_FLOOR).as_pandas_dataframe()
     left_ids = {row["unique_id"] for row in left_rows}
     share, table, pairs = estimate_match_share(db_api, linker, table, left_ids, len(left_rows), len(right_rows), params.threshold)
-    links = [Link(a, b, score, SOURCE_SPLINK) for a, b, score in pairs]
-    return Result(links, linker, table, share)
+    table = with_competition(table)
+    competition = {frozenset((a, b)): value for a, b, value in zip(table["unique_id_l"], table["unique_id_r"], table["competition"])}
+    links = [Link(a, b, score, SOURCE_SPLINK, competition=float(competition[frozenset((a, b))])) for a, b, score in pairs]
+    return Result(links, linker, table, share, ties=tied_entries(table, left_ids, params.threshold))
 
 
 def section_links(left_records: list[Record], right_records: list[Record], links: list[Link]) -> dict[str, set[str]]:

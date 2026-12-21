@@ -4,9 +4,11 @@ import unittest
 import duckdb
 import pandas as pd
 
+from soduco.alignment.affinity import rubric_affinity
 from soduco.alignment.fellegi_sunter import (
     ADDRESS_LEVELS,
     NAME_LEVELS,
+    UNRELATED_NAME_M,
     coincidence_risk,
     fields,
     name_core,
@@ -14,8 +16,9 @@ from soduco.alignment.fellegi_sunter import (
     name_m,
     prior,
     rescue_unlinked,
-    rubric_affinity,
     street_key,
+    tied_entries,
+    with_competition,
     with_prior,
 )
 from soduco.alignment.records import SOURCE_SPLINK, SOURCE_SPLINK_RESCUE, Link, Record
@@ -127,10 +130,13 @@ class NameWeightTest(unittest.TestCase):
         pairs += [(entry("g2", "Dupont", "vins"), entry("d2", "Dupond", "vins")), (entry("g3", "Tripier", "vins"), entry("d3", "", "vins"))]
         m, counts = name_m(pairs)
         self.assertEqual(counts, {"identique": 3, "≥ 0,92": 1})  # paire sans nom ignorée
-        self.assertAlmostEqual(m["identique"], 4 / 9)
-        self.assertAlmostEqual(m["autre"], 1 / 9)
+        self.assertAlmostEqual(m["identique"], (1 - UNRELATED_NAME_M) * 4 / 8)
         self.assertAlmostEqual(sum(m.values()), 1)
         self.assertEqual(list(m), list(NAME_LEVELS))
+
+    def test_share_of_unrelated_names_does_not_depend_on_the_number_of_labels(self):
+        pair = (entry("g1", "Dupont", "vins"), entry("d1", "Dupont", "vins"))
+        self.assertEqual({name_m([pair] * n)[0]["autre"] for n in (1, 50)}, {UNRELATED_NAME_M})
 
     def test_no_named_pair_is_an_error(self):
         with self.assertRaises(ValueError):
@@ -145,6 +151,27 @@ class PriorTest(unittest.TestCase):
         shift = math.log2(new / (1 - new)) - math.log2(base / (1 - base))
         self.assertAlmostEqual(rescaled["match_weight"][1] - 3.0, shift)
         self.assertAlmostEqual(rescaled["match_probability"][0], 1 / (1 + 2.0**-shift))
+
+
+class CompetitionTest(unittest.TestCase):
+    @staticmethod
+    def table(*pairs):
+        rows = [{"unique_id_l": a, "unique_id_r": b, "match_weight": w, "match_probability": 1 / (1 + 2.0**-w)} for a, b, w in pairs]
+        return pd.DataFrame(rows)
+
+    def test_single_candidate_keeps_its_probability(self):
+        table = with_competition(self.table(("g1", "d1", 3.0), ("g2", "d2", 1.0)))
+        self.assertAlmostEqual(table["competition"][0], table["match_probability"][0])
+
+    def test_tied_candidates_fall_below_one_half_and_are_counted(self):
+        table = with_competition(self.table(("g1", "d1", 12.0), ("g1", "d2", 12.0), ("g2", "d3", 12.0)))
+        self.assertGreater(table["match_probability"][0], 0.99)
+        self.assertLess(table["competition"][0], 0.5)
+        self.assertEqual(tied_entries(table, {"g1", "g2"}, 0.5), 1)
+
+    def test_a_much_weaker_rival_changes_little(self):
+        table = with_competition(self.table(("g1", "d1", 12.0), ("g2", "d1", 0.0)))
+        self.assertGreater(table["competition"][0], 0.99)
 
 
 class RescueUnlinkedTest(unittest.TestCase):

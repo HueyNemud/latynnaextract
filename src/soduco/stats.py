@@ -6,6 +6,7 @@ import math
 from collections.abc import Sequence
 
 import numpy as np
+from scipy.stats import beta
 
 
 # ----------------------------------------------------------------------
@@ -27,6 +28,23 @@ def interval(samples: np.ndarray, level: float = 0.95) -> tuple[float, float]:
     alpha = (1 - level) / 2
     low, high = np.quantile(samples, [alpha, 1 - alpha])
     return float(low), float(high)
+
+
+def effective_size(weights: np.ndarray) -> float:
+    """Effectif efficace de Kish, (Σw)² / Σw² : taille de l'échantillon à poids égaux aussi informatif."""
+    total = float(np.sum(weights))
+    return total**2 / float(np.sum(np.square(weights))) if total else 0.0
+
+
+def boundary_interval(share: float, size: float, level: float = 0.95) -> tuple[float, float]:
+    """Intervalle de Clopper-Pearson d'une part observée de 0 ou de 1, sur un effectif efficace `size`. Le bootstrap y
+    donne un intervalle de largeur nulle : un échantillon sans erreur n'en contient aucune à retirer."""
+    if share not in (0.0, 1.0):
+        raise ValueError(f"part observée {share} : 0 ou 1 attendu")
+    if not size:
+        return 0.0, 1.0
+    low = float(beta.ppf((1 - level) / 2, size, 1))
+    return (low, 1.0) if share else (0.0, 1 - low)
 
 
 # ----------------------------------------------------------------------

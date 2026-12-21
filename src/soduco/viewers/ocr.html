@@ -212,7 +212,7 @@ function remember(key, value) { try { localStorage.setItem('ocr-viewer.' + key, 
 
 const S = {
   name: '', pages: [], pdf: null, pdfName: '', cur: -1, offset: 0, view: null, task: null,
-  zoom: 1, threshold: recall('threshold', 0.9), query: '', hits: null, parsed: new Map(), hover: null,
+  zoom: 1, threshold: recall('threshold', 0.7), query: '', hits: null, parsed: new Map(), hover: null,
 };
 
 const fmt = (x) => x.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

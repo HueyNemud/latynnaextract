@@ -1,6 +1,7 @@
 """Correspondance des rubriques de deux annuaires (`soduco align`, `soduco join`,
-`soduco view alignment`) : les entrées ne sont jamais appariées qu'entre
-rubriques qui se correspondent.
+`soduco view alignment`) : `nw` et `dedupe` n'apparient les entrées qu'entre
+rubriques qui se correspondent. `splink` n'en dépend pas : il apprend
+lui-même quelles rubriques sont liées, d'après les entrées qu'il apparie.
 
 Une **rubrique** est une suite contiguë d'ENTRY de même rubrique
 (`Record.section`), identifiée par l'uuid de son TITLE. L'ordre des
@@ -30,7 +31,7 @@ from soduco.alignment.records import SOURCE_MANUAL, Link, Record, clean_title
 from soduco.alignment.sequence import needleman_wunsch
 from soduco.command import Writes
 from soduco.curation import read_dataclasses, write_csv
-from soduco.paths import NER
+from soduco.paths import NER, SPLINK_SUFFIX
 
 SOURCE_AUTO = "auto"
 DEFAULT_THRESHOLD = 0.8  # similarité Jaro-Winkler minimale de deux clés alignées
@@ -319,3 +320,13 @@ def restrict_to_corresponding(
         known = left_record is not None and right_record is not None
         (dropped if known and (left_record.section_uuid, right_record.section_uuid) not in matching else kept).append(link)
     return kept, dropped
+
+
+def restrict_output(
+    path: Path, links: list[Link], left: dict[str, Record], right: dict[str, Record], alignment: SectionAlignment
+) -> tuple[list[Link], list[Link]]:
+    """`restrict_to_corresponding` pour les liens lus dans la sortie `path` (patch
+    appliqué) ; une sortie `splink` est gardée entière, paires relues comprises."""
+    if path.name.endswith(SPLINK_SUFFIX):
+        return links, []
+    return restrict_to_corresponding(links, left, right, alignment)

@@ -4,6 +4,8 @@ import numpy as np
 
 from soduco.command import CommandError
 from soduco.devtools.entries_audit import entry_weights, estimate, outcome, parse_gold, stratified_bootstrap
+from soduco.devtools.entries_gold import stratum_size
+from soduco.stats import boundary_interval, effective_size
 
 
 def row(n, role, uuid, choix="", certitude="", strate="ancre", poids="10.0", origine="strates", texte="t"):
@@ -79,6 +81,28 @@ class EstimateTest(unittest.TestCase):
         result = estimate(entries, outcomes, stratified_bootstrap(entries, 50, 0))
         np.testing.assert_allclose(result.point, [10 / 40, 1.0, 10 / 40])
         self.assertEqual((result.links, result.wrong, result.missed), (40.0, 30.0, 0.0))
+
+
+class IntervalTest(unittest.TestCase):
+    def test_no_error_does_not_give_an_interval_of_zero_width(self):
+        rows = [r for n in range(20) for r in (row(n, "gauche", f"g{n}"), row(n, "nw", f"d{n}", "x"))]
+        entries, _ = parse_gold(rows)
+        result = estimate(entries, [outcome(e, f"d{e.n}") for e in entries], stratified_bootstrap(entries, 50, 0))
+        low, high = result.interval(0)
+        self.assertEqual((result.counts[0], round(result.effective[0]), high), (20, 20, 1.0))
+        self.assertAlmostEqual(low, 0.025 ** (1 / 20))
+
+    def test_unequal_weights_reduce_the_effective_size(self):
+        self.assertAlmostEqual(effective_size(np.array([1.0, 1.0, 1.0, 1.0])), 4)
+        self.assertLess(effective_size(np.array([100.0, 1.0, 1.0, 1.0])), 1.1)
+        self.assertEqual(boundary_interval(0.0, 0.0), (0.0, 1.0))
+
+
+class StratumSizeTest(unittest.TestCase):
+    def test_large_stratum_is_drawn_more(self):
+        self.assertEqual(stratum_size(15, 7000, 1.0, 250), 28)
+        self.assertEqual(stratum_size(15, 400, 1.0, 250), 15)
+        self.assertEqual(stratum_size(15, 4, 1.0, 250), 4)
 
 
 if __name__ == "__main__":
