@@ -4,13 +4,14 @@ Ce document s'adresse aux utilisateurs des données (historiens) : ce que
 contiennent les fichiers livrés, comment les lire, et leurs limites. La
 façon de les produire est dans le [guide de traitement](guide_traitement.md).
 
-Trois livrables :
+Trois livrables, et un quatrième facultatif :
 
 | Fichier | Contenu |
 |---|---|
 | `annuaires/<volume>/<volume>.document.json` et `<volume>.structure.json` | Le **livrable de référence d'un volume** : le document (pages, lignes, leur place sur la page, texte lu et texte corrigé) et sa structure (titres, entrées, sujets, descriptions, adresses, personnes d'un groupe à accolade), chaque information reliée aux lignes dont elle vient. Format détaillé dans [`format_export.md`](format_export.md). |
 | `annuaires/<volume>/<plage>/<volume>.<plage>.ner.csv` | Un **annuaire structuré** en tableau : ses entrées, ses titres et le découpage de chaque entrée en sujet, description et adresse. Un fichier par plage de pages ; c'est aussi le fichier de travail où l'on corrige le découpage. |
 | `annuaires/alignments/<A>__<B>.<méthode>.join.csv` | La **jointure de deux éditions** : pour chaque entrée, son équivalent dans l'autre édition s'il a été trouvé. |
+| `annuaires/<volume>/<volume>.locations.geojson` | Facultatif : les **adresses géocodées** d'un volume, chacune placée sur le plan de Paris quand c'est possible, et reliée à son entrée du livrable. |
 
 Les deux JSON sont décrits champ par champ dans
 [`format_export.md`](format_export.md), avec des exemples de lecture en
@@ -92,6 +93,35 @@ paires `relue` et les paires `automatique` d'incertitude `faible`. Les
 paires `incertaine` sont celles qu'un relecteur n'a pas pu trancher : à
 utiliser en connaissance de cause.
 
+## Les adresses géocodées (`….locations.geojson`)
+
+Un fichier GeoJSON, qui s'ouvre directement dans QGIS ou dans une carte web :
+un objet par adresse lue dans les entrées du volume, en longitude et
+latitude (WGS84). Une entrée peut en avoir plusieurs (« quai des Orfèvres,
+40, et r. de Harlay, 3 »). Seules les adresses **placées** ont un point ; les
+autres sont dans le fichier sans point, avec la raison.
+
+| Colonne | Contenu |
+|---|---|
+| `span`, `entry` | Identifiants de l'adresse et de son entrée dans le livrable JSON du volume (l'identifiant d'entrée est l'`uuid` du `….ner.csv`). |
+| `rank` | Rang de l'adresse dans le texte de l'adresse de l'entrée (1, 2…). |
+| `text` | Texte de l'adresse dans l'annuaire. |
+| `read` | Ce que le géocodeur y a lu, morceau par morceau (`n° 4 › rue Duphot`). |
+| `status` | `placed` : placée (un endroit est sûr à au moins 90 %) ; `ambiguous` : plusieurs endroits possibles ; `unknown` : voie ou lieu absents des plans utilisés ; `outside` : hors de Paris ; `no_address` : le texte ne contient pas d'adresse lisible. |
+| `scale` | Précision d'une adresse placée : `building` (la maison, 40 m au plus), `vicinity` (ses abords, 200 m au plus), `street` (une portion de la voie), `area` (un quartier ou une section). |
+| `extent` | Taille en mètres de la zone où se trouve l'adresse placée, à 90 %. |
+| `probability` | Probabilité de l'endroit retenu. |
+| `street` | Nom de la voie dans les plans utilisés (graphie de ces plans, souvent en capitales). |
+| `number` | Numéro lu. |
+| `number_surveyed` | `true` si ce numéro figure dans un relevé des maisons de l'époque, `false` s'il a été situé d'après les numéros voisins ; vide sans numéro. |
+| `streets` | Voies possibles avec leur part (`autre voie` : une voie absente des plans). Utile pour les adresses ambiguës. |
+| `landmarks` | Repères lus (« en face celle du Four »). |
+| `alerts` | Remarques du géocodeur. |
+
+L'en-tête du fichier donne l'année retenue pour le géocodage (`date`) et la
+version du géocodeur. Le détail est dans
+[`format_export.md`](format_export.md#couche-géographique--volumelocationsgeojson).
+
 ## Identifiants
 
 L'`uuid` d'un élément est calculé à partir du nom du document (volume et
@@ -104,6 +134,13 @@ l'OCR du volume est refait et lit autrement cette première ligne, ou les
 plages du volume sont redécoupées.
 
 ## Limites connues
+
+- **Géocodage** : le géocodeur est un prototype, appuyé sur le cadastre de
+  Paris (vers 1807-1821), le plan de Verniquet et les relevés de Vasserot.
+  Une voie ou un lieu qu'il ne retrouve ni dans ces plans ni dans sa table
+  d'anciens noms (certains noms révolutionnaires, les bâtiments) n'est pas
+  placé, et la probabilité annoncée est encore un peu optimiste. Aucune adresse n'a été vérifiée à
+  la main.
 
 - **OCR** : les erreurs de lecture que la relecture n'a pas corrigées
   restent dans le texte. `douteuse = oui` signale les lignes où un mot a été

@@ -1,6 +1,7 @@
 """État de la chaîne par plage : étapes faites, absentes ou périmées, corrections
 et lignes douteuses à relire, et la prochaine commande à lancer ; puis l'état
-du livrable du volume (`soduco export`).
+du livrable du volume (`soduco export`) et de son géocodage (`soduco locate`,
+facultatif).
 
 Une sortie est **périmée** quand elle est plus ancienne que son entrée (date
 de modification) : l'entrée a changé depuis, l'étape est à relancer. Lecture
@@ -8,6 +9,7 @@ seule.
 """
 
 import argparse
+import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -24,6 +26,7 @@ from soduco.paths import (
     LABELED,
     LINES,
     LINES_CSV,
+    LOCATIONS,
     NER,
     OCR,
     RANGE_PATTERN,
@@ -121,6 +124,17 @@ def export_state(volume_dir: Path, ranges: list[Path]) -> str:
     return STALE if any(path.exists() and path.stat().st_mtime > oldest for path in inputs) else DONE
 
 
+def locations_state(volume_dir: Path) -> tuple[str, int | None]:
+    """Géocodage du volume : (absent, à jour ou périmé, date donnée à `soduco locate`). Périmé : plus ancien que la
+    couche structurée. Un changement du géocodeur ne se voit pas ici : sa provenance est dans l'en-tête du fichier."""
+    locations, structure = volume_file(volume_dir, LOCATIONS), volume_file(volume_dir, STRUCTURE_JSON)
+    if not locations.exists():
+        return MISSING, None
+    date = json.loads(locations.read_text(encoding="utf-8")).get("date")
+    stale = not structure.exists() or structure.stat().st_mtime > locations.stat().st_mtime
+    return (STALE if stale else DONE), date
+
+
 def volume_dirs(root: Path) -> list[Path]:
     """Dossiers de volumes : ceux qui ont des plages ou leur PDF (`<volume>/<volume>.pdf`)."""
     return sorted(
@@ -144,7 +158,7 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 def print_volume(volume_dir: Path, ranges: list[Path], whole: bool = True) -> None:
     """Tableau des étapes par plage, puis pour chaque plage ses comptes et sa
     prochaine commande, hors du tableau pour pouvoir la copier entière ;
-    enfin, pour un volume entier (`whole`), l'état de son livrable."""
+    enfin, pour un volume entier (`whole`), l'état de son livrable et de son géocodage."""
     table = Table(title=str(volume_dir), title_justify="left", box=box.SIMPLE_HEAD)
     table.add_column("plage")
     for step in STEPS:
@@ -171,6 +185,10 @@ def print_volume(volume_dir: Path, ranges: list[Path], whole: bool = True) -> No
         console.print(f"[bold]Livrable du volume[/bold] (soduco export) : {state}")
         if state != DONE and not any(status.next_command for status in statuses):
             console.print(f"  Ensuite : uv run soduco export {volume_dir} {APPLY_FLAG}", soft_wrap=True)
+        located, date = locations_state(volume_dir)
+        console.print(f"[bold]Géocodage[/bold] (soduco locate, facultatif) : {located}" + (f", date {date}" if date else ""))
+        if located == STALE and state == DONE:
+            console.print(f"  Ensuite : uv run soduco locate {volume_dir} --date {date} {APPLY_FLAG}", soft_wrap=True)
     console.print()
 
 

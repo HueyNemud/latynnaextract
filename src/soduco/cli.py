@@ -45,6 +45,7 @@ PIPELINE: dict[str, Command | dict[str, Command]] = {
         ),
     },
     "join": Command("soduco.pipeline.join", "8 · jointure lisible de deux éditions alignées", "→ <alignement>.join.csv"),
+    "locate": Command("soduco.pipeline.locate", "9 · géocodage des adresses d'un volume (facultatif)", "→ <vol>.locations.geojson"),
 }
 TOOLS: dict[str, Command | dict[str, Command]] = {
     "status": Command("soduco.devtools.status", "état de chaque plage et prochaine commande à lancer"),
@@ -102,7 +103,7 @@ def usage() -> str:
             "usage : soduco <commande> [<sous-commande>] [options]   (soduco <commande> --help pour le détail)",
             "",
             "Chaîne de traitement : étapes 0-5 sur une plage annuaires/<volume>/<plage> ou un volume annuaires/<volume>,"
-            "\nétape 6 sur un volume, étapes 7-8 sur une paire d'annuaires (sorties dans annuaires/alignments/) :",
+            "\nétapes 6 et 9 sur un volume, étapes 7-8 sur une paire d'annuaires (sorties dans annuaires/alignments/) :",
             *lines(PIPELINE),
             "",
             "Consultation, modèles et évaluation :",

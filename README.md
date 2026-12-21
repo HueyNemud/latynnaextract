@@ -36,7 +36,8 @@ uv run soduco status                  # où en est chaque plage, et la commande 
 
 Tout passe par `soduco`, lancé depuis la racine du dépôt. Les étapes 0 à 5
 traitent une **plage de pages** d'un volume (ou toutes ses plages), l'étape
-6 un **volume**, les étapes 7 et 8 une **paire d'annuaires**. Les commandes
+6 un **volume**, les étapes 7 et 8 une **paire d'annuaires** ; l'étape 9,
+facultative, géocode les adresses d'un volume. Les commandes
 qui écrivent des données simulent par défaut : `--apply` écrit.
 
 ```mermaid
@@ -53,6 +54,7 @@ flowchart TD
     F -->|"6 · soduco export"| V["Livrable du volume<br/><code>.document.json</code> + <code>.structure.json</code>"]
     F -->|"7 · soduco align nw<br/>(ou align dedupe)"| G["Correspondances<br/><code>&lt;A&gt;__&lt;B&gt;.nw.csv</code>"]
     G -->|"8 · soduco join"| H["Jointure lisible<br/><code>….join.csv</code>"]
+    V -.->|"9 · soduco locate<br/>(facultatif, latynnalocate)"| L["Adresses géocodées<br/><code>.locations.geojson</code>"]
 
     style F fill:#dfe,stroke:#393
     style V fill:#dfe,stroke:#393
@@ -74,6 +76,7 @@ uv run soduco tag      annuaires/<volume> --apply           # 5 · empans NER, �
 uv run soduco export   annuaires/<volume> --apply           # 6 · livrable du volume
 uv run soduco align nw annuaires/<A> annuaires/<B> --apply  # 7 · alignement de deux éditions
 uv run soduco join annuaires/alignments/<A>__<B>.nw.csv --excel --apply   # 8 · jointure CSV
+uv run soduco locate annuaires/<volume> --date 1807 --apply # 9 · géocodage (uv sync --group locate)
 uv run soduco view directory annuaires/<volume>             # livrable posé sur le PDF (aussi : view ocr, view alignment)
 ```
 

@@ -17,6 +17,7 @@ Un **volume** entier a ses livrables finaux dans son dossier,
 
     <volume>.document.json         6 · export (couche documentaire)
     <volume>.structure.json        6 · export (couche structurée, + <volume>.export.report.txt)
+    <volume>.locations.geojson     9 · locate (géocodage des adresses, facultatif)
 
 Une **paire** d'annuaires `<gauche>__<droite>` (noms des dossiers de
 volumes) a ses sorties dans `annuaires/alignments/` et ses décisions
@@ -51,6 +52,7 @@ STEP_SUFFIXES = (OCR, LINES, LABELED, LABEL_SESSION, LINES_CSV, ENTITIES, ENTITI
 DOCUMENT_JSON = ".document.json"
 STRUCTURE_JSON = ".structure.json"
 EXPORT_REPORT = ".export.report.txt"
+LOCATIONS = ".locations.geojson"
 
 RANGE_PATTERN = re.compile(r"^(\d+)-(\d+)$")
 
@@ -92,7 +94,7 @@ def volume_pdf(volume_dir: Path) -> Path:
 
 
 def volume_file(volume_dir: Path, suffix: str) -> Path:
-    """Livrable d'un volume entier (`soduco export`) : `annuaires/<volume>/<volume><suffixe>`."""
+    """Livrable d'un volume entier (`soduco export`, `soduco locate`) : `annuaires/<volume>/<volume><suffixe>`."""
     return volume_dir / f"{volume_dir.name}{suffix}"
 
 

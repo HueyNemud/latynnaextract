@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "numrev-locations/1",
+  "title": "Couche géographique d'un volume (soduco locate)",
+  "description": "Les adresses (empans ADDR) de la couche structurée, placées par le géocodeur latynnalocate : un objet GeoJSON par adresse lue, en longitude/latitude WGS84 (RFC 7946), relié à son empan et à son entrée. Voir docs/format_export.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "schema", "volume", "source", "ranges", "date", "provenance", "features"],
+  "properties": {
+    "type": {"const": "FeatureCollection"},
+    "schema": {"const": "numrev-locations/1"},
+    "volume": {"type": "string"},
+    "source": {"$ref": "#/$defs/source"},
+    "ranges": {"type": "array", "items": {"$ref": "#/$defs/range"}},
+    "date": {"type": "integer"},
+    "provenance": {"$ref": "#/$defs/provenance"},
+    "features": {"type": "array", "items": {"$ref": "#/$defs/feature"}}
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pdf", "sha256"],
+      "properties": {
+        "pdf": {"type": "string"},
+        "sha256": {"type": ["string", "null"]}
+      }
+    },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "first_page", "last_page"],
+      "properties": {
+        "name": {"type": "string"},
+        "first_page": {"type": "integer", "minimum": 1},
+        "last_page": {"type": "integer", "minimum": 1}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["numrev", "latynnalocate", "exported_at", "inputs"],
+      "properties": {
+        "numrev": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["commit", "uncommitted_changes"],
+          "properties": {
+            "commit": {"type": ["string", "null"]},
+            "uncommitted_changes": {"type": ["boolean", "null"]}
+          }
+        },
+        "latynnalocate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["commit", "uncommitted_changes", "fingerprint"],
+          "properties": {
+            "commit": {"type": "string"},
+            "uncommitted_changes": {"type": "boolean"},
+            "fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        },
+        "exported_at": {"type": "string"},
+        "inputs": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    },
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "coordinates"],
+      "properties": {
+        "type": {"const": "Point"},
+        "coordinates": {
+          "type": "array",
+          "prefixItems": [{"type": "number", "minimum": -180, "maximum": 180}, {"type": "number", "minimum": -90, "maximum": 90}],
+          "minItems": 2,
+          "items": false
+        }
+      }
+    },
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id", "geometry", "properties"],
+      "properties": {
+        "type": {"const": "Feature"},
+        "id": {"type": "string"},
+        "geometry": {"oneOf": [{"$ref": "#/$defs/point"}, {"type": "null"}]},
+        "properties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "span", "entry", "rank", "text", "read", "status", "scale", "extent", "probability",
+            "street", "number", "number_surveyed", "streets", "landmarks", "alerts"
+          ],
+          "properties": {
+            "span": {"$ref": "#/$defs/uuid"},
+            "entry": {"$ref": "#/$defs/uuid"},
+            "rank": {"type": "integer", "minimum": 1},
+            "text": {"type": "string"},
+            "read": {"type": ["string", "null"]},
+            "status": {"enum": ["placed", "ambiguous", "unknown", "outside", "no_address"]},
+            "scale": {"enum": ["building", "vicinity", "street", "area", null]},
+            "extent": {"type": ["integer", "null"], "minimum": 0},
+            "probability": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+            "street": {"type": ["string", "null"]},
+            "number": {"type": ["string", "null"]},
+            "number_surveyed": {"type": ["boolean", "null"]},
+            "streets": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "share"],
+                "properties": {
+                  "name": {"type": "string"},
+                  "share": {"type": "number", "minimum": 0, "maximum": 1}
+                }
+              }
+            },
+            "landmarks": {"type": "array", "items": {"type": "string"}},
+            "alerts": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      }
+    }
+  }
+}

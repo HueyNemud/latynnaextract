@@ -32,6 +32,11 @@ ocr = [
     # OCR latynna (Chandra affiné, servi par vLLM) : soduco ocr
     "latynna",
 ]
+locate = [
+    # géocodeur de ../latynnalocate (paquet/ : l'état courant de ses étapes) : soduco locate
+    "latynnalocate",
+    "pyproj>=3.8.0",
+]
 explorations = [
     "ipykernel>=7.4.0",
     "matplotlib>=3.11.2",
@@ -41,6 +46,7 @@ explorations = [
 
 [tool.uv.sources]
 latynna = { path = "../finetuning_chandra_for_directories/packages/latynna", editable = true }
+latynnalocate = { path = "../latynnalocate/paquet", editable = true }
 
 [project.scripts]
 soduco = "soduco.cli:main"

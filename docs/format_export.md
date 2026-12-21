@@ -1,14 +1,15 @@
-# Format du livrable d'un volume (`soduco export`)
+# Format du livrable d'un volume (`soduco export`, `soduco locate`)
 
 Ce document décrit les deux fichiers JSON que produit l'étape 6,
-`soduco export`. Ils forment la version structurée d'un annuaire, et chaque
-information y garde son lien avec l'endroit du document imprimé d'où elle
-vient. Il s'adresse aux personnes qui utilisent ces fichiers (visualisation,
+`soduco export`, et le fichier GeoJSON que l'étape 9, facultative,
+`soduco locate`, y ajoute. Ils forment la version structurée d'un annuaire,
+et chaque information y garde son lien avec l'endroit du document imprimé
+d'où elle vient. Il s'adresse aux personnes qui utilisent ces fichiers (visualisation,
 analyse, géocodage) et à celles qui les font évoluer.
 
 Les schémas JSON qui valident ces fichiers sont dans
 `src/soduco/export/schemas/` (`document.schema.json`,
-`structure.schema.json`, format JSON Schema 2020-12).
+`structure.schema.json`, `locations.schema.json`, format JSON Schema 2020-12).
 
 ## Sommaire
 
@@ -18,6 +19,7 @@ Les schémas JSON qui valident ces fichiers sont dans
 - [Couche documentaire : `<volume>.document.json`](#couche-documentaire--volumedocumentjson)
 - [Couche structurée : `<volume>.structure.json`](#couche-structurée--volumestructurejson)
 - [Groupes à accolade](#groupes-à-accolade)
+- [Couche géographique : `<volume>.locations.geojson`](#couche-géographique--volumelocationsgeojson)
 - [Identifiants et stabilité](#identifiants-et-stabilité)
 - [Exemples d'utilisation](#exemples-dutilisation)
 - [Limites connues](#limites-connues)
@@ -31,6 +33,12 @@ Un volume (un annuaire, `annuaires/<volume>/`) donne deux fichiers :
 |---|---|---|
 | `<volume>.document.json` | la **couche documentaire** : pages, blocs et lignes, chaque ligne avec sa boîte sur la page, son texte lu par l'OCR, son texte retenu après correction, sa classe et ses confiances | afficher le document, surligner une information sur la page |
 | `<volume>.structure.json` | la **couche structurée** : titres (rubriques), entrées avec leurs empans `SUBJ` (qui), `DESC` (quoi) et `ADDR` (où) et les membres des groupes à accolade, éléments hors champ | interroger l'annuaire comme une base de données, géocoder les adresses, parcourir l'annuaire dans l'ordre de lecture |
+
+Le géocodage (`soduco locate`, facultatif) ajoute un troisième fichier,
+`<volume>.locations.geojson`, la **couche géographique** : chaque adresse
+placée sur le plan de Paris, reliée à son empan `ADDR` et à son entrée (voir
+[Couche géographique](#couche-géographique--volumelocationsgeojson)). Il
+n'est jamais nécessaire pour lire les deux autres.
 
 Les deux couches sont reliées par les **identifiants de lignes**. Une entrée
 liste ses lignes, et chacun de ses empans liste les morceaux de lignes qu'il
@@ -306,6 +314,76 @@ Après la correction, on relance les étapes en aval (`soduco status`), puis
 l'export. Les membres d'un groupe signalé sont tout de même exportés,
 avec ce que la règle a pu établir.
 
+## Couche géographique : `<volume>.locations.geojson`
+
+```bash
+uv sync --group locate                                         # le géocodeur, une fois
+uv run soduco locate annuaires/<volume> --date 1807 --apply    # écrit <volume>.locations.geojson
+```
+
+Le géocodage est une étape **facultative et dérivée** (étape 9), qui lit la
+couche structurée et ne la modifie pas. Chaque empan `ADDR` est confié au
+géocodeur de `../latynnalocate`, qui y lit une ou plusieurs adresses (« quai
+des Orfèvres, 40, et r. de Harlay, 3 » en donne deux) et place chacune sur
+le Paris du cadastre (vers 1807-1821). `--date` est l'année de l'annuaire :
+le géocodeur s'en sert pour juger des numéros (la numérotation actuelle date
+de 1805) et des sections. On la donne à chaque lancement, parce qu'elle ne
+se déduit pas sûrement du nom du volume : l'an XIII couvre 1804 et 1805, de
+part et d'autre de la nouvelle numérotation. La commande refuse un livrable
+absent ou périmé ; `soduco status` dit si le géocodage est absent, à jour ou
+périmé (plus ancien que la couche structurée), et rappelle la date employée.
+Un changement du géocodeur ne rend pas le fichier périmé aux yeux de
+`soduco status` : on le voit en comparant `provenance.latynnalocate`.
+
+Le fichier est un **GeoJSON** (RFC 7946) : longitude et latitude en degrés
+WGS84, à 6 décimales ; il s'ouvre tel quel dans QGIS et dans les
+bibliothèques de cartes web. Il est écrit sans indentation, comme les deux
+autres (une dizaine de mégaoctets pour un gros volume).
+
+**En-tête**, en champs du premier niveau à côté de `type` et `features`,
+comme le permet la norme (QGIS les ignore) :
+
+| Champ | Contenu |
+|---|---|
+| `type` | `FeatureCollection` |
+| `schema` | `numrev-locations/1` |
+| `volume`, `source`, `ranges` | recopiés de la couche structurée (voir [En-tête commun](#en-tête-commun)) |
+| `date` | année donnée à `--date` |
+| `provenance` | comme l'en-tête commun (`numrev`, `exported_at`, `inputs` : la couche structurée lue et son sha256), plus `latynnalocate` : `commit`, `uncommitted_changes` et `fingerprint`, empreinte sha256 du code et des tables du géocodeur (deux empreintes égales donnent les mêmes positions) |
+
+Il n'y a pas de champ `coordinates` : il n'y a pas de boîte sur la page ici,
+et le repère géographique est fixé par la norme.
+
+**Un objet (`Feature`) par adresse lue**, dans l'ordre du document, puis
+dans l'ordre du texte de l'empan. Son `id` est `<empan>/<rang>`. Seule une
+adresse **placée** a un point ; les autres ont `geometry: null` (permis par
+la norme) : sur une carte, un point se lit comme une affirmation, et une
+adresse ambiguë n'en mérite pas.
+
+| Champ de `properties` | Contenu |
+|---|---|
+| `span`, `entry` | identifiants de l'empan `ADDR` et de son entrée dans la couche structurée |
+| `rank` | rang de l'adresse dans l'empan, à partir de 1 |
+| `text` | texte normalisé de l'empan (`normalized`), celui qui a été géocodé |
+| `read` | l'adresse telle que le géocodeur l'a lue, morceau par morceau (`n° 4 › rue Duphot`) ; `null` s'il n'a rien lu |
+| `status` | `placed` (un endroit réunit au moins 90 % de la probabilité), `ambiguous` (plusieurs endroits possibles, aucun assez probable), `unknown` (aucun endroit : voie ou lieu absents des sources du géocodeur, comme « rue de la Fraternité » ou « enclos de la Cité »), `outside` (hors de Paris : « à Versailles »), `no_address` (rien d'une adresse dans le texte : « rue..... ») |
+| `scale` | pour une adresse placée, la taille de l'endroit (son `extent`) : `building` (la maison, 40 m au plus), `vicinity` (ses abords, 200 m au plus), `street` (une portion de voie plus grande), `area` (une zone plus grande sans voie connue : quartier, section) ; sinon `null` |
+| `extent` | pour une adresse placée, étendue en mètres de la zone qui réunit 90 % de la probabilité ; sinon `null` |
+| `probability` | pour une adresse placée, probabilité de l'endroit retenu (au moins 0,9) ; sinon `null` |
+| `street` | pour une adresse placée, nom de la voie dans le gazetteer du géocodeur (graphie des sources, souvent en capitales) ; sinon `null` |
+| `number` | numéro lu, ou `null` |
+| `number_surveyed` | pour une adresse placée avec un numéro, vrai si ce numéro figure dans un relevé (cadastre, Vasserot), faux s'il est situé d'après ses voisins ; sinon `null` |
+| `streets` | voies possibles, `{name, share}`, de la plus probable à la moins probable (parts d'au moins 5 %) ; `autre voie` est la part d'une voie absente des sources ; deux voies homonymes donnent deux éléments du même nom |
+| `landmarks` | repères lus (« en face celle du Four ») |
+| `alerts` | remarques du géocodeur, en clair (un repère contredit par l'endroit retenu, un morceau du texte non utilisé…) |
+
+`streets`, `landmarks` et `alerts` sont des listes : QGIS les montre comme
+du texte JSON.
+
+Le géocodeur est un prototype ; ses limites (voies absentes de ses sources
+et de sa table d'anciens noms, bâtiments inconnus, confiance encore
+optimiste) sont décrites dans son dépôt.
+
 ## Identifiants et stabilité
 
 | Objet | Identifiant | Ce dont il dépend |
@@ -315,6 +393,7 @@ avec ce que la règle a pu établir.
 | titre, entrée, élément hors champ | uuid de `soduco assemble` | nom de la plage et clé de sa première ligne : ni le texte corrigé, ni les lignes de continuation |
 | empan | uuid | uuid de l'entrée, classe, texte normalisé, rang parmi les empans de même classe et de même texte dans l'entrée |
 | membre | uuid | uuid de l'entrée et identifiant de sa première ligne |
+| adresse géocodée | `<empan>/<rang>` | identifiant de l'empan et rang de l'adresse dans son texte, tel que le lit le géocodeur |
 
 Ces identifiants sont **stables tant que l'OCR ne change pas**. On peut
 relancer la chaîne, corriger des lignes ou des empans : une entrée garde
@@ -356,6 +435,18 @@ def people(entry):
             yield member["id"], [spans[i] for i in member["spans"] + member["inherited_spans"]]
 ```
 
+Les adresses placées d'un volume, avec le sujet de leur entrée :
+
+```python
+locations = json.load(open("annuaires/1807_AD75-PER292/1807_AD75-PER292.locations.geojson"))
+subjects = {entry["id"]: [s["normalized"] for s in entry["spans"] if s["label"] == "SUBJ"] for entry in structure["entries"]}
+
+for feature in locations["features"]:
+    if feature["geometry"]:
+        lon, lat = feature["geometry"]["coordinates"]
+        print(subjects[feature["properties"]["entry"]], feature["properties"]["text"], lon, lat)
+```
+
 Les éléments hors champ avec le libellé du bloc de l'OCR qui contient leur
 ligne :
 
@@ -394,20 +485,21 @@ for item in structure["out_of_scope"]:
 
 Le code de l'export est dans `src/soduco/pipeline/export.py` (commande) et
 `src/soduco/export/` (`layers.py` : construction des deux couches ;
-`braces.py` : règle des accolades ; `schemas/`). Toute modification de la
-forme des fichiers passe par :
+`braces.py` : règle des accolades ; `locations.py` : couche géographique ;
+`schemas/`), et `src/soduco/pipeline/locate.py` pour le géocodage. Toute
+modification de la forme des fichiers passe par :
 
 1. ce document et les schémas ;
 2. le changement de version dans `schema` (`numrev-document/2`…) si la
    modification n'est pas un simple ajout de champ facultatif ;
-3. les tests (`tests/test_export.py`, `tests/test_export_braces.py`), qui
-   valident la sortie contre les schémas ;
+3. les tests (`tests/test_export.py`, `tests/test_export_braces.py`,
+   `tests/test_locate.py`), qui valident la sortie contre les schémas ;
 4. le viewer `src/soduco/viewers/directory.html`, qui lit ce format et
    refuse une autre version de `schema`.
 
 Ce format ne couvre pas, et laisse à des étapes futures : un
 outil web publié (le viewer local `soduco view directory` en est une
-première forme), l'analyse des adresses (voie, numéro, complément) et leur
-géocodage, des identifiants qui survivent à un nouvel OCR, une conversion
+première forme), l'analyse des adresses (voie, numéro, complément) hors du
+géocodeur, l'affichage du géocodage dans `soduco view directory`, des identifiants qui survivent à un nouvel OCR, une conversion
 vers IIIF / Web Annotation pour les visionneuses patrimoniales, et
 l'alignement des membres de groupes entre éditions.

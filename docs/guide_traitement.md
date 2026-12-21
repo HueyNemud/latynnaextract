@@ -258,6 +258,38 @@ Le fichier `….nw.join.csv` (une ligne par paire ou entrée seule, patch
 appliqué) est le livrable pour les historiens ; ses colonnes sont décrites
 dans [`donnees.md`](donnees.md).
 
+## Étape 9 · Géocodage des adresses (facultatif)
+
+Une fois le livrable du volume produit (étape 6), on peut placer ses
+adresses sur le plan de Paris. Le géocodeur vient d'un projet voisin, encore
+en construction ; il s'installe une fois :
+
+```bash
+uv sync --group locate
+uv run soduco locate annuaires/<volume> --date 1807 --apply
+```
+
+`--date` est l'année de l'annuaire. Le géocodeur s'en sert pour savoir si
+les numéros de maison suivent la numérotation de 1805 et si les sections
+révolutionnaires sont encore en usage. On la choisit soi-même : pour un
+annuaire de l'an XIII, qui couvre 1804 et 1805, c'est à l'annuaire de dire
+quelle année il décrit. `soduco status` rappelle la date du dernier
+géocodage.
+
+La commande lit chaque adresse du livrable, la place, et écrit
+`<volume>.locations.geojson`, un fichier de points qui s'ouvre directement
+dans QGIS (glisser le fichier dans la fenêtre). Une adresse n'y a un point
+que si le géocodeur est sûr de l'endroit à au moins 90 % ; les autres y
+sont aussi, sans point, avec la raison : plusieurs endroits possibles, voie
+inconnue des plans de l'époque, adresse hors de Paris. Chaque point renvoie
+à son adresse et à son entrée dans le livrable. Les colonnes sont décrites
+dans [`donnees.md`](donnees.md#les-adresses-géocodées-locationsgeojson).
+
+Rien n'est à corriger dans ce fichier : il se recalcule à partir du
+livrable. Après une nouvelle exportation du volume, `soduco status` le
+signale périmé ; on relance alors la commande. Le géocodage prend environ
+une minute pour un gros volume.
+
 ## Sauvegarder son travail
 
 Les fichiers de `annuaires/` ne sont pas suivis par git ; les corrections le

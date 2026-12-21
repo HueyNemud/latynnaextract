@@ -18,6 +18,7 @@ options : `uv run soduco <commande> --help`.
 - [Étape 5 — Empans SUBJ / DESC / ADDR](#étape-5--empans-subj--desc--addr)
 - [Étape 6 — Livrable du volume](#étape-6--livrable-du-volume--soduco-export)
 - [Étapes 7 et 8 — Alignement de deux éditions](#étapes-7-et-8--alignement-de-deux-éditions)
+- [Étape 9 — Géocodage des adresses](#étape-9--géocodage-des-adresses--soduco-locate)
 - [Audit du CRF](#audit-du-crf--soduco-audit-crf)
 - [Organisation du code](#organisation-du-code)
 
@@ -42,6 +43,7 @@ annuaires/
 │   │   ├── ….entities.csv                    4 · assemble (+ ….entities.report.txt)
 │   │   └── ….ner.csv                         5 · tag (corrigé à la main)
 │   ├── 1808_AD75-PER292.document.json        6 · export (+ .structure.json, .export.report.txt)
+│   ├── 1808_AD75-PER292.locations.geojson    9 · locate (facultatif)
 └── alignments/                               7 · align, 8 · join : <A>__<B>.nw.csv, .dedupe.csv, .csv, ….join.csv
 data/                                         décisions humaines, versionnées
 ├── curation/<document>.lines.patch.csv       3 · corrections des lignes
@@ -57,13 +59,14 @@ models/ner.gliner-model/                      modèle NER de production (hors gi
 
 **Commandes et arguments.** Tout passe par `soduco` (`uv run soduco`
 liste les commandes). Les étapes 1 à 5 prennent une plage ou un volume
-entier (toutes ses plages) ; `ocr` et `label`, une plage ; `export`, un
-volume ; `align`, deux volumes ; `join`, une sortie d'alignement. Chaque
+entier (toutes ses plages) ; `ocr` et `label`, une plage ; `export` et
+`locate`, un volume ; `align`, deux volumes ; `join`, une sortie d'alignement. Chaque
 étape trouve son entrée et nomme sa sortie d'après `paths.py` : pas d'option
 de chemin. `uv run soduco status [dossier]` montre, par plage, les étapes
 faites, absentes ou **périmées** (sortie plus ancienne que son entrée), les
 lignes corrigées, les lignes douteuses à relire et les entrées NER
-corrigées, la commande à lancer ensuite, puis l'état du livrable du volume.
+corrigées, la commande à lancer ensuite, puis l'état du livrable du volume
+et de son géocodage.
 
 **Simulation par défaut.** Une commande qui écrit des données calcule et
 vérifie tout (conflits de curation, lignes orphelines), liste les fichiers
@@ -602,6 +605,45 @@ pré-remplie : on étiquette comme le gold. Sortie
 `soduco audit entries` en tire des estimations indépendantes de celles du
 gold (rapport `….silver-entrees.md`).
 
+## Étape 9 — Géocodage des adresses : `soduco locate`
+
+```bash
+uv sync --group locate
+uv run soduco locate annuaires/<volume> --date <année> --apply
+```
+
+Étape **facultative**, qui enrichit le livrable : elle lit
+`<volume>.structure.json` et écrit `<volume>.locations.geojson`, sans
+modifier les deux autres fichiers. Format champ par champ : [Couche
+géographique](format_export.md#couche-géographique--volumelocationsgeojson).
+
+- **Géocodeur.** Celui de `../latynnalocate`, prototype en cours de
+  conception, importé par son paquet `paquet/` (`latynnalocate`) :
+  `charger()`, `geocoder(g, texte, date)` (une réponse par adresse lue
+  dans le texte), `provenance()`. Ce paquet importe les scripts de ses
+  étapes (`etapes/1-lire`, `2-proposer`, `3-superposer`) là où ils sont :
+  la commande suit l'état courant du dépôt voisin. Groupe optionnel
+  `locate` (source éditable, comme `ocr`), importé seulement par la
+  commande : `uv sync --group ocr --group locate` pour avoir les deux.
+- **Entrée.** Le texte normalisé (`normalized`) de chaque empan `ADDR`,
+  chaque texte distinct géocodé une fois (1807 : 14 181 textes pour
+  19 980 empans), sur 8 processus au plus, chacun limité à un fil de calcul
+  numérique (environ une minute pour 1807). La commande refuse un livrable
+  absent ou périmé (`export_state`).
+- **Date.** `--date` (année), obligatoire et recopiée dans l'en-tête : le
+  géocodeur ne lit les numéros que de 1805 à 1846 et les sections avant
+  1811. Elle ne se tire pas du nom du volume : l'an XIII couvre 1804 et 1805.
+- **Sortie.** GeoJSON (`soduco/export/locations.py`, fonctions pures), en
+  longitude/latitude WGS84 (pyproj, depuis le Lambert-93 du géocodeur), un
+  objet par adresse lue, d'identifiant `<empan>/<rang>`. Seule une adresse
+  placée a un point. Les valeurs du géocodeur (statut, échelle) sont
+  traduites en codes anglais ; une valeur inconnue arrête la commande.
+- **Provenance.** Commit de soduco, plus commit, modifications et empreinte
+  (`provenance()`) de latynnalocate, et sha256 de la couche structurée lue.
+- **État.** `soduco status` compare la date du fichier à celle de la couche
+  structurée et rappelle la date employée ; un changement du géocodeur ne
+  s'y voit pas (comparer `provenance.latynnalocate.fingerprint`).
+
 ## Audit du CRF : `soduco audit crf`
 
 ```bash
@@ -636,10 +678,10 @@ depuis la racine du dépôt (chemins relatifs).
 | `curation.py` | Corrections rejouables : clés, empreintes, capture, application, `CurationConflict`, écriture atomique des CSV |
 | `document.py` | Le JSON des lignes (pages → `data_blocks` → `lines`) : lecture et parcours |
 | `titles.py` | Niveau et texte des titres, racine `ROOT_UUID` |
-| `pipeline/` | Une commande par étape : `ocr`, `extract`, `label`, `tabulate`, `assemble`, `tag`, `export`, `align_nw`, `align_dedupe`, `join` |
+| `pipeline/` | Une commande par étape : `ocr`, `extract`, `label`, `tabulate`, `assemble`, `tag`, `export`, `align_nw`, `align_dedupe`, `join`, `locate` |
 | `crf/` | `labels`, `features`, `model` (python-crfsuite), `active_learning` (moteur de l'annotateur), `silver` et `evaluation` (audit) |
 | `ner/` | `spans` (empans, `tagged_text`, Label Studio, texte sans Markdown), `gliner`, `suspicion`, `corpus`, `shapes`, `metrics`, `html` |
-| `export/` | `layers` (les deux couches, fonctions pures), `braces` (groupes à accolade), `schemas/` (JSON Schema) |
+| `export/` | `layers` (les deux couches, fonctions pures), `braces` (groupes à accolade), `locations` (couche géographique), `schemas/` (JSON Schema) |
 | `alignment/` | `records` (volumes, similarité, CSV des liens), `pair` (chargement d'une paire, bilans), `sections` (rubriques et leur patch), `patch` (patch des entrées, réancrage commun aux deux patchs), `nw`, `sequence`, `pair_hmm`, `review`, `export` (ordre naturel, CSV lisible) |
 | `viewers/` | `soduco view` : `alignment.py` (Streamlit), `directory.html` et `ocr.html` (pages autonomes servies en local) |
 | `devtools/` | `status`, gold (`ner_gold`, `alignment_gold`), NER (`ner_dataset` = `train-set`, `ner_train` = `train`), audits |

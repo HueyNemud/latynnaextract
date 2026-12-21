@@ -243,15 +243,19 @@ class BuildRangeTests(ExportTestCase):
             self.assertEqual(document["$defs"][name], structure["$defs"][name], name)
 
 
+def complete_chain(range_dir: Path) -> None:
+    """Sorties des étapes 0 à 5 de la plage V/7-8, chacune plus récente que son entrée (soduco status)."""
+    document = range_dir / "V.7-8"
+    (range_dir / "V.7-8.ocr.json").write_text("[]", encoding="utf-8")
+    (range_dir / "V.7-8.labeled.json").write_text("[]", encoding="utf-8")
+    for mtime, suffix in enumerate((".ocr.json", ".lines.json", ".labeled.json", ".lines.csv", ".entities.csv", ".ner.csv"), start=1):
+        os.utime(f"{document}{suffix}", (mtime * 100, mtime * 100))
+
+
 class ExportCommandTests(ExportTestCase):
     def setUp(self) -> None:
         super().setUp()
-        # Sorties des étapes 0 à 5, chacune plus récente que son entrée (soduco status).
-        document = self.range_dir / "V.7-8"
-        (self.range_dir / "V.7-8.ocr.json").write_text("[]", encoding="utf-8")
-        (self.range_dir / "V.7-8.labeled.json").write_text("[]", encoding="utf-8")
-        for mtime, suffix in enumerate((".ocr.json", ".lines.json", ".labeled.json", ".lines.csv", ".entities.csv", ".ner.csv"), start=1):
-            os.utime(f"{document}{suffix}", (mtime * 100, mtime * 100))
+        complete_chain(self.range_dir)
 
     def run_export(self, apply: bool = True) -> None:
         export.run(argparse.Namespace(folder=self.volume_dir, apply=apply))
