@@ -2,11 +2,13 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from soduco.crf.active_learning import ActiveCRF, SourceLine, load_json_lines
 from soduco.crf.features import extract_features, get_heuristic_label, normalize_ocr_label
 from soduco.crf.labels import CLASSES, AnnotationLabel
-from soduco.pipeline.label import load_session_state, save_session
+from soduco.pipeline import label as label_step
+from soduco.pipeline.label import LABEL_KEYS, annotate_interactively, load_session_state, save_session
 
 
 def make_line(uid: str, line_index: int, markdown: str) -> dict:
@@ -323,6 +325,50 @@ class ActiveCRFTests(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 load_session_state(session, "another-document")
+
+
+class InterfaceTests(unittest.TestCase):
+    """Boucle d'annotation avec des réponses simulées."""
+
+    def annotate(self, *answers: str | type[BaseException]) -> tuple[ActiveCRF, str]:
+        lines = ["## AGENS D'AFFAIRES", "Dupont, rue A, 1.", "suite [/bold] de l'entrée", "Durand, rue B, 2. " + "mot " * 100]
+        crf = ActiveCRF([SourceLine(uid=f"1.1.{n}", source_row=n, text=text, page_index="1") for n, text in enumerate(lines, start=1)])
+        self.addCleanup(crf.close)
+        with tempfile.TemporaryDirectory() as folder, patch("builtins.input", side_effect=answers):
+            with label_step.console.capture() as capture:
+                annotate_interactively(crf, Path(folder) / "session.json", "hash")
+        return crf, capture.get()
+
+    def test_every_class_has_one_key(self) -> None:
+        self.assertEqual(sorted(LABEL_KEYS.values()), sorted(CLASSES))
+
+    def test_undo_inside_a_block_asks_the_same_line_again(self) -> None:
+        crf, _ = self.annotate("1", "u", "4", "1", "q")
+        self.assertEqual(sorted(label for label in crf.labels if label), ["B-ENTRY", "B-TITLE"])
+
+    def test_undo_of_a_saved_answer_is_reported(self) -> None:
+        crf, screen = self.annotate("4", "1", "u", "q")
+        self.assertEqual(crf.annotated_count, 1)
+        self.assertIn("Réponse annulée", screen)
+
+    def test_unknown_key_asks_again(self) -> None:
+        crf, screen = self.annotate("[/x]", "4", "1", "q")
+        self.assertEqual(crf.annotated_count, 2)
+        self.assertIn("« [/x] » n'est pas une touche", screen)
+
+    def test_page_out_of_scope_then_everything_is_annotated(self) -> None:
+        crf, _ = self.annotate("p")
+        self.assertEqual(set(crf.labels), {"OUT OF SCOPE"})
+
+    def test_long_line_does_not_hide_the_marker_and_the_given_class(self) -> None:
+        _, screen = self.annotate("4", "q")
+        self.assertRegex(screen, r"• +1 +B-TITLE +## AGENS")
+        self.assertRegex(screen, r"▶ +2 +Dupont, rue A")
+
+    def test_interruption_stops_like_q(self) -> None:
+        for interruption in (KeyboardInterrupt, EOFError):
+            crf, _ = self.annotate("4", "1", interruption)
+            self.assertEqual(crf.annotated_count, 2)
 
 
 if __name__ == "__main__":

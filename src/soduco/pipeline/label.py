@@ -11,13 +11,14 @@ Ce module ne contient que l'interface ; le moteur est dans `soduco.crf`.
 
 import argparse
 import json
+from collections.abc import Mapping
 from enum import Enum, auto
 from pathlib import Path
-from typing import Any
 
-from rich.columns import Columns
-from rich.console import Group
-from rich.panel import Panel
+from rich.markup import escape
+from rich.padding import Padding
+from rich.progress_bar import ProgressBar
+from rich.rule import Rule
 from rich.table import Table
 from rich.text import Text
 
@@ -31,123 +32,115 @@ from soduco.crf.active_learning import (
     validate_annotation_history,
     validate_labels,
 )
-from soduco.crf.labels import CLASSES, AnnotationLabel
+from soduco.crf.labels import AnnotationLabel
 from soduco.paths import LABEL_SESSION, LABELED, LINES, range_document
 
-LABEL_KEYS = {
-    "1": AnnotationLabel.BENTRY.value,
-    "2": AnnotationLabel.IENTRY.value,
-    "3": AnnotationLabel.SUBENTRY.value,
-    "4": AnnotationLabel.BTITLE.value,
-    "5": AnnotationLabel.ITITLE.value,
-    "6": AnnotationLabel.UNK.value,
-    "0": AnnotationLabel.OOS.value,
+# (touche, classe, sens affiché), dans l'ordre de l'écran.
+LABEL_CHOICES = (
+    ("1", AnnotationLabel.BENTRY.value, "début d'une entrée"),
+    ("2", AnnotationLabel.IENTRY.value, "suite de l'entrée"),
+    ("3", AnnotationLabel.SUBENTRY.value, "ligne rattachée à l'entrée"),
+    ("4", AnnotationLabel.BTITLE.value, "début d'un titre"),
+    ("5", AnnotationLabel.ITITLE.value, "suite du titre"),
+    ("0", AnnotationLabel.OOS.value, "ni entrée ni titre"),
+    ("6", AnnotationLabel.UNK.value, "je ne sais pas"),
+)
+LABEL_KEYS = {key: label for key, label, _ in LABEL_CHOICES}
+LABEL_STYLES = {
+    AnnotationLabel.BENTRY.value: "green",
+    AnnotationLabel.IENTRY.value: "green",
+    AnnotationLabel.SUBENTRY.value: "green",
+    AnnotationLabel.BTITLE.value: "magenta",
+    AnnotationLabel.ITITLE.value: "magenta",
+    AnnotationLabel.OOS.value: "bright_black",
+    AnnotationLabel.UNK.value: "yellow",
 }
+LABEL_WIDTH = max(len(label) for label in LABEL_STYLES)
+MIN_SHOWN_PROBABILITY = 0.01
+SCREEN_ROWS_OUTSIDE_CONTEXT = 18  # en-tête, choix et question : le reste de l'écran montre le contexte
 SESSION_VERSION = 2
 
 
 # ----------------------------------------------------------------------
-# Tableau de bord
+# Écran
 # ----------------------------------------------------------------------
-def _progress_panel(crf: ActiveCRF, target_idx: int) -> Panel:
-    annotated_cnt = crf.annotated_count
-    total_cnt = len(crf.lines)
-    progress = annotated_cnt / total_cnt * 100 if total_cnt else 0.0
-
-    metrics_table = Table(show_header=False, box=None)
-    metrics_table.add_column("Key", style="bold cyan")
-    metrics_table.add_column("Val", style="yellow")
-    metrics_table.add_row(
-        "Avancement :",
-        f"{annotated_cnt}/{total_cnt} ({progress:.1f}%)",
+def _header(crf: ActiveCRF, target_idx: int) -> Table:
+    """Page courante, barre d'avancement et nombre de lignes annotées, sur une ligne."""
+    annotated, total = crf.annotated_count, len(crf.lines)
+    header = Table.grid(padding=(0, 2))
+    header.add_row(
+        Text(f"Page {crf.records[target_idx].page_index}", style="bold"),
+        ProgressBar(total=total, completed=annotated, width=30),
+        Text(f"{annotated} / {total} lignes annotées", style="dim"),
     )
-    metrics_table.add_row("Page courante :", crf.records[target_idx].page_index)
-    return Panel(
-        metrics_table,
-        title="📈 [bold yellow]ÉTAT DE L'ANNOTATION CRF[/bold yellow]",
-    )
+    return header
 
 
-def _transitions_line(crf: ActiveCRF, top_n: int = 3) -> str | None:
-    """Les transitions entre classes les plus fortes du CRF, sur une ligne ; None avant le premier entraînement."""
-    if crf.tagger is None:
-        return None
-    sorted_transitions = sorted(crf.tagger.info().transitions.items(), key=lambda item: item[1], reverse=True)
-    parts = []
-    for (from_label, to_label), weight in sorted_transitions[:top_n]:
-        color = "green" if weight > 0 else "red"
-        parts.append(f"{from_label}➔{to_label} [{color}]{weight:+.2f}[/{color}]")
-    return "  ·  ".join(parts) if parts else None
+def _context(crf: ActiveCRF, block_indices: list[int], current: int, answers: Mapping[int, str]) -> Table:
+    """Lignes voisines avec leur classe humaine ; `▶` désigne la ligne à classer, `•` l'autre ligne proposée.
+    Les lignes proposées sont montrées en entier, leurs voisines coupées à la largeur de l'écran."""
+    margin = min(8, max(2, (console.height - SCREEN_ROWS_OUTSIDE_CONTEXT - len(block_indices)) // 2))
+    start = max(0, block_indices[0] - margin)
+    end = min(len(crf.lines), block_indices[-1] + margin + 1)
 
-
-def _legend_renderable() -> Columns:
-    """Légende des touches, sur plusieurs colonnes."""
-    items = [f"[bold cyan]{key}[/bold cyan] {label}" for key, label in LABEL_KEYS.items()]
-    items.append("[bold cyan]u[/bold cyan] [dim]annuler[/dim]")
-    items.append("[bold cyan]p[/bold cyan] [dim]page → OUT OF SCOPE[/dim]")
-    items.append("[bold cyan]q[/bold cyan] [dim]arrêter[/dim]")
-    return Columns(items, equal=True, expand=True, column_first=True)
-
-
-def _candidates_marginals_table(crf: ActiveCRF, block_indices: list[int]) -> Table:
-    """Probabilités de chaque classe, une colonne par ligne proposée."""
-    table = Table(title="🎯 Probabilités", header_style="bold green")
-    table.add_column("Classe")
-    for index in block_indices:
-        table.add_column(f"L.{crf.source_row_numbers[index]}", justify="right")
-
-    all_probs = {index: crf.get_marginals(index) for index in block_indices}
-    ordered_classes = sorted(
-        CLASSES,
-        key=lambda label: max(all_probs[index][label] for index in block_indices),
-        reverse=True,
-    )
-    for label in ordered_classes:
+    number_width = len(str(len(crf.lines)))
+    text_width = max(20, console.width - (1 + number_width + LABEL_WIDTH + 3))  # 3 : une espace entre les colonnes
+    table = Table.grid(padding=(0, 1))
+    table.add_column(width=1, no_wrap=True)
+    table.add_column(width=number_width, justify="right", style="dim", no_wrap=True)
+    table.add_column(width=LABEL_WIDTH, no_wrap=True)
+    table.add_column(width=text_width)
+    for index in range(start, end):
+        if index > start and crf.page_positions[index] != crf.page_positions[index - 1]:
+            table.add_row("", "", "", Text(f"── page {crf.records[index].page_index} ──", style="blue"))
+        label = answers.get(index) or crf.labels[index] or ""
+        if index == current:
+            marker, style = "▶", "bold reverse"
+        elif index in block_indices:
+            marker, style = "•", "bold"
+        else:
+            marker, style = "", "dim"
+        text = Text(crf.lines[index], style=style)
+        if index not in block_indices:
+            text.truncate(text_width, overflow="ellipsis")
         table.add_row(
-            label,
-            *(f"{all_probs[index][label] * 100:.1f}%" for index in block_indices),
+            Text(marker, style="bold cyan"),
+            str(crf.source_row_numbers[index]),
+            Text(label, style=LABEL_STYLES.get(label, "")),
+            text,
         )
     return table
 
 
-def _context_panel(crf: ActiveCRF, target_idx: int, block_indices: list[int], margin: int = 8) -> Panel:
-    """Lignes voisines des lignes proposées, avec les changements de page."""
-    start = max(0, target_idx - margin)
-    end = min(len(crf.lines), target_idx + margin)
-    text = Text()
-    previous_page_pos: int | None = None
-    for index in range(start, end):
-        page_pos = crf.records[index].page_pos
-        if previous_page_pos is not None and page_pos != previous_page_pos:
-            page_index = crf.records[index].page_index
-            text.append(f"── page {page_index} ──\n", style="bold blue")
-        previous_page_pos = page_pos
-
-        prefix = "▷ " if index in block_indices else "  "
-        label = f"[{crf.records[index].data_block_label}]"
-        style = "bold reverse green" if index in block_indices else "dim"
-        text.append(f"{prefix}{label:<15} {crf.lines[index]}\n", style=style)
-    return Panel(text, title="📄 Contexte du document", border_style="blue")
+def _choices(crf: ActiveCRF, current: int) -> Table:
+    """Touches, classes et avis du modèle sur la ligne à classer (rien avant son premier entraînement)."""
+    probabilities = crf.get_marginals(current)
+    best = max(probabilities.values())
+    table = Table.grid(padding=(0, 2))
+    table.add_column(style="bold cyan")
+    table.add_column(no_wrap=True)
+    table.add_column()
+    table.add_column(justify="right", no_wrap=True)
+    for key, label, meaning in LABEL_CHOICES:
+        probability = probabilities[label]
+        shown = f"{probability:.0%}" if probability >= MIN_SHOWN_PROBABILITY else ""
+        table.add_row(key, Text(label, style=LABEL_STYLES[label]), meaning, Text(shown, style="bold" if probability == best else "dim"))
+    return table
 
 
-def display_dashboard(crf: ActiveCRF, target_idx: int, block_indices: list[int]) -> None:
-    """Tableau de bord sur deux colonnes : contexte du document à gauche, progression et probabilités à droite."""
+def display_screen(crf: ActiveCRF, block_indices: list[int], current: int, answers: Mapping[int, str], message: str = "") -> None:
+    """Écran d'une question : avancement, contexte, choix possibles, puis le résultat de l'action précédente."""
     console.clear()
-
-    stats: list[Any] = [_progress_panel(crf, target_idx), _legend_renderable()]
-    transitions_line = _transitions_line(crf)
-    if transitions_line:
-        stats.append(Panel(transitions_line, title="🔗 Transitions", border_style="magenta"))
-    stats.append(_candidates_marginals_table(crf, block_indices))
-
-    grid = Table.grid(expand=True, padding=(0, 1))
-    grid.add_column(ratio=3)
-    grid.add_column(ratio=2)
-    grid.add_row(_context_panel(crf, target_idx, block_indices), Group(*stats))
-    console.print(grid)
-
-    if len(block_indices) == 1:
-        console.print("[dim]Dernière ligne non annotée : bloc réduit à une ligne.[/dim]")
+    console.print(_header(crf, current))
+    console.print(Rule(style="dim"))
+    console.print(_context(crf, block_indices, current, answers))
+    console.print(Rule(style="dim"))
+    console.print(Padding(_choices(crf, current), (0, 0, 1, 2)))
+    console.print(
+        "  [bold cyan]u[/bold cyan] annuler   [bold cyan]p[/bold cyan] reste de la page en OUT OF SCOPE"
+        "   [bold cyan]q[/bold cyan] enregistrer et quitter"
+    )
+    console.print(message)
 
 
 # ----------------------------------------------------------------------
@@ -155,9 +148,9 @@ def display_dashboard(crf: ActiveCRF, target_idx: int, block_indices: list[int])
 # ----------------------------------------------------------------------
 DESCRIPTION = """Étape 2 · annotation interactive des lignes d'une plage (<document>.lines.json → <document>.labeled.json).
 
-L'annotateur propose les lignes une à une ; on répond par une touche : 1 B-ENTRY, 2 I-ENTRY,
-3 SUB-ENTRY, 4 B-TITLE, 5 I-TITLE, 0 OUT OF SCOPE, 6 incertain, u annuler, p toute la page en
-OUT OF SCOPE, q arrêter. Un modèle (CRF) réapprend après chaque réponse et classe les autres lignes.
+L'annotateur montre les lignes dans leur contexte et demande leur classe ; on répond par une touche,
+puis Entrée. Les touches, leur sens et l'avis du modèle sont affichés à l'écran. Le modèle (CRF)
+réapprend à mesure des réponses et classe les autres lignes.
 La session est enregistrée après chaque réponse et reprend où on s'est arrêté ; le fichier annoté est
 écrit à chaque arrêt (pas d'option --apply). Conventions : docs/guide_annotation_lignes.md."""
 
@@ -223,27 +216,27 @@ class _Control(Enum):
     SKIP_PAGE = auto()
 
 
+CONTROL_KEYS = {"u": _Control.UNDO, "p": _Control.SKIP_PAGE, "q": _Control.STOP}
+
+
 def _prompt_label(crf: ActiveCRF, index: int) -> str | _Control:
     """Classe donnée par l'humain pour une ligne, ou une touche de contrôle.
-    Une touche inconnue repose la question : une faute de frappe ne perd rien."""
+    Une touche inconnue repose la question ; Ctrl-C et Ctrl-D arrêtent comme `q`."""
     while True:
-        console.print(
-            f"\n[bold]Label ligne {crf.source_row_numbers[index]} ?[/bold] ",
-            end="",
-        )
-        choice = input().strip().lower()
-        if choice == "q":
+        console.print(f"[bold]Classe de la ligne {crf.source_row_numbers[index]} ?[/bold] ", end="")
+        try:
+            choice = input().strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            console.print()
             return _Control.STOP
-        if choice == "u":
-            return _Control.UNDO
-        if choice == "p":
-            return _Control.SKIP_PAGE
+        if choice in CONTROL_KEYS:
+            return CONTROL_KEYS[choice]
         if choice in LABEL_KEYS:
             return LABEL_KEYS[choice]
-        console.print("[yellow]Touche non reconnue — voir la légende ci-dessus.[/yellow]")
+        console.print(f"[yellow]« {escape(choice)} » n'est pas une touche : {', '.join((*LABEL_KEYS, *CONTROL_KEYS))}.[/yellow]")
 
 
-def _collect_block_labels(crf: ActiveCRF, block_indices: list[int]) -> dict[int, str] | _Control:
+def _collect_block_labels(crf: ActiveCRF, block_indices: list[int], message: str = "") -> dict[int, str] | _Control:
     """Classes données aux lignes d'un bloc, ou une touche de contrôle.
 
     `u` annule la dernière saisie du bloc et la redemande ; sur un bloc encore
@@ -251,72 +244,49 @@ def _collect_block_labels(crf: ActiveCRF, block_indices: list[int]) -> dict[int,
     `p` est rendu aussitôt (la page entière passe hors champ, saisies du bloc
     comprises).
     """
-    pending_order: list[int] = []
-    pending_labels: dict[int, str] = {}
-    position = 0
-    while position < len(block_indices):
-        index = block_indices[position]
+    answers: dict[int, str] = {}
+    while len(answers) < len(block_indices):
+        index = block_indices[len(answers)]
+        display_screen(crf, block_indices, index, answers, message)
         label = _prompt_label(crf, index)
-
-        if label is _Control.STOP or label is _Control.SKIP_PAGE:
+        if label is _Control.UNDO and answers:
+            undone_index, _ = answers.popitem()
+            message = f"[green]Réponse annulée pour la ligne {crf.source_row_numbers[undone_index]}.[/green]"
+        elif isinstance(label, _Control):
             return label
-
-        if label is _Control.UNDO:
-            if not pending_order:
-                # Rien à annuler dans ce bloc : on délègue à l'historique global.
-                return _Control.UNDO
-            undone_index = pending_order.pop()
-            del pending_labels[undone_index]
-            console.print(f"[green]Saisie annulée pour la ligne {crf.source_row_numbers[undone_index]} ; à ressaisir.[/green]")
-            position -= 1
-            continue
-
-        pending_labels[index] = label
-        pending_order.append(index)
-        position += 1
-
-    return pending_labels
+        else:
+            answers[index] = label
+            message = ""
+    return answers
 
 
 def annotate_interactively(crf: ActiveCRF, session_path: Path, document_hash: str) -> None:
     """Boucle d'annotation humaine jusqu'à épuisement des lignes ou arrêt manuel."""
     reoffer_index: int | None = None
+    message = ""
     while True:
         selection = crf.next_block(preferred_index=reoffer_index)
         if selection is None:
-            console.print("\n[bold green]🎉 Annotation terminée pour tout le document ![/bold green]")
+            console.print("\n[bold green]Toutes les lignes sont annotées.[/bold green]")
             return
         target_idx, block_indices = selection
-
-        display_dashboard(crf, target_idx, block_indices)
-        outcome = _collect_block_labels(crf, block_indices)
+        outcome = _collect_block_labels(crf, block_indices, message)
+        reoffer_index = None
 
         if outcome is _Control.STOP:
             return
         if outcome is _Control.SKIP_PAGE:
-            page_pos = crf.records[target_idx].page_pos
-            page_index = crf.records[target_idx].page_index
-            skipped = crf.mark_page_out_of_scope(page_pos)
-            if skipped:
-                save_session(session_path, document_hash, crf)
-                console.print(f"[green]{len(skipped)} ligne(s) de la page {page_index} marquée(s) OUT OF SCOPE.[/green]")
-            else:
-                console.print("[yellow]Aucune ligne non annotée restante sur cette page.[/yellow]")
-            reoffer_index = None
-            continue
-        if outcome is _Control.UNDO:
+            skipped = crf.mark_page_out_of_scope(crf.records[target_idx].page_pos)
+            message = f"[green]Page {crf.records[target_idx].page_index} : {len(skipped)} ligne(s) en OUT OF SCOPE.[/green]"
+        elif outcome is _Control.UNDO:
             reoffer_index = crf.undo_last_label()
             if reoffer_index is None:
-                console.print("[yellow]Aucune classification humaine à annuler.[/yellow]")
-            else:
-                save_session(session_path, document_hash, crf)
-                console.print("[green]Dernière classification annulée ; la ligne va être reproposée.[/green]")
-            continue
-
-        reoffer_index = None
-        crf.set_labels(outcome)
-        for index in sorted(outcome):
-            console.print(f"[dim]✓ Ligne {crf.source_row_numbers[index]} → {outcome[index]}[/dim]")
+                message = "[yellow]Rien à annuler.[/yellow]"
+                continue
+            message = f"[green]Réponse annulée pour la ligne {crf.source_row_numbers[reoffer_index]}.[/green]"
+        else:
+            crf.set_labels(outcome)
+            message = ""
         save_session(session_path, document_hash, crf)
 
 
