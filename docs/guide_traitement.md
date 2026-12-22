@@ -95,9 +95,10 @@ OUT OF SCOPE, `6` je ne sais pas, `u` annuler, `p` le reste de la page en
 OUT OF SCOPE, `q` enregistrer et quitter. L'écran rappelle ces touches, avec
 la probabilité que le modèle donne à chaque classe (au-dessus de 1 %) ; `▶`
 désigne la ligne à classer, et les lignes déjà annotées portent leur classe.
-Un modèle (CRF) réapprend après chaque réponse,
-propose ensuite les lignes dont il est le moins sûr, et classe lui-même
-toutes les autres.
+Un modèle (CRF) part de ce qu'il a appris sur les plages déjà corrigées, tous
+volumes confondus ; il propose les lignes dont il est le moins sûr, réapprend
+après chaque réponse (2 à 3 secondes) et classe lui-même toutes les autres.
+Plus on a corrigé de plages, moins il reste de lignes à annoter.
 
 - On peut s'arrêter à tout moment (`q`) : la session est enregistrée après
   chaque réponse, et la commande reprend où on s'était arrêté.
@@ -105,7 +106,9 @@ toutes les autres.
   classes humaines et celles du modèle : on peut passer à l'étape 3 sans
   avoir tout annoté, et revenir annoter plus tard.
 - On s'arrête quand les lignes proposées sont presque toujours bien prédites
-  par le modèle : la suite se corrige plus vite dans la table des lignes.
+  par le modèle : la suite se corrige plus vite dans la table des lignes. Sur
+  une grande liste alphabétique, une vingtaine de réponses suffit en général ;
+  sur des pages institutionnelles, plus variées, compter une centaine.
 - Si le fichier de lignes a changé depuis la session (OCR refait, nouvelle
   extraction), la session ne se reprend pas : `--reset-session`
   recommence l'annotation.
@@ -159,8 +162,9 @@ ce que l'arbre soit juste.
 uv run soduco tag annuaires/<volume> --apply
 ```
 
-Le modèle NER découpe chaque entrée en empans. Il tourne sur le processeur,
-sans GPU (quelques minutes par volume). Pour relire :
+Le modèle NER découpe chaque entrée en empans. Il tourne sur la carte
+graphique s'il y en a une, sinon sur le processeur (quelques minutes par
+volume). Pour relire :
 
 - le viewer du volume (voir l'[étape 6](#étape-6--livrable-du-volume)) montre
   chaque entrée avec ses empans colorés, sur la page du PDF ; le filtre

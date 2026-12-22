@@ -64,7 +64,7 @@ Splink estime $u$ sur des paires tirées au hasard, et $m$ par l'algorithme EM (
 | rubrique et initiale du nom | des noms ressemblants | 0,04 ; mais « JW ≥ 0,7 » surestimé (+5,1) | Benard ↔ Renard, Porcet ↔ Porée |
 | début du nom (3 lettres) | des noms ressemblants | la classe « vraies paires » devient « noms ressemblants » | adresse et rubrique ne valent plus rien |
 
-C'est une limite de fond : une fois les champs dépendants réunis, il reste trois comparaisons à peu près indépendantes (nom, adresse, rubrique + activité), et un modèle à classes latentes n'est identifiable qu'avec au moins trois indicateurs indépendants. Une session qui en bloque un n'en laisse que deux. L'alignement par l'ordre (`docs/alignement_ordonne.md`, § 4.5.4) a rencontré le même piège et l'a levé de la même façon : en fixant les distributions sur des échantillons indépendants.
+C'est une limite de fond. Une fois les champs dépendants réunis, il reste trois comparaisons à peu près indépendantes (nom, adresse, rubrique + activité), et une session qui en bloque une n'en laisse que deux. Quand tout est inconnu, un modèle à deux classes latentes demande au moins trois indicateurs indépendants (Allman, Matias et Rhodes 2009). Ici $u$ est connu, et deux suffiraient ; mais $u$ est estimé sur des paires tirées au **hasard**, alors que les fausses paires d'une session ne le sont pas : ce sont des voisins ou des gens du même métier. Le modèle attribue cet écart à la classe des vraies paires, et c'est ce qui fausse le poids du nom. L'alignement par l'ordre (`docs/alignement_ordonne.md`, § 4.5.4) a rencontré le même piège et l'a levé de la même façon : en fixant les distributions sur des échantillons indépendants.
 
 ## 4. Ce qui a été essayé
 
@@ -118,6 +118,8 @@ $$
 Part mesurée : (liens justes + correspondances manquées) estimés par `soduco audit entries`, rapportés à la plus petite édition. L'estimation est un peu basse, mais dans le bon ordre et sans étiquette ; la constante 0,6 se trompait de 0,25 sur 1807 → 1808.
 
 En résumé, pour une nouvelle paire d'éditions : $u$, les poids de l'adresse et de la rubrique, et $\lambda$ s'estiment seuls, à chaque exécution ; seul le poids du nom vient des étiquettes déjà faites, une fois pour toutes. Un gold sur la nouvelle paire reste utile pour **vérifier**, pas pour estimer.
+
+Un modèle qui impose « au plus une correspondante » (§ 9) estime cette part plus justement : 0,71, 0,60 et 0,88. Pour **compter** les entrées qui restent d'une édition à l'autre, c'est lui qu'il faudrait utiliser.
 
 ## 7. Résultats
 
@@ -198,3 +200,29 @@ Quand la numérotation des rues ne change pas, l'ordre des listes suffit presque
 **Trois éditions.** Par an XIII ou directement, `splink` mène de l'an XII à la même entrée de 1807 dans 98,9 % des cas où les deux chemins aboutissent (99,3 % de l'an XIII à 1808 par 1807) ; détails dans `docs/pipeline.md`, `soduco audit chain`.
 
 **Sans aucune erreur observée, la précision n'est pas 1.** Les golds des §§ 6 et 7 affichent 1,000 pour `splink` sur 35 et 38 liens, de poids très inégaux (effectif efficace 16 et 17) : l'intervalle exact descend à 0,80.
+
+**L'EM bloqué sur le nom identique surestime les désaccords.** Les poids de l'adresse et de la rubrique viennent des paires de même nom. Parmi elles, beaucoup ne sont pas de vraies paires : homonymes, ou personne inscrite sous deux rubriques. La fréquence du niveau « autre » parmi les vraies paires ($m$) en est gonflée ; comparée à celle des paires étiquetées :
+
+| niveau « autre » | an XIII → 1807 : EM | étiquettes | 1807 → 1808 : EM | étiquettes |
+|---|---|---|---|---|
+| rubrique | 0,125 | 0,039 | 0,071 | 0,020 |
+| adresse | 0,300 | 0,152 | 0,092 | 0,077 |
+
+Une rubrique différente devrait donc peser environ −4,5 au lieu de −2,9 sur an XIII → 1807. Le modèle ci-dessous corrige ce biais sans étiquettes, sans gain net sur les liens.
+
+**Imposer « au plus une correspondante » (essai du 22 décembre 2026, non retenu).** Au lieu de juger chaque paire seule, on considère la probabilité d'un ensemble de liens où chaque entrée sert au plus une fois (Sadinle 2017) : elle est proportionnelle au produit, sur les paires liées, de $\varphi\,\mathrm{BF}_i$, avec $\varphi = k / ((n_1 - k)(n_2 - k))$ et $k$ le nombre attendu de liens. Les marginales se calculent par propagation de messages en une dizaine de secondes ; $k$, puis les poids de l'adresse et de la rubrique, sont réestimés sous la contrainte. Une paire est retenue au-dessus de 1/2. P / R / E : précision, rappel, exactitude.
+
+| | an XIII → 1807 : modèle livré | un-à-un | 1807 → 1808 : modèle livré | un-à-un |
+|---|---|---|---|---|
+| liens | 11 556 | 11 941 | 16 810 | 17 393 |
+| gold P / R / E | 1,000 / 0,921 / 0,953 | 0,958 / 0,958 / 0,950 | 1,000 / 0,963 / 0,970 | 0,934 / 0,974 / 0,922 |
+| silver P / R / E | 0,980 / 0,842 / 0,887 | 0,970 / 0,867 / 0,897 | 0,994 / 0,950 / 0,956 | 0,978 / 0,967 / 0,957 |
+| score logarithmique, gold / silver (plus bas = mieux) | 0,105 / 0,231 | 0,177 / 0,243 | 0,108 / 0,466 | 0,271 / 0,535 |
+| liens de la passe de rattrapage, retrouvés sans elle | 244 | 160 | 212 | 199 |
+
+Le point de départ monte de 3 à 6 bits, car il reste peu de rivales libres : des déménagés passent le seuil sans règle de rattrapage, mais des homonymes aussi. L'hypothèse fausse est que deux homonymes d'une même rubrique se ressemblent « par hasard ». Le modèle livré est gardé pour relier.
+
+**`score_concurrence` n'est pas une meilleure probabilité** : sur les mêmes étiquettes, son score logarithmique est moins bon que celui de la probabilité de Splink (0,237 / 0,384 et 0,247 / 0,666). Il sert à signaler des liens à relire, pas à remplacer la probabilité.
+
+- Allman E. S., Matias C., Rhodes J. A. (2009). Identifiability of Parameters in Latent Structure Models with Many Observed Variables. *Annals of Statistics* 37(6A).
+- Sadinle M. (2017). Bayesian Estimation of Bipartite Matchings for Record Linkage. *JASA* 112(518). arXiv 1601.06630.

@@ -54,10 +54,10 @@ data/                                         décisions humaines, versionnées
 ├── alignment/<A>__<B>.training.json          7 · paires étiquetées pour Dedupe
 ├── alignment/<A>__<B>.gold-inversions.csv    gold de l'alignement
 ├── alignment/<A>__<B>.gold-entrees.csv       gold des entrées (+ .silver-entrees.csv, .machine-entrees.csv)
-├── lines/ocr.machine.csv, classes.machine.csv  lignes relues à l'aveugle
+├── lines/ocr.machine.csv, classes.machine.csv, lecture_directe.machine.csv  relectures à l'aveugle
 └── ner/gold.ls.json, ner/train.ls.json       gold et jeu d'entraînement NER
 reports/crf/, reports/ner/, reports/alignment/   rapports d'audit
-models/ner.gliner-model/                      modèle NER de production (hors git)
+models/ner-<date>.gliner-model/               modèles NER (hors git) ; celui de production : `paths.NER_MODEL`
 ```
 
 **Commandes et arguments.** Tout passe par `soduco` (`uv run soduco`
@@ -189,8 +189,8 @@ endroit, `soduco/document.py` : c'est là qu'on le change.
 ## Étape 2 — Annotation des lignes : `soduco label`
 
 Annotateur interactif (une plage) : un CRF (`python-crfsuite`) réentraîné à
-chaque réponse propose d'abord une graine diversifiée (`--seed-size`, 12),
-puis les lignes dont il est le moins sûr, et prédit les autres. Classes
+chaque réponse propose les lignes dont il est le moins sûr, et prédit les
+autres. Classes
 (`soduco/crf/labels.py`) : `B-ENTRY`, `I-ENTRY`, `SUB-ENTRY`, `B-TITLE`,
 `I-TITLE`, `OUT OF SCOPE`, `¯\_(ツ)_/¯` (incertain) ; conventions :
 [`guide_annotation_lignes.md`](guide_annotation_lignes.md).
@@ -201,6 +201,16 @@ puis les lignes dont il est le moins sûr, et prédit les autres. Classes
 - Session : `<document>.label-session.json`, réécrite après chaque action,
   liée au sha256 du `.lines.json` (refusée si celui-ci a changé ;
   `--reset-session` recommence).
+- **Départ sur les plages déjà corrigées** : le premier modèle apprend les
+  lignes et classes de toutes les autres plages qui ont une table corrigée
+  (`<document>.lines.csv` et son patch de curation), de tous les volumes. Les
+  réponses s'y ajoutent, avec les features en double (Daumé III 2007) : une
+  copie commune à toutes les plages, une copie propre à la plage annotée
+  (préfixe `ici:`, `soduco/crf/model.py`), pour qu'une plage puisse s'écarter
+  des autres. Sans plage corrigée, l'annotateur commence par une graine
+  diversifiée (`--seed-size`, 12). La session enregistre les documents appris
+  (`learned_from`) : une session reprise garde son point de départ, et une
+  session commencée sans eux continue sans eux.
 - La probabilité est l'argmax des **marginales**, pas un Viterbi : elle est
   toujours celle de la classe exportée.
 - Les features (`soduco/crf/features.py`, `PRODUCTION_GROUPS`) sont
@@ -208,6 +218,25 @@ puis les lignes dont il est le moins sûr, et prédit les autres. Classes
   l'italique reste une feature. Les modifier change l'annotateur : pour
   essayer une feature, l'ajouter aux groupes candidats et lancer
   [l'audit du CRF](#audit-du-crf--soduco-audit-crf).
+
+Effet du départ sur les autres plages, mesuré le 22 décembre 2026 sur 23
+plages, en simulant les réponses par les classes corrigées et en n'apprenant
+que sur les **autres volumes** (nombre de lignes mal classées) :
+
+| lignes annotées par plage | 0 | 20 | 40 | 100 | 200 |
+|---|---|---|---|---|---|
+| 4 grandes listes (61 000 lignes), sans départ | — | 1 579 | 617 | 88 | 33 |
+| avec départ | 126 | 69 | 44 | 15 | 12 |
+| 19 autres plages (28 000 lignes), sans départ | — | 10 214 | 7 379 | 2 579 | 1 595 |
+| avec départ | 2 615 | 2 224 | 1 973 | 1 290 | 981 |
+
+Sur quelques plages atypiques (petites listes institutionnelles), les fautes
+remontent un peu après les toutes premières réponses avant de baisser. Réduire
+de moitié le poids de la copie propre à la plage n'y change rien de net (essai
+sur six plages) : les deux copies ont le même poids. L'effet n'est mesuré
+qu'entre quatre volumes voisins (an XII à 1808) ; sur une mise en page très
+différente (1824), le point de départ peut être mauvais. Les premières lignes
+proposées le montrent, et les réponses le corrigent.
 
 ## Étape 3 — Table des lignes : `soduco tabulate`
 
@@ -271,11 +300,12 @@ et `ADDR` (où ?) ; conventions :
 | | `data/ner/gold.ls.json` | `data/ner/train.ls.json` |
 |---|---|---|
 | Rôle | évaluer (`soduco audit ner`) | entraîner (`soduco train`) |
-| Origine | tiré une fois (`soduco gold ner`), relu dans Label Studio | construit par `soduco train-set` depuis les CSV NER |
+| Origine | tiré une fois (`soduco gold ner`), relu dans Label Studio | construit par `soduco train-set` depuis les CSV NER des volumes corrigés |
 | Qualité | vérité terrain, découpage `dev` / `test` figé | sortie du modèle, corrigée là où `corrige = oui` |
 
-Les textes du gold sont toujours exclus de l'entraînement (comparaison sur
-le texte normalisé, pas sur l'`uid`).
+Les textes du gold sont toujours exclus de l'entraînement, ainsi que ceux qui
+leur ressemblent (`GOLD_SIMILARITY`, 85 sur 100, sur les mots et les nombres) :
+la même ligne, relue par un autre OCR, n'a pas exactement le même texte.
 
 ### Inférence : `soduco tag`
 
@@ -286,7 +316,7 @@ le texte normalisé, pas sur l'`uid`).
 prioritaire (`soduco/ner/suspicion.py`, structurels, sans lexique propre à
 un volume) : `aucun empan`, `score bas` (sous `--min-score`, 0,9), `texte non
 couvert`, `SUBJ absent en tête`, `signature inhabituelle`. Le modèle
-(`--model`, défaut `models/ner.gliner-model`, libellés dans
+(`--model`, défaut `paths.NER_MODEL`, libellés dans
 `<modèle>/ner_config.json`) reçoit le texte sans Markdown ; ses empans sont
 reportés sur le texte d'origine. Curation (étape `ner`) : `tagged_text` et
 `parent_uuid`, capturés avant le chargement du modèle, réappliqués par
@@ -296,7 +326,8 @@ reportés sur le texte d'origine. Curation (étape `ner`) : `tagged_text` et
 
 ```bash
 uv run soduco train-set --apply                    # en local : data/ner/train.ls.json, tiré par forme typographique
-uv run soduco train data/ner/train.ls.json -o models/<nom>.gliner-model --apply   # machine GPU
+uv run soduco train data/ner/train.ls.json data/ner/train-autres-volumes.ls.json \
+  -o models/ner-<date>.gliner-model --apply   # avec une carte graphique
 ```
 
 `train` convertit les empans en caractères en empans de mots, calcule
@@ -306,12 +337,65 @@ GLiNER-relex (`knowledgator/gliner-relex-large-v0.5`), trois fois plus
 gros, essayé en octobre 2026 dans les mêmes conditions, n'a pas fait moins
 d'erreurs sur `dev`. Le jeu
 d'entraînement reprend le balisage des CSV NER tel quel : là où il s'écarte
-du guide d'annotation, le modèle apprend ces écarts.
+du guide d'annotation, le modèle apprend ces écarts. Une entrée sans SUBJ en
+tête est écartée si elle vient de la machine (c'est d'ordinaire une erreur) et
+gardée si un humain l'a corrigée (« Commissaire de police. Renouf, … »).
+
+**`data/ner/train-autres-volumes.ls.json`** : 5 694 entrées de l'an VI, de 1809
+et de 1824, volumes dont la table n'est pas encore corrigée, reprises de
+l'ancien jeu d'entraînement. Sans elles, le modèle ne reconnaît plus l'écriture
+propre à ces volumes (« nég., et 35, 75, 167, S.-Denis, 160 » en 1824). On en a
+retiré les entrées qui contredisent le guide (DESC qui commence par un
+qualificatif ou des initiales du nom, comme « (ve.) lib. » : 169 entrées),
+celles dont moins des trois quarts du texte sont balisés et celles qui
+ressemblent au gold ; l'an X, balisé contre le guide, est laissé de côté. Fichier
+figé : quand l'un de ces volumes est corrigé, en retirer ses entrées, puisque
+`train-set` prend alors sa table.
+
+Modèle du 22 décembre 2026, appris sur les deux jeux (20 692 entrées). Part des
+entrées sans correction à faire (`reports/ner/` ; le modèle précédent n'est plus
+conservé) :
+
+| | modèle précédent | 2026-12-22 | écart apparié |
+|---|---|---|---|
+| gold `dev` (159) | 0,974 [0,958 ; 0,985] | 0,990 [0,980 ; 0,997] | +0,016 [+0,008 ; +0,026] |
+| gold `test` (441) | 0,980 [0,965 ; 0,990] | 0,986 [0,972 ; 0,996] | +0,006 [+0,003 ; +0,010] |
+
+En nombre d'entrées fautives, sans pondération : 27 → 9 sur `dev`, 41 → 22 sur
+`test`. `test` a été lu pour trois versions du jeu d'entraînement ; le choix
+s'est fait sur `dev` et sur les volumes non corrigés, mais la dernière version
+corrige un défaut visible aussi sur `test`.
+
+**Volumes non corrigés.** Le gold ne couvre que quatre volumes. Sur les autres,
+on a comparé les deux modèles là où ils divergent, en jugeant à l'aveugle quelle
+sortie suit le mieux le guide. Jugement d'un modèle de langue (Claude), à valider
+(`reports/ner/2026-12-22-autres-volumes.machine.csv`) :
+
+| | désaccords jugés | nouveau modèle meilleur | ancien meilleur | égalité |
+|---|---|---|---|---|
+| an VI, 1809, 1824 (389 entrées tenues à l'écart) | 23 | 14 | 4 | 5 |
+| an X (99 désaccords sur 250 entrées, 20 jugés) | 20 | 20 | 0 | 0 |
+
+L'ancien modèle avait pourtant appris ces textes. Le même jugement, fait sur un
+modèle appris **sans** le complément, l'avait donné perdant : 16 désaccords sur
+20 pour l'ancien modèle sur 1824, autant sur l'an VI, alors qu'il gagnait sur le
+gold. Avant de changer de modèle, comparer donc aussi sur les volumes à venir.
+
+**Volume jamais vu.** On entraîne sur les trois autres volumes corrigés (12 000
+entrées, sans le complément) et
+on compte les entrées identiques à la table corrigée du quatrième (3 000 tirées
+au sort). Ces tables ont été corrigées à partir des sorties du modèle précédent,
+que la mesure avantage donc.
+
+| | an XII | an XIII | 1807 | 1808 |
+|---|---|---|---|---|
+| modèle précédent | 0,917 | 0,946 | 0,956 | 0,962 |
+| sans ce volume | 0,956 | 0,965 | 0,982 | 0,959 |
 
 ### Audit : `soduco audit ner`
 
 ```bash
-uv run soduco audit ner --split dev --model models/ner.gliner-model [--model …] [--predictions nom=fichier]
+uv run soduco audit ner --split dev --model models/ner-<date>.gliner-model [--model …] [--predictions nom=fichier]
 ```
 
 Métrique principale : exactitude par entrée (part des entrées sans
@@ -771,6 +855,36 @@ Les quatre désaccords restants avec la table sont des cas de convention (le
 nom d'un commissaire sous la ligne « Commissaire de police », une accolade).
 Aucun désaccord sur 32 au-dessus de 0,99 ne garantit qu'un taux d'erreur
 inférieur à 11 %.
+
+**Lecture directe par un grand modèle** (`lecture_directe.machine.csv`,
+22 décembre 2026). Quatre pages tirées au sort, une par volume, lues sur
+l'image par Claude Opus 5.6 sans voir la sortie de la chaîne : 324 entrées,
+aucune manquée ni inventée, 301 identiques (casse, accents et ponctuation
+ignorés), 3 découpées autrement, 20 lues autrement. Sur ces 20, revues sur
+l'image agrandie **par le même modèle**, la lecture directe a raison 16 fois,
+la chaîne une fois (« Cbs. », abréviation abîmée rétablie en « Obs. » sans le
+signaler), et 3 cas sont indécidables. La colonne `douteuse` signale 12 de ces
+16 erreurs, en 53 lignes. Une lecture directe ne donne ni boîte, ni score, ni
+clé stable : elle ne remplace pas l'étape 0, mais deux lectures indépendantes
+se contrôlent.
+
+**Un second lecteur local** (même jour, mêmes pages). Deux modèles ouverts,
+servis par Ollama sur la carte graphique, transcrivent chaque colonne par bandes ;
+une entrée est signalée si son texte (sans casse, accents ni ponctuation) ne se
+retrouve pas dans leur transcription. Sur les 16 erreurs connues de la chaîne :
+
+| signal | entrées à revoir (sur 324) | erreurs trouvées |
+|---|--:|--:|
+| `douteuse` (première ligne de l'entrée) | 49 | 11 |
+| Gemma 4 12B en désaccord | 56 | 16 |
+| Qwen 3.8 27B en désaccord | 69 | 16 |
+| Gemma **et** Qwen en désaccord avec la chaîne | 29 | 16 |
+| `douteuse` et Gemma en désaccord | 23 | 11 |
+
+Compter 40 secondes par page. La taille des bandes compte : sur une demi-page
+entière, Gemma lit nettement moins bien. Ces modèles lisent moins bien que
+l'étape 0 ; ils servent à signaler, pas à corriger. Limites : quatre pages, et
+des erreurs établies par un autre modèle, sans relecture humaine.
 
 ## Organisation du code
 

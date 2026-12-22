@@ -9,7 +9,7 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 BLEU, ORANGE, VERT, ENCRE, GRIS = "#1f5fbf", "#c96f00", "#007a5e", "#17294d", "#5b6472"  # SUBJ, DESC, ADDR, encre, gris
-PARTIES = ["Introduction", "Lire la page", "Structurer", "Relier les éditions", "Situer", "Conclusion", "Annexes"]
+PARTIES = ["Contexte et enjeux", "Problème", "État de l’art", "Proposition", "Étape par étape", "Discussion", "Annexes"]
 TAILLES = json.loads((ICI / "tailles.json").read_text()) if (ICI / "tailles.json").exists() else {}  # calculées par `voir.py ajuster`
 D: list[str] = []
 
@@ -19,7 +19,7 @@ def d(partie: int, titre: str, corps: str, notes: str, sorte: str = "", cle: str
     `taille` : celle du texte, par défaut la plus grande qui tient (`tailles.json`)."""
     taille = taille or TAILLES.get(titre, 21)
     pied = "".join(f'<span{" class=ici" if i == partie else ""}>{p}</span>' for i, p in enumerate(PARTIES))
-    classe = {"intuition": "in", "méthode": "ca", "mesures": "me"}.get(sorte.split(" ")[0], "")
+    classe = {"pourquoi": "in", "comment": "ca", "mesures": "me"}.get(sorte.split(" ")[0], "")
     D.append(
         f'<section style="font-size:{taille}px"><header><h2>{f"<b class=et>{etape}</b>" if etape else ""}{titre}</h2>'
         + (f'<span class="tag {classe}">{sorte}</span>' if sorte else "")
@@ -133,6 +133,7 @@ q { font-family:'Old Standard TT',Georgia,serif; font-size:1.12em; quotes:none; 
 .reveal pre { font-family:'DejaVu Sans Mono',Menlo,Consolas,monospace; font-size:16px; line-height:1.42; background:#eef1f6; padding:.6em .8em; margin:.3em 0; width:auto; box-shadow:none; white-space:pre-wrap; box-sizing:border-box; } .reveal code { font-family:'DejaVu Sans Mono',Menlo,Consolas,monospace; font-size:.84em; }
 .eq { margin:.35em 0; } .eq .katex-display { margin:.25em 0; } .petit { font-size:.84em; color:var(--gris); }
 .idee { border-left:5px solid #c96f00; padding:.1em 0 .1em .8em; margin:.5em 0; } .idee b { color:#8a4b00; }
+.pos { background:#eef1f6; padding:.1em .9em .35em; margin-top:.7em; } .pos p { margin:.2em 0; }
 .chaine { display:grid; grid-template-columns:repeat(5,1fr); gap:12px 14px; } .chaine div { background:#eef1f6; border-top:5px solid var(--encre); padding:.45em .65em .55em; line-height:1.27; font-size:.9em; } .chaine b { display:block; font-size:1.1em; color:var(--encre); } .chaine i { font-style:normal; color:var(--gris); font-size:.9em; display:block; margin-top:.25em; } .chaine .h { border-color:#c96f00; }
 svg { display:block; max-width:100%; } svg text { font-family:'Fira Sans',system-ui,sans-serif; }
 .titre { position:absolute; left:0; top:96px; width:560px; font-size:23px; } .hero { position:absolute; right:0; top:28px; }
@@ -186,6 +187,7 @@ def page(titre: str) -> str:
 <head>
 <meta charset="utf-8">
 <title>{titre}</title>
+<meta name="claude:search" content="Présentation scientifique de la chaîne soduco : des annuaires du commerce de Paris (an XII à 1808) numérisés aux entrées structurées, reliées d’une édition à l’autre et situées sur un plan. Contexte, problème, état de l’art, proposition, puis chaque étape avec sa motivation, son évaluation et ses limites ; annexes et bibliographie. Diaporama, slides, deck.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>{(lib / 'reveal.css').read_text()}</style>
 <style>{kcss}</style>

@@ -12,6 +12,48 @@ une évaluation.
 - [ ] `data/lines/ocr.machine.csv` : 240 lignes relues sur le scan (colonnes
   `lu` et `verdict`) ; elles fondent le seuil `douteuse`.
 - [ ] `data/lines/classes.machine.csv` : 128 lignes (colonne `classe_lue`).
+- [ ] `data/lines/lecture_directe.machine.csv` : 20 désaccords entre la chaîne
+  et une lecture directe de quatre pages (colonne `verdict`).
+
+## Un second lecteur pour repérer les erreurs d'OCR
+
+Sur quatre pages (324 entrées), les désaccords entre la chaîne et une lecture
+directe par un grand modèle contiennent les 16 erreurs de lecture connues.
+`douteuse` en signale 12, en 53 lignes. Deux modèles ouverts qui tournent sur
+place, Gemma 4 12B et Qwen 3.8 27B, les signalent toutes les 16 : en 29 entrées
+si l'on ne garde que celles que les deux contestent (`docs/pipeline.md`, « Un
+second lecteur local »).
+
+- [ ] Le mesurer sur quelques dizaines de pages relues par un humain, avant
+  d'ajouter une colonne à la table des lignes. Une erreur commune à tous les
+  lecteurs reste invisible.
+
+## Qualificatifs du nom encore balisés en DESC
+
+`reports/ner/qualificatifs-en-DESC.csv` : 30 entrées (27 de l'an XIII, une de
+chacun des trois autres volumes) où « (le baron de) », « (de) (Ve.) »… est
+balisé en DESC, contre le guide d'annotation NER. Souvent, la parenthèse suivante
+est bien une fonction : il faut couper en deux.
+
+- [ ] Les corriger dans le `.ner.csv`.
+- [ ] Au prochain entraînement, refaire d'abord `data/ner/train.ls.json` : il
+  contient encore l'ancien balisage de 9 des 55 entrées « (de) » / « (ve.) » de
+  l'an XIII corrigées le 22 décembre 2026.
+
+## Entraînement NER : exemples des volumes non corrigés
+
+`data/ner/train-autres-volumes.ls.json` (an VI, 1809, 1824) vient de l'ancien
+jeu, relu seulement en partie. Dès que l'un de ces volumes est corrigé, retirer
+ses entrées de ce fichier et refaire le modèle (`docs/pipeline.md`, étape 5).
+Aucun gold ne couvre ces volumes : en étiqueter quelques dizaines d'entrées avant
+de les traiter.
+
+## Part des entrées qui restent d'une édition à l'autre
+
+`align splink` la sous-estime (0,54 au lieu de 0,59 à 0,65 sur an XIII →
+1807). Un modèle qui impose « au plus une correspondante » l'estime mieux
+(0,60) : `docs/alignement_probabiliste.md`, § 9. À reprendre le jour où l'on
+publiera des taux de maintien ou de départ.
 
 ## Seuil `douteuse`
 

@@ -124,6 +124,6 @@ Modèles et évaluation (`gold`, `train-set`, `train`, `audit`) : voir
 | `docs/` | Documentation |
 | `data/` | Décisions humaines versionnées : patchs de curation, patchs d'alignement, gold et jeu d'entraînement NER |
 | `annuaires/` | Dossiers de travail par volume et sorties d'alignement (hors git) |
-| `models/` | Modèles GLiNER entraînés (hors git) ; `models/ner.gliner-model` = modèle de production |
+| `models/` | Modèles GLiNER entraînés (hors git) ; `models/ner-2026-12-22.gliner-model` = modèle de production (`paths.NER_MODEL`) |
 | `reports/` | Rapports d'audit |
 | `explorations/` | Notebooks exploratoires |
