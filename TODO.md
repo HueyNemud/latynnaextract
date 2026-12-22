@@ -28,18 +28,6 @@ second lecteur local »).
   d'ajouter une colonne à la table des lignes. Une erreur commune à tous les
   lecteurs reste invisible.
 
-## Qualificatifs du nom encore balisés en DESC
-
-`reports/ner/qualificatifs-en-DESC.csv` : 30 entrées (27 de l'an XIII, une de
-chacun des trois autres volumes) où « (le baron de) », « (de) (Ve.) »… est
-balisé en DESC, contre le guide d'annotation NER. Souvent, la parenthèse suivante
-est bien une fonction : il faut couper en deux.
-
-- [ ] Les corriger dans le `.ner.csv`.
-- [ ] Au prochain entraînement, refaire d'abord `data/ner/train.ls.json` : il
-  contient encore l'ancien balisage de 9 des 55 entrées « (de) » / « (ve.) » de
-  l'an XIII corrigées le 22 décembre 2026.
-
 ## Entraînement NER : exemples des volumes non corrigés
 
 `data/ner/train-autres-volumes.ls.json` (an VI, 1809, 1824) vient de l'ancien

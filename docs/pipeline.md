@@ -352,7 +352,9 @@ ressemblent au gold ; l'an X, balisé contre le guide, est laissé de côté. Fi
 figé : quand l'un de ces volumes est corrigé, en retirer ses entrées, puisque
 `train-set` prend alors sa table.
 
-Modèle du 22 décembre 2026, appris sur les deux jeux (20 692 entrées). Part des
+Modèle du 22 décembre 2026, appris sur les deux jeux (20 692 entrées). Le
+jeu a été refait depuis, après correction de 85 entrées de plus (« (de) »,
+« (le baron de) »… rattachés au SUBJ) : le modèle ne les a pas encore apprises. Part des
 entrées sans correction à faire (`reports/ner/` ; le modèle précédent n'est plus
 conservé) :
 
