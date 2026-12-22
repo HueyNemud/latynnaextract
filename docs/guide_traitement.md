@@ -91,8 +91,11 @@ voisine), dans leur contexte ; pour chacune, on répond par une touche puis
 Entrée, selon le
 [guide d'annotation des lignes](guide_annotation_lignes.md) :
 `1` B-ENTRY, `2` I-ENTRY, `3` SUB-ENTRY, `4` B-TITLE, `5` I-TITLE, `0`
-OUT OF SCOPE, `6` incertain, `u` annuler, `p` toute la page en
-OUT OF SCOPE, `q` arrêter. Un modèle (CRF) réapprend après chaque réponse,
+OUT OF SCOPE, `6` je ne sais pas, `u` annuler, `p` le reste de la page en
+OUT OF SCOPE, `q` enregistrer et quitter. L'écran rappelle ces touches, avec
+la probabilité que le modèle donne à chaque classe (au-dessus de 1 %) ; `▶`
+désigne la ligne à classer, et les lignes déjà annotées portent leur classe.
+Un modèle (CRF) réapprend après chaque réponse,
 propose ensuite les lignes dont il est le moins sûr, et classe lui-même
 toutes les autres.
 
