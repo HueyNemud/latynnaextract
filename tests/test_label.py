@@ -7,6 +7,7 @@ from unittest.mock import patch
 from soduco.crf.active_learning import ActiveCRF, SourceLine, load_json_lines
 from soduco.crf.features import extract_features, get_heuristic_label, normalize_ocr_label
 from soduco.crf.labels import CLASSES, AnnotationLabel
+from soduco.crf.model import learned_segments, with_own_features
 from soduco.pipeline import label as label_step
 from soduco.pipeline.label import LABEL_KEYS, annotate_interactively, load_session_state, save_session
 
@@ -222,6 +223,22 @@ class ActiveCRFTests(unittest.TestCase):
 
         self.assertEqual(crf.next_block(), (3, [3]))
 
+    def test_learned_segments_classify_before_any_answer(self) -> None:
+        cold = ActiveCRF(self.records, self.document, seed_size=2)
+        labels = ["B-TITLE", "B-ENTRY", "I-ENTRY", "OUT OF SCOPE"]
+        learned = learned_segments([(cold.features, labels)] * 5)
+        crf = ActiveCRF(self.records, self.document, learned=learned)
+        self.addCleanup(crf.close)
+
+        self.assertEqual([crf._model_prediction(index)[0] for index in range(4)], labels)
+        self.assertEqual(crf.annotated_count, 0)
+        crf.set_labels({0: "OUT OF SCOPE"})
+        self.assertEqual(crf.known_classes, set(labels))
+        self.assertIsNotNone(crf.next_block())
+
+    def test_own_features_are_a_second_copy(self) -> None:
+        self.assertEqual(with_own_features([{"bloc": "Text"}]), [{"bloc": "Text", "ici:bloc": "Text"}])
+
     def test_undo_removes_the_latest_label_and_reoffers_its_line(self) -> None:
         crf = ActiveCRF(self.records, self.document, seed_size=2)
         crf.set_labels({0: "B-TITLE", 1: "B-ENTRY"})
@@ -317,14 +334,26 @@ class ActiveCRFTests(unittest.TestCase):
             crf = ActiveCRF(records, raw_document)
             crf.set_labels({0: "B-TITLE"})
             session = Path(tmp_dir) / "annuaire.label-session.json"
-            save_session(session, document_hash, crf)
+            save_session(session, document_hash, crf, ["1808_AD75-PER292.7-186"])
 
             self.assertEqual(
                 load_session_state(session, document_hash),
-                (["B-TITLE", None], [0], {0: crf.label_timestamps[0]}),
+                (["B-TITLE", None], [0], {0: crf.label_timestamps[0]}, ["1808_AD75-PER292.7-186"]),
             )
             with self.assertRaises(ValueError):
                 load_session_state(session, "another-document")
+
+    def test_learned_ranges_are_the_other_corrected_ones(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root, curation = Path(tmp_dir) / "annuaires", Path(tmp_dir) / "curation"
+            curation.mkdir()
+            for page_range in ("1-2", "3-4", "5-6"):
+                (root / "vol" / page_range).mkdir(parents=True)
+                (root / "vol" / page_range / f"vol.{page_range}.lines.csv").touch()
+            for page_range in ("1-2", "3-4"):  # 5-6 : table écrite, jamais corrigée
+                (curation / f"vol.{page_range}.lines.patch.csv").touch()
+            with patch("soduco.paths.ANNUAIRES_DIR", root), patch("soduco.paths.CURATION_DIR", curation):
+                self.assertEqual(label_step.corrected_ranges("vol.1-2"), ["vol.3-4"])
 
 
 class InterfaceTests(unittest.TestCase):

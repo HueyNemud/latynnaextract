@@ -1,8 +1,9 @@
 """Étape 2 · annotation interactive des lignes par apprentissage actif (CRF)
 (`<document>.lines.json` → `<document>.labeled.json`).
 
-Propose des lignes à l'humain, réentraîne le CRF après chaque réponse et
-exporte une copie du JSON où chaque ligne porte sa classe et sa provenance.
+Part d'un CRF appris sur les plages déjà corrigées, propose des lignes à
+l'humain, réentraîne le CRF après chaque réponse et exporte une copie du JSON
+où chaque ligne porte sa classe et sa provenance.
 La session (`<document>.label-session.json`) est enregistrée après chaque
 action et se reprend en relançant la commande ; le JSON annoté est exporté à
 chaque arrêt (pas de `--apply` : annoter est déjà une action explicite).
@@ -11,7 +12,7 @@ Ce module ne contient que l'interface ; le moteur est dans `soduco.crf`.
 
 import argparse
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from enum import Enum, auto
 from pathlib import Path
 
@@ -22,6 +23,7 @@ from rich.rule import Rule
 from rich.table import Table
 from rich.text import Text
 
+from soduco import paths
 from soduco.command import CommandError, Writes, add_folder_argument, console, fine_tuning, require_input, require_ranges
 from soduco.crf.active_learning import (
     ActiveCRF,
@@ -32,8 +34,20 @@ from soduco.crf.active_learning import (
     validate_annotation_history,
     validate_labels,
 )
+from soduco.crf.features import extract_features_from_context
 from soduco.crf.labels import AnnotationLabel
-from soduco.paths import LABEL_SESSION, LABELED, LINES, range_document
+from soduco.crf.model import LearnedSegments, learned_segments
+from soduco.crf.silver import load_silver_document
+from soduco.paths import (
+    LABEL_SESSION,
+    LABELED,
+    LINES,
+    LINES_CSV,
+    curation_patch,
+    discover,
+    document_name,
+    range_document,
+)
 
 # (touche, classe, sens affiché), dans l'ordre de l'écran.
 LABEL_CHOICES = (
@@ -150,7 +164,8 @@ DESCRIPTION = """Étape 2 · annotation interactive des lignes d'une plage (<doc
 
 L'annotateur montre les lignes dans leur contexte et demande leur classe ; on répond par une touche,
 puis Entrée. Les touches, leur sens et l'avis du modèle sont affichés à l'écran. Le modèle (CRF)
-réapprend à mesure des réponses et classe les autres lignes.
+part de ce qu'il a appris sur les plages déjà corrigées, réapprend à mesure des réponses (2 à 3 s
+chaque fois) et classe les autres lignes.
 La session est enregistrée après chaque réponse et reprend où on s'est arrêté ; le fichier annoté est
 écrit à chaque arrêt (pas d'option --apply). Conventions : docs/guide_annotation_lignes.md."""
 
@@ -161,12 +176,30 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument("--reset-session", action="store_true", help="Ignore une session existante et démarre une nouvelle annotation.")
     fine_tuning(parser).add_argument(
-        "--seed-size", type=int, default=12, help="Nombre d'annotations diversifiées avant l'échantillonnage par incertitude (défaut : 12)."
+        "--seed-size", type=int, default=12, help="Sans plage déjà corrigée : nombre de lignes variées à annoter d'abord (défaut : 12)."
     )
 
 
-def load_session_state(session_path: Path, document_hash: str) -> tuple[list[str | None], AnnotationHistory | None, LabelTimestamps] | None:
-    """(classes, historique, horodatages) d'une session enregistrée, None sans session ;
+def corrected_ranges(document: str) -> list[str]:
+    """Documents des autres plages dont la table des lignes a été corrigée à la main."""
+    tables = [path for path in discover(paths.ANNUAIRES_DIR, LINES_CSV) if curation_patch(path, "lines").exists()]
+    return [name for name in map(document_name, tables) if name != document]
+
+
+def learn_from(documents: list[str]) -> LearnedSegments:
+    """Lignes et classes corrigées de ces documents, prêtes pour le CRF ; ceux qui n'existent plus sont ignorés."""
+    tables = [path for path in discover(paths.ANNUAIRES_DIR, LINES_CSV) if document_name(path) in set(documents)]
+    try:
+        corrected = [load_silver_document(path) for path in tables]
+    except ValueError as error:
+        raise CommandError(f"plage déjà corrigée, illisible : {error}") from error
+    return learned_segments((extract_features_from_context(document.context), document.gold) for document in corrected)
+
+
+def load_session_state(
+    session_path: Path, document_hash: str
+) -> tuple[list[str | None], AnnotationHistory | None, LabelTimestamps, list[str]] | None:
+    """(classes, historique, horodatages, documents dont le modèle est parti) d'une session enregistrée, None sans session ;
     ValueError si elle porte sur un autre `.lines.json` ou si elle est mal formée."""
     if not session_path.exists():
         return None
@@ -186,15 +219,16 @@ def load_session_state(session_path: Path, document_hash: str) -> tuple[list[str
             raise ValueError("La session ne contient pas d'historique d'annotation valide.")
         validate_annotation_history(annotation_history, annotated_indices)
     label_timestamps = parse_label_timestamps(session.get("label_timestamps") or {}, annotated_indices)
-    return labels, annotation_history, label_timestamps
+    return labels, annotation_history, label_timestamps, session.get("learned_from") or []
 
 
-def save_session(session_path: Path, document_hash: str, crf: ActiveCRF) -> None:
+def save_session(session_path: Path, document_hash: str, crf: ActiveCRF, learned_from: Sequence[str] = ()) -> None:
     session_path.write_text(
         json.dumps(
             {
                 "version": SESSION_VERSION,
                 "document_hash": document_hash,
+                "learned_from": list(learned_from),
                 "source_rows": crf.source_row_numbers,
                 "labels": crf.labels,
                 "annotation_history": crf.annotation_history,
@@ -260,7 +294,7 @@ def _collect_block_labels(crf: ActiveCRF, block_indices: list[int], message: str
     return answers
 
 
-def annotate_interactively(crf: ActiveCRF, session_path: Path, document_hash: str) -> None:
+def annotate_interactively(crf: ActiveCRF, session_path: Path, document_hash: str, learned_from: Sequence[str] = ()) -> None:
     """Boucle d'annotation humaine jusqu'à épuisement des lignes ou arrêt manuel."""
     reoffer_index: int | None = None
     message = ""
@@ -287,7 +321,7 @@ def annotate_interactively(crf: ActiveCRF, session_path: Path, document_hash: st
         else:
             crf.set_labels(outcome)
             message = ""
-        save_session(session_path, document_hash, crf)
+        save_session(session_path, document_hash, crf, learned_from)
 
 
 def run(args: argparse.Namespace) -> None:
@@ -309,19 +343,23 @@ def run(args: argparse.Namespace) -> None:
     session_path = range_document(range_dir, LABEL_SESSION)
     output_path = range_document(range_dir, LABELED)
     writes = Writes(apply=True)  # export à la fin de la session, sans --apply (voir la docstring du module)
-    crf = ActiveCRF(records, raw_document, seed_size=args.seed_size)
+    saved_session = None
     if not args.reset_session:
         try:
             saved_session = load_session_state(session_path, document_hash)
         except (json.JSONDecodeError, ValueError) as error:
             raise CommandError(f"session {session_path} : {error}") from error
-        if saved_session is not None:
-            saved_labels, annotation_history, label_timestamps = saved_session
-            crf.restore_labels(saved_labels, annotation_history, label_timestamps)
-            console.print(f"[green]Session reprise : {crf.annotated_count} annotations chargées.[/green]")
+    # Une session reprise garde les plages dont son modèle est parti : une plage corrigée depuis ne déplace pas ses classes.
+    learned_from = saved_session[3] if saved_session else corrected_ranges(document_name(input_path))
+    if learned_from:
+        console.print(f"Apprentissage sur {len(learned_from)} plage(s) déjà corrigée(s)…")
+    crf = ActiveCRF(records, raw_document, seed_size=args.seed_size, learned=learn_from(learned_from))
+    if saved_session:
+        crf.restore_labels(*saved_session[:3])
+        console.print(f"[green]Session reprise : {crf.annotated_count} annotations chargées.[/green]")
 
     try:
-        annotate_interactively(crf, session_path, document_hash)
+        annotate_interactively(crf, session_path, document_hash, learned_from)
         writes.add(output_path, lambda: crf.export_json(output_path))
         console.print(f"{len(crf.lines)} lignes, session : [yellow]{session_path}[/yellow]")
         writes.finish(console)

@@ -25,10 +25,12 @@ from soduco.crf.features import (
 from soduco.crf.labels import CLASSES, AnnotationLabel
 from soduco.crf.model import (
     DEFAULT_CONFIG,
+    LearnedSegments,
     TrainingConfig,
     normalized_marginals,
     posterior_decode,
     train_tagger,
+    with_own_features,
 )
 from soduco.document import LineLocation, iter_line_locations, parse_pages
 
@@ -163,7 +165,9 @@ class LineAnnotation:
 
 
 class ActiveCRF:
-    """Classes humaines d'un document, CRF réentraîné à chaque changement, et choix de la prochaine ligne à proposer."""
+    """Classes humaines d'un document, CRF réentraîné à chaque changement, et choix de la prochaine ligne à proposer.
+
+    `learned` : segments déjà corrigés d'autres plages. Le CRF en part, et s'adapte à ce document à mesure des réponses."""
 
     def __init__(
         self,
@@ -172,6 +176,7 @@ class ActiveCRF:
         seed_size: int = 12,
         feature_groups: Sequence[str] = PRODUCTION_GROUPS,
         training_config: TrainingConfig = DEFAULT_CONFIG,
+        learned: LearnedSegments = (),
     ) -> None:
         self.records = records
         self.raw_document = raw_document if raw_document is not None else []
@@ -181,6 +186,9 @@ class ActiveCRF:
         self.feature_groups = tuple(feature_groups)
         self.training_config = training_config
         self.features = extract_features_from_context(context_from_records(records), self.feature_groups)
+        self.learned = learned
+        if learned:
+            self.features = with_own_features(self.features)
         self.labels: list[str | None] = [None] * len(records)
         self.annotation_history: AnnotationHistory = []
         self.label_timestamps: LabelTimestamps = {}
@@ -190,6 +198,8 @@ class ActiveCRF:
         self._model_file_finalizer = weakref.finalize(self, self.model_path.unlink, missing_ok=True)
         self.tagger: Any | None = None
         self.known_classes: set[str] = set()
+        if learned:
+            self.retrain()
 
     def close(self) -> None:
         """Supprime le fichier temporaire du modèle CRF."""
@@ -258,9 +268,10 @@ class ActiveCRF:
         return indices
 
     def retrain(self) -> None:
-        """Entraîne le CRF sur les segments contigus validés par un humain."""
+        """Entraîne le CRF sur les segments contigus validés par un humain, et sur ceux des autres plages."""
         self.known_classes = {label for label in self.labels if label is not None}
-        self.tagger = train_tagger(self.features, self.labels, self.model_path, self.training_config)
+        self.known_classes.update(label for _, labels in self.learned for label in labels)
+        self.tagger = train_tagger(self.features, self.labels, self.model_path, self.training_config, self.learned)
 
     def _next_exploration_index(self, unannotated: list[int]) -> int:
         """Graine : une ligne de la classe heuristique la moins annotée jusqu'ici, pour diversifier le départ."""
@@ -287,7 +298,7 @@ class ActiveCRF:
     def next_block(self, preferred_index: int | None = None) -> tuple[int, list[int]] | None:
         """(ligne choisie, lignes du bloc à annoter), None quand tout est annoté : la ligne
         `preferred_index` seule si elle est libre (reproposée après une annulation), une
-        ligne de la graine, puis la ligne la plus incertaine du CRF."""
+        ligne de la graine (seulement sans autre plage dont partir), puis la ligne la plus incertaine du CRF."""
         unannotated = [i for i, label in enumerate(self.labels) if label is None]
         if not unannotated:
             return None
@@ -296,7 +307,7 @@ class ActiveCRF:
             # Une ligne reproposée après annulation est traitée seule : on évite
             # d'y associer une voisine, pour la reproposer sans ambiguïté.
             return preferred_index, [preferred_index]
-        elif self.annotated_count < self.seed_size or not self.tagger:
+        elif not self.tagger or (not self.learned and self.annotated_count < self.seed_size):
             target_index = self._next_exploration_index(unannotated)
         else:
             target_index = min(unannotated, key=self._prediction_margin)
