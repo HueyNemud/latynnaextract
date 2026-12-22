@@ -46,9 +46,11 @@ class NerConfig:
 
 
 def load_model(model_dir: Path):
+    """Modèle prêt pour l'inférence, sur la carte graphique s'il y en a une."""
+    import torch
     from gliner import GLiNER
 
-    model = GLiNER.from_pretrained(str(model_dir))
+    model = GLiNER.from_pretrained(str(model_dir)).to("cuda" if torch.cuda.is_available() else "cpu")
     model.eval()
     return model
 

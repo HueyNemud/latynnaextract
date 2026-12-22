@@ -66,7 +66,7 @@ TOOLS: dict[str, Command | dict[str, Command]] = {
         ),
     },
     "train-set": Command("soduco.devtools.ner_dataset", "construit le jeu d'entraînement NER", "→ data/ner/train.ls.json"),
-    "train": Command("soduco.devtools.ner_train", "entraîne un modèle NER GLiNER (machine GPU)", "→ models/"),
+    "train": Command("soduco.devtools.ner_train", "entraîne un modèle NER GLiNER (avec une carte graphique)", "→ models/"),
     "audit": {
         "crf": Command("soduco.devtools.crf_audit", "audit du modèle d'annotation des lignes (CRF)", "→ reports/crf/"),
         "ner": Command("soduco.devtools.ner_audit", "audit du modèle NER sur l'échantillon relu", "→ reports/ner/"),

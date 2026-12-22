@@ -143,7 +143,7 @@ def select_entries(rows: list[dict[str, str]]) -> tuple[list[int], list[str], li
 
 
 DESCRIPTION = """Étape 5 · découpage des entrées en SUBJ (qui ?), DESC (quoi ?) et ADDR (où ?) par le modèle NER
-(<document>.entities.csv → <document>.ner.csv ; sur le processeur, sans GPU).
+(<document>.entities.csv → <document>.ner.csv ; sur la carte graphique s'il y en a une, sinon sur le processeur).
 
 La colonne ner_suspect signale les entrées à relire en priorité. On corrige tagged_text (ou parent_uuid)
 en mettant corrige = oui ; à chaque relance, la commande garde ces corrections dans

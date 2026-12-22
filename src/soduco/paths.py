@@ -38,7 +38,7 @@ REPORTS_DIR = Path("reports")
 NER_GOLD = NER_DATA_DIR / "gold.ls.json"  # gold NER relu (évaluation)
 NER_TRAIN = NER_DATA_DIR / "train.ls.json"  # jeu d'entraînement NER
 MODELS_DIR = Path("models")
-NER_MODEL = MODELS_DIR / "ner.gliner-model"  # modèle NER de production, utilisé par défaut par soduco tag
+NER_MODEL = MODELS_DIR / "ner-2026-12-22.gliner-model"  # modèle NER de production, utilisé par défaut par soduco tag
 
 OCR = ".ocr.json"
 LINES = ".lines.json"

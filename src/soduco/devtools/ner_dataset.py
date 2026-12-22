@@ -5,10 +5,11 @@
 Source : les ENTRY de `annuaires/` avec l'annotation de leur `.ner.csv`
 (corrigée là où `corrige = oui`), ramenée sur le texte sans Markdown. Ces
 CSV doivent suivre `docs/guide_annotation_ner.md` : un modèle réapprend les
-écarts de convention de ses données. Textes du gold exclus (dev et test,
-comparaison sur le texte normalisé), textes dédoublonnés, entrées sans
-empan ou sans SUBJ en tête écartées. Tirage par forme typographique
-(`soduco.ner.shapes`) : quota ∝ √effectif, plafonné à l'effectif — le cas
+écarts de convention de ses données. Textes du gold exclus (dev et test),
+ainsi que leurs quasi-doublons (la même ligne lue par un autre OCR) ; textes
+dédoublonnés ; entrées sans empan écartées, et celles sans SUBJ en tête, sauf
+si elles ont été corrigées à la main (« Greffier. Thibault, … »). Tirage par
+forme typographique (`soduco.ner.shapes`) : quota ∝ √effectif, plafonné à l'effectif — le cas
 de base (`w , w , 9`, un tiers du corpus) est réduit, les formes rares
 prises en entier ; sur le gold, ce tirage bat un tirage uniforme.
 """
@@ -17,9 +18,14 @@ import argparse
 import json
 import math
 import random
+import re
 from collections import Counter, defaultdict
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+
+import numpy as np
+from rapidfuzz import fuzz, process
 
 from soduco import paths
 from soduco.command import Writes, add_apply_argument, console, fine_tuning
@@ -29,6 +35,7 @@ from soduco.ner.spans import Span, ls_result, signature
 DESCRIPTION = "Construit un jeu d'entraînement NER à partir des CSV NER de annuaires/."
 
 DEFAULT_SIZE = 15000
+GOLD_SIMILARITY = 85  # ressemblance (0 à 100) à partir de laquelle un texte est tenu pour une entrée du gold
 
 
 @dataclass
@@ -40,19 +47,35 @@ class Candidate:
     key: str
     page: str
     shape: str
+    curated: bool = False
 
 
 def corpus_candidates(root: Path) -> list[Candidate]:
     candidates = []
     for entry in iter_corpus(root):
+        curated = "ner_curated" in entry.annotations
         spans = entry.annotations.get("ner_curated") or entry.annotations.get("ner")
         if spans:
-            candidates.append(Candidate(entry.text, entry.raw_text, spans, entry.volume, entry.key, entry.page, entry.shape))
+            candidates.append(Candidate(entry.text, entry.raw_text, spans, entry.volume, entry.key, entry.page, entry.shape, curated))
     return candidates
 
 
 def is_usable(candidate: Candidate) -> bool:
-    return bool(candidate.spans) and signature(candidate.spans).startswith("SUBJ")
+    """Une entrée sans SUBJ en tête est d'ordinaire une erreur du modèle, sauf si un humain l'a corrigée."""
+    return bool(candidate.spans) and (candidate.curated or signature(candidate.spans).startswith("SUBJ"))
+
+
+def _words(text: str) -> str:
+    """Texte en minuscules, réduit à ses mots et nombres : la ponctuation varie d'un OCR à l'autre."""
+    return " ".join(re.findall(r"\w+", text.lower()))
+
+
+def near_gold(texts: Sequence[str], gold: Collection[str]) -> set[str]:
+    """Textes identiques ou presque (`GOLD_SIMILARITY`) à une entrée du gold."""
+    if not gold or not texts:
+        return set()
+    scores = process.cdist([_words(t) for t in texts], [_words(g) for g in gold], scorer=fuzz.ratio, dtype=np.uint8, workers=-1)
+    return {text for text, score in zip(texts, scores.max(axis=1)) if score >= GOLD_SIMILARITY}
 
 
 def shape_quotas(counts: Counter, size: int) -> dict[str, int]:
@@ -106,14 +129,15 @@ def run(args: argparse.Namespace) -> None:
     gold, output = paths.NER_GOLD, paths.NER_TRAIN
     if not gold.exists():
         console.print(f"[yellow]⚠ gold '{gold}' introuvable : aucune exclusion.[/yellow]")
-    excluded = ls_texts(gold)
+    corpus = corpus_candidates(paths.ANNUAIRES_DIR)
+    excluded = near_gold(sorted({candidate.text for candidate in corpus}), sorted(ls_texts(gold)))
 
     seen: set[str] = set()
     candidates: list[Candidate] = []
     dropped = Counter()
-    for candidate in corpus_candidates(paths.ANNUAIRES_DIR):
+    for candidate in corpus:
         if candidate.text in excluded:
-            dropped["gold"] += 1
+            dropped["gold ou quasi-doublon"] += 1
         elif candidate.text in seen:
             dropped["doublon"] += 1
         elif not is_usable(candidate):
