@@ -140,11 +140,15 @@ eadb70ab-afd2-5d48-8071-023731594376,268.3.11,"<SUBJ>Darlot</SUBJ>, <ADDR>J. ass
 47dd088b-cf2a-52fe-be21-8e84fb096231,273.5.1,"<SUBJ>Guérin</SUBJ> <DESC>(à Monney, dép. de la Sarthe)</DESC>, <ADDR>à Paris, chez M. Ducerri, R. du Fb. S. Martin, 29.</ADDR>",12456e4c-4407-5aac-8a6b-19024955b0e9
 e833f67e-cb68-501b-8c35-f3a3c47b9c22,274.9.12,"<SUBJ>Soéhnee aîné et comp.</SUBJ> <DESC>(manuf. à Munster)</DESC>, <ADDR>pied-à-terre à Paris, R. de la Loi, 151. — Lepel.</ADDR>",8e0d252e-233c-5593-a73e-6d0a5661fc3e
 5541d841-3483-5554-b368-235184449bda,276.5.6,"<SUBJ>Watin</SUBJ>, <ADDR>R. des Prouvaires, 559.</ADDR> <DESC>*Voyez* Delaistre père.</DESC>",b6e6ecb2-558d-5c37-a3a9-5cab5665af2c
+2737cd5a-6941-5999-89a5-abb7c31977bc,291.6.16,"<SUBJ>Albani (le comte d')</SUBJ>, <ADDR>R. et Div. du Mont Blanc (72).</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+0eb6f6f7-3399-5ab7-9426-6b3d7e178c86,291.6.17,"<SUBJ>Alberg (le baron de)</SUBJ>, <DESC>(ministre de l'élect. de Bade)</DESC>, <ADDR>R. Cérutry, hôtel d'Empire.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+83e92e7b-ca2b-51da-9a80-ea91b960c00f,293.3.29,"<SUBJ>Baume (de)</SUBJ> <DESC>(chambel. du roi de Prusse)</DESC>, <ADDR>R. N. du Luxembourg, 140.—P. V.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 109ceb2d-5266-5cc7-a5c9-2c353f03caef,293.4.15,"<SUBJ>Beaumont (de)</SUBJ>, <ADDR>R. de Lille, 678.—F. de Gren.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 1b11b3c4-548c-5c5c-aff5-ac736547de5d,294.3.29,"<SUBJ>Berenger (de)</SUBJ>, <ADDR>R. Ne. des Mathurins, 714. — P. Vendôme.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 61c61ff8-13ca-5ec8-a8a8-5ceaff3e7a42,294.3.36,"<SUBJ>Bermonville (de)</SUBJ>, <ADDR>R. S. Dominique, 179. — Font. de Gren.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 22eb6d92-7539-58fc-adb5-4f232af7a021,294.4.16,"<SUBJ>Bertin</SUBJ>, <DESC>conseiller d'Etat, préfet colonial à la Martinique.</DESC>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 bd0b7f44-a94b-5834-84cb-00dbf3285d61,294.4.28,"<SUBJ>Berulle (de)</SUBJ>, <ADDR>R. de Grenelle, 324. — O.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+9c105e91-8723-558b-b024-5fa1800cdc14,295.3.4,"<SUBJ>Beust (le baron de)</SUBJ>, <DESC>(ministre plénip. de S. A. S. l'élect arcli.-évang. de l'Emp. Germanique)</DESC>, <ADDR>R. Matignon 6.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 b2592079-47a8-533d-8c34-4b9197b76ed8,295.3.12,"<SUBJ>Biancourt (de)</SUBJ>, <ADDR>Fb. S. Honoré, 88.—Roule.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 c371578e-248e-523f-ab28-f13279186cad,295.3.22,"<SUBJ>Bievre (de)</SUBJ>, <ADDR>R. et Div. de la Fratern., 92.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 e950de8c-2f4f-5272-a93e-0da05a017a81,296.3.23,"<SUBJ>Boufflers (de)</SUBJ>, <ADDR>R. Martel, 2.—Poissonn.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
@@ -152,31 +156,47 @@ e950de8c-2f4f-5272-a93e-0da05a017a81,296.3.23,"<SUBJ>Boufflers (de)</SUBJ>, <ADD
 51e520d6-843b-5e38-8b64-92a7fd201ae4,296.3.37,"<SUBJ>Boulogne (de)</SUBJ>, <ADDR>R. de Verneuil, 433.—Gr.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 353b0cce-1a16-5f74-bbbc-385cda19c703,296.4.8,"<SUBJ>Bourgogne (de)</SUBJ>, <ADDR>R. Neuve du Luxembourg, 141.—Pl. Vend.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 9b07921c-50ba-5df4-831e-e80fa46c40bf,297.3.4,"<SUBJ>Breteuil (de)</SUBJ>, <ADDR>R. du Bacq, 149. — F. de Gren.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+7f3d4ff4-be33-5cf8-a5d8-4e86b2869e4c,297.4.5,"<SUBJ>Buert (le comte de)</SUBJ>, <ADDR>R. Chabannais, 939. — Lepel.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 26e4f683-2433-59da-82b7-4dc02a6d00f9,297.4.8,"<SUBJ>Bullion (de)</SUBJ>, <ADDR>R. Notre Dame de Nazareth, 127. — Grav.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+3271de9f-fb8b-55dc-8f4f-cbc4f2054b5f,297.4.12,"<SUBJ>Bunau (le comte de)</SUBJ>, <DESC>(ministre pléniport. de S. A. S. l'électeur de Wurtemberg)</DESC>, <ADDR>R. de Miroménil.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 09da1560-9e09-59f4-9361-7b7ae3d1e599,297.4.26,"<SUBJ>Caffarell</SUBJ>, <DESC>conseiller d'Etat, etc, préfet maritime à Brest.</DESC>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 929746f4-9002-54ce-adc0-48a1144596f5,297.4.36,"<SUBJ>Cambry (de)</SUBJ>, <ADDR>R. Caumartin, 791. — P. V.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+9484abb5-b0f9-5b98-a20f-93e358659e0e,298.4.20,"<SUBJ>Getto (de)</SUBJ> <DESC>(conseiller et ministre-plénipoc. de S. A. S. l'électeur de Bavière)</DESC>, <ADDR>R. de Clichy, 356.—Roule.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+12bbbdb3-aa0c-5a89-93d7-f59162ebfd68,299.3.17,"<SUBJ>Charles (le comte de)</SUBJ>, <ADDR>R. Lepelletier, 7. M. Blanc.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 fcd1247a-f535-5c10-a643-ee25b9bd1bb2,300.3.5,"<SUBJ>Choiseul-Beaupré (de)</SUBJ>, <ADDR>R. de l'Université, 343.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 fe299192-1e25-5819-9114-4084e1dd524a,300.3.6,"<SUBJ>Choiseul (de)</SUBJ>, <ADDR>R. N. des Mathurins, 671.—Place Vendôme.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 c3a01310-5056-5519-a394-b73c034c22a2,300.3.33,"<SUBJ>Clermont-Tonnerre (de)</SUBJ>, <ADDR>Gr. R. Verte, 1091.—Roule.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+eb237a96-a67e-56ba-ab86-6818501a6adf,300.3.37,"<SUBJ>Cobentzel (le comte de)</SUBJ>, <DESC>(ambassadeur de S. M. l'Empereur d'Allemagne et héritier d'Autriche)</DESC>, <ADDR>R. de Lille, 547.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 8f187d99-23c8-533c-8258-e2f3fab0aa0b,301.3.38,"<SUBJ>Courcilly</SUBJ>, <ADDR>R. Bellechasse, 224. F. de G.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 4d41b11c-1270-59ed-abe8-0658d7882a7c,301.4.24,"<SUBJ>Crettu</SUBJ>, <ADDR>R. Favart, 348. Lepel.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+0580c959-a443-5487-bcf0-9ad221ace347,302.3.11,"<SUBJ>Dalberg (le baron de)</SUBJ> <DESC>(ministre plénipotent. de S. A. S. l'Electeur de Bade)</DESC>, <ADDR>R. Gerutti, hôtel d'Empire</ADDR>.",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 16a615f7-365e-590f-95cb-ba19864f553e,302.3.25,"<SUBJ>Damas (de)</SUBJ>, <ADDR>R. du Fb. S. Honoré, 80. — Roule.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 67e5b499-71ef-54ec-b428-bc2ce2f9806a,302.4.27,"<SUBJ>Daudigny (ve.)</SUBJ>, <ADDR>R. des SS. Pères, 1190.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 5d100dd6-2163-5c55-bd5b-cc5b500d086e,302.4.32,"<SUBJ>Daumy</SUBJ>, <ADDR>R. Culture Ste. Catherine, 528. Indiv.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 ebf5f3d5-528d-527a-b348-2b18af751a69,303.4.25,"<SUBJ>Dehemant (ve.)</SUBJ>, <ADDR>R. de la Fraternité, 64.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+4f282008-e8a0-505c-80ee-66f34fd3ef1e,303.4.26,"<SUBJ>Dehenrensward (le baron de)</SUBJ>, <DESC>(ambassade de Suède)</DESC>, <ADDR>R. N. des Mathurins, 711.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+162809fb-15cd-546f-a0a8-7b94740b0ff6,305.3.12,"<SUBJ>Delparc (le marquis)</SUBJ>, <ADDR>Q. Voltaire, 17.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 acc0aafe-9f99-5dcd-a1c4-cf5e54a7f53f,306.3.16,"<SUBJ>Dervieux</SUBJ>, <ADDR>R. du Sentier, 18. Brut.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 4b1fb494-0773-50c4-81a8-ac0e0ed87f47,307.3.31,"<SUBJ>Detranes (ve.)</SUBJ>, <ADDR>camp. 2e., 842.—Inv.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+88b9e465-fc96-509f-854e-50d515017840,308.4.9,"<SUBJ>Dreyer (le baron de)</SUBJ>, <DESC>(ambassadeur du Danemarck)</DESC>, <ADDR>R. S. Dominique, 176.—F. de Gren.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 7d9fdf32-ddd4-551d-99f4-432032e126d2,309.3.11,"<SUBJ>Ducret (ve.)</SUBJ>, <ADDR>R. du Coq S. Honoré, 122.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 cd245727-b590-5195-85aa-5749f2b5a834,309.4.21,"<SUBJ>Duperrier (ve.)</SUBJ>, <ADDR>R. de Lille, 479.—Gren.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+0fc5cdc9-1338-519a-b569-737d60027038,309.4.43,"<SUBJ>Duras (de) (Ve.)</SUBJ>, <ADDR>R. de Varennes, 665.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+ef44e13a-84bc-57c1-8f89-871511561220,309.4.44,"<SUBJ>Duras (de) (Me.)</SUBJ>, <ADDR>R. de Varennes, 664.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 c8f3e9a2-f5ed-5925-a2cc-9079c2e3e32a,311.3.38,"<SUBJ>Français (de Nantes)</SUBJ> <DESC>(conseiller d'État, sect. de l'intérieur, direct. gén. de la regie des droits réunis)</DESC>, <ADDR>à la régie, R. Ste. Avoye.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 a070f8f4-de4e-584b-8be7-54121c3f91a0,311.3.45,"<SUBJ>Fredy (ve.)</SUBJ>, <ADDR>Q. de la Liberté, 10.—Fr</ADDR>.",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+914dcc5b-4a87-5b8c-9407-cbdb5930517e,311.4.28,"<SUBJ>Gallo (le marquis de)</SUBJ>, <DESC>(ambassadeur extraordinaire du roi de Naples et des deux Siciles)</DESC>, <ADDR>R. du Fb. S. Honoré, 63.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 798ec889-74d8-5339-8c80-e420f41f8c69,312.3.2,"<SUBJ>Gardesini (de)</SUBJ>, <ADDR>Q. Malaquais, 1913.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 37d41b91-2189-54cd-9739-0e6a48c1ed83,313.3.33,"<SUBJ>Grimod-Lareyniere (veuve)</SUBJ>, <ADDR>R. et Div. des Champs Elysées, 8.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+e8e6ba62-0bd0-5a9c-b110-ca31619b4755,314.4.37,"<SUBJ>Jaucourt (de) père</SUBJ>, <ADDR>R. de Varennes, 643.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 fe01f993-2936-56a2-8c67-1157016d88eb,315.3.13,"<SUBJ>Juigné (de)</SUBJ>, <ADDR>R. du Cne. cne Midi, 791.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+c3a397fb-05b1-511e-8c4c-b26021cc12b6,315.3.15,"<SUBJ>Jules-impérial (le prince)</SUBJ>, <ADDR>R. des Peutes l'euis, 25. Poissonn.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 8ca7abec-bddc-56c3-b92b-c030dbf6881a,316.3.6,"<SUBJ>Lagrandière (de)</SUBJ>, <ADDR>R. des Petits Pères, 15. — Mail.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 003b6d6c-0fb6-5528-b333-f2ee0781eeb8,316.3.8,"<SUBJ>Lagrave (de)</SUBJ>, <ADDR>R. et Div. Bondy, 40.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 47457fcb-3ad3-54d1-be3b-acdb5051f5ca,316.4.43,"<SUBJ>Laroquette (veuve)</SUBJ>, <ADDR>R. Gaillon, 855.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 a1d09076-33f7-5a07-b07c-1cdbc344b63f,317.3.20,"<SUBJ>Lauraguais (de)</SUBJ>, <ADDR>Q. de l'Union, 17.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+ce983f18-d2d5-5cfc-b5e1-355ee1b216fd,319.4.9,"<SUBJ>Lucchesini (le marquis de)</SUBJ>, <DESC>(envoyé extraordinaire du roi de Prusse)</DESC>, <ADDR>R. S. Florentin, hôtel de l'Infantado.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+de5ce4f2-6c05-5eab-89bf-ce688660586d,319.4.33,"<SUBJ>Maillardoz (de)</SUBJ> <DESC>(envoyé de la république Helvétique)</DESC>, <ADDR>R. Basse du Rempart, 12. — Pl. Vend.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 d97385b5-6ee3-565c-8d06-27767b1a5ea3,320.4.22,"<SUBJ>Maupeon (de)</SUBJ>, <ADDR>R. N. des Mathurins, 713.—Pl. Vend.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 0a439c85-dedd-5a23-954e-a4aff9aab51d,320.4.25,"<SUBJ>Maupeon (de)</SUBJ>, <ADDR>R. Helvétius, 665.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 4f58ae80-d35d-5e0c-af64-9e29442e484b,320.4.44,"<SUBJ>Melin (veuve)</SUBJ>, <ADDR>R. de la Conventon, 597.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
@@ -191,9 +211,13 @@ a410ece4-24b8-5d63-b33a-1d797a71224b,322.3.28,"<SUBJ>Montmorency (de)</SUBJ>, <A
 eb68541b-177f-5f5b-8b99-002d23d6a9c9,322.4.14,"<SUBJ>Moreton (veuve)</SUBJ>, <ADDR>R. de Grenelle, 1493. — Inv.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 2a678ce3-e170-5456-bb26-a2031fa12282,323.3.2,"<SUBJ>Narbonne (de)</SUBJ>, <ADDR>R. Roquepine, 1067. — Roule.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 42e13a90-9d58-550d-b594-4b8c40d423e7,323.3.21,"<SUBJ>Nicolay (de)</SUBJ>, <ADDR>R. de la Chaise, 511.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+91aed534-f619-5a98-8097-3a9517717594,323.3.22,"<SUBJ>Nicolay (de) (Aimard, P.-G.)</SUBJ>, <ADDR>R. de la Chaise, 520.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+97145f47-0926-5fb8-9739-000437c80777,323.3.23,"<SUBJ>Nicolay (de) (Aimard Ch. Th.)</SUBJ>, <ADDR>R. de la Chaise, 511.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+27d1e86e-5ca9-5fd0-afe3-21ac104a0c0a,323.3.24,"<SUBJ>Nicola, (de) (Aimard-J.-L.-Raymond)</SUBJ>, <ADDR>R. de la Chaise, 511.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 a98bb195-1f6b-5383-9ec9-f8bccd7d2014,323.3.28,"<SUBJ>Nivernoi (de)</SUBJ>, <ADDR>R. N. des Mathurins, 839.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 6954b452-11ba-51f7-a4a6-d87875b16164,323.3.31,"<SUBJ>Noailles (de)</SUBJ>, <ADDR>R. Taitbout, 36. — M. B.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 a4f204a1-2b5d-5181-af92-a033e84a1155,323.3.40,"<SUBJ>Notet (veuve)</SUBJ>, <ADDR>R. S. Honoré, 19. — Tuil.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+d0400796-89b5-5aef-931f-2bc3fed0fd65,323.4.23,"<SUBJ>Papenuein (le baron de)</SUBJ> <DESC>(envoyé de Hesse Darmstadt</DESC>, <ADDR>R. de Clichy, 27.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 00697dea-0cb7-5f8a-afee-4df87dec0f3e,324.4.32,"<SUBJ>Plancy (veuve)</SUBJ>, <ADDR>R. Gaillon, 858.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 ac68e8f3-a224-59de-85bc-0bf1fbe3bf2f,324.4.39,"<SUBJ>Pochet (veuve)</SUBJ>, <ADDR>R. des Fossés Montmartre, 319. — Mail.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 89c9e153-81d0-5702-a783-9f9dbfa4c50d,325.3.19,"<SUBJ>Pourrat (veuve)</SUBJ>, <ADDR>R. de la Ferme des Mathurins, 858.—Pl. Vend.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
@@ -207,16 +231,19 @@ aa8b6e1e-aaca-5b07-8cf9-420f4a70ed44,327.3.45,"<SUBJ>S. Chamant (de)</SUBJ>, <AD
 e075a6ec-64d8-5664-8439-a7d18d6472ad,327.4.8,"<SUBJ>S. Félix (de)</SUBJ>, <ADDR>R. Mably, 11. — Pois.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 7f63563e-0a58-59dc-94ad-c508680580a2,327.4.23,"<SUBJ>S. Roman (de)</SUBJ>, <ADDR>R. de la Perle, 468.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 e298ab07-22a6-58f8-bb5f-4cf4995bed44,327.4.24,"<SUBJ>S. Romain (veuve)</SUBJ>, <ADDR>Q. des Augustins, 72.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+8bef758b-7f27-5b27-9f7d-8e83a4b08f24,327.4.33,"<SUBJ>Salm-Salm (le prince de)</SUBJ>, <ADDR>R. du Fb. et D. Poissonnière, 1.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 5b5b43fd-bdcb-5b22-a821-a18af182b750,327.4.49,"<SUBJ>Sarasin-Demaraise (veuve)</SUBJ>, <ADDR>R. Mêlée, 31. — Gravil.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 670a3468-1d92-5e12-84b6-685e7f627ffe,328.3.3,"<SUBJ>Sartoris (veuve)</SUBJ>, <ADDR>R. de la Houssaye, 6.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 dc9dd962-26d5-5c3a-ae0c-73ef19a92c71,328.3.8,"<SUBJ>Sauvage (veuve)</SUBJ>, <ADDR>R. Neuve des Petits Champs, 161.—Butte des M.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 e920ce22-e4c6-5915-a811-a26e0ea60411,328.3.27,"<SUBJ>Segouin (Ve.), dit Seguin</SUBJ>, <ADDR>R. Cisalpine, 293.—Roule.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 90349916-7280-5963-986e-3859680a2f90,328.3.36,"<SUBJ>Sénancour (de)</SUBJ>, <ADDR>R. Ste. Croix, 972.—Pl. Vend.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 c8306958-6125-5a11-889e-da69cb690106,328.4.4,"<SUBJ>Sesmaisons (de)</SUBJ>, <ADDR>R. de Lille, 639.—Gren.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+28bfa749-d2d1-5ee1-b12e-b485a50a16fc,328.4.46,"<SUBJ>Souza (de)</SUBJ> <DESC>(envoyé extraord. et ministre plénipot. de Portugal)</DESC>, <ADDR>R. d'Anjou S. Honoré, 1312</ADDR>.",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 a3b9efa2-7996-50fe-91be-7f9c4f03358f,329.4.27,"<SUBJ>Thomas (veuve)</SUBJ>, <ADDR>R. N. des Mathurins, 676. — Pl. Vend.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 4018fcc1-a7c7-5619-877d-62f535d4e0cc,329.4.40,"<SUBJ>Tingry (veuve)</SUBJ>, <ADDR>R. de Varennes, 457.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 33c81c1e-f912-5e1c-ad7c-031285f185c7,329.4.45,"<SUBJ>Titon (veuve)</SUBJ>, <ADDR>R. du Fb. et Div. Poissonnière, 33.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 ce99d02c-b8c8-566f-9ff4-b8f16120f676,330.3.2,"<SUBJ>Tolozan (de)</SUBJ>, <ADDR>R. S. Fiacre, 424.—Br.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
+81e70de1-f0cc-586a-9760-c1dbcffa0bb3,330.3.30,"<SUBJ>Tufiakin (le prince de)</SUBJ>, <ADDR>R. du Fb. S. Honoré, 99.—Roule.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 323d7a63-8ea5-5626-a203-266af0d450d4,330.4.4,"<SUBJ>Vanglenne (de)</SUBJ>, <ADDR>R. Coquillière, 42.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 d99b90ef-c3b9-5bd7-b142-09ff37c00826,330.4.18,"<SUBJ>Vaudux (ve.)</SUBJ>, <ADDR>R. S. Honoré, 121.—Tuil.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
 97979d7e-291c-5185-b628-f9b557113d2e,330.4.29,"<SUBJ>Vendrenil (veuve)</SUBJ>, <ADDR>R. de Paradis, 1.</ADDR>",0ddb2d92-8aec-538e-9c83-2f78c10431e5
